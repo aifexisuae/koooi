@@ -130,3 +130,26 @@ class SpeciesNames extends StatelessWidget {
     );
   }
 }
+
+/// Stand-in for the angler's photo in the prototype.
+class SamplePhoto extends StatelessWidget {
+  const SamplePhoto({super.key, required this.species, this.icon = 96});
+  final Species species;
+  final double icon;
+
+  @override
+  Widget build(BuildContext context) {
+    return AspectRatio(
+      aspectRatio: 16 / 9,
+      child: Container(
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            colors: [species.colour, KoooiTokens.colorSea700],
+          ),
+          borderRadius: BorderRadius.circular(KoooiTokens.radiusLg),
+        ),
+        child: Icon(Icons.set_meal, size: icon, color: Colors.white70),
+      ),
+    );
+  }
+}

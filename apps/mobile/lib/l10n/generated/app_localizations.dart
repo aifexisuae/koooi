@@ -752,6 +752,342 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Released'**
   String get released;
+
+  /// No description provided for @logStepPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a photo'**
+  String get logStepPhoto;
+
+  /// No description provided for @logTakePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Take photo'**
+  String get logTakePhoto;
+
+  /// No description provided for @logChooseGallery.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose from gallery'**
+  String get logChooseGallery;
+
+  /// No description provided for @logNoPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Log without a photo'**
+  String get logNoPhoto;
+
+  /// No description provided for @logPhotoSampleNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The prototype uses a sample photo instead of your camera.'**
+  String get logPhotoSampleNote;
+
+  /// No description provided for @logIdentifying.
+  ///
+  /// In en, this message translates to:
+  /// **'Looking at your photo…'**
+  String get logIdentifying;
+
+  /// No description provided for @logSuggestions.
+  ///
+  /// In en, this message translates to:
+  /// **'Which fish is it?'**
+  String get logSuggestions;
+
+  /// No description provided for @logAiDisclaimer.
+  ///
+  /// In en, this message translates to:
+  /// **'These are suggestions, not a verdict. You choose the species.'**
+  String get logAiDisclaimer;
+
+  /// No description provided for @logConfidence.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent} match'**
+  String logConfidence(String percent);
+
+  /// No description provided for @logNoneOfThese.
+  ///
+  /// In en, this message translates to:
+  /// **'None of these, choose myself'**
+  String get logNoneOfThese;
+
+  /// No description provided for @logPickSpecies.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the species'**
+  String get logPickSpecies;
+
+  /// No description provided for @logUnknownSpecies.
+  ///
+  /// In en, this message translates to:
+  /// **'I don\'t know'**
+  String get logUnknownSpecies;
+
+  /// No description provided for @logDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Catch details'**
+  String get logDetails;
+
+  /// No description provided for @logChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get logChange;
+
+  /// No description provided for @logWhen.
+  ///
+  /// In en, this message translates to:
+  /// **'When'**
+  String get logWhen;
+
+  /// No description provided for @logWhere.
+  ///
+  /// In en, this message translates to:
+  /// **'Where'**
+  String get logWhere;
+
+  /// No description provided for @logWeightKg.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight (kg)'**
+  String get logWeightKg;
+
+  /// No description provided for @logLengthCm.
+  ///
+  /// In en, this message translates to:
+  /// **'Length (cm)'**
+  String get logLengthCm;
+
+  /// No description provided for @logBait.
+  ///
+  /// In en, this message translates to:
+  /// **'Bait or lure'**
+  String get logBait;
+
+  /// No description provided for @logNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Story or notes'**
+  String get logNote;
+
+  /// No description provided for @logReleased.
+  ///
+  /// In en, this message translates to:
+  /// **'I released this fish'**
+  String get logReleased;
+
+  /// No description provided for @logKeepPrivate.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep private'**
+  String get logKeepPrivate;
+
+  /// No description provided for @logKeepPrivateHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Only you see it. You can share a safe card later.'**
+  String get logKeepPrivateHelp;
+
+  /// No description provided for @logSaveDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Save to diary'**
+  String get logSaveDraft;
+
+  /// No description provided for @logSavedOnPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved on this phone. It will sync when accounts are live.'**
+  String get logSavedOnPhone;
+
+  /// No description provided for @logInvalidNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a number, for example 1.5'**
+  String get logInvalidNumber;
+
+  /// No description provided for @logStartOver.
+  ///
+  /// In en, this message translates to:
+  /// **'Start over'**
+  String get logStartOver;
+
+  /// No description provided for @unknownSpecies.
+  ///
+  /// In en, this message translates to:
+  /// **'Unidentified fish'**
+  String get unknownSpecies;
+
+  /// No description provided for @diaryCatches.
+  ///
+  /// In en, this message translates to:
+  /// **'Catches'**
+  String get diaryCatches;
+
+  /// No description provided for @diaryAnalytics.
+  ///
+  /// In en, this message translates to:
+  /// **'Analytics'**
+  String get diaryAnalytics;
+
+  /// No description provided for @diaryOnThisPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'On this phone'**
+  String get diaryOnThisPhone;
+
+  /// No description provided for @diaryEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No catches yet. Log your first one!'**
+  String get diaryEmpty;
+
+  /// No description provided for @diaryDeleteDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this draft?'**
+  String get diaryDeleteDraft;
+
+  /// No description provided for @diaryDeleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'It is only on this phone, so it cannot be recovered.'**
+  String get diaryDeleteBody;
+
+  /// No description provided for @delete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get delete;
+
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// No description provided for @share.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get share;
+
+  /// No description provided for @statCatches.
+  ///
+  /// In en, this message translates to:
+  /// **'Catches'**
+  String get statCatches;
+
+  /// No description provided for @statSpecies.
+  ///
+  /// In en, this message translates to:
+  /// **'Species'**
+  String get statSpecies;
+
+  /// No description provided for @statReleased.
+  ///
+  /// In en, this message translates to:
+  /// **'Released'**
+  String get statReleased;
+
+  /// No description provided for @statBySpecies.
+  ///
+  /// In en, this message translates to:
+  /// **'Catches by species'**
+  String get statBySpecies;
+
+  /// No description provided for @statByMoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Catches by moon phase'**
+  String get statByMoon;
+
+  /// No description provided for @statPersonalBests.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal bests'**
+  String get statPersonalBests;
+
+  /// No description provided for @statZeroTrips.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} trips with no catch are counted too.'**
+  String statZeroTrips(int count);
+
+  /// No description provided for @shareTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Share preview'**
+  String get shareTitle;
+
+  /// No description provided for @shareWhatPublic.
+  ///
+  /// In en, this message translates to:
+  /// **'What becomes public'**
+  String get shareWhatPublic;
+
+  /// No description provided for @sharePublicPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo, species and date'**
+  String get sharePublicPhoto;
+
+  /// No description provided for @sharePublicDistrict.
+  ///
+  /// In en, this message translates to:
+  /// **'District only: {district}'**
+  String sharePublicDistrict(String district);
+
+  /// No description provided for @sharePrivateSpot.
+  ///
+  /// In en, this message translates to:
+  /// **'Exact spot and GPS stay private'**
+  String get sharePrivateSpot;
+
+  /// No description provided for @sharePrivateNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Your notes stay private'**
+  String get sharePrivateNotes;
+
+  /// No description provided for @shareMapBlurred.
+  ///
+  /// In en, this message translates to:
+  /// **'Map blurred to district'**
+  String get shareMapBlurred;
+
+  /// No description provided for @shareCopyCaption.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy caption'**
+  String get shareCopyCaption;
+
+  /// No description provided for @shareCaptionCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Caption copied'**
+  String get shareCaptionCopied;
+
+  /// No description provided for @shareCaption.
+  ///
+  /// In en, this message translates to:
+  /// **'{species} caught in {district} on {date}. Logged with Koooi.'**
+  String shareCaption(String species, String district, String date);
+
+  /// No description provided for @sharePublish.
+  ///
+  /// In en, this message translates to:
+  /// **'Publish to community'**
+  String get sharePublish;
+
+  /// No description provided for @sharePublishPrototype.
+  ///
+  /// In en, this message translates to:
+  /// **'Prototype: nothing was published.'**
+  String get sharePublishPrototype;
 }
 
 class _AppLocalizationsDelegate

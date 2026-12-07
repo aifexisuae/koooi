@@ -187,5 +187,95 @@
   "spotLocalityNote": "Public places are shown at locality level.",
   "spotShopNearby": "Tackle shop nearby",
   "spotNotFound": "This place is not available.",
-  "released": "Released"
+  "released": "Released",
+  "logStepPhoto": "Add a photo",
+  "logTakePhoto": "Take photo",
+  "logChooseGallery": "Choose from gallery",
+  "logNoPhoto": "Log without a photo",
+  "logPhotoSampleNote": "The prototype uses a sample photo instead of your camera.",
+  "logIdentifying": "Looking at your photo…",
+  "logSuggestions": "Which fish is it?",
+  "logAiDisclaimer": "These are suggestions, not a verdict. You choose the species.",
+  "logConfidence": "{percent} match",
+  "@logConfidence": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "logNoneOfThese": "None of these, choose myself",
+  "logPickSpecies": "Choose the species",
+  "logUnknownSpecies": "I don't know",
+  "logDetails": "Catch details",
+  "logChange": "Change",
+  "logWhen": "When",
+  "logWhere": "Where",
+  "logWeightKg": "Weight (kg)",
+  "logLengthCm": "Length (cm)",
+  "logBait": "Bait or lure",
+  "logNote": "Story or notes",
+  "logReleased": "I released this fish",
+  "logKeepPrivate": "Keep private",
+  "logKeepPrivateHelp": "Only you see it. You can share a safe card later.",
+  "logSaveDraft": "Save to diary",
+  "logSavedOnPhone": "Saved on this phone. It will sync when accounts are live.",
+  "logInvalidNumber": "Enter a number, for example 1.5",
+  "logStartOver": "Start over",
+  "unknownSpecies": "Unidentified fish",
+  "diaryCatches": "Catches",
+  "diaryAnalytics": "Analytics",
+  "diaryOnThisPhone": "On this phone",
+  "diaryEmpty": "No catches yet. Log your first one!",
+  "diaryDeleteDraft": "Delete this draft?",
+  "diaryDeleteBody": "It is only on this phone, so it cannot be recovered.",
+  "delete": "Delete",
+  "cancel": "Cancel",
+  "share": "Share",
+  "statCatches": "Catches",
+  "statSpecies": "Species",
+  "statReleased": "Released",
+  "statBySpecies": "Catches by species",
+  "statByMoon": "Catches by moon phase",
+  "statPersonalBests": "Personal bests",
+  "statZeroTrips": "{count} trips with no catch are counted too.",
+  "@statZeroTrips": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shareTitle": "Share preview",
+  "shareWhatPublic": "What becomes public",
+  "sharePublicPhoto": "Photo, species and date",
+  "sharePublicDistrict": "District only: {district}",
+  "@sharePublicDistrict": {
+    "placeholders": {
+      "district": {
+        "type": "String"
+      }
+    }
+  },
+  "sharePrivateSpot": "Exact spot and GPS stay private",
+  "sharePrivateNotes": "Your notes stay private",
+  "shareMapBlurred": "Map blurred to district",
+  "shareCopyCaption": "Copy caption",
+  "shareCaptionCopied": "Caption copied",
+  "shareCaption": "{species} caught in {district} on {date}. Logged with Koooi.",
+  "@shareCaption": {
+    "placeholders": {
+      "species": {
+        "type": "String"
+      },
+      "district": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "sharePublish": "Publish to community",
+  "sharePublishPrototype": "Prototype: nothing was published."
 }

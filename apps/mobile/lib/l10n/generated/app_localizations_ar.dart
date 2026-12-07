@@ -363,4 +363,184 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get released => 'أُطلق';
+
+  @override
+  String get logStepPhoto => 'أضف صورة';
+
+  @override
+  String get logTakePhoto => 'التقط صورة';
+
+  @override
+  String get logChooseGallery => 'اختر من المعرض';
+
+  @override
+  String get logNoPhoto => 'سجّل بدون صورة';
+
+  @override
+  String get logPhotoSampleNote =>
+      'يستخدم النموذج الأولي صورة تجريبية بدلًا من الكاميرا.';
+
+  @override
+  String get logIdentifying => 'جارٍ فحص صورتك…';
+
+  @override
+  String get logSuggestions => 'ما هذه السمكة؟';
+
+  @override
+  String get logAiDisclaimer => 'هذه اقتراحات وليست حكمًا. أنت تختار النوع.';
+
+  @override
+  String logConfidence(String percent) {
+    return 'تطابق $percent';
+  }
+
+  @override
+  String get logNoneOfThese => 'ليست أيًا منها، سأختار بنفسي';
+
+  @override
+  String get logPickSpecies => 'اختر النوع';
+
+  @override
+  String get logUnknownSpecies => 'لا أعرف';
+
+  @override
+  String get logDetails => 'تفاصيل الصيد';
+
+  @override
+  String get logChange => 'تغيير';
+
+  @override
+  String get logWhen => 'متى';
+
+  @override
+  String get logWhere => 'أين';
+
+  @override
+  String get logWeightKg => 'الوزن (كغ)';
+
+  @override
+  String get logLengthCm => 'الطول (سم)';
+
+  @override
+  String get logBait => 'الطُعم';
+
+  @override
+  String get logNote => 'قصة أو ملاحظات';
+
+  @override
+  String get logReleased => 'أطلقت هذه السمكة';
+
+  @override
+  String get logKeepPrivate => 'إبقاء خاص';
+
+  @override
+  String get logKeepPrivateHelp =>
+      'أنت فقط من يراه. يمكنك مشاركة بطاقة آمنة لاحقًا.';
+
+  @override
+  String get logSaveDraft => 'احفظ في اليوميات';
+
+  @override
+  String get logSavedOnPhone =>
+      'حُفظ على هذا الهاتف. ستتم المزامنة عند تفعيل الحسابات.';
+
+  @override
+  String get logInvalidNumber => 'أدخل رقمًا، مثل 1.5';
+
+  @override
+  String get logStartOver => 'ابدأ من جديد';
+
+  @override
+  String get unknownSpecies => 'سمكة غير محددة';
+
+  @override
+  String get diaryCatches => 'الصيد';
+
+  @override
+  String get diaryAnalytics => 'التحليلات';
+
+  @override
+  String get diaryOnThisPhone => 'على هذا الهاتف';
+
+  @override
+  String get diaryEmpty => 'لا صيد بعد. سجّل أول صيد لك!';
+
+  @override
+  String get diaryDeleteDraft => 'حذف هذه المسودة؟';
+
+  @override
+  String get diaryDeleteBody =>
+      'إنها على هذا الهاتف فقط، لذا لا يمكن استعادتها.';
+
+  @override
+  String get delete => 'حذف';
+
+  @override
+  String get cancel => 'إلغاء';
+
+  @override
+  String get share => 'مشاركة';
+
+  @override
+  String get statCatches => 'صيد';
+
+  @override
+  String get statSpecies => 'أنواع';
+
+  @override
+  String get statReleased => 'مُطلقة';
+
+  @override
+  String get statBySpecies => 'الصيد حسب النوع';
+
+  @override
+  String get statByMoon => 'الصيد حسب طور القمر';
+
+  @override
+  String get statPersonalBests => 'أفضل أرقامك';
+
+  @override
+  String statZeroTrips(int count) {
+    return 'تُحتسب أيضًا $count رحلات بلا صيد.';
+  }
+
+  @override
+  String get shareTitle => 'معاينة المشاركة';
+
+  @override
+  String get shareWhatPublic => 'ما سيصبح عامًا';
+
+  @override
+  String get sharePublicPhoto => 'الصورة والنوع والتاريخ';
+
+  @override
+  String sharePublicDistrict(String district) {
+    return 'المنطقة فقط: $district';
+  }
+
+  @override
+  String get sharePrivateSpot => 'المكان الدقيق وGPS يبقيان خاصين';
+
+  @override
+  String get sharePrivateNotes => 'ملاحظاتك تبقى خاصة';
+
+  @override
+  String get shareMapBlurred => 'الخريطة مموهة حتى المنطقة';
+
+  @override
+  String get shareCopyCaption => 'نسخ التعليق';
+
+  @override
+  String get shareCaptionCopied => 'تم نسخ التعليق';
+
+  @override
+  String shareCaption(String species, String district, String date) {
+    return '$species اصطيدت في $district بتاريخ $date. مسجّلة عبر Koooi.';
+  }
+
+  @override
+  String get sharePublish => 'انشر في المجتمع';
+
+  @override
+  String get sharePublishPrototype => 'نموذج أولي: لم يُنشر أي شيء.';
 }

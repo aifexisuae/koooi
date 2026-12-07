@@ -1,3 +1,4 @@
+import 'package:drift/drift.dart' show DatabaseConnection;
 import 'package:drift/native.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -17,7 +18,14 @@ Future<LocalDb> pumpKoooi(
   tester.view.physicalSize = const Size(1080, 2400);
   tester.view.devicePixelRatio = 2.625;
   addTearDown(tester.view.reset);
-  final db = LocalDb(NativeDatabase.memory());
+  // Synchronous stream cleanup keeps drift from leaving timers behind in
+  // widget tests (drift testing docs).
+  final db = LocalDb(
+    DatabaseConnection(
+      NativeDatabase.memory(),
+      closeStreamsSynchronously: true,
+    ),
+  );
   addTearDown(db.close);
   await db.writeSetting('locale', locale);
   await tester.pumpWidget(

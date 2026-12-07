@@ -370,4 +370,185 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get released => 'छोड़ दी';
+
+  @override
+  String get logStepPhoto => 'फ़ोटो जोड़ें';
+
+  @override
+  String get logTakePhoto => 'फ़ोटो लें';
+
+  @override
+  String get logChooseGallery => 'गैलरी से चुनें';
+
+  @override
+  String get logNoPhoto => 'बिना फ़ोटो के दर्ज करें';
+
+  @override
+  String get logPhotoSampleNote =>
+      'प्रोटोटाइप आपके कैमरे की जगह एक नमूना फ़ोटो इस्तेमाल करता है।';
+
+  @override
+  String get logIdentifying => 'आपकी फ़ोटो देखी जा रही है…';
+
+  @override
+  String get logSuggestions => 'यह कौन सी मछली है?';
+
+  @override
+  String get logAiDisclaimer =>
+      'ये केवल सुझाव हैं, फ़ैसला नहीं। प्रजाति आप चुनें।';
+
+  @override
+  String logConfidence(String percent) {
+    return '$percent मेल';
+  }
+
+  @override
+  String get logNoneOfThese => 'इनमें से कोई नहीं, मैं चुनूँगा';
+
+  @override
+  String get logPickSpecies => 'प्रजाति चुनें';
+
+  @override
+  String get logUnknownSpecies => 'मुझे नहीं पता';
+
+  @override
+  String get logDetails => 'पकड़ का विवरण';
+
+  @override
+  String get logChange => 'बदलें';
+
+  @override
+  String get logWhen => 'कब';
+
+  @override
+  String get logWhere => 'कहाँ';
+
+  @override
+  String get logWeightKg => 'वज़न (कि.ग्रा.)';
+
+  @override
+  String get logLengthCm => 'लंबाई (से.मी.)';
+
+  @override
+  String get logBait => 'चारा या ल्यूर';
+
+  @override
+  String get logNote => 'कहानी या नोट';
+
+  @override
+  String get logReleased => 'मैंने यह मछली छोड़ दी';
+
+  @override
+  String get logKeepPrivate => 'निजी रखें';
+
+  @override
+  String get logKeepPrivateHelp =>
+      'केवल आप देखेंगे। बाद में सुरक्षित कार्ड साझा कर सकते हैं।';
+
+  @override
+  String get logSaveDraft => 'डायरी में सेव करें';
+
+  @override
+  String get logSavedOnPhone =>
+      'इस फ़ोन पर सेव हुआ। खाते चालू होने पर सिंक होगा।';
+
+  @override
+  String get logInvalidNumber => 'संख्या दर्ज करें, जैसे 1.5';
+
+  @override
+  String get logStartOver => 'फिर से शुरू करें';
+
+  @override
+  String get unknownSpecies => 'अज्ञात मछली';
+
+  @override
+  String get diaryCatches => 'पकड़';
+
+  @override
+  String get diaryAnalytics => 'विश्लेषण';
+
+  @override
+  String get diaryOnThisPhone => 'इस फ़ोन पर';
+
+  @override
+  String get diaryEmpty => 'अभी कोई पकड़ नहीं। पहली दर्ज करें!';
+
+  @override
+  String get diaryDeleteDraft => 'यह ड्राफ़्ट हटाएँ?';
+
+  @override
+  String get diaryDeleteBody =>
+      'यह केवल इस फ़ोन पर है, इसलिए वापस नहीं मिलेगा।';
+
+  @override
+  String get delete => 'हटाएँ';
+
+  @override
+  String get cancel => 'रद्द करें';
+
+  @override
+  String get share => 'साझा करें';
+
+  @override
+  String get statCatches => 'पकड़';
+
+  @override
+  String get statSpecies => 'प्रजातियाँ';
+
+  @override
+  String get statReleased => 'छोड़ी गईं';
+
+  @override
+  String get statBySpecies => 'प्रजाति के अनुसार';
+
+  @override
+  String get statByMoon => 'चंद्र कला के अनुसार';
+
+  @override
+  String get statPersonalBests => 'व्यक्तिगत सर्वश्रेष्ठ';
+
+  @override
+  String statZeroTrips(int count) {
+    return 'बिना पकड़ वाली $count यात्राएँ भी गिनी गई हैं।';
+  }
+
+  @override
+  String get shareTitle => 'साझा पूर्वावलोकन';
+
+  @override
+  String get shareWhatPublic => 'क्या सार्वजनिक होगा';
+
+  @override
+  String get sharePublicPhoto => 'फ़ोटो, प्रजाति और तारीख';
+
+  @override
+  String sharePublicDistrict(String district) {
+    return 'केवल ज़िला: $district';
+  }
+
+  @override
+  String get sharePrivateSpot => 'सटीक जगह और GPS निजी रहेंगे';
+
+  @override
+  String get sharePrivateNotes => 'आपके नोट निजी रहेंगे';
+
+  @override
+  String get shareMapBlurred => 'नक्शा ज़िले तक धुंधला';
+
+  @override
+  String get shareCopyCaption => 'कैप्शन कॉपी करें';
+
+  @override
+  String get shareCaptionCopied => 'कैप्शन कॉपी हुआ';
+
+  @override
+  String shareCaption(String species, String district, String date) {
+    return '$date को $district में पकड़ी गई $species। Koooi पर दर्ज।';
+  }
+
+  @override
+  String get sharePublish => 'समुदाय में प्रकाशित करें';
+
+  @override
+  String get sharePublishPrototype => 'प्रोटोटाइप: कुछ भी प्रकाशित नहीं हुआ।';
 }
