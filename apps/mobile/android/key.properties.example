@@ -1,0 +1,6 @@
+# Copy to key.properties (untracked) for release signing. Keep the keystore
+# outside the repository, e.g. ~/.koooi/upload-keystore.jks, and back it up.
+storeFile=/absolute/path/to/upload-keystore.jks
+storePassword=
+keyAlias=upload
+keyPassword=
