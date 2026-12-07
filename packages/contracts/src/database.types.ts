@@ -111,6 +111,20 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"conditions_cache": {
+                  Row: {
+                    "cell": string,"fetched_at": string,"payload": NonNullable<Json>
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "cell": string,"fetched_at"?: string,"payload": NonNullable<Json>
+                  }
+                  Update: {
+                    "cell"?: string,"fetched_at"?: string,"payload"?: NonNullable<Json>
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"consents": {
                   Row: {
                     "consent_type": string,"granted_at": string,"id": string,"user_id": string,"version": string,"withdrawn_at": string | null
