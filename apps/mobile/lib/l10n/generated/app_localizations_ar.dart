@@ -676,4 +676,29 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get offerNotFound => 'هذا العرض غير متاح.';
+
+  @override
+  String get settings => 'الإعدادات';
+
+  @override
+  String get settingsColourTheme => 'سمة الألوان';
+
+  @override
+  String get settingsColourThemeHint =>
+      'اختر ألوانك المفضلة. تُحفظ على هذا الجهاز.';
+
+  @override
+  String get settingsDefaultTag => 'افتراضي';
+
+  @override
+  String get themeOcean => 'أزرق المحيط وأشعة الشمس';
+
+  @override
+  String get themeElectric => 'الأزرق الكهربائي والمرجاني';
+
+  @override
+  String get themeIndigo => 'النيلي والوردي';
+
+  @override
+  String get themeNavy => 'الكحلي والليموني';
 }

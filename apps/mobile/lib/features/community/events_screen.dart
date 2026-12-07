@@ -1,3 +1,5 @@
+import '../../app/palette.dart';
+
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -31,9 +33,9 @@ class EventsScreen extends StatelessWidget {
                   contentPadding: const EdgeInsetsDirectional.all(
                     KoooiTokens.space3,
                   ),
-                  leading: const Icon(
+                  leading: Icon(
                     Icons.emoji_events_outlined,
-                    color: KoooiTokens.accent,
+                    color: context.palette.accent,
                     size: 36,
                   ),
                   title: Text(e.title.of(locale)),

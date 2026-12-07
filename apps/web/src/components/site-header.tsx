@@ -11,6 +11,7 @@ export function SiteHeader({ locale, t }: { locale: Locale; t: Messages }) {
     { href: `/${locale}/species`, label: t.site.species },
     { href: `/${locale}/community`, label: t.site.community },
     { href: `/${locale}/shops`, label: t.site.shops },
+    { href: `/${locale}/settings`, label: t.site.settings },
   ];
   return (
     <header className="on-primary bg-linear-to-r from-blue-700 to-aqua-700 text-on-primary">

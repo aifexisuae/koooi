@@ -680,4 +680,29 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get offerNotFound => 'This offer is not available.';
+
+  @override
+  String get settings => 'Settings';
+
+  @override
+  String get settingsColourTheme => 'Colour theme';
+
+  @override
+  String get settingsColourThemeHint =>
+      'Pick your favourite colours. Saved on this device.';
+
+  @override
+  String get settingsDefaultTag => 'Default';
+
+  @override
+  String get themeOcean => 'Ocean blue and sunshine';
+
+  @override
+  String get themeElectric => 'Electric blue and coral';
+
+  @override
+  String get themeIndigo => 'Indigo and pink';
+
+  @override
+  String get themeNavy => 'Navy and lime';
 }

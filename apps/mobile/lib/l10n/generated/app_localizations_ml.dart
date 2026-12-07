@@ -691,4 +691,29 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get offerNotFound => 'ഈ ഓഫർ ലഭ്യമല്ല.';
+
+  @override
+  String get settings => 'ക്രമീകരണങ്ങൾ';
+
+  @override
+  String get settingsColourTheme => 'നിറ തീം';
+
+  @override
+  String get settingsColourThemeHint =>
+      'നിങ്ങൾക്ക് ഇഷ്ടമുള്ള നിറങ്ങൾ തിരഞ്ഞെടുക്കുക. ഈ ഉപകരണത്തിൽ സേവ് ചെയ്യും.';
+
+  @override
+  String get settingsDefaultTag => 'ഡിഫോൾട്ട്';
+
+  @override
+  String get themeOcean => 'കടൽ നീലയും സൂര്യപ്രകാശവും';
+
+  @override
+  String get themeElectric => 'ഇലക്ട്രിക് നീലയും പവിഴവും';
+
+  @override
+  String get themeIndigo => 'ഇൻഡിഗോയും പിങ്കും';
+
+  @override
+  String get themeNavy => 'നേവി നീലയും നാരങ്ങപ്പച്ചയും';
 }

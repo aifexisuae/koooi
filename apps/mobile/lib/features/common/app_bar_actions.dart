@@ -10,6 +10,11 @@ List<Widget> commonAppBarActions(BuildContext context) {
   return [
     const LanguageMenu(),
     IconButton(
+      icon: const Icon(Icons.palette_outlined),
+      tooltip: l.settings,
+      onPressed: () => context.push('/settings'),
+    ),
+    IconButton(
       icon: const Icon(Icons.account_circle_outlined),
       tooltip: l.account,
       onPressed: () => context.push('/account'),

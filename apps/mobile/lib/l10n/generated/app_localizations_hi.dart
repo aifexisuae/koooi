@@ -685,4 +685,29 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get offerNotFound => 'यह ऑफ़र उपलब्ध नहीं है।';
+
+  @override
+  String get settings => 'सेटिंग्स';
+
+  @override
+  String get settingsColourTheme => 'रंग थीम';
+
+  @override
+  String get settingsColourThemeHint =>
+      'अपने पसंदीदा रंग चुनें। इस डिवाइस पर सेव होंगे।';
+
+  @override
+  String get settingsDefaultTag => 'डिफ़ॉल्ट';
+
+  @override
+  String get themeOcean => 'समुद्री नीला और धूप';
+
+  @override
+  String get themeElectric => 'इलेक्ट्रिक नीला और मूंगा';
+
+  @override
+  String get themeIndigo => 'नील और गुलाबी';
+
+  @override
+  String get themeNavy => 'नेवी नीला और लाइम';
 }

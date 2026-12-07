@@ -80,7 +80,8 @@
     "skipToContent": "Skip to content",
     "getApp": "The Koooi app for Android is coming soon.",
     "footerNote": "Koooi prototype. Sample data only.",
-    "portals": "For shops and clubs"
+    "portals": "For shops and clubs",
+    "settings": "Settings"
   },
   "proto": {
     "sample": "Sample data",
@@ -235,5 +236,16 @@
     "results": "Results",
     "resultsBody": "Publish results and a share card once every entry is reviewed. Anglers can appeal for 48 hours.",
     "pendingCount": "{count} entries waiting"
+  },
+  "settingsPage": {
+    "title": "Settings",
+    "colourTheme": "Colour theme",
+    "colourHint": "Pick your favourite colours. Saved in this browser.",
+    "default": "Default",
+    "language": "Language",
+    "ocean": "Ocean blue and sunshine",
+    "electric": "Electric blue and coral",
+    "indigo": "Indigo and pink",
+    "navy": "Navy and lime"
   }
 }

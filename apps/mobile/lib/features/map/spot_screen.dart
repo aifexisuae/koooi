@@ -1,3 +1,5 @@
+import '../../app/palette.dart';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../../design/tokens.g.dart';
@@ -125,12 +127,12 @@ class _Note extends StatelessWidget {
   Widget build(BuildContext context) => Container(
     padding: const EdgeInsetsDirectional.all(KoooiTokens.space3),
     decoration: BoxDecoration(
-      color: KoooiTokens.colorBlue100,
+      color: context.palette.blue100,
       borderRadius: BorderRadius.circular(KoooiTokens.radiusMd),
     ),
     child: Row(
       children: [
-        Icon(icon, color: KoooiTokens.colorBlue900),
+        Icon(icon, color: context.palette.blue900),
         const SizedBox(width: KoooiTokens.space2),
         Expanded(child: Text(text)),
       ],

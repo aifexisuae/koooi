@@ -1,3 +1,5 @@
+import '../../app/palette.dart';
+
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -136,7 +138,7 @@ class _CommunityScreenState extends State<CommunityScreen> {
         ),
         children: [
           Card(
-            color: KoooiTokens.colorBlue100,
+            color: context.palette.blue100,
             child: ListTile(
               leading: const Icon(Icons.emoji_events_outlined),
               title: Text(l.clubsAndEvents),
@@ -220,7 +222,7 @@ class _PostCard extends StatelessWidget {
         children: [
           ListTile(
             leading: CircleAvatar(
-              backgroundColor: KoooiTokens.colorAqua100,
+              backgroundColor: context.palette.aqua100,
               child: Text(post.author.characters.first),
             ),
             title: Text(post.author),

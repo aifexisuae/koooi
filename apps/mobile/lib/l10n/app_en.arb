@@ -365,5 +365,13 @@
   "offerClaim": "Claim offer",
   "offerShowAtCounter": "Show this code at the counter. The shop confirms it once.",
   "offerSampleCode": "Sample code. It will not work in shops.",
-  "offerNotFound": "This offer is not available."
+  "offerNotFound": "This offer is not available.",
+  "settings": "Settings",
+  "settingsColourTheme": "Colour theme",
+  "settingsColourThemeHint": "Pick your favourite colours. Saved on this device.",
+  "settingsDefaultTag": "Default",
+  "themeOcean": "Ocean blue and sunshine",
+  "themeElectric": "Electric blue and coral",
+  "themeIndigo": "Indigo and pink",
+  "themeNavy": "Navy and lime"
 }

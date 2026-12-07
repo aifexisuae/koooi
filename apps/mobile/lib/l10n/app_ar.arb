@@ -203,5 +203,13 @@
   "offerClaim": "احصل على العرض",
   "offerShowAtCounter": "اعرض هذا الرمز عند المحاسب. يؤكده المتجر مرة واحدة.",
   "offerSampleCode": "رمز تجريبي. لن يعمل في المتاجر.",
-  "offerNotFound": "هذا العرض غير متاح."
+  "offerNotFound": "هذا العرض غير متاح.",
+  "settings": "الإعدادات",
+  "settingsColourTheme": "سمة الألوان",
+  "settingsColourThemeHint": "اختر ألوانك المفضلة. تُحفظ على هذا الجهاز.",
+  "settingsDefaultTag": "افتراضي",
+  "themeOcean": "أزرق المحيط وأشعة الشمس",
+  "themeElectric": "الأزرق الكهربائي والمرجاني",
+  "themeIndigo": "النيلي والوردي",
+  "themeNavy": "الكحلي والليموني"
 }
