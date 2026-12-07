@@ -1,28 +1,25 @@
 {
   "name": "koooi",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
-  "directories": {
-    "doc": "docs"
-  },
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
+  "private": true,
+  "description": "Koooi monorepo",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/aifexisuae/koooi.git"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "commonjs",
-  "bugs": {
-    "url": "https://github.com/aifexisuae/koooi/issues"
+  "engines": {
+    "node": ">=24 <25"
   },
-  "homepage": "https://github.com/aifexisuae/koooi#readme",
+  "workspaces": [
+    "apps/web"
+  ],
+  "scripts": {
+    "web:dev": "npm run dev -w web",
+    "web:build": "npm run build -w web",
+    "web:lint": "npm run lint -w web",
+    "web:typecheck": "npm run typecheck -w web",
+    "supabase": "supabase"
+  },
   "devDependencies": {
-    "supabase": "^3.5.0"
-  },
-  "private": true
+    "supabase": "3.5.0"
+  }
 }
