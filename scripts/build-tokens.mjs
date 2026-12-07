@@ -90,7 +90,7 @@ for (const [k, v] of Object.entries(tokens["line-height"])) dart.push(`  static 
 dart.push(`  static const double touchTargetMin = ${tokens["touch-target"].min};`);
 for (const [k, v] of Object.entries(tokens.motion)) dart.push(`  static const ${dartId("motion", k)} = Duration(milliseconds: ${v});`);
 dart.push("}", "");
-dart.push("", "/// Colour themes users can pick in Settings; the first is the default.",
+dart.push("/// Colour themes users can pick in Settings; the first is the default.",
   `const koooiDefaultThemeId = '${defaultTheme}';`, "",
   "const koooiThemeColors = <String, Map<String, Color>>{");
 const ordered = [defaultTheme, ...Object.keys(themes).filter((k) => k !== defaultTheme)].filter((k) => themes[k]);

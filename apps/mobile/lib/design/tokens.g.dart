@@ -75,7 +75,6 @@ abstract final class KoooiTokens {
   static const motionSlow = Duration(milliseconds: 320);
 }
 
-
 /// Colour themes users can pick in Settings; the first is the default.
 const koooiDefaultThemeId = 'ocean';
 
