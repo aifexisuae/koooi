@@ -7,6 +7,14 @@ class Env {
   );
   static const appEnv = String.fromEnvironment('APP_ENV', defaultValue: 'dev');
 
+  /// Phase 1 prototype: screens use bundled sample data and save drafts on
+  /// the device only. Build with --dart-define=PROTOTYPE=false once real
+  /// modules replace the sample data (feature flag, doc 02).
+  static const prototypeMode = bool.fromEnvironment(
+    'PROTOTYPE',
+    defaultValue: true,
+  );
+
   /// Sign-in is offered only when both values are present.
   static bool get authConfigured =>
       supabaseUrl.isNotEmpty &&

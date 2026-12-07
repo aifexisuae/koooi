@@ -154,4 +154,59 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get errorGeneric => 'حدث خطأ ما. حاول مجددًا.';
+
+  @override
+  String get sampleData => 'بيانات تجريبية';
+
+  @override
+  String get prototypeNotice =>
+      'نموذج أولي: كل ما هنا بيانات تجريبية. لا يُحفظ أي شيء في حسابك.';
+
+  @override
+  String get habitatFreshwater => 'مياه عذبة';
+
+  @override
+  String get habitatBrackish => 'مياه قليلة الملوحة';
+
+  @override
+  String get habitatMarine => 'بحري';
+
+  @override
+  String get waterBackwater => 'مياه راكدة';
+
+  @override
+  String get waterRiver => 'نهر';
+
+  @override
+  String get waterSea => 'بحر';
+
+  @override
+  String get waterReservoir => 'خزان';
+
+  @override
+  String get waterPond => 'بركة أو قناة';
+
+  @override
+  String get moonNew => 'محاق';
+
+  @override
+  String get moonWaxingCrescent => 'هلال متزايد';
+
+  @override
+  String get moonFirstQuarter => 'التربيع الأول';
+
+  @override
+  String get moonWaxingGibbous => 'أحدب متزايد';
+
+  @override
+  String get moonFull => 'بدر';
+
+  @override
+  String get moonWaningGibbous => 'أحدب متناقص';
+
+  @override
+  String get moonLastQuarter => 'التربيع الأخير';
+
+  @override
+  String get moonWaningCrescent => 'هلال متناقص';
 }

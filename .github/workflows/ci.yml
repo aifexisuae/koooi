@@ -86,3 +86,10 @@ jobs:
       - run: flutter test
       - name: Android release build (debug-key fallback, checks Gradle config)
         run: flutter build apk --release
+      - name: Upload APK for testing on a phone (prototype, sample data only)
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: koooi-prototype-apk
+          path: apps/mobile/build/app/outputs/flutter-apk/app-release.apk
+          retention-days: 14
+          if-no-files-found: error

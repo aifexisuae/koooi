@@ -157,4 +157,59 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get errorGeneric => 'Something went wrong. Please try again.';
+
+  @override
+  String get sampleData => 'Sample data';
+
+  @override
+  String get prototypeNotice =>
+      'Prototype: everything here is sample data. Nothing is saved to your account.';
+
+  @override
+  String get habitatFreshwater => 'Freshwater';
+
+  @override
+  String get habitatBrackish => 'Brackish';
+
+  @override
+  String get habitatMarine => 'Sea';
+
+  @override
+  String get waterBackwater => 'Backwater';
+
+  @override
+  String get waterRiver => 'River';
+
+  @override
+  String get waterSea => 'Sea';
+
+  @override
+  String get waterReservoir => 'Reservoir';
+
+  @override
+  String get waterPond => 'Pond or canal';
+
+  @override
+  String get moonNew => 'New moon';
+
+  @override
+  String get moonWaxingCrescent => 'Waxing crescent';
+
+  @override
+  String get moonFirstQuarter => 'First quarter';
+
+  @override
+  String get moonWaxingGibbous => 'Waxing gibbous';
+
+  @override
+  String get moonFull => 'Full moon';
+
+  @override
+  String get moonWaningGibbous => 'Waning gibbous';
+
+  @override
+  String get moonLastQuarter => 'Last quarter';
+
+  @override
+  String get moonWaningCrescent => 'Waning crescent';
 }
