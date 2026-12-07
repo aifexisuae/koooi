@@ -1,16 +1,18 @@
 import { NextResponse, type NextRequest } from "next/server";
 
 import { defaultLocale, isLocale, localeCookie } from "@/i18n/config";
+import { refreshSession } from "@/lib/supabase/proxy";
 
 /**
  * Sends locale-less paths to /<locale>/... . Uses the saved choice if any,
- * otherwise Malayalam (Malayalam-first, doc 04).
+ * otherwise Malayalam (Malayalam-first, doc 04). Also keeps the sign-in
+ * session fresh when sign-in is enabled.
  */
-export function proxy(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const first = pathname.split("/")[1];
   if (isLocale(first)) {
-    const response = NextResponse.next();
+    const response = NextResponse.next({ request });
     if (request.cookies.get(localeCookie)?.value !== first) {
       response.cookies.set(localeCookie, first, {
         path: "/",
@@ -18,7 +20,7 @@ export function proxy(request: NextRequest) {
         sameSite: "lax",
       });
     }
-    return response;
+    return refreshSession(request, response);
   }
 
   const saved = request.cookies.get(localeCookie)?.value;

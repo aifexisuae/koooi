@@ -1,0 +1,25 @@
+<!-- KOOOI confirmation email: one-time code only (no links), in the user's sign-up language. -->
+<!doctype html>
+<html>
+<body style="font-family: 'Noto Sans', 'Noto Sans Malayalam', 'Noto Sans Devanagari', 'Noto Sans Arabic', sans-serif; color: #10201f;">
+{{ if eq .Data.locale "en" }}
+  <p>Your Koooi sign-in code is:</p>
+{{ else if eq .Data.locale "hi" }}
+  <p>आपका Koooi साइन-इन कोड है:</p>
+{{ else if eq .Data.locale "ar" }}
+  <p dir="rtl">رمز تسجيل الدخول إلى Koooi هو:</p>
+{{ else }}
+  <p>നിങ്ങളുടെ Koooi സൈൻ ഇൻ കോഡ്:</p>
+{{ end }}
+  <p style="font-size: 28px; font-weight: bold; letter-spacing: 6px;" dir="ltr">{{ .Token }}</p>
+{{ if eq .Data.locale "en" }}
+  <p>It expires in one hour. If you did not ask for it, ignore this email.</p>
+{{ else if eq .Data.locale "hi" }}
+  <p>यह एक घंटे में समाप्त हो जाएगा। अगर आपने यह नहीं माँगा, तो इस ईमेल को अनदेखा करें।</p>
+{{ else if eq .Data.locale "ar" }}
+  <p dir="rtl">تنتهي صلاحيته خلال ساعة. إذا لم تطلبه، فتجاهل هذه الرسالة.</p>
+{{ else }}
+  <p>ഇത് ഒരു മണിക്കൂറിനുള്ളിൽ കാലഹരണപ്പെടും. നിങ്ങൾ ആവശ്യപ്പെട്ടതല്ലെങ്കിൽ ഈ ഇമെയിൽ അവഗണിക്കുക.</p>
+{{ end }}
+</body>
+</html>
