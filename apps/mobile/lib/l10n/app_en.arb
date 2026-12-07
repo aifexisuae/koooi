@@ -1,0 +1,16 @@
+{
+  "@@locale": "en",
+  "appTitle": "Koooi",
+  "tabToday": "Today",
+  "tabMap": "Map",
+  "tabLogCatch": "Log catch",
+  "tabCommunity": "Community",
+  "tabShops": "Shops",
+  "comingSoon": "Coming soon",
+  "comingSoonBody": "This part of Koooi is being built.",
+  "language": "Language",
+  "languageMalayalam": "മലയാളം",
+  "languageEnglish": "English",
+  "languageHindi": "हिन्दी",
+  "languageArabic": "العربية"
+}
