@@ -235,7 +235,9 @@ class _WindowRow extends StatelessWidget {
             ),
             alignment: Alignment.center,
             decoration: BoxDecoration(
-              color: major ? KoooiTokens.colorBlue100 : KoooiTokens.colorAqua100,
+              color: major
+                  ? KoooiTokens.colorBlue100
+                  : KoooiTokens.colorAqua100,
               borderRadius: BorderRadius.circular(KoooiTokens.radiusPill),
             ),
             child: Text(
