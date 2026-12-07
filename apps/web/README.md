@@ -1,36 +1,25 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Koooi web (Next.js 16)
 
-## Getting Started
+Customer site plus the merchant and club organiser portals, as route groups in one app. Read `AGENTS.md` first: Next 16 differs from older versions (for example `proxy.ts` replaces middleware).
 
-First, run the development server:
-
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Run
+```sh
+npm install            # from the repo root
+cp apps/web/.env.example apps/web/.env.local
+npm run dev -w web
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Languages
+- Every page lives under `/[locale]`: `ml` (default), `en`, `hi`, `ar`. Arabic renders right-to-left (`dir="rtl"`).
+- `src/proxy.ts` redirects paths without a locale to the saved choice (cookie) or Malayalam.
+- Strings live in `src/i18n/messages/<locale>.json`. `npm run lint` fails if the four files don't have the same keys. Use logical CSS (`ms-`, `me-`, `ps-`, `pe-`, `text-start`) rather than left/right so RTL works.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Routes
+| Path | Group | Indexed |
+|---|---|---|
+| `/[locale]` | `(public)` | not yet (pre-launch `robots.txt` disallows all) |
+| `/[locale]/merchant` | `(portals)` | never |
+| `/[locale]/organiser` | `(portals)` | never |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Security headers
+Set in `next.config.ts`: CSP (no nonces yet, so pages stay static), HSTS, nosniff, frame denial, referrer and permissions policies. Vercel preview builds also allow the Vercel toolbar.

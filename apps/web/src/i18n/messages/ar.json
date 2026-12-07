@@ -1,0 +1,25 @@
+{
+  "meta": {
+    "title": "Koooi",
+    "description": "خطّط لرحلاتك، وسجّل صيدك، وتعرّف على الأسماك، وتواصل مع الصيادين."
+  },
+  "home": {
+    "heading": "Koooi",
+    "tagline": "رفيق هواة الصيد في ولاية كيرالا.",
+    "comingSoon": "قريبًا"
+  },
+  "portal": {
+    "merchantTitle": "بوابة المتاجر",
+    "organiserTitle": "بوابة منظمي الأندية",
+    "comingSoon": "هذه البوابة قيد الإنشاء."
+  },
+  "nav": {
+    "language": "اللغة"
+  },
+  "languages": {
+    "ml": "മലയാളം",
+    "en": "English",
+    "hi": "हिन्दी",
+    "ar": "العربية"
+  }
+}

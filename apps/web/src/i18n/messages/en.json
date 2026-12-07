@@ -1,0 +1,25 @@
+{
+  "meta": {
+    "title": "Koooi",
+    "description": "Plan trips, log catches, identify fish and connect with anglers."
+  },
+  "home": {
+    "heading": "Koooi",
+    "tagline": "Fishing companion for Kerala anglers.",
+    "comingSoon": "Coming soon"
+  },
+  "portal": {
+    "merchantTitle": "Shop portal",
+    "organiserTitle": "Club organiser portal",
+    "comingSoon": "This portal is being built."
+  },
+  "nav": {
+    "language": "Language"
+  },
+  "languages": {
+    "ml": "മലയാളം",
+    "en": "English",
+    "hi": "हिन्दी",
+    "ar": "العربية"
+  }
+}
