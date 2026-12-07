@@ -11,7 +11,8 @@
   },
   "workspaces": [
     "apps/web",
-    "apps/admin"
+    "apps/admin",
+    "packages/*"
   ],
   "scripts": {
     "web:dev": "npm run dev -w web",
@@ -27,7 +28,9 @@
     "db:reset": "supabase db reset",
     "db:lint": "supabase db lint --schema public,private --level error --fail-on error",
     "db:test": "supabase test db",
-    "db:stop": "supabase stop"
+    "db:stop": "supabase stop",
+    "contracts:gen": "supabase gen types typescript --schema public > packages/contracts/src/database.types.ts",
+    "contracts:check": "supabase gen types typescript --schema public | diff -u packages/contracts/src/database.types.ts - && echo 'contracts up to date'"
   },
   "devDependencies": {
     "supabase": "3.5.0"

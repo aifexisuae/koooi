@@ -46,6 +46,8 @@ jobs:
         run: npx supabase db lint --schema public,private --level error --fail-on error
       - name: pgTAP tests
         run: npx supabase test db
+      - name: Generated types match the migrations
+        run: npm run contracts:check
       - name: Stop
         if: always()
         run: npx supabase stop --no-backup
