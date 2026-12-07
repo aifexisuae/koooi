@@ -1,0 +1,70 @@
+// Generated from design/tokens/tokens.json by scripts/build-tokens.mjs. Do not edit.
+// ignore_for_file: constant_identifier_names
+
+import 'dart:ui' show Color;
+
+abstract final class KoooiTokens {
+  static const colorTeal900 = Color(0xFF06353E);
+  static const colorTeal700 = Color(0xFF0E5E6F);
+  static const colorTeal500 = Color(0xFF1C8A9C);
+  static const colorTeal100 = Color(0xFFD5EEF1);
+  static const colorSea700 = Color(0xFF1D4E89);
+  static const colorSea500 = Color(0xFF2F6FBF);
+  static const colorSea100 = Color(0xFFDCE8F7);
+  static const colorSand500 = Color(0xFFC9A46A);
+  static const colorSand200 = Color(0xFFF1E3C8);
+  static const colorSand50 = Color(0xFFFBF6EC);
+  static const colorNeutral900 = Color(0xFF10201F);
+  static const colorNeutral700 = Color(0xFF3B4A49);
+  static const colorNeutral500 = Color(0xFF6A7877);
+  static const colorNeutral300 = Color(0xFFB9C3C2);
+  static const colorNeutral100 = Color(0xFFEEF2F2);
+  static const colorWhite = Color(0xFFFFFFFF);
+  static const colorSuccess700 = Color(0xFF1E6B3A);
+  static const colorWarning700 = Color(0xFF8A5A00);
+  static const colorDanger700 = Color(0xFFB3261E);
+  static const colorInfo700 = Color(0xFF1D4E89);
+  static const background = colorWhite;
+  static const surface = colorSand50;
+  static const text = colorNeutral900;
+  static const textMuted = colorNeutral700;
+  static const primary = colorTeal700;
+  static const onPrimary = colorWhite;
+  static const secondary = colorSea700;
+  static const accent = colorSand500;
+  static const border = colorNeutral300;
+  static const focus = colorTeal700;
+  static const success = colorSuccess700;
+  static const warning = colorWarning700;
+  static const danger = colorDanger700;
+  static const info = colorInfo700;
+  static const double space0 = 0;
+  static const double space1 = 4;
+  static const double space2 = 8;
+  static const double space3 = 12;
+  static const double space4 = 16;
+  static const double space5 = 20;
+  static const double space6 = 24;
+  static const double space8 = 32;
+  static const double space10 = 40;
+  static const double space12 = 48;
+  static const double space16 = 64;
+  static const double radiusSm = 4;
+  static const double radiusMd = 8;
+  static const double radiusLg = 16;
+  static const double radiusPill = 999;
+  static const double fontSizeXs = 12;
+  static const double fontSizeSm = 14;
+  static const double fontSizeMd = 16;
+  static const double fontSizeLg = 18;
+  static const double fontSizeXl = 22;
+  static const double fontSizeX2xl = 28;
+  static const double fontSizeX3xl = 34;
+  static const double lineHeightTight = 1.25;
+  static const double lineHeightNormal = 1.5;
+  static const double lineHeightScript = 1.7;
+  static const double touchTargetMin = 48;
+  static const motionFast = Duration(milliseconds: 120);
+  static const motionNormal = Duration(milliseconds: 200);
+  static const motionSlow = Duration(milliseconds: 320);
+}
