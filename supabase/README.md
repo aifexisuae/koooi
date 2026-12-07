@@ -28,6 +28,9 @@ Put the local URL and publishable key from `status` into `apps/web/.env.local` a
 | `…_species.sql` | species catalogue (about 40 Kerala species, names in ml, en, hi, ar, aliases), search, curator functions with MFA and audit |
 | `…_places.sql` | private spots (owner-only, offline-safe saves with versions, server-derived district), curated public places with names in four languages |
 | `…_diary.sql` | trips, catches and catch photos (owner-only, offline-safe saves, server-derived district, diary stats), private photo bucket with per-owner folders |
+| `…_ai_registry.sql` | fish ID provider registry, budgets, per-user quota, kill switch (`ai.fish_id`), identification runs (owner-only results), admin provider switch and usage |
+
+Edge Functions live in `functions/`: `identify-fish` runs the checks in the database, calls the chosen provider (only the free built-in stand-in is installed) and stores candidates.
 
 Sign-in email templates live in `templates/` and are referenced from `config.jsonc`.
 
