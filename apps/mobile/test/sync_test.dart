@@ -1,0 +1,312 @@
+import 'package:drift/drift.dart' show DatabaseConnection, Value;
+import 'package:drift/native.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:koooi/data/catch_sync.dart';
+import 'package:koooi/data/data_providers.dart';
+import 'package:koooi/data/diary_api.dart';
+import 'package:koooi/data/local_db.dart';
+import 'package:koooi/features/account/account_providers.dart';
+import 'package:koooi/features/account/auth_repository.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+
+import 'account_test.dart' show FakeAuth;
+import 'test_app.dart';
+
+/// In-memory server: keeps rows by client uuid like `save_catch` does.
+/// Ownership and validation are tested in supabase/tests.
+class FakeDiaryApi implements DiaryApi {
+  final catches = <String, RemoteCatch>{};
+  final spots = <RemoteSpot>[];
+  final species = <String, List<RemoteSpecies>>{};
+  final uploads = <CatchUpload>[];
+  final deleted = <String>[];
+  bool offline = false;
+  bool conflict = false;
+  int _n = 0;
+  DateTime clock = DateTime.utc(2026, 12, 7, 1);
+
+  void _check() {
+    if (offline) throw Exception('offline');
+  }
+
+  @override
+  Future<List<RemoteSpecies>> listSpecies(String locale) async {
+    _check();
+    return species[locale] ?? const [];
+  }
+
+  @override
+  Future<({String id, int version})> saveCatch(CatchUpload u) async {
+    _check();
+    if (conflict) throw const SyncConflict();
+    uploads.add(u);
+    final old = catches[u.clientUuid];
+    clock = clock.add(const Duration(minutes: 1));
+    final row = RemoteCatch(
+      id: old?.id ?? 'srv-${++_n}',
+      clientUuid: u.clientUuid,
+      caughtAt: u.caughtAt,
+      version: (old?.version ?? 0) + 1,
+      deleted: false,
+      updatedAt: clock,
+      speciesSlug: u.speciesSlug,
+      weightG: u.weightG,
+      lengthMm: u.lengthMm,
+      bait: u.bait,
+      story: u.story,
+      released: u.released,
+      spotId: u.spotId,
+    );
+    catches[u.clientUuid] = row;
+    return (id: row.id, version: row.version);
+  }
+
+  @override
+  Future<void> deleteCatch(String id) async {
+    _check();
+    deleted.add(id);
+    final key = catches.entries.firstWhere((e) => e.value.id == id).key;
+    final c = catches[key]!;
+    clock = clock.add(const Duration(minutes: 1));
+    catches[key] = RemoteCatch(
+      id: c.id,
+      clientUuid: c.clientUuid,
+      caughtAt: c.caughtAt,
+      version: c.version + 1,
+      deleted: true,
+      updatedAt: clock,
+    );
+  }
+
+  @override
+  Future<List<RemoteCatch>> listMyCatches(
+    String locale,
+    DateTime? since,
+  ) async {
+    _check();
+    return [
+      for (final c in catches.values)
+        if (since == null ? !c.deleted : c.updatedAt.isAfter(since)) c,
+    ];
+  }
+
+  @override
+  Future<List<RemoteSpot>> listMySpots(DateTime? since) async {
+    _check();
+    return [
+      for (final s in spots)
+        if (since == null || s.updatedAt.isAfter(since)) s,
+    ];
+  }
+}
+
+LocalDb memoryDb() => LocalDb(
+  DatabaseConnection(NativeDatabase.memory(), closeStreamsSynchronously: true),
+);
+
+Future<int> queue(LocalDb db, {String owner = 'u1', double? kg = 1.25}) =>
+    db.addDraft(
+      CatchDraftsCompanion.insert(
+        speciesId: const Value('pearl-spot'),
+        caughtAt: DateTime(2026, 12, 6, 6, 30),
+        weightKg: Value(kg),
+        lengthCm: const Value(24.5),
+        createdAt: DateTime(2026, 12, 6, 6, 31),
+        ownerId: Value(owner),
+        clientUuid: Value(newClientUuid()),
+        syncState: const Value('pending'),
+      ),
+    );
+
+void main() {
+  test('client uuids are version 4 and unique', () {
+    final a = newClientUuid();
+    expect(
+      RegExp(
+        r'^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$',
+      ).hasMatch(a),
+      isTrue,
+    );
+    expect(newClientUuid(), isNot(a));
+  });
+
+  group('CatchSync', () {
+    late LocalDb db;
+    late FakeDiaryApi api;
+    late CatchSync sync;
+    setUp(() {
+      db = memoryDb();
+      api = FakeDiaryApi();
+      sync = CatchSync(db: db, api: api, ownerId: 'u1', locale: 'en');
+    });
+    tearDown(() => db.close());
+
+    test('pushes a queued catch in server units and marks it synced', () async {
+      final id = await queue(db);
+      expect(await sync.run(), SyncOutcome.synced);
+      expect(api.uploads.single.weightG, 1250);
+      expect(api.uploads.single.lengthMm, 245);
+      final row = (await db.draftById(id))!;
+      expect(row.syncState, 'synced');
+      expect(row.serverId, 'srv-1');
+      expect(row.serverVersion, 1);
+      // The pull does not duplicate the row it just pushed.
+      expect((await db.watchDrafts().first), hasLength(1));
+    });
+
+    test(
+      'offline keeps the catch queued, and the retry reuses its key',
+      () async {
+        final id = await queue(db);
+        api.offline = true;
+        expect(await sync.run(), SyncOutcome.offline);
+        expect((await db.draftById(id))!.syncState, 'failed');
+        api.offline = false;
+        expect(await sync.run(), SyncOutcome.synced);
+        expect(await sync.run(), SyncOutcome.synced);
+        expect(api.catches, hasLength(1));
+        expect((await db.draftById(id))!.syncState, 'synced');
+      },
+    );
+
+    test('an edit sends the last known version', () async {
+      final id = await queue(db);
+      await sync.run();
+      await db.updateDraft(
+        id,
+        const CatchDraftsCompanion(
+          weightKg: Value(2.0),
+          syncState: Value('pending'),
+        ),
+      );
+      await sync.run();
+      expect(api.uploads.last.baseVersion, 1);
+      expect(api.uploads.last.weightG, 2000);
+      expect((await db.draftById(id))!.serverVersion, 2);
+    });
+
+    test('pulls catches from other devices and removes deleted ones', () async {
+      api.catches['c-1'] = RemoteCatch(
+        id: 'srv-9',
+        clientUuid: 'c-1',
+        caughtAt: DateTime.utc(2026, 12, 1),
+        version: 1,
+        deleted: false,
+        updatedAt: DateTime.utc(2026, 12, 1),
+        speciesSlug: 'milkfish',
+        speciesName: 'Milkfish',
+        weightG: 800,
+      );
+      api.spots.add(
+        RemoteSpot(
+          id: 'spot-1',
+          label: 'Canal',
+          lat: 9.5,
+          lng: 76.5,
+          deleted: false,
+          updatedAt: DateTime.utc(2026, 12, 1),
+        ),
+      );
+      await sync.run();
+      final rows = await db.watchDrafts().first;
+      expect(rows.single.weightKg, 0.8);
+      expect(rows.single.ownerId, 'u1');
+      expect((await db.watchSpots('u1').first).single.label, 'Canal');
+
+      await api.deleteCatch('srv-9');
+      await sync.run();
+      expect(await db.watchDrafts().first, isEmpty);
+    });
+
+    test('a queued deletion reaches the server', () async {
+      final id = await queue(db);
+      await sync.run();
+      await db.updateDraft(
+        id,
+        const CatchDraftsCompanion(
+          pendingDelete: Value(true),
+          syncState: Value('pending'),
+        ),
+      );
+      await sync.run();
+      expect(api.deleted, ['srv-1']);
+      expect(await db.watchDrafts().first, isEmpty);
+    });
+
+    test('on a version conflict the server copy wins', () async {
+      final id = await queue(db);
+      await sync.run();
+      await db.updateDraft(
+        id,
+        const CatchDraftsCompanion(
+          weightKg: Value(9.0),
+          syncState: Value('pending'),
+        ),
+      );
+      api.conflict = true;
+      expect(await sync.run(), SyncOutcome.synced);
+      final row = (await db.draftById(id))!;
+      expect(row.weightKg, 1.25);
+      expect(row.syncState, 'synced');
+    });
+
+    test('guests and other accounts are never pushed', () async {
+      await db.addDraft(
+        CatchDraftsCompanion.insert(
+          spotId: const Value('kumarakom'),
+          caughtAt: DateTime(2026, 12, 6),
+          createdAt: DateTime(2026, 12, 6),
+        ),
+      );
+      await queue(db, owner: 'someone-else');
+      await sync.run();
+      expect(api.uploads, isEmpty);
+    });
+  });
+
+  group('signed-in diary', () {
+    final api = FakeDiaryApi()
+      ..species['en'] = const [
+        RemoteSpecies(
+          slug: 'giant-mudskipper',
+          commonName: 'Giant mudskipper',
+          scientificName: 'Periophthalmodon schlosseri',
+          habitat: 'brackish',
+          malayalamName: 'Neerali',
+        ),
+      ];
+
+    testWidgets('shows only the angler\'s catches and syncs them', (
+      tester,
+    ) async {
+      final db = await pumpKoooi(
+        tester,
+        overrides: [
+          authRepositoryProvider.overrideWithValue(
+            FakeAuth(
+              user: const AuthUser(id: 'u1', email: 'a@example.test'),
+            ),
+          ),
+          diaryApiProvider.overrideWithValue(api),
+        ],
+        seed: (db) async => queue(db),
+      );
+      await tester.pump(const Duration(seconds: 1));
+      GoRouter.of(tester.element(find.byType(Navigator).first)).push('/diary');
+      for (var i = 0; i < 5; i++) {
+        await tester.pump(const Duration(milliseconds: 300));
+      }
+      // No samples once signed in, and the queued catch was pushed.
+      expect(find.text('Sample data'), findsNothing);
+      expect(find.text('Synced'), findsOneWidget);
+      expect(api.catches, hasLength(1));
+      expect(find.byKey(const Key('syncNow')), findsOneWidget);
+      // The server catalogue is cached for pickers in every language.
+      final cached = await tester.runAsync(
+        () => db.select(db.catalogueSpecies).get(),
+      );
+      expect(cached!.map((r) => r.slug), contains('giant-mudskipper'));
+    });
+  });
+}

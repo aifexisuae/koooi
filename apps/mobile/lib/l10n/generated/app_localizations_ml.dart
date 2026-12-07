@@ -475,6 +475,32 @@ class AppLocalizationsMl extends AppLocalizations {
   String get diaryOnThisPhone => 'ഈ ഫോണിൽ';
 
   @override
+  String get logSavedSyncing =>
+      'സേവ് ചെയ്തു. ഓൺലൈനാകുമ്പോൾ നിങ്ങളുടെ അക്കൗണ്ടിലേക്ക് സിങ്ക് ചെയ്യും.';
+
+  @override
+  String get logNoSpot => 'സേവ് ചെയ്ത സ്ഥലമില്ല';
+
+  @override
+  String get logSaveCatch => 'മീൻപിടിത്തം സേവ് ചെയ്യുക';
+
+  @override
+  String get diarySynced => 'സിങ്ക് ചെയ്തു';
+
+  @override
+  String get diaryWaitingToSync => 'സിങ്കിനായി കാത്തിരിക്കുന്നു';
+
+  @override
+  String get diarySyncNow => 'ഇപ്പോൾ സിങ്ക് ചെയ്യുക';
+
+  @override
+  String get diarySyncOffline => 'ഓഫ്‌ലൈൻ. പിന്നീട് സിങ്ക് ചെയ്യും';
+
+  @override
+  String get diaryEmptySignedIn =>
+      'ഇതുവരെ മീൻപിടിത്തങ്ങളില്ല. ആദ്യത്തേത് രേഖപ്പെടുത്തൂ, അത് ഇവിടെ കാണാം.';
+
+  @override
   String get diaryEmpty => 'ഇതുവരെ മീനുകളില്ല. ആദ്യത്തേത് രേഖപ്പെടുത്തൂ!';
 
   @override

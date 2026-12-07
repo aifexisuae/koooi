@@ -463,6 +463,32 @@ class AppLocalizationsAr extends AppLocalizations {
   String get diaryOnThisPhone => 'على هذا الهاتف';
 
   @override
+  String get logSavedSyncing =>
+      'تم الحفظ. ستتم مزامنة صيدك مع حسابك عند الاتصال بالإنترنت.';
+
+  @override
+  String get logNoSpot => 'لا يوجد موقع محفوظ';
+
+  @override
+  String get logSaveCatch => 'احفظ الصيد';
+
+  @override
+  String get diarySynced => 'تمت المزامنة';
+
+  @override
+  String get diaryWaitingToSync => 'بانتظار المزامنة';
+
+  @override
+  String get diarySyncNow => 'زامن الآن';
+
+  @override
+  String get diarySyncOffline => 'غير متصل. ستتم المزامنة لاحقًا';
+
+  @override
+  String get diaryEmptySignedIn =>
+      'لا يوجد صيد بعد. سجّل صيدك الأول وسيظهر هنا.';
+
+  @override
   String get diaryEmpty => 'لا صيد بعد. سجّل أول صيد لك!';
 
   @override

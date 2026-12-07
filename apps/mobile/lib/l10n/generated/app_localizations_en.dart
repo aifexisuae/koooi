@@ -467,6 +467,32 @@ class AppLocalizationsEn extends AppLocalizations {
   String get diaryOnThisPhone => 'On this phone';
 
   @override
+  String get logSavedSyncing =>
+      'Saved. Your catch syncs to your account when you are online.';
+
+  @override
+  String get logNoSpot => 'No saved spot';
+
+  @override
+  String get logSaveCatch => 'Save catch';
+
+  @override
+  String get diarySynced => 'Synced';
+
+  @override
+  String get diaryWaitingToSync => 'Waiting to sync';
+
+  @override
+  String get diarySyncNow => 'Sync now';
+
+  @override
+  String get diarySyncOffline => 'Offline. Will sync later';
+
+  @override
+  String get diaryEmptySignedIn =>
+      'No catches yet. Log your first catch and it will appear here.';
+
+  @override
   String get diaryEmpty => 'No catches yet. Log your first one!';
 
   @override

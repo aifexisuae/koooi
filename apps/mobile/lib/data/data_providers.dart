@@ -1,0 +1,142 @@
+import 'dart:async';
+
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../app/providers.dart';
+import '../design/tokens.g.dart';
+import '../features/account/account_providers.dart';
+import '../prototype/models.dart';
+import '../prototype/sample_data.dart';
+import 'catch_sync.dart';
+import 'diary_api.dart';
+import 'local_db.dart';
+
+/// Overridden in main() when Supabase is configured; null keeps the app on
+/// the phone only (guests, tests, builds without settings).
+final diaryApiProvider = Provider<DiaryApi?>((ref) => null);
+
+/// Id of the signed-in angler, or null for guests.
+final signedInUidProvider = Provider<String?>(
+  (ref) => ref.watch(authUserProvider).value?.id,
+);
+
+/// True when the diary uses the angler's real data (signed in and a backend
+/// is configured). Guests keep the sample data (Sprint 4 plan, S4-05).
+final realDataProvider = Provider<bool>(
+  (ref) =>
+      ref.watch(signedInUidProvider) != null &&
+      ref.watch(diaryApiProvider) != null,
+);
+
+enum SyncStatus { idle, syncing, synced, offline }
+
+final syncControllerProvider = NotifierProvider<SyncController, SyncStatus>(
+  SyncController.new,
+);
+
+/// Runs a sync when the angler signs in, after each save, and on demand.
+class SyncController extends Notifier<SyncStatus> {
+  @override
+  SyncStatus build() {
+    ref.listen(signedInUidProvider, (prev, next) {
+      if (next != null && next != prev) scheduleMicrotask(sync);
+    }, fireImmediately: true);
+    return SyncStatus.idle;
+  }
+
+  bool _catalogueLoaded = false;
+
+  Future<void> sync() async {
+    final uid = ref.read(signedInUidProvider);
+    final api = ref.read(diaryApiProvider);
+    if (uid == null || api == null || state == SyncStatus.syncing) return;
+    state = SyncStatus.syncing;
+    final locale = ref.read(localeProvider).value?.languageCode ?? 'ml';
+    final job = CatchSync(
+      db: ref.read(localDbProvider),
+      api: api,
+      ownerId: uid,
+      locale: locale,
+    );
+    var outcome = await job.run();
+    if (outcome == SyncOutcome.synced && !_catalogueLoaded) {
+      try {
+        await job.refreshCatalogue([
+          for (final l in supportedLocales) l.languageCode,
+        ]);
+        _catalogueLoaded = true;
+      } on Exception {
+        outcome = SyncOutcome.offline;
+      }
+    }
+    if (!ref.mounted) return;
+    state = outcome == SyncOutcome.synced
+        ? SyncStatus.synced
+        : SyncStatus.offline;
+  }
+}
+
+final _catalogueRowsProvider = StreamProvider<List<CatalogueEntry>>(
+  (ref) => ref.watch(localDbProvider).watchCatalogue(),
+);
+
+const _fallbackColours = [
+  KoooiTokens.colorBlue500,
+  KoooiTokens.colorAqua700,
+  KoooiTokens.colorBlue700,
+  KoooiTokens.colorCoral700,
+];
+
+Habitat _habitat(String h) => switch (h) {
+  'freshwater' => Habitat.freshwater,
+  'marine' => Habitat.marine,
+  _ => Habitat.brackish,
+};
+
+/// Every species the app can name: the bundled sample set plus the server
+/// catalogue cached on the phone (names in all four languages).
+final speciesCatalogueProvider = Provider<Map<String, Species>>((ref) {
+  final rows = ref.watch(_catalogueRowsProvider).value ?? const [];
+  final bySlug = <String, Map<String, CatalogueEntry>>{};
+  for (final r in rows) {
+    (bySlug[r.slug] ??= {})[r.locale] = r;
+  }
+  final result = {for (final s in SampleData.species) s.id: s};
+  var i = 0;
+  for (final MapEntry(key: slug, value: byLocale) in bySlug.entries) {
+    final en = byLocale['en'] ?? byLocale.values.first;
+    final ml = byLocale['ml'];
+    final sample = result[slug];
+    result[slug] = Species(
+      id: slug,
+      common: LocalText(
+        en.commonName,
+        ml?.commonName ?? en.malayalamName ?? en.commonName,
+        hi: byLocale['hi']?.commonName,
+        ar: byLocale['ar']?.commonName,
+      ),
+      malayalam: ml?.commonName ?? en.malayalamName ?? en.commonName,
+      scientific: en.scientificName,
+      habitat: _habitat(en.habitat),
+      colour: sample?.colour ?? _fallbackColours[i++ % _fallbackColours.length],
+    );
+  }
+  return result;
+});
+
+/// Species in catalogue order, for pickers.
+final speciesListProvider = Provider<List<Species>>((ref) {
+  final rows = ref.watch(_catalogueRowsProvider).value ?? const [];
+  final all = ref.watch(speciesCatalogueProvider);
+  final ordered = <String>{
+    for (final r in rows.where((r) => r.locale == 'en')) r.slug,
+  };
+  if (ordered.isEmpty) return SampleData.species;
+  return [for (final slug in ordered) all[slug]!];
+});
+
+final mySpotsProvider = StreamProvider<List<MySpot>>((ref) {
+  final uid = ref.watch(signedInUidProvider);
+  if (uid == null) return Stream.value(const []);
+  return ref.watch(localDbProvider).watchSpots(uid);
+});

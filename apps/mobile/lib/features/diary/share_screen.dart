@@ -26,14 +26,19 @@ class ShareScreen extends ConsumerWidget {
         .watch(diaryProvider)
         .where((e) => e.key == entryKey)
         .firstOrNull;
-    if (entry == null || entry.speciesId == null) {
+    // Sharing real catches waits for the public locality from the server.
+    if (entry == null ||
+        entry.speciesId == null ||
+        entry.spotId == null ||
+        entry.source == EntrySource.synced ||
+        entry.source == EntrySource.waiting) {
       return Scaffold(
         appBar: AppBar(title: Text(l.shareTitle)),
         body: Center(child: Text(l.spotNotFound)),
       );
     }
     final species = SampleData.speciesById(entry.speciesId!);
-    final district = SampleData.spotById(entry.spotId).district.of(locale);
+    final district = SampleData.spotById(entry.spotId!).district.of(locale);
     final caption = l.shareCaption(
       species.common.of(locale),
       district,
