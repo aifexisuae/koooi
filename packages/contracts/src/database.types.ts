@@ -5,7 +5,41 @@ export type Database = {
   
   "public": {
           Tables: {
-            "app_config": {
+            "ai_budgets": {
+                  Row: {
+                    "limit_minor": number,"period": string,"provider_key": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "limit_minor": number,"period": string,"provider_key": string
+                  }
+                  Update: {
+                    "limit_minor"?: number,"period"?: string,"provider_key"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "ai_budgets_provider_key_fkey"
+      columns: ["provider_key"]
+isOneToOne: false
+      referencedRelation: "ai_providers"
+      referencedColumns: ["key"]
+    }
+                  ]
+                },"ai_providers": {
+                  Row: {
+                    "capability": string,"cost_per_call_minor": number,"currency": string,"display_name": string,"enabled": boolean,"key": string,"model": string,"priority": number,"region_codes": (string)[],"timeout_ms": number,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "capability": string,"cost_per_call_minor"?: number,"currency"?: string,"display_name": string,"enabled"?: boolean,"key": string,"model": string,"priority"?: number,"region_codes"?: (string)[],"timeout_ms"?: number,"updated_at"?: string
+                  }
+                  Update: {
+                    "capability"?: string,"cost_per_call_minor"?: number,"currency"?: string,"display_name"?: string,"enabled"?: boolean,"key"?: string,"model"?: string,"priority"?: number,"region_codes"?: (string)[],"timeout_ms"?: number,"updated_at"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"app_config": {
                   Row: {
                     "description": string,"is_public": boolean,"key": string,"updated_at": string,"updated_by": string | null,"value": NonNullable<Json>,"value_type": string
                   }
@@ -104,6 +138,32 @@ isOneToOne: false
                   }
                   Relationships: [
                     
+                  ]
+                },"identification_runs": {
+                  Row: {
+                    "candidates": NonNullable<Json>,"catch_id": string | null,"cost_minor": number,"created_at": string,"error_code": string | null,"finished_at": string | null,"id": string,"latency_ms": number | null,"model_version": string | null,"owner_id": string,"provider_key": string,"status": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "candidates"?: NonNullable<Json>,"catch_id"?: string | null,"cost_minor"?: number,"created_at"?: string,"error_code"?: string | null,"finished_at"?: string | null,"id"?: string,"latency_ms"?: number | null,"model_version"?: string | null,"owner_id": string,"provider_key": string,"status"?: string
+                  }
+                  Update: {
+                    "candidates"?: NonNullable<Json>,"catch_id"?: string | null,"cost_minor"?: number,"created_at"?: string,"error_code"?: string | null,"finished_at"?: string | null,"id"?: string,"latency_ms"?: number | null,"model_version"?: string | null,"owner_id"?: string,"provider_key"?: string,"status"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "identification_runs_catch_id_fkey"
+      columns: ["catch_id"]
+isOneToOne: false
+      referencedRelation: "catches"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "identification_runs_provider_key_fkey"
+      columns: ["provider_key"]
+isOneToOne: false
+      referencedRelation: "ai_providers"
+      referencedColumns: ["key"]
+    }
                   ]
                 },"platform_roles": {
                   Row: {
@@ -365,7 +425,17 @@ isOneToOne: false
             [_ in never]: never
           }
           Functions: {
-            "confirm_catch_photo":
+            "ai_provider_usage":
+{ Args: { "p_reason"?: string }; Returns: {
+              "calls_today": number,"cost_per_call_minor": number,"day_limit_minor": number,"display_name": string,"enabled": boolean,"key": string,"month_limit_minor": number,"spent_month_minor": number,"spent_today_minor": number
+            }[]
+                           },
+"begin_identification":
+{ Args: { "p_catch_id"?: string,"p_region_code"?: string,"p_user": string }; Returns: {
+              "model": string,"provider_key": string,"run_id": string,"timeout_ms": number
+            }[]
+                           },
+"confirm_catch_photo":
 { Args: { "p_media_id": string }; Returns: string
                            },
 "delete_catch":
@@ -376,6 +446,9 @@ isOneToOne: false
                            },
 "delete_trip":
 { Args: { "p_id": string }; Returns: undefined
+                           },
+"finish_identification":
+{ Args: { "p_candidates"?: Json,"p_error_code"?: string,"p_latency_ms"?: number,"p_run_id": string,"p_status": string }; Returns: undefined
                            },
 "get_config":
 { Args: Record<PropertyKey, never>; Returns: {
@@ -428,6 +501,11 @@ isOneToOne: false
 "my_diary_stats":
 { Args: { "p_from"?: string,"p_locale"?: string }; Returns: Json
                            },
+"my_identification":
+{ Args: { "p_locale"?: string,"p_run_id": string }; Returns: {
+              "common_name": string,"confidence": number,"malayalam_name": string,"scientific_name": string,"slug": string,"status": string
+            }[]
+                           },
 "record_consent":
 { Args: { "p_type": string,"p_version": string }; Returns: {
               "consent_type": string,
@@ -465,6 +543,9 @@ isOneToOne: false
 { Args: { "p_base_version"?: number,"p_client_uuid": string,"p_ended_at"?: string,"p_notes"?: string,"p_spot_id"?: string,"p_started_at": string,"p_zero_catch"?: boolean }; Returns: {
               "id": string,"version": number
             }[]
+                           },
+"set_ai_provider":
+{ Args: { "p_day_limit_minor": number,"p_enabled": boolean,"p_key": string,"p_month_limit_minor": number,"p_reason": string }; Returns: undefined
                            },
 "set_config_value":
 { Args: { "p_key": string,"p_reason": string,"p_value": Json }; Returns: undefined
