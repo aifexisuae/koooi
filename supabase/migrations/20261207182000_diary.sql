@@ -118,9 +118,11 @@ begin
      and not exists (select 1 from public.private_spots s where s.id = new.spot_id and s.owner_id = new.owner_id) then
     raise exception 'spot not found' using errcode = '23503';
   end if;
-  if tg_table_name = 'catches' and new.trip_id is not null
-     and not exists (select 1 from public.trips t where t.id = new.trip_id and t.owner_id = new.owner_id) then
-    raise exception 'trip not found' using errcode = '23503';
+  if tg_table_name = 'catches' then
+    if new.trip_id is not null
+       and not exists (select 1 from public.trips t where t.id = new.trip_id and t.owner_id = new.owner_id) then
+      raise exception 'trip not found' using errcode = '23503';
+    end if;
   end if;
   return new;
 end;

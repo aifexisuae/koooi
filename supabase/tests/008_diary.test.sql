@@ -63,15 +63,18 @@ select is((select count(*)::int from public.list_my_catches('en', '2000-01-01') 
 
 -- Rahul -----------------------------------------------------------------------------------
 reset role;
+create temp table anu_refs on commit drop as
+  select (select id from public.private_spots limit 1) as spot_id, (select id from public.catches where deleted_at is null limit 1) as catch_id;
+grant select on anu_refs to authenticated;
 select pg_temp.claims('00000000-0000-4000-a000-00000000000b');
 set local role authenticated;
 select is((select count(*)::int from public.catches) + (select count(*)::int from public.trips) + (select count(*)::int from public.catch_media), 0,
   'another angler sees no catches, trips or photos');
 select is_empty($$ update public.catches set story = 'hijack' returning id $$, 'another angler cannot edit a catch');
-select throws_ok($$ select * from public.register_catch_photo((select id from public.catches limit 1), gen_random_uuid(), 'image/jpeg') $$,
+select throws_ok($$ select * from public.register_catch_photo((select catch_id from anu_refs), gen_random_uuid(), 'image/jpeg') $$,
   'P0002', null, 'cannot attach a photo to someone else''s catch');
 select throws_ok($$ select * from public.save_catch('77777777-7777-4777-8777-777777777777', now(), null, null, null, null, null, null, null, false, null, null,
-                     (select id from public.private_spots limit 1)) $$, '23503', null, 'cannot reference a spot that is not yours');
+                     (select spot_id from anu_refs)) $$, '23503', null, 'cannot reference a spot that is not yours');
 
 -- Anonymous ----------------------------------------------------------------------------
 reset role;
