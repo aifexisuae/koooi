@@ -12,6 +12,7 @@ import '../../prototype/sample_data.dart';
 import '../../ui/labels.dart';
 import '../../ui/widgets.dart';
 import '../common/app_bar_actions.dart';
+import 'live_conditions_card.dart';
 
 /// Today (FR-04, doc 04 §4): saved spots, dated lunar windows, separate
 /// weather and tide cards, an advisory banner and a quick log action.
@@ -59,6 +60,7 @@ class TodayScreen extends ConsumerWidget {
             style: const TextStyle(color: KoooiTokens.textMuted),
           ),
           const SizedBox(height: KoooiTokens.space3),
+          const LiveConditionsCard(),
           const PrototypeBanner(),
           const SizedBox(height: KoooiTokens.space3),
           _AdvisoryBanner(now: now),

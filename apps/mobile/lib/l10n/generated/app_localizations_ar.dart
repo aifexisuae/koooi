@@ -463,6 +463,51 @@ class AppLocalizationsAr extends AppLocalizations {
   String get diaryOnThisPhone => 'على هذا الهاتف';
 
   @override
+  String get liveConditionsTitle => 'الأحوال الآن';
+
+  @override
+  String get liveAir => 'الهواء';
+
+  @override
+  String get liveWind => 'الرياح';
+
+  @override
+  String get liveRain => 'احتمال المطر';
+
+  @override
+  String get liveWaves => 'الأمواج';
+
+  @override
+  String get liveSea => 'البحر';
+
+  @override
+  String get liveSunrise => 'الشروق';
+
+  @override
+  String get liveSunset => 'الغروب';
+
+  @override
+  String get mapSaveSpotTitle => 'احفظ هذا الموقع';
+
+  @override
+  String get mapSpotName => 'اسم الموقع';
+
+  @override
+  String get mapSpotPrivateNote => 'خاص. لا يرى الموقع الدقيق أحد غيرك.';
+
+  @override
+  String get mapSaveSpot => 'احفظ الموقع';
+
+  @override
+  String get mapSpotSaved => 'تم حفظ الموقع.';
+
+  @override
+  String get mapSpotNotSaved => 'تعذّر حفظ الموقع. حاول مجددًا عند الاتصال.';
+
+  @override
+  String get mapSignInToSave => 'سجّل الدخول لحفظ مواقعك.';
+
+  @override
   String get logSavedSyncing =>
       'تم الحفظ. ستتم مزامنة صيدك مع حسابك عند الاتصال بالإنترنت.';
 

@@ -8,6 +8,7 @@ import '../features/account/account_providers.dart';
 import '../prototype/models.dart';
 import '../prototype/sample_data.dart';
 import 'catch_sync.dart';
+import 'conditions_api.dart';
 import 'diary_api.dart';
 import 'local_db.dart';
 
@@ -139,4 +140,43 @@ final mySpotsProvider = StreamProvider<List<MySpot>>((ref) {
   final uid = ref.watch(signedInUidProvider);
   if (uid == null) return Stream.value(const []);
   return ref.watch(localDbProvider).watchSpots(uid);
+});
+
+/// Overridden in main() when Supabase is configured.
+final conditionsApiProvider = Provider<ConditionsApi?>((ref) => null);
+
+/// Flags switched on for this app; empty offline or without a backend, so
+/// every flagged module stays off by default.
+final enabledFlagsProvider = FutureProvider<Set<String>>((ref) async {
+  final api = ref.watch(conditionsApiProvider);
+  if (api == null) return const {};
+  try {
+    return await api.enabledFlags();
+  } on Exception {
+    return const {};
+  }
+});
+
+bool flagOn(WidgetRef ref, String key) =>
+    ref.watch(enabledFlagsProvider).value?.contains(key) ?? false;
+
+/// Kochi, used for the forecast until the angler has a saved spot.
+const defaultConditionsPoint = (lat: 9.93, lng: 76.26);
+
+final liveConditionsProvider = FutureProvider<LiveConditions?>((ref) async {
+  final api = ref.watch(conditionsApiProvider);
+  final flags = await ref.watch(enabledFlagsProvider.future);
+  if (api == null || !flags.contains('conditions.open_meteo')) return null;
+  // Only the first saved spot matters; other spot changes do not refetch.
+  final first = await ref.watch(
+    mySpotsProvider.selectAsync(
+      (s) => s.isEmpty ? null : (lat: s.first.lat, lng: s.first.lng),
+    ),
+  );
+  final at = first ?? defaultConditionsPoint;
+  try {
+    return await api.conditions(at.lat, at.lng);
+  } on Exception {
+    return null;
+  }
 });

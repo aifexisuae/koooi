@@ -1,5 +1,6 @@
 import '../../app/palette.dart';
 
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -9,18 +10,20 @@ import '../../prototype/models.dart';
 import '../../prototype/sample_data.dart';
 import '../../ui/labels.dart';
 import '../common/app_bar_actions.dart';
+import '../../data/data_providers.dart';
 import 'kerala_outline.dart';
+import 'tile_map_view.dart';
 
 /// Map (FR-02, FR-03): search in Malayalam or English, water-type filter,
 /// shop layer, pins with details, list view. Sample outline map only.
-class MapScreen extends StatefulWidget {
+class MapScreen extends ConsumerStatefulWidget {
   const MapScreen({super.key});
 
   @override
-  State<MapScreen> createState() => _MapScreenState();
+  ConsumerState<MapScreen> createState() => _MapScreenState();
 }
 
-class _MapScreenState extends State<MapScreen> {
+class _MapScreenState extends ConsumerState<MapScreen> {
   String _query = '';
   WaterType? _water;
   bool _shops = false;
@@ -113,6 +116,23 @@ class _MapScreenState extends State<MapScreen> {
                   )
                 : _list
                 ? _SpotList(spots: spots)
+                : flagOn(ref, 'map.osm_tiles')
+                ? Stack(
+                    children: [
+                      TileMapView(
+                        spots: spots,
+                        selected: _selected,
+                        onSelect: (s) => setState(() => _selected = s),
+                      ),
+                      if (_selected != null)
+                        PositionedDirectional(
+                          start: KoooiTokens.space4,
+                          end: KoooiTokens.space4,
+                          bottom: KoooiTokens.space4,
+                          child: _SpotCard(spot: _selected!),
+                        ),
+                    ],
+                  )
                 : _MapView(
                     spots: spots,
                     selected: _selected,
