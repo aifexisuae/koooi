@@ -304,4 +304,74 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get diary => 'ഡയറി';
+
+  @override
+  String get mapSearchHint => 'സ്ഥലങ്ങൾ മലയാളത്തിലോ ഇംഗ്ലീഷിലോ തിരയുക';
+
+  @override
+  String get filterAll => 'എല്ലാം';
+
+  @override
+  String get layerShops => 'സമീപത്തെ കടകൾ';
+
+  @override
+  String get mapNoResults =>
+      'പൊരുത്തപ്പെടുന്ന സ്ഥലങ്ങളില്ല. മറ്റൊരു പേരോ ഫിൽട്ടറോ ശ്രമിക്കുക.';
+
+  @override
+  String get mapShowList => 'പട്ടിക കാണിക്കുക';
+
+  @override
+  String get mapShowMap => 'മാപ്പ് കാണിക്കുക';
+
+  @override
+  String get mapSampleNote =>
+      'സാമ്പിൾ രൂപരേഖ മാപ്പ്. യഥാർത്ഥ മാപ്പ് അടുത്ത ഘട്ടത്തിൽ.';
+
+  @override
+  String get openSpot => 'സ്ഥലം തുറക്കുക';
+
+  @override
+  String get spotAccess => 'എത്തിച്ചേരൽ';
+
+  @override
+  String spotSource(String source, String date) {
+    return 'ഉറവിടം: $source · $date-ന് പരിശോധിച്ചു';
+  }
+
+  @override
+  String get spotRecentCatches => 'ഇവിടെ അടുത്തിടെ പങ്കുവച്ച മീനുകൾ';
+
+  @override
+  String get spotNoCatches => 'ഇതുവരെ പങ്കുവച്ച മീനുകളില്ല.';
+
+  @override
+  String get spotSave => 'സ്വകാര്യമായി സേവ് ചെയ്യുക';
+
+  @override
+  String get spotSaved => 'നിങ്ങളുടെ സ്വകാര്യ സ്ഥലങ്ങളിൽ സേവ് ചെയ്തു';
+
+  @override
+  String get spotSuggestCorrection => 'തിരുത്ത് നിർദ്ദേശിക്കുക';
+
+  @override
+  String get correctionSent =>
+      'നന്ദി. പൂർണ്ണ ആപ്പിൽ ഇത് ഞങ്ങളുടെ ടീമിന്റെ പരിശോധനയ്ക്ക് പോകും.';
+
+  @override
+  String get spotPrivateNote =>
+      'ഈ സ്ഥലം നിങ്ങൾക്ക് മാത്രമേ കാണാനാകൂ. കൃത്യമായ സ്ഥാനം ഒരിക്കലും പങ്കുവയ്ക്കില്ല.';
+
+  @override
+  String get spotLocalityNote =>
+      'പൊതു സ്ഥലങ്ങൾ പ്രദേശ തലത്തിലാണ് കാണിക്കുന്നത്.';
+
+  @override
+  String get spotShopNearby => 'സമീപത്ത് ചൂണ്ട കട';
+
+  @override
+  String get spotNotFound => 'ഈ സ്ഥലം ലഭ്യമല്ല.';
+
+  @override
+  String get released => 'തിരികെ വിട്ടു';
 }

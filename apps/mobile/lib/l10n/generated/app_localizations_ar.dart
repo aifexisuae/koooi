@@ -295,4 +295,72 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get diary => 'اليوميات';
+
+  @override
+  String get mapSearchHint => 'ابحث عن الأماكن بالمالايالامية أو الإنجليزية';
+
+  @override
+  String get filterAll => 'الكل';
+
+  @override
+  String get layerShops => 'متاجر قريبة';
+
+  @override
+  String get mapNoResults => 'لا توجد أماكن مطابقة. جرّب اسمًا أو مرشحًا آخر.';
+
+  @override
+  String get mapShowList => 'عرض القائمة';
+
+  @override
+  String get mapShowMap => 'عرض الخريطة';
+
+  @override
+  String get mapSampleNote =>
+      'خريطة تخطيطية تجريبية. الخرائط الحقيقية في المرحلة التالية.';
+
+  @override
+  String get openSpot => 'افتح المكان';
+
+  @override
+  String get spotAccess => 'الوصول';
+
+  @override
+  String spotSource(String source, String date) {
+    return 'المصدر: $source · تم التحقق في $date';
+  }
+
+  @override
+  String get spotRecentCatches => 'صيد عام حديث هنا';
+
+  @override
+  String get spotNoCatches => 'لا يوجد صيد عام بعد.';
+
+  @override
+  String get spotSave => 'احفظ بشكل خاص';
+
+  @override
+  String get spotSaved => 'حُفظ في أماكنك الخاصة';
+
+  @override
+  String get spotSuggestCorrection => 'اقترح تصحيحًا';
+
+  @override
+  String get correctionSent =>
+      'شكرًا. في التطبيق الكامل يُرسل هذا إلى فريقنا للمراجعة.';
+
+  @override
+  String get spotPrivateNote =>
+      'أنت فقط من يرى هذا المكان. لا يُشارك موقعه الدقيق أبدًا.';
+
+  @override
+  String get spotLocalityNote => 'تُعرض الأماكن العامة على مستوى المنطقة.';
+
+  @override
+  String get spotShopNearby => 'متجر أدوات صيد قريب';
+
+  @override
+  String get spotNotFound => 'هذا المكان غير متاح.';
+
+  @override
+  String get released => 'أُطلق';
 }
