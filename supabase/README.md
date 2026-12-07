@@ -25,6 +25,16 @@ npx supabase db reset       # local only
 ```
 Each migration ships with tests in `supabase/tests`, including negative access tests, in the same PR.
 
+## Tests
+```sh
+npm run db:reset            # rebuild local DB from migrations + seed
+npm run db:lint             # plpgsql lint, fails on errors
+npm run db:test             # pgTAP tests in supabase/tests
+```
+`supabase/tests/000_baseline_guards.test.sql` checks properties every migration must keep (row level security on every exposed table, invoker-rights views, pinned search_path on privileged functions, no anonymous write grants). Each new table adds its own access tests, including denial cases, in the same PR.
+
+CI runs the same steps in `.github/workflows/db.yml` against a throwaway local stack whenever `supabase/` changes. It never connects to the hosted project.
+
 ## Local config choices (`config.jsonc`)
 - `auto_expose_new_tables: false`: tables reach the API only through explicit grants.
 - Only the `public` schema is exposed (GraphQL schema removed).
