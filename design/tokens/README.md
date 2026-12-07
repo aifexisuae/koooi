@@ -1,6 +1,6 @@
-# Design tokens v0
+# Design tokens v1
 
-`tokens.json` is the single source for colour, spacing, radius, type scale, touch target and motion (doc 04, S1-12). Colours are placeholders until the owner approves the brand.
+`tokens.json` is the single source for colour, spacing, radius, type scale, touch target and motion (doc 04, S1-12). v1 (7 Dec 2026) is a vibrant palette with blue as the base, from owner feedback; the final brand still needs owner approval.
 
 ```sh
 node scripts/build-tokens.mjs          # regenerate outputs

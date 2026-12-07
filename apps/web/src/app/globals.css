@@ -9,7 +9,7 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  /* Design tokens v0 (design/tokens) as Tailwind colours. */
+  /* Design tokens v1 (design/tokens) as Tailwind colours. */
   --color-primary: var(--k-primary);
   --color-on-primary: var(--k-on-primary);
   --color-secondary: var(--k-secondary);
@@ -20,12 +20,21 @@
   --color-success: var(--k-success);
   --color-warning: var(--k-warning);
   --color-danger: var(--k-danger);
-  --color-teal-100: var(--k-color-teal-100);
-  --color-teal-900: var(--k-color-teal-900);
-  --color-sea-100: var(--k-color-sea-100);
-  --color-sand-200: var(--k-color-sand-200);
-  --color-sand-50: var(--k-color-sand-50);
+  --color-blue-100: var(--k-color-blue-100);
+  --color-blue-900: var(--k-color-blue-900);
+  --color-aqua-100: var(--k-color-aqua-100);
+  --color-sun-200: var(--k-color-sun-200);
+  --color-blue-50: var(--k-color-blue-50);
   --color-neutral-100: var(--k-color-neutral-100);
+  --color-blue-700: var(--k-color-blue-700);
+  --color-blue-500: var(--k-color-blue-500);
+  --color-aqua-500: var(--k-color-aqua-500);
+  --color-aqua-700: var(--k-color-aqua-700);
+  --color-coral-500: var(--k-color-coral-500);
+  --color-coral-100: var(--k-color-coral-100);
+  --color-sun-100: var(--k-color-sun-100);
+  --color-sun-400: var(--k-color-sun-400);
+  --color-leaf-100: var(--k-color-leaf-100);
   --radius-card: var(--k-radius-lg);
   --font-sans:
     var(--font-latin), var(--font-malayalam), var(--font-devanagari),
@@ -41,4 +50,9 @@ body {
 :focus-visible {
   outline: 3px solid var(--k-focus);
   outline-offset: 2px;
+}
+
+/* Focus ring stays visible on blue surfaces. */
+.on-primary :focus-visible {
+  outline-color: var(--k-color-sun-400);
 }

@@ -6,7 +6,7 @@ Version 0.2 draft (7 Dec 2026). Labels: [C] confirmed, [P] proposed, [A] awaitin
 Original design, not a clone. Malayalam-first; four-language template (ml, en, hi, ar) with string parity (D-31). WCAG 2.2 AA target; 48 dp touch targets; keyboard navigation and visible focus on web; never colour alone for status; no text embedded in images. Final logo, colours and imagery need owner approval [A].
 
 ## 2. Design tokens [P]
-- One token source (JSON) generating Flutter ThemeExtension and Tailwind theme variables: colour (deep teal, sea blue, warm sand, neutrals; semantic success/warning/danger/info), type scale, spacing (4-pt grid), radius, elevation, motion.
+- One token source (JSON) generating Flutter ThemeExtension and Tailwind theme variables: colour (vibrant palette with blue as the base, per owner feedback 7 Dec 2026: electric blue primary #1A5CFF, aqua secondary, coral accent, sun yellow and leaf green highlights, cool slate neutrals; semantic success/warning/danger/info; all text pairs at least 4.5:1, checked in CI), type scale, spacing (4-pt grid), radius, elevation, motion.
 - Fonts: Noto Sans Malayalam, Noto Sans Devanagari and Noto Sans Arabic with Noto Sans for Latin; verify shaping and line height; budget 30–50% string expansion for Malayalam.
 - Outdoor use: high-contrast mode, large primary actions, one-handed Log Catch. Dark theme optional, not a pilot need.
 

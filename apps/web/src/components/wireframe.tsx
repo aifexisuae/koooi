@@ -21,17 +21,17 @@ export function PortalShell({
 }) {
   return (
     <div className="flex flex-1 flex-col">
-      <header className="border-b border-neutral-100 bg-surface">
+      <header className="on-primary bg-blue-900 text-on-primary">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-2">
           <div className="flex flex-wrap items-center gap-3">
             <Link
               href={`/${locale}`}
-              className="inline-flex min-h-12 items-center text-xl font-bold text-primary"
+              className="inline-flex min-h-12 items-center text-xl font-bold"
             >
               Koooi
             </Link>
             <h1 className="text-lg font-semibold">{title}</h1>
-            <span className="rounded border border-dashed border-muted px-2 text-xs text-muted">
+            <span className="rounded border border-dashed border-blue-100 px-2 text-xs text-blue-100">
               {t.wire.badge}
             </span>
           </div>
@@ -49,7 +49,7 @@ export function PortalShell({
               <li key={s.id}>
                 <a
                   href={`#${s.id}`}
-                  className="inline-flex min-h-12 items-center whitespace-nowrap rounded px-3 hover:bg-teal-100"
+                  className="inline-flex min-h-12 items-center whitespace-nowrap rounded px-3 hover:bg-blue-100"
                 >
                   {s.label}
                 </a>
@@ -58,7 +58,7 @@ export function PortalShell({
           </ul>
         </nav>
         <main id="main" className="flex min-w-0 flex-col gap-6">
-          <p className="rounded-lg border border-dashed border-line bg-sand-50 p-3 text-sm">
+          <p className="rounded-lg border border-dashed border-line bg-blue-50 p-3 text-sm">
             {t.wire.notice}
           </p>
           {children}

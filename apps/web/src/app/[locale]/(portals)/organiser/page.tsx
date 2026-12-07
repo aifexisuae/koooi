@@ -42,7 +42,7 @@ export default async function OrganiserPortal() {
     >
       <WireSection id="verification" title={o.verification}>
         <p>
-          <span className="me-2 rounded-full bg-teal-100 px-2 text-sm">
+          <span className="me-2 rounded-full bg-blue-100 px-2 text-sm">
             ✓ {t.wire.approved}
           </span>
           {o.verificationBody}

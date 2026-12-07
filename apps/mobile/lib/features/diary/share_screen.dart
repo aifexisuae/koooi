@@ -116,7 +116,7 @@ class _BlurredMap extends StatelessWidget {
     alignment: Alignment.center,
     decoration: BoxDecoration(
       gradient: const RadialGradient(
-        colors: [KoooiTokens.colorSand200, KoooiTokens.colorSea100],
+        colors: [KoooiTokens.colorSun200, KoooiTokens.colorAqua100],
       ),
       borderRadius: BorderRadius.circular(KoooiTokens.radiusMd),
     ),

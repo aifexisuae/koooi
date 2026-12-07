@@ -27,7 +27,7 @@ export function LanguageSwitch({
               hrefLang={l}
               lang={l}
               aria-current={l === locale ? "true" : undefined}
-              className="inline-flex min-h-12 min-w-12 items-center justify-center rounded px-2 text-sm aria-[current=true]:font-bold aria-[current=true]:text-primary"
+              className="inline-flex min-h-12 min-w-12 items-center justify-center rounded px-2 text-sm aria-[current=true]:bg-background aria-[current=true]:font-bold aria-[current=true]:text-primary"
             >
               {names[l]}
             </Link>

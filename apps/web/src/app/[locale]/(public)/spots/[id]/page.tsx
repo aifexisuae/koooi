@@ -44,7 +44,7 @@ export default async function SpotPage({
           <SampleBadge t={t} />
         </p>
       </header>
-      <p className="rounded-lg bg-teal-100 p-3">{t.spots.localityNote}</p>
+      <p className="rounded-lg bg-blue-100 p-3">{t.spots.localityNote}</p>
       <dl className="grid gap-3 sm:grid-cols-3">
         <Card>
           <dt className="text-sm text-muted">{t.spots.access}</dt>

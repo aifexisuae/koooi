@@ -13,17 +13,17 @@ export function SiteHeader({ locale, t }: { locale: Locale; t: Messages }) {
     { href: `/${locale}/shops`, label: t.site.shops },
   ];
   return (
-    <header className="border-b border-neutral-100 bg-background">
+    <header className="on-primary bg-linear-to-r from-blue-700 to-aqua-700 text-on-primary">
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:absolute focus:start-2 focus:top-2 focus:rounded focus:bg-primary focus:p-3 focus:text-on-primary"
+        className="sr-only focus:not-sr-only focus:absolute focus:start-2 focus:top-2 focus:rounded focus:bg-background focus:p-3 focus:text-primary"
       >
         {t.site.skipToContent}
       </a>
       <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-2 px-4 py-2">
         <Link
           href={`/${locale}`}
-          className="inline-flex min-h-12 items-center text-2xl font-bold text-primary"
+          className="inline-flex min-h-12 items-center text-2xl font-bold"
         >
           Koooi
         </Link>
@@ -39,7 +39,7 @@ export function SiteHeader({ locale, t }: { locale: Locale; t: Messages }) {
             <li key={l.href}>
               <Link
                 href={l.href}
-                className="inline-flex min-h-12 items-center whitespace-nowrap rounded px-3 font-medium hover:bg-teal-100"
+                className="inline-flex min-h-12 items-center whitespace-nowrap rounded px-3 font-medium hover:bg-blue-900/40"
               >
                 {l.label}
               </Link>

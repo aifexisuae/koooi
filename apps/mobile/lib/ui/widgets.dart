@@ -19,7 +19,7 @@ class SampleBadge extends StatelessWidget {
         vertical: KoooiTokens.space1 / 2,
       ),
       decoration: BoxDecoration(
-        color: KoooiTokens.colorSand200,
+        color: KoooiTokens.colorSun200,
         borderRadius: BorderRadius.circular(KoooiTokens.radiusPill),
       ),
       child: Text(
@@ -43,9 +43,9 @@ class PrototypeBanner extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsetsDirectional.all(KoooiTokens.space3),
       decoration: BoxDecoration(
-        color: KoooiTokens.colorSand50,
+        color: KoooiTokens.colorBlue50,
         borderRadius: BorderRadius.circular(KoooiTokens.radiusMd),
-        border: Border.all(color: KoooiTokens.colorSand200),
+        border: Border.all(color: KoooiTokens.colorSun200),
       ),
       child: Row(
         children: [
@@ -144,7 +144,7 @@ class SamplePhoto extends StatelessWidget {
       child: Container(
         decoration: BoxDecoration(
           gradient: LinearGradient(
-            colors: [species.colour, KoooiTokens.colorSea700],
+            colors: [species.colour, KoooiTokens.colorAqua700],
           ),
           borderRadius: BorderRadius.circular(KoooiTokens.radiusLg),
         ),

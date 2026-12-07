@@ -57,7 +57,7 @@ class KeralaPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     canvas.drawRect(
       Offset.zero & size,
-      Paint()..color = KoooiTokens.colorSea100,
+      Paint()..color = KoooiTokens.colorAqua100,
     );
     final land = Path();
     for (var i = 0; i < keralaOutline.length; i++) {
@@ -66,16 +66,16 @@ class KeralaPainter extends CustomPainter {
       i == 0 ? land.moveTo(p.dx, p.dy) : land.lineTo(p.dx, p.dy);
     }
     land.close();
-    canvas.drawPath(land, Paint()..color = KoooiTokens.colorSand200);
+    canvas.drawPath(land, Paint()..color = KoooiTokens.colorLeaf100);
     canvas.drawPath(
       land,
       Paint()
-        ..color = KoooiTokens.colorSand500
+        ..color = KoooiTokens.colorBlue500
         ..style = PaintingStyle.stroke
         ..strokeWidth = 1.5,
     );
     // Vembanad and Ashtamudi backwaters, roughly.
-    final water = Paint()..color = KoooiTokens.colorSea100;
+    final water = Paint()..color = KoooiTokens.colorAqua100;
     for (final (lat, lng, w, h) in const [
       (9.62, 76.38, 0.07, 0.45),
       (8.97, 76.58, 0.08, 0.10),

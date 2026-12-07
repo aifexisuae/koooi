@@ -93,14 +93,14 @@ const d = {
 } satisfies Record<string, LocalText>;
 
 export const species: Species[] = [
-  { id: "pearl-spot", common: { en: "Pearl spot", ml: "കരിമീൻ", hi: "पर्ल स्पॉट", ar: "سمكة البقعة اللؤلؤية" }, malayalam: "കരിമീൻ", scientific: "Etroplus suratensis", habitat: "brackish", colour: "#4F6D5A" },
-  { id: "asian-seabass", common: { en: "Asian seabass", ml: "കാളാഞ്ചി", hi: "भेटकी", ar: "القاروص الآسيوي" }, malayalam: "കാളാഞ്ചി", scientific: "Lates calcarifer", habitat: "brackish", colour: "#7A8A93" },
-  { id: "striped-snakehead", common: { en: "Striped snakehead", ml: "വരാൽ", hi: "सौल", ar: "رأس الأفعى المخطط" }, malayalam: "വരാൽ", scientific: "Channa striata", habitat: "freshwater", colour: "#5C5240" },
-  { id: "mangrove-red-snapper", common: { en: "Mangrove red snapper", ml: "ചെമ്പല്ലി", hi: "लाल स्नैपर", ar: "النهاش الأحمر" }, malayalam: "ചെമ്പല്ലി", scientific: "Lutjanus argentimaculatus", habitat: "marine", colour: "#9A4A3C" },
-  { id: "giant-trevally", common: { en: "Giant trevally", ml: "വറ്റ", hi: "जायंट ट्रेवली", ar: "الجش العملاق" }, malayalam: "വറ്റ", scientific: "Caranx ignobilis", habitat: "marine", colour: "#5B6B7F" },
-  { id: "indian-mackerel", common: { en: "Indian mackerel", ml: "അയല", hi: "बांगड़ा", ar: "الماكريل الهندي" }, malayalam: "അയല", scientific: "Rastrelliger kanagurta", habitat: "marine", colour: "#3E6B8A" },
-  { id: "milkfish", common: { en: "Milkfish", ml: "പൂമീൻ", hi: "मिल्कफिश", ar: "سمك الحليب" }, malayalam: "പൂമീൻ", scientific: "Chanos chanos", habitat: "brackish", colour: "#8FA3A8" },
-  { id: "flathead-mullet", common: { en: "Flathead grey mullet", ml: "തിരുത", hi: "मुलेट", ar: "البوري" }, malayalam: "തിരുത", scientific: "Mugil cephalus", habitat: "brackish", colour: "#6E7C70" },
+  { id: "pearl-spot", common: { en: "Pearl spot", ml: "കരിമീൻ", hi: "पर्ल स्पॉट", ar: "سمكة البقعة اللؤلؤية" }, malayalam: "കരിമീൻ", scientific: "Etroplus suratensis", habitat: "brackish", colour: "#16834F" },
+  { id: "asian-seabass", common: { en: "Asian seabass", ml: "കാളാഞ്ചി", hi: "भेटकी", ar: "القاروص الآسيوي" }, malayalam: "കാളാഞ്ചി", scientific: "Lates calcarifer", habitat: "brackish", colour: "#3D5AFE" },
+  { id: "striped-snakehead", common: { en: "Striped snakehead", ml: "വരാൽ", hi: "सौल", ar: "رأس الأفعى المخطط" }, malayalam: "വരാൽ", scientific: "Channa striata", habitat: "freshwater", colour: "#7B4AE2" },
+  { id: "mangrove-red-snapper", common: { en: "Mangrove red snapper", ml: "ചെമ്പല്ലി", hi: "लाल स्नैपर", ar: "النهاش الأحمر" }, malayalam: "ചെമ്പല്ലി", scientific: "Lutjanus argentimaculatus", habitat: "marine", colour: "#D9381E" },
+  { id: "giant-trevally", common: { en: "Giant trevally", ml: "വറ്റ", hi: "जायंट ट्रेवली", ar: "الجش العملاق" }, malayalam: "വറ്റ", scientific: "Caranx ignobilis", habitat: "marine", colour: "#0B7A8F" },
+  { id: "indian-mackerel", common: { en: "Indian mackerel", ml: "അയല", hi: "बांगड़ा", ar: "الماكريل الهندي" }, malayalam: "അയല", scientific: "Rastrelliger kanagurta", habitat: "marine", colour: "#1A5CFF" },
+  { id: "milkfish", common: { en: "Milkfish", ml: "പൂമീൻ", hi: "मिल्कफिश", ar: "سمك الحليب" }, malayalam: "പൂമീൻ", scientific: "Chanos chanos", habitat: "brackish", colour: "#00796B" },
+  { id: "flathead-mullet", common: { en: "Flathead grey mullet", ml: "തിരുത", hi: "मुलेट", ar: "البوري" }, malayalam: "തിരുത", scientific: "Mugil cephalus", habitat: "brackish", colour: "#B4308C" },
 ];
 
 /** Public places only: private spots never appear on the web. */

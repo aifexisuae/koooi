@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../design/tokens.g.dart';
 
-/// Theme built from design tokens v0 (design/tokens/tokens.json, S1-12).
+/// Theme built from design tokens v1 (design/tokens/tokens.json, S1-12).
 /// Latin text uses the platform font; Malayalam, Devanagari (Hindi) and
 /// Arabic fall back to bundled Noto fonts so shaping is consistent.
 /// Paddings use EdgeInsetsDirectional so Arabic mirrors correctly.
@@ -21,14 +21,14 @@ ThemeData buildTheme() {
       ).copyWith(
         primary: KoooiTokens.primary,
         onPrimary: KoooiTokens.onPrimary,
-        primaryContainer: KoooiTokens.colorTeal100,
-        onPrimaryContainer: KoooiTokens.colorTeal900,
+        primaryContainer: KoooiTokens.colorBlue100,
+        onPrimaryContainer: KoooiTokens.colorBlue900,
         secondary: KoooiTokens.secondary,
         onSecondary: KoooiTokens.colorWhite,
-        secondaryContainer: KoooiTokens.colorSea100,
-        onSecondaryContainer: KoooiTokens.colorSea700,
+        secondaryContainer: KoooiTokens.colorAqua100,
+        onSecondaryContainer: KoooiTokens.colorAqua700,
         tertiary: KoooiTokens.accent,
-        tertiaryContainer: KoooiTokens.colorSand200,
+        tertiaryContainer: KoooiTokens.colorSun200,
         onTertiaryContainer: KoooiTokens.colorNeutral900,
         error: KoooiTokens.danger,
         onSurface: KoooiTokens.text,
@@ -36,7 +36,7 @@ ThemeData buildTheme() {
         outline: KoooiTokens.border,
         surfaceContainerLowest: KoooiTokens.colorWhite,
         surfaceContainerLow: KoooiTokens.surface,
-        surfaceContainer: KoooiTokens.colorSand50,
+        surfaceContainer: KoooiTokens.colorBlue50,
         surfaceContainerHigh: KoooiTokens.colorNeutral100,
       );
 
@@ -81,9 +81,10 @@ ThemeData buildTheme() {
           displayColor: KoooiTokens.text,
           fontFamilyFallback: scriptFallbacks,
         ),
+    // Vibrant blue app bar (owner feedback, 7 Dec 2026).
     appBarTheme: const AppBarTheme(
-      backgroundColor: KoooiTokens.background,
-      foregroundColor: KoooiTokens.text,
+      backgroundColor: KoooiTokens.primary,
+      foregroundColor: KoooiTokens.onPrimary,
       surfaceTintColor: Colors.transparent,
       centerTitle: false,
       elevation: 0,
@@ -113,6 +114,12 @@ ThemeData buildTheme() {
     textButtonTheme: TextButtonThemeData(
       style: TextButton.styleFrom(minimumSize: minButton),
     ),
+    tabBarTheme: const TabBarThemeData(
+      labelColor: KoooiTokens.onPrimary,
+      unselectedLabelColor: KoooiTokens.colorBlue100,
+      indicatorColor: KoooiTokens.colorSun400,
+      dividerColor: Colors.transparent,
+    ),
     chipTheme: base.chipTheme.copyWith(
       shape: const StadiumBorder(),
       side: const BorderSide(color: KoooiTokens.border),
@@ -123,13 +130,13 @@ ThemeData buildTheme() {
       fillColor: KoooiTokens.colorWhite,
     ),
     navigationBarTheme: const NavigationBarThemeData(
-      backgroundColor: KoooiTokens.surface,
-      indicatorColor: KoooiTokens.colorTeal100,
+      backgroundColor: KoooiTokens.colorWhite,
+      indicatorColor: KoooiTokens.colorBlue100,
       height: 72,
     ),
     floatingActionButtonTheme: const FloatingActionButtonThemeData(
-      backgroundColor: KoooiTokens.primary,
-      foregroundColor: KoooiTokens.onPrimary,
+      backgroundColor: KoooiTokens.accent,
+      foregroundColor: KoooiTokens.colorNeutral900,
     ),
     dividerTheme: const DividerThemeData(color: KoooiTokens.colorNeutral100),
   );

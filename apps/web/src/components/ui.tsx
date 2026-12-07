@@ -8,7 +8,7 @@ import { tx } from "@/prototype/data";
 
 export function SampleBadge({ t }: { t: Messages }) {
   return (
-    <span className="inline-block rounded-full bg-sand-200 px-2 py-0.5 text-xs text-foreground">
+    <span className="inline-block rounded-full bg-sun-200 px-2 py-0.5 text-xs text-foreground">
       {t.proto.sample}
     </span>
   );
@@ -16,7 +16,7 @@ export function SampleBadge({ t }: { t: Messages }) {
 
 export function PrototypeNotice({ t }: { t: Messages }) {
   return (
-    <p className="rounded-lg border border-sand-200 bg-sand-50 p-3 text-sm">
+    <p className="rounded-lg border border-sun-200 bg-blue-50 p-3 text-sm">
       <span aria-hidden="true">🧪 </span>
       {t.proto.notice}
     </p>
