@@ -1,0 +1,21 @@
+# KOOOI specs v0.2 — changelog (7 Dec 2026)
+
+Draft for owner sign-off. Labels in every document: [C] confirmed, [P] proposed, [A] awaiting approval. SOURCE_BASELINE.md is unchanged and remains the reference for intent.
+
+| Doc | Main changes from v0.1 |
+|---|---|
+| 01 Product | Owner decisions D-01–D-16 applied (name Koooi; ID/domain deferred). Surface mapping per FR. New FR-17 diary analytics, FR-18 notifications, FR-19 support/grievance, FR-20 flags/config, FR-21 AI providers and spend controls, FR-22 cost monitoring, FR-23 geographic expansion. Portal workflows. Post types; organiser integrity checks; manual advisories; 18+ proposed. |
+| 02 Architecture | Verified repo versions. Target layout incl. apps/admin and packages/contracts. Rule placement (RPC vs Edge Functions vs Next). Flutter and web stacks. Offline sync design. Flags/config/provider registry/cost design. Environments within existing projects; production before real users. Sprint 1 repo fixes. |
+| 03 Database | ~25 tables added (roles, consents, data requests, regions with geometry, advisories, gear tags, media variants, AI registry/usage, budgets, cost entries, flags, config, rate limits, articles, notifications, support, verification documents, claims, addresses, settlements/payouts/tax lines, service PINs). Private schema; MFA (AAL2) in policies; migration order updated. |
+| 04 UI/UX | Design tokens, Malayalam fonts, localization UX, screens for notifications/help/account, merchant, organiser and admin screen inventories. |
+| 05 AI | Provider registry and shadow evaluation; spend controls with defaults; catalogue targets and owner; region scoping. |
+| 06 Integrations | Auth (Google, email OTP, SMS with DLT), push, email, analytics, crash reporting, WhatsApp, manual advisories; Indian map boundary criterion; usage/cost recording. |
+| 07 Security | SEC-11–SEC-16 (abuse/rate limits, redemption codes, deep links, supply chain, pen test, public-repo hygiene); mandatory MFA; Indian legal flags for counsel. Kept out of the public repo. |
+| 08 Monetization | Verified non-checkout purchase rule; settlements, payouts, fees, GST/TCS; merchant billing via web invoice; cost monitoring and unit metrics. |
+| 09 Roadmap | Founder-led model and estimates; phases 0–8 with split 4A/4B/4C; approved Sprint 1; spend gates per phase. |
+| 10 Testing | T19–T26 (MFA/roles, audit immutability, notifications, flags, cost, regions, abuse, support); pgTAP and Playwright; load, pen test and Malayalam QA before pilot. |
+| CLAUDE.md | Owner decisions, public-repo rule, PR workflow, rule placement, organiser portal, i18n and flags in definition of done. |
+
+**Post sign-off amendment (7 Dec 2026), D-31:** language template is Malayalam, English, Hindi and Arabic (Arabic RTL). Updated 01, 02, 03 (translation tables instead of paired ml/en columns, proposed), 04, 09 (S1-08), 10 (T16) and CLAUDE.md.
+
+Still awaiting owner decisions: D-13 Android ID/domain, D-17 weekly hours, D-18–D-30 (see Phase 0 Assessment).
