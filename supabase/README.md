@@ -17,6 +17,17 @@ Studio: http://127.0.0.1:54323. Local email inbox (Inbucket): http://127.0.0.1:5
 
 Put the local URL and publishable key from `status` into `apps/web/.env.local` and `apps/mobile/env.json` (the Android emulator reaches your computer at `10.0.2.2`; a real phone needs your computer's LAN IP).
 
+## Migrations
+| File | Adds |
+|---|---|
+| `…_foundation_base.sql` | `private` schema, PostGIS and pgcrypto, deny-by-default privileges, trigger helpers |
+| `…_identity.sql` | profiles (created at sign-up), platform roles, role grants, consents |
+| `…_regions.sql` | country > state > district regions with names in ml, en, hi, ar; India, Kerala and its 14 districts |
+| `…_flags_config_audit.sql` | feature flags, typed app config, append-only audit log, admin functions for flags, config and roles |
+| `…_auth_token_hook.sql` | active staff roles added to the sign-in token (`app_roles`) |
+
+Sign-in email templates live in `templates/` and are referenced from `config.jsonc`.
+
 ## New migration
 ```sh
 npx supabase migration new <short_name>
