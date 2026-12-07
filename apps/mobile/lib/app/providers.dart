@@ -1,0 +1,42 @@
+import 'package:flutter/widgets.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../data/local_db.dart';
+
+/// Overridden in main() and in tests.
+final localDbProvider = Provider<LocalDb>(
+  (ref) => throw UnimplementedError('localDbProvider must be overridden'),
+);
+
+/// Launch languages first. Arabic is right-to-left; Flutter mirrors the
+/// layout automatically from the locale.
+const supportedLocales = [
+  Locale('ml'),
+  Locale('en'),
+  Locale('hi'),
+  Locale('ar'),
+];
+const _localeKey = 'locale';
+
+/// Malayalam by default on first launch; the choice persists on the device.
+final localeProvider = AsyncNotifierProvider<LocaleController, Locale>(
+  LocaleController.new,
+);
+
+class LocaleController extends AsyncNotifier<Locale> {
+  @override
+  Future<Locale> build() async {
+    final saved = await ref.read(localDbProvider).readSetting(_localeKey);
+    return supportedLocales.firstWhere(
+      (l) => l.languageCode == saved,
+      orElse: () => supportedLocales.first,
+    );
+  }
+
+  Future<void> setLocale(Locale locale) async {
+    state = AsyncData(locale);
+    await ref
+        .read(localDbProvider)
+        .writeSetting(_localeKey, locale.languageCode);
+  }
+}

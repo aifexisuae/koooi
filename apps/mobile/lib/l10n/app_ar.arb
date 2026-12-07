@@ -1,0 +1,16 @@
+{
+  "@@locale": "ar",
+  "appTitle": "Koooi",
+  "tabToday": "اليوم",
+  "tabMap": "الخريطة",
+  "tabLogCatch": "سجّل صيدك",
+  "tabCommunity": "المجتمع",
+  "tabShops": "المتاجر",
+  "comingSoon": "قريبًا",
+  "comingSoonBody": "هذا الجزء من Koooi قيد الإنشاء.",
+  "language": "اللغة",
+  "languageMalayalam": "മലയാളം",
+  "languageEnglish": "English",
+  "languageHindi": "हिन्दी",
+  "languageArabic": "العربية"
+}
