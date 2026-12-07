@@ -1,0 +1,51 @@
+name: Database
+
+# Runs the local Supabase stack inside CI and executes migrations, seed and
+# pgTAP tests. Never connects to the hosted project.
+on:
+  pull_request:
+    paths:
+      - "supabase/**"
+      - "packages/contracts/**"
+      - ".github/workflows/db.yml"
+      - "package.json"
+      - "package-lock.json"
+  push:
+    branches: [main]
+    paths:
+      - "supabase/**"
+      - "packages/contracts/**"
+      - ".github/workflows/db.yml"
+      - "package.json"
+      - "package-lock.json"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: db-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  db:
+    name: Migrations, lint and pgTAP tests (local stack)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm ci
+      - name: Start local Supabase (database, auth and API only)
+        run: npx supabase start -x realtime,storage-api,imgproxy,mailpit,postgres-meta,studio,edge-runtime,logflare,vector,supavisor
+      - name: Rebuild from migrations and seed
+        run: npx supabase db reset
+      - name: Lint database functions
+        run: npx supabase db lint --schema public,private --level error --fail-on error
+      - name: pgTAP tests
+        run: npx supabase test db
+      - name: Stop
+        if: always()
+        run: npx supabase stop --no-backup
