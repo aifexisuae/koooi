@@ -10,13 +10,13 @@ import type { CSSProperties, ReactNode } from "react";
  */
 
 const c = {
-  primary: "#1A5CFF",
-  surface: "#F3F7FF",
+  primary: "#0057B8",
+  surface: "#F2F7FD",
   line: "#C2CBDD",
   muted: "#3A4763",
   warning: "#8F5300",
   danger: "#C42B1C",
-  blue100: "#DCE8FF",
+  blue100: "#D6E6FA",
 };
 
 const sections = [

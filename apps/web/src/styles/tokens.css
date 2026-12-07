@@ -1,13 +1,13 @@
 /* Generated from design/tokens/tokens.json by scripts/build-tokens.mjs. Do not edit. */
 :root {
-  --k-color-blue-900: #0B2A6F;
-  --k-color-blue-700: #1A5CFF;
-  --k-color-blue-500: #4D8BFF;
-  --k-color-blue-100: #DCE8FF;
-  --k-color-blue-50: #F3F7FF;
-  --k-color-aqua-700: #00718A;
-  --k-color-aqua-500: #12C2E9;
-  --k-color-aqua-100: #D3F5FC;
+  --k-color-blue-900: #002E66;
+  --k-color-blue-700: #0057B8;
+  --k-color-blue-500: #2F80ED;
+  --k-color-blue-100: #D6E6FA;
+  --k-color-blue-50: #F2F7FD;
+  --k-color-aqua-700: #007C7C;
+  --k-color-aqua-500: #1FC7C7;
+  --k-color-aqua-100: #D2F4F4;
   --k-color-coral-700: #C42B1C;
   --k-color-coral-500: #FF6A3D;
   --k-color-coral-100: #FFE4DA;
@@ -25,7 +25,7 @@
   --k-color-success-700: #12803F;
   --k-color-warning-700: #8F5300;
   --k-color-danger-700: #C42B1C;
-  --k-color-info-700: #1A5CFF;
+  --k-color-info-700: #0057B8;
   --k-background: var(--k-color-white);
   --k-surface: var(--k-color-blue-50);
   --k-text: var(--k-color-neutral-900);
@@ -33,7 +33,7 @@
   --k-primary: var(--k-color-blue-700);
   --k-on-primary: var(--k-color-white);
   --k-secondary: var(--k-color-aqua-700);
-  --k-accent: var(--k-color-coral-500);
+  --k-accent: var(--k-color-sun-400);
   --k-border: var(--k-color-neutral-300);
   --k-focus: var(--k-color-blue-700);
   --k-success: var(--k-color-success-700);

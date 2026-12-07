@@ -4,14 +4,14 @@
 import 'dart:ui' show Color;
 
 abstract final class KoooiTokens {
-  static const colorBlue900 = Color(0xFF0B2A6F);
-  static const colorBlue700 = Color(0xFF1A5CFF);
-  static const colorBlue500 = Color(0xFF4D8BFF);
-  static const colorBlue100 = Color(0xFFDCE8FF);
-  static const colorBlue50 = Color(0xFFF3F7FF);
-  static const colorAqua700 = Color(0xFF00718A);
-  static const colorAqua500 = Color(0xFF12C2E9);
-  static const colorAqua100 = Color(0xFFD3F5FC);
+  static const colorBlue900 = Color(0xFF002E66);
+  static const colorBlue700 = Color(0xFF0057B8);
+  static const colorBlue500 = Color(0xFF2F80ED);
+  static const colorBlue100 = Color(0xFFD6E6FA);
+  static const colorBlue50 = Color(0xFFF2F7FD);
+  static const colorAqua700 = Color(0xFF007C7C);
+  static const colorAqua500 = Color(0xFF1FC7C7);
+  static const colorAqua100 = Color(0xFFD2F4F4);
   static const colorCoral700 = Color(0xFFC42B1C);
   static const colorCoral500 = Color(0xFFFF6A3D);
   static const colorCoral100 = Color(0xFFFFE4DA);
@@ -29,7 +29,7 @@ abstract final class KoooiTokens {
   static const colorSuccess700 = Color(0xFF12803F);
   static const colorWarning700 = Color(0xFF8F5300);
   static const colorDanger700 = Color(0xFFC42B1C);
-  static const colorInfo700 = Color(0xFF1A5CFF);
+  static const colorInfo700 = Color(0xFF0057B8);
   static const background = colorWhite;
   static const surface = colorBlue50;
   static const text = colorNeutral900;
@@ -37,7 +37,7 @@ abstract final class KoooiTokens {
   static const primary = colorBlue700;
   static const onPrimary = colorWhite;
   static const secondary = colorAqua700;
-  static const accent = colorCoral500;
+  static const accent = colorSun400;
   static const border = colorNeutral300;
   static const focus = colorBlue700;
   static const success = colorSuccess700;
