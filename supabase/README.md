@@ -33,6 +33,8 @@ npm run db:test             # pgTAP tests in supabase/tests
 ```
 `supabase/tests/000_baseline_guards.test.sql` checks properties every migration must keep (row level security on every exposed table, invoker-rights views, pinned search_path on privileged functions, no anonymous write grants). Each new table adds its own access tests, including denial cases, in the same PR.
 
+After changing a migration, run `npm run contracts:gen` to refresh `packages/contracts/src/database.types.ts` (CI checks it is current).
+
 CI runs the same steps in `.github/workflows/db.yml` against a throwaway local stack whenever `supabase/` changes. It never connects to the hosted project.
 
 ## Local config choices (`config.jsonc`)

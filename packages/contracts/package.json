@@ -1,0 +1,11 @@
+{
+  "name": "@koooi/contracts",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Generated database types shared by apps/web and apps/admin. Do not edit database.types.ts by hand.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "types": "./src/index.ts"
+}
