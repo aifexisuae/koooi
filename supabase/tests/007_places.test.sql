@@ -42,9 +42,11 @@ select throws_ok($$ select * from public.save_private_spot('11111111-1111-4111-8
   '40001', null, 'a stale base version is rejected');
 select throws_ok($$ select * from public.save_private_spot('22222222-2222-4222-8222-222222222222', 'Bad', 123, 76, 'sea') $$,
   '22023', null, 'invalid coordinates rejected');
-select throws_ok($$ insert into public.private_spots (client_uuid, label, water_type, point, owner_id)
-                    values ('33333333-3333-4333-8333-333333333333', 'Spoof', 'sea', 'SRID=4326;POINT(76 9)', '00000000-0000-4000-a000-00000000000b') $$,
-  '42501', null, 'cannot insert a spot owned by someone else');
+insert into public.private_spots (client_uuid, label, water_type, point, owner_id)
+values ('33333333-3333-4333-8333-333333333333', 'Spoof', 'sea', 'SRID=4326;POINT(76 9)', '00000000-0000-4000-a000-00000000000b');
+select is((select owner_id from public.private_spots where label = 'Spoof'), '00000000-0000-4000-a000-00000000000a'::uuid,
+  'a spoofed owner is replaced by the caller');
+select public.delete_private_spot(id) from public.private_spots where label = 'Spoof';
 select lives_ok($$ select * from public.save_private_spot('44444444-4444-4444-8444-444444444444', 'Far away', 25.2, 55.3, 'sea') $$,
   'a spot outside Kerala can be saved');
 select is((select public_locality_id from public.private_spots where label = 'Far away'), null, 'no locality guessed far from known districts');
