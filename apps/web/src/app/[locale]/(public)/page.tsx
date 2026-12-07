@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import { locales } from "@/i18n/config";
 import { getLocale, getMessages } from "@/i18n/messages";
+import { authEnabled } from "@/lib/supabase/config";
 
 export default async function Home() {
   const locale = await getLocale();
@@ -11,6 +12,14 @@ export default async function Home() {
       <h1 className="text-4xl font-bold">{t.home.heading}</h1>
       <p className="text-lg">{t.home.tagline}</p>
       <p className="text-sm opacity-75">{t.home.comingSoon}</p>
+      {authEnabled && (
+        <Link
+          href={`/${locale}/account`}
+          className="inline-block min-h-12 rounded bg-[#0e5e6f] px-5 py-3 font-semibold text-white"
+        >
+          {t.home.account}
+        </Link>
+      )}
       <nav aria-label={t.nav.language}>
         <ul className="flex flex-wrap justify-center gap-3">
           {locales.map((l) => (

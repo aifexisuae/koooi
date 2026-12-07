@@ -6,7 +6,8 @@
   "home": {
     "heading": "Koooi",
     "tagline": "Fishing companion for Kerala anglers.",
-    "comingSoon": "Coming soon"
+    "comingSoon": "Coming soon",
+    "account": "Sign in / your account"
   },
   "portal": {
     "merchantTitle": "Shop portal",
@@ -21,5 +22,52 @@
     "en": "English",
     "hi": "हिन्दी",
     "ar": "العربية"
+  },
+  "auth": {
+    "signIn": "Sign in",
+    "signInTitle": "Sign in",
+    "signInIntro": "We will email you a code. New to Koooi? The same code creates your account.",
+    "email": "Email address",
+    "sendCode": "Send code",
+    "sending": "Sending…",
+    "orDivider": "or",
+    "google": "Continue with Google",
+    "verifyTitle": "Enter your code",
+    "verifyIntro": "We sent a code to {email}. It expires in one hour.",
+    "code": "Code",
+    "verify": "Sign in",
+    "verifying": "Checking…",
+    "differentEmail": "Use a different email",
+    "unavailableTitle": "Sign-in is not available yet",
+    "unavailableBody": "We are still setting up accounts. Please check back soon.",
+    "errors": {
+      "unavailable": "Sign-in is not available right now.",
+      "invalidEmail": "Enter a valid email address.",
+      "invalidCode": "That code is wrong or has expired. Check the latest email and try again.",
+      "tooMany": "Too many attempts. Please wait a few minutes and try again.",
+      "nameRequired": "Enter a display name (up to 60 characters).",
+      "regionRequired": "Choose your home district.",
+      "termsRequired": "Please accept the terms of use and the privacy notice.",
+      "adultRequired": "Please confirm you are 18 or older.",
+      "oauth": "Google sign-in did not finish. Please try again.",
+      "generic": "Something went wrong. Please try again."
+    }
+  },
+  "account": {
+    "title": "Your account",
+    "setupTitle": "Set up your profile",
+    "setupIntro": "Tell us a little about you. You can change this later.",
+    "displayName": "Display name",
+    "district": "Home district",
+    "chooseDistrict": "Choose a district",
+    "language": "App language",
+    "acceptTerms": "I accept the terms of use and the privacy notice.",
+    "adult": "I confirm I am 18 or older.",
+    "save": "Save",
+    "saving": "Saving…",
+    "saved": "Saved.",
+    "signedInAs": "Signed in as {email}",
+    "signOut": "Sign out",
+    "privateNote": "Your profile is private. Only you can see it."
   }
 }

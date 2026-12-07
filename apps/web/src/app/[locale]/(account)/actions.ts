@@ -1,0 +1,150 @@
+"use server";
+
+import { headers } from "next/headers";
+import { redirect } from "next/navigation";
+
+import { defaultLocale, isLocale, type Locale } from "@/i18n/config";
+import { getCurrentUser } from "@/lib/auth";
+import { authEnabled } from "@/lib/supabase/config";
+import { createClient } from "@/lib/supabase/server";
+
+export type FormState =
+  | { error?: AuthErrorKey; values?: Record<string, string> }
+  | undefined;
+
+export type AuthErrorKey =
+  | "unavailable"
+  | "invalidEmail"
+  | "invalidCode"
+  | "tooMany"
+  | "nameRequired"
+  | "regionRequired"
+  | "termsRequired"
+  | "adultRequired"
+  | "generic";
+
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+function localeFrom(form: FormData): Locale {
+  const value = form.get("locale");
+  return typeof value === "string" && isLocale(value) ? value : defaultLocale;
+}
+
+function rateLimited(status: number | undefined) {
+  return status === 429;
+}
+
+/** Step 1: email a one-time code. New addresses get an account. */
+export async function sendCode(_: FormState, form: FormData): Promise<FormState> {
+  if (!authEnabled) return { error: "unavailable" };
+  const locale = localeFrom(form);
+  const email = String(form.get("email") ?? "").trim().toLowerCase();
+  if (!EMAIL.test(email) || email.length > 254) return { error: "invalidEmail", values: { email } };
+
+  const supabase = await createClient();
+  const { error } = await supabase.auth.signInWithOtp({
+    email,
+    options: { shouldCreateUser: true, data: { locale } },
+  });
+  if (error) {
+    return { error: rateLimited(error.status) ? "tooMany" : "generic", values: { email } };
+  }
+
+  redirect(`/${locale}/sign-in/verify?email=${encodeURIComponent(email)}`);
+}
+
+/** Step 2: check the code and start the session. */
+export async function verifyCode(_: FormState, form: FormData): Promise<FormState> {
+  if (!authEnabled) return { error: "unavailable" };
+  const locale = localeFrom(form);
+  const email = String(form.get("email") ?? "").trim().toLowerCase();
+  const token = String(form.get("code") ?? "").replace(/\s/g, "");
+  if (!EMAIL.test(email)) return { error: "invalidEmail" };
+  if (!/^\d{6,10}$/.test(token)) return { error: "invalidCode" };
+
+  const supabase = await createClient();
+  const { error } = await supabase.auth.verifyOtp({ email, token, type: "email" });
+  if (error) return { error: rateLimited(error.status) ? "tooMany" : "invalidCode" };
+
+  redirect(`/${locale}/account`);
+}
+
+/** Google sign-in, only when the flag is on in the database. */
+export async function signInWithGoogle(form: FormData): Promise<void> {
+  const locale = localeFrom(form);
+  if (!authEnabled) redirect(`/${locale}/sign-in?error=unavailable`);
+
+  const supabase = await createClient();
+  const { data: flags } = await supabase.rpc("get_flags", {});
+  const googleOn = flags?.some((f) => f.key === "auth.google_web" && f.enabled);
+  if (!googleOn) redirect(`/${locale}/sign-in?error=unavailable`);
+
+  const origin = (await headers()).get("origin");
+  const { data, error } = await supabase.auth.signInWithOAuth({
+    provider: "google",
+    options: {
+      redirectTo: `${origin}/api/auth/callback?next=${encodeURIComponent(`/${locale}/account`)}`,
+    },
+  });
+  if (error || !data.url) redirect(`/${locale}/sign-in?error=oauth`);
+  redirect(data.url);
+}
+
+export async function signOut(form: FormData): Promise<void> {
+  const locale = localeFrom(form);
+  if (authEnabled) {
+    const supabase = await createClient();
+    await supabase.auth.signOut();
+  }
+  redirect(`/${locale}`);
+}
+
+/**
+ * Saves profile basics. On first run it also records acceptance of the
+ * current terms and privacy notice (versions come from server config).
+ */
+export async function saveProfile(_: FormState, form: FormData): Promise<FormState> {
+  if (!authEnabled) return { error: "unavailable" };
+  const user = await getCurrentUser();
+  const formLocale = localeFrom(form);
+  if (!user) redirect(`/${formLocale}/sign-in`);
+
+  const displayName = String(form.get("displayName") ?? "").trim();
+  const regionId = String(form.get("regionId") ?? "");
+  const chosen = String(form.get("preferredLocale") ?? "");
+  const preferredLocale = isLocale(chosen) ? chosen : formLocale;
+  const firstRun = form.get("firstRun") === "1";
+  const values = { displayName, regionId, preferredLocale };
+  const fail = (error: AuthErrorKey): FormState => ({ error, values });
+
+  if (displayName.length < 1 || displayName.length > 60) return fail("nameRequired");
+  if (!regionId) return fail("regionRequired");
+
+  const supabase = await createClient();
+
+  if (firstRun) {
+    if (form.get("acceptTerms") !== "on") return fail("termsRequired");
+    const { data: config } = await supabase.rpc("get_config");
+    const value = (key: string) => config?.find((c) => c.key === key)?.value;
+    if (value("onboarding.require_adult_confirmation") === true && form.get("adult") !== "on") {
+      return fail("adultRequired");
+    }
+    for (const [type, key] of [
+      ["terms", "legal.terms_version"],
+      ["privacy", "legal.privacy_version"],
+    ] as const) {
+      const version = value(key);
+      if (typeof version !== "string") return fail("generic");
+      const { error } = await supabase.rpc("record_consent", { p_type: type, p_version: version });
+      if (error) return fail("generic");
+    }
+  }
+
+  const { error } = await supabase
+    .from("profiles")
+    .update({ display_name: displayName, region_id: regionId, locale: preferredLocale })
+    .eq("id", user.id);
+  if (error) return fail(error.code === "23503" ? "regionRequired" : "generic");
+
+  redirect(`/${preferredLocale}/account?saved=1`);
+}
