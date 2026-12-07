@@ -61,6 +61,26 @@ export type Database = {
                   Relationships: [
                     
                   ]
+                },"private_spots": {
+                  Row: {
+                    "client_uuid": string,"created_at": string,"deleted_at": string | null,"id": string,"label": string,"notes": string | null,"owner_id": string,"point": unknown,"public_locality_id": string | null,"updated_at": string,"version": number,"water_type": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "client_uuid": string,"created_at"?: string,"deleted_at"?: string | null,"id"?: string,"label": string,"notes"?: string | null,"owner_id"?: string,"point": unknown,"public_locality_id"?: string | null,"updated_at"?: string,"version"?: number,"water_type": string
+                  }
+                  Update: {
+                    "client_uuid"?: string,"created_at"?: string,"deleted_at"?: string | null,"id"?: string,"label"?: string,"notes"?: string | null,"owner_id"?: string,"point"?: unknown,"public_locality_id"?: string | null,"updated_at"?: string,"version"?: number,"water_type"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "private_spots_public_locality_id_fkey"
+      columns: ["public_locality_id"]
+isOneToOne: false
+      referencedRelation: "regions"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"profiles": {
                   Row: {
                     "created_at": string,"display_name": string | null,"id": string,"locale": string,"region_id": string | null,"units": string,"updated_at": string,"version": number,"visibility": string
@@ -75,6 +95,46 @@ export type Database = {
                   Relationships: [
                     {
       foreignKeyName: "profiles_region_fk"
+      columns: ["region_id"]
+isOneToOne: false
+      referencedRelation: "regions"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"public_place_translations": {
+                  Row: {
+                    "access_note": string | null,"locale": string,"name": string,"place_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "access_note"?: string | null,"locale": string,"name": string,"place_id": string
+                  }
+                  Update: {
+                    "access_note"?: string | null,"locale"?: string,"name"?: string,"place_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "public_place_translations_place_id_fkey"
+      columns: ["place_id"]
+isOneToOne: false
+      referencedRelation: "public_places"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"public_places": {
+                  Row: {
+                    "access_status": string,"created_at": string,"id": string,"moderation_state": string,"point": unknown,"region_id": string | null,"slug": string,"source": string,"updated_at": string,"verified_at": string | null,"water_type": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "access_status"?: string,"created_at"?: string,"id"?: string,"moderation_state"?: string,"point": unknown,"region_id"?: string | null,"slug": string,"source"?: string,"updated_at"?: string,"verified_at"?: string | null,"water_type": string
+                  }
+                  Update: {
+                    "access_status"?: string,"created_at"?: string,"id"?: string,"moderation_state"?: string,"point"?: unknown,"region_id"?: string | null,"slug"?: string,"source"?: string,"updated_at"?: string,"verified_at"?: string | null,"water_type"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "public_places_region_id_fkey"
       columns: ["region_id"]
 isOneToOne: false
       referencedRelation: "regions"
@@ -103,14 +163,14 @@ isOneToOne: false
                   ]
                 },"regions": {
                   Row: {
-                    "boundary": unknown,"code": string,"created_at": string,"default_locale": string,"enabled": boolean,"id": string,"level": string,"parent_id": string | null,"sort_order": number,"time_zone": string,"updated_at": string
+                    "boundary": unknown,"centroid": unknown,"code": string,"created_at": string,"default_locale": string,"enabled": boolean,"id": string,"level": string,"parent_id": string | null,"sort_order": number,"time_zone": string,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "boundary"?: unknown,"code": string,"created_at"?: string,"default_locale"?: string,"enabled"?: boolean,"id"?: string,"level": string,"parent_id"?: string | null,"sort_order"?: number,"time_zone"?: string,"updated_at"?: string
+                    "boundary"?: unknown,"centroid"?: unknown,"code": string,"created_at"?: string,"default_locale"?: string,"enabled"?: boolean,"id"?: string,"level": string,"parent_id"?: string | null,"sort_order"?: number,"time_zone"?: string,"updated_at"?: string
                   }
                   Update: {
-                    "boundary"?: unknown,"code"?: string,"created_at"?: string,"default_locale"?: string,"enabled"?: boolean,"id"?: string,"level"?: string,"parent_id"?: string | null,"sort_order"?: number,"time_zone"?: string,"updated_at"?: string
+                    "boundary"?: unknown,"centroid"?: unknown,"code"?: string,"created_at"?: string,"default_locale"?: string,"enabled"?: boolean,"id"?: string,"level"?: string,"parent_id"?: string | null,"sort_order"?: number,"time_zone"?: string,"updated_at"?: string
                   }
                   Relationships: [
                     {
@@ -227,7 +287,10 @@ isOneToOne: false
             [_ in never]: never
           }
           Functions: {
-            "get_config":
+            "delete_private_spot":
+{ Args: { "p_id": string }; Returns: undefined
+                           },
+"get_config":
 { Args: Record<PropertyKey, never>; Returns: {
               "key": string,"value": Json
             }[]
@@ -244,6 +307,16 @@ isOneToOne: false
                            },
 "grant_role":
 { Args: { "p_expires_at"?: string,"p_reason": string,"p_role": string,"p_user": string }; Returns: string
+                           },
+"list_my_spots":
+{ Args: { "p_since"?: string }; Returns: {
+              "client_uuid": string,"deleted": boolean,"id": string,"label": string,"lat": number,"lng": number,"notes": string,"public_locality_id": string,"updated_at": string,"version": number,"water_type": string
+            }[]
+                           },
+"list_public_places":
+{ Args: { "p_locale"?: string,"p_water_type"?: string }; Returns: {
+              "access_note": string,"access_status": string,"district_code": string,"district_name": string,"id": string,"lat": number,"lng": number,"name": string,"slug": string,"water_type": string
+            }[]
                            },
 "list_regions":
 { Args: { "p_locale"?: string }; Returns: {
@@ -273,11 +346,19 @@ isOneToOne: false
 "revoke_role":
 { Args: { "p_reason": string,"p_role": string,"p_user": string }; Returns: undefined
                            },
+"save_private_spot":
+{ Args: { "p_base_version"?: number,"p_client_uuid": string,"p_label": string,"p_lat": number,"p_lng": number,"p_notes"?: string,"p_water_type": string }; Returns: {
+              "id": string,"public_locality_id": string,"version": number
+            }[]
+                           },
 "set_config_value":
 { Args: { "p_key": string,"p_reason": string,"p_value": Json }; Returns: undefined
                            },
 "set_flag":
 { Args: { "p_description"?: string,"p_enabled": boolean,"p_key": string,"p_reason": string,"p_rules": Json }; Returns: undefined
+                           },
+"set_place_state":
+{ Args: { "p_reason": string,"p_slug": string,"p_state": string }; Returns: undefined
                            },
 "set_species_name":
 { Args: { "p_common_name": string,"p_description"?: string,"p_locale": string,"p_reason": string,"p_slug": string }; Returns: undefined
