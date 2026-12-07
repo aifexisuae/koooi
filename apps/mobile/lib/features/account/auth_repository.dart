@@ -1,0 +1,239 @@
+import 'package:supabase_flutter/supabase_flutter.dart';
+
+/// Signed-in user as the app needs it.
+class AuthUser {
+  const AuthUser({required this.id, this.email});
+  final String id;
+  final String? email;
+}
+
+class Profile {
+  const Profile({
+    required this.displayName,
+    required this.regionId,
+    required this.locale,
+    required this.onboarded,
+  });
+
+  final String? displayName;
+  final String? regionId;
+  final String locale;
+
+  /// Name, district and current terms and privacy accepted.
+  final bool onboarded;
+}
+
+class District {
+  const District(this.id, this.name);
+  final String id;
+  final String name;
+}
+
+enum AuthFailure { unavailable, invalidCode, tooMany, generic }
+
+class SignInException implements Exception {
+  const SignInException(this.failure);
+  final AuthFailure failure;
+}
+
+/// Everything the account screens need from the backend. Business rules
+/// (who may read or change what) stay in the database.
+abstract class AuthRepository {
+  bool get available;
+  Stream<AuthUser?> userChanges();
+  AuthUser? get currentUser;
+  Future<void> sendCode(String email, {required String locale});
+  Future<void> verifyCode(String email, String code);
+  Future<void> signOut();
+  Future<Profile> fetchProfile();
+  Future<List<District>> districts(String locale);
+  Future<bool> requiresAdultConfirmation();
+  Future<void> saveProfile({
+    required String displayName,
+    required String regionId,
+    required String locale,
+    required bool firstRun,
+  });
+}
+
+/// Used when the app is built without Supabase settings.
+class UnavailableAuthRepository implements AuthRepository {
+  const UnavailableAuthRepository();
+  @override
+  bool get available => false;
+  @override
+  Stream<AuthUser?> userChanges() => Stream.value(null);
+  @override
+  AuthUser? get currentUser => null;
+  Never _fail() => throw const SignInException(AuthFailure.unavailable);
+  @override
+  Future<void> sendCode(String email, {required String locale}) async =>
+      _fail();
+  @override
+  Future<void> verifyCode(String email, String code) async => _fail();
+  @override
+  Future<void> signOut() async {}
+  @override
+  Future<Profile> fetchProfile() async => _fail();
+  @override
+  Future<List<District>> districts(String locale) async => _fail();
+  @override
+  Future<bool> requiresAdultConfirmation() async => _fail();
+  @override
+  Future<void> saveProfile({
+    required String displayName,
+    required String regionId,
+    required String locale,
+    required bool firstRun,
+  }) async => _fail();
+}
+
+class SupabaseAuthRepository implements AuthRepository {
+  SupabaseAuthRepository(this._client);
+  final SupabaseClient _client;
+
+  @override
+  bool get available => true;
+
+  AuthUser? _map(User? u) =>
+      u == null ? null : AuthUser(id: u.id, email: u.email);
+
+  @override
+  AuthUser? get currentUser => _map(_client.auth.currentUser);
+
+  @override
+  Stream<AuthUser?> userChanges() =>
+      _client.auth.onAuthStateChange.map((s) => _map(s.session?.user));
+
+  Never _rethrow(Object e) {
+    if (e is AuthApiException && e.statusCode == '429') {
+      throw const SignInException(AuthFailure.tooMany);
+    }
+    throw const SignInException(AuthFailure.generic);
+  }
+
+  @override
+  Future<void> sendCode(String email, {required String locale}) async {
+    try {
+      await _client.auth.signInWithOtp(
+        email: email,
+        shouldCreateUser: true,
+        data: {'locale': locale},
+      );
+    } catch (e) {
+      _rethrow(e);
+    }
+  }
+
+  @override
+  Future<void> verifyCode(String email, String code) async {
+    try {
+      await _client.auth.verifyOTP(
+        type: OtpType.email,
+        email: email,
+        token: code,
+      );
+    } on AuthApiException catch (e) {
+      if (e.statusCode == '429') {
+        throw const SignInException(AuthFailure.tooMany);
+      }
+      throw const SignInException(AuthFailure.invalidCode);
+    } catch (e) {
+      _rethrow(e);
+    }
+  }
+
+  @override
+  Future<void> signOut() => _client.auth.signOut();
+
+  Future<Map<String, dynamic>> _config() async {
+    final rows = await _client.rpc('get_config') as List<dynamic>;
+    return {
+      for (final r in rows.cast<Map<String, dynamic>>())
+        r['key'] as String: r['value'],
+    };
+  }
+
+  @override
+  Future<Profile> fetchProfile() async {
+    final uid = _client.auth.currentUser!.id;
+    final profileFuture = _client
+        .from('profiles')
+        .select('display_name, region_id, locale')
+        .eq('id', uid)
+        .single();
+    final consentsFuture = _client
+        .from('consents')
+        .select('consent_type, version')
+        .isFilter('withdrawn_at', null);
+    final configFuture = _config();
+    final profile = await profileFuture;
+    final consents = await consentsFuture;
+    final config = await configFuture;
+    bool accepted(String type, String key) => consents.any(
+      (c) => c['consent_type'] == type && c['version'] == config[key],
+    );
+    final name = profile['display_name'] as String?;
+    final region = profile['region_id'] as String?;
+    return Profile(
+      displayName: name,
+      regionId: region,
+      locale: profile['locale'] as String,
+      onboarded:
+          name != null &&
+          region != null &&
+          accepted('terms', 'legal.terms_version') &&
+          accepted('privacy', 'legal.privacy_version'),
+    );
+  }
+
+  @override
+  Future<List<District>> districts(String locale) async {
+    final rows = await _client.rpc(
+      'list_regions',
+      params: {'p_locale': locale},
+    ) as List<dynamic>;
+    return [
+      for (final r in rows.cast<Map<String, dynamic>>())
+        if (r['level'] == 'district')
+          District(r['id'] as String, r['name'] as String),
+    ];
+  }
+
+  @override
+  Future<bool> requiresAdultConfirmation() async =>
+      (await _config())['onboarding.require_adult_confirmation'] == true;
+
+  @override
+  Future<void> saveProfile({
+    required String displayName,
+    required String regionId,
+    required String locale,
+    required bool firstRun,
+  }) async {
+    try {
+      if (firstRun) {
+        final config = await _config();
+        for (final (type, key) in [
+          ('terms', 'legal.terms_version'),
+          ('privacy', 'legal.privacy_version'),
+        ]) {
+          await _client.rpc(
+            'record_consent',
+            params: {'p_type': type, 'p_version': config[key]},
+          );
+        }
+      }
+      await _client
+          .from('profiles')
+          .update({
+            'display_name': displayName,
+            'region_id': regionId,
+            'locale': locale,
+          })
+          .eq('id', _client.auth.currentUser!.id);
+    } catch (e) {
+      _rethrow(e);
+    }
+  }
+}

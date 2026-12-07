@@ -47,4 +47,111 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get languageArabic => 'العربية';
+
+  @override
+  String get account => 'الحساب';
+
+  @override
+  String get accountTitle => 'حسابك';
+
+  @override
+  String get signInTitle => 'تسجيل الدخول';
+
+  @override
+  String get signInIntro =>
+      'سنرسل إليك رمزًا عبر البريد الإلكتروني. جديد على Koooi؟ الرمز نفسه ينشئ حسابك.';
+
+  @override
+  String get emailLabel => 'البريد الإلكتروني';
+
+  @override
+  String get sendCode => 'إرسال الرمز';
+
+  @override
+  String codeSentTo(String email) {
+    return 'أرسلنا رمزًا إلى $email. تنتهي صلاحيته خلال ساعة.';
+  }
+
+  @override
+  String get codeLabel => 'الرمز';
+
+  @override
+  String get verifyCode => 'تسجيل الدخول';
+
+  @override
+  String get useDifferentEmail => 'استخدم بريدًا إلكترونيًا آخر';
+
+  @override
+  String get signInUnavailable =>
+      'تسجيل الدخول غير متاح بعد. ما زلنا نجهّز الحسابات.';
+
+  @override
+  String get setupTitle => 'إعداد ملفك الشخصي';
+
+  @override
+  String get setupIntro => 'أخبرنا قليلًا عنك. يمكنك تغيير ذلك لاحقًا.';
+
+  @override
+  String get displayName => 'اسم العرض';
+
+  @override
+  String get homeDistrict => 'منطقتك';
+
+  @override
+  String get appLanguage => 'لغة التطبيق';
+
+  @override
+  String get acceptTerms => 'أوافق على شروط الاستخدام وإشعار الخصوصية.';
+
+  @override
+  String get confirmAdult => 'أؤكد أن عمري 18 عامًا أو أكثر.';
+
+  @override
+  String get save => 'حفظ';
+
+  @override
+  String get saved => 'تم الحفظ.';
+
+  @override
+  String signedInAs(String email) {
+    return 'مسجّل الدخول باسم $email';
+  }
+
+  @override
+  String get signOut => 'تسجيل الخروج';
+
+  @override
+  String get profilePrivate => 'ملفك الشخصي خاص. لا يراه أحد غيرك.';
+
+  @override
+  String get signInToLog => 'سجّل الدخول لتسجيل صيدك';
+
+  @override
+  String get signInToLogBody => 'مذكرات صيدك خاصة وتُحفظ في حسابك.';
+
+  @override
+  String get errorInvalidEmail => 'أدخل بريدًا إلكترونيًا صحيحًا.';
+
+  @override
+  String get errorInvalidCode =>
+      'الرمز غير صحيح أو منتهي الصلاحية. تحقق من أحدث رسالة وحاول مجددًا.';
+
+  @override
+  String get errorTooMany =>
+      'محاولات كثيرة جدًا. يُرجى الانتظار بضع دقائق ثم المحاولة مجددًا.';
+
+  @override
+  String get errorNameRequired => 'أدخل اسمًا للعرض (حتى 60 حرفًا).';
+
+  @override
+  String get errorDistrictRequired => 'اختر منطقتك.';
+
+  @override
+  String get errorTermsRequired => 'يُرجى قبول شروط الاستخدام وإشعار الخصوصية.';
+
+  @override
+  String get errorAdultRequired => 'يُرجى تأكيد أن عمرك 18 عامًا أو أكثر.';
+
+  @override
+  String get errorGeneric => 'حدث خطأ ما. حاول مجددًا.';
 }

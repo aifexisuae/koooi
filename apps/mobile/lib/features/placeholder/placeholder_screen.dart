@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/providers.dart';
@@ -13,7 +14,17 @@ class PlaceholderScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     return Scaffold(
-      appBar: AppBar(title: Text(title), actions: const [LanguageMenu()]),
+      appBar: AppBar(
+        title: Text(title),
+        actions: [
+          const LanguageMenu(),
+          IconButton(
+            icon: const Icon(Icons.account_circle_outlined),
+            tooltip: l.account,
+            onPressed: () => context.push('/account'),
+          ),
+        ],
+      ),
       body: Center(
         child: Padding(
           padding: const EdgeInsets.all(24),
