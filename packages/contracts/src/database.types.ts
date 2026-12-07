@@ -19,6 +19,64 @@ export type Database = {
                   Relationships: [
                     
                   ]
+                },"catch_media": {
+                  Row: {
+                    "byte_size": number | null,"catch_id": string,"checksum": string | null,"client_uuid": string,"created_at": string,"id": string,"mime_type": string,"object_path": string,"owner_id": string,"updated_at": string,"upload_state": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "byte_size"?: number | null,"catch_id": string,"checksum"?: string | null,"client_uuid": string,"created_at"?: string,"id"?: string,"mime_type": string,"object_path": string,"owner_id"?: string,"updated_at"?: string,"upload_state"?: string
+                  }
+                  Update: {
+                    "byte_size"?: number | null,"catch_id"?: string,"checksum"?: string | null,"client_uuid"?: string,"created_at"?: string,"id"?: string,"mime_type"?: string,"object_path"?: string,"owner_id"?: string,"updated_at"?: string,"upload_state"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "catch_media_catch_id_fkey"
+      columns: ["catch_id"]
+isOneToOne: false
+      referencedRelation: "catches"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"catches": {
+                  Row: {
+                    "bait": string | null,"caught_at": string,"client_uuid": string,"created_at": string,"deleted_at": string | null,"id": string,"length_mm": number | null,"owner_id": string,"private_point": unknown,"public_locality_id": string | null,"released": boolean,"species_id": string | null,"species_note": string | null,"spot_id": string | null,"story": string | null,"trip_id": string | null,"updated_at": string,"version": number,"water_type": string | null,"weight_g": number | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "bait"?: string | null,"caught_at": string,"client_uuid": string,"created_at"?: string,"deleted_at"?: string | null,"id"?: string,"length_mm"?: number | null,"owner_id"?: string,"private_point"?: unknown,"public_locality_id"?: string | null,"released"?: boolean,"species_id"?: string | null,"species_note"?: string | null,"spot_id"?: string | null,"story"?: string | null,"trip_id"?: string | null,"updated_at"?: string,"version"?: number,"water_type"?: string | null,"weight_g"?: number | null
+                  }
+                  Update: {
+                    "bait"?: string | null,"caught_at"?: string,"client_uuid"?: string,"created_at"?: string,"deleted_at"?: string | null,"id"?: string,"length_mm"?: number | null,"owner_id"?: string,"private_point"?: unknown,"public_locality_id"?: string | null,"released"?: boolean,"species_id"?: string | null,"species_note"?: string | null,"spot_id"?: string | null,"story"?: string | null,"trip_id"?: string | null,"updated_at"?: string,"version"?: number,"water_type"?: string | null,"weight_g"?: number | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "catches_public_locality_id_fkey"
+      columns: ["public_locality_id"]
+isOneToOne: false
+      referencedRelation: "regions"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "catches_species_id_fkey"
+      columns: ["species_id"]
+isOneToOne: false
+      referencedRelation: "species"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "catches_spot_id_fkey"
+      columns: ["spot_id"]
+isOneToOne: false
+      referencedRelation: "private_spots"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "catches_trip_id_fkey"
+      columns: ["trip_id"]
+isOneToOne: false
+      referencedRelation: "trips"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"consents": {
                   Row: {
                     "consent_type": string,"granted_at": string,"id": string,"user_id": string,"version": string,"withdrawn_at": string | null
@@ -281,13 +339,42 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"trips": {
+                  Row: {
+                    "client_uuid": string,"created_at": string,"deleted_at": string | null,"ended_at": string | null,"id": string,"notes": string | null,"owner_id": string,"spot_id": string | null,"started_at": string,"updated_at": string,"version": number,"zero_catch": boolean
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "client_uuid": string,"created_at"?: string,"deleted_at"?: string | null,"ended_at"?: string | null,"id"?: string,"notes"?: string | null,"owner_id"?: string,"spot_id"?: string | null,"started_at": string,"updated_at"?: string,"version"?: number,"zero_catch"?: boolean
+                  }
+                  Update: {
+                    "client_uuid"?: string,"created_at"?: string,"deleted_at"?: string | null,"ended_at"?: string | null,"id"?: string,"notes"?: string | null,"owner_id"?: string,"spot_id"?: string | null,"started_at"?: string,"updated_at"?: string,"version"?: number,"zero_catch"?: boolean
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "trips_spot_id_fkey"
+      columns: ["spot_id"]
+isOneToOne: false
+      referencedRelation: "private_spots"
+      referencedColumns: ["id"]
+    }
+                  ]
                 }
           }
           Views: {
             [_ in never]: never
           }
           Functions: {
-            "delete_private_spot":
+            "confirm_catch_photo":
+{ Args: { "p_media_id": string }; Returns: string
+                           },
+"delete_catch":
+{ Args: { "p_id": string }; Returns: undefined
+                           },
+"delete_private_spot":
+{ Args: { "p_id": string }; Returns: undefined
+                           },
+"delete_trip":
 { Args: { "p_id": string }; Returns: undefined
                            },
 "get_config":
@@ -308,9 +395,19 @@ isOneToOne: false
 "grant_role":
 { Args: { "p_expires_at"?: string,"p_reason": string,"p_role": string,"p_user": string }; Returns: string
                            },
+"list_my_catches":
+{ Args: { "p_locale"?: string,"p_since"?: string }; Returns: {
+              "bait": string,"caught_at": string,"client_uuid": string,"deleted": boolean,"id": string,"lat": number,"length_mm": number,"lng": number,"locality_code": string,"photo_count": number,"released": boolean,"species_name": string,"species_note": string,"species_slug": string,"spot_id": string,"story": string,"trip_id": string,"updated_at": string,"version": number,"water_type": string,"weight_g": number
+            }[]
+                           },
 "list_my_spots":
 { Args: { "p_since"?: string }; Returns: {
               "client_uuid": string,"deleted": boolean,"id": string,"label": string,"lat": number,"lng": number,"notes": string,"public_locality_id": string,"updated_at": string,"version": number,"water_type": string
+            }[]
+                           },
+"list_my_trips":
+{ Args: { "p_since"?: string }; Returns: {
+              "catch_count": number,"client_uuid": string,"deleted": boolean,"ended_at": string,"id": string,"notes": string,"spot_id": string,"started_at": string,"updated_at": string,"version": number,"zero_catch": boolean
             }[]
                            },
 "list_public_places":
@@ -328,6 +425,9 @@ isOneToOne: false
               "common_name": string,"conservation": string,"habitat": string,"id": string,"malayalam_name": string,"origin": string,"release_advised": boolean,"scientific_name": string,"slug": string
             }[]
                            },
+"my_diary_stats":
+{ Args: { "p_from"?: string,"p_locale"?: string }; Returns: Json
+                           },
 "record_consent":
 { Args: { "p_type": string,"p_version": string }; Returns: {
               "consent_type": string,
@@ -343,12 +443,27 @@ isOneToOne: false
         isOneToOne: true
         isSetofReturn: false
       } },
+"register_catch_photo":
+{ Args: { "p_byte_size"?: number,"p_catch_id": string,"p_checksum"?: string,"p_client_uuid": string,"p_mime_type": string }; Returns: {
+              "id": string,"object_path": string,"upload_state": string
+            }[]
+                           },
 "revoke_role":
 { Args: { "p_reason": string,"p_role": string,"p_user": string }; Returns: undefined
+                           },
+"save_catch":
+{ Args: { "p_bait"?: string,"p_base_version"?: number,"p_caught_at": string,"p_client_uuid": string,"p_lat"?: number,"p_length_mm"?: number,"p_lng"?: number,"p_released"?: boolean,"p_species_note"?: string,"p_species_slug"?: string,"p_spot_id"?: string,"p_story"?: string,"p_trip_id"?: string,"p_water_type"?: string,"p_weight_g"?: number }; Returns: {
+              "id": string,"public_locality_id": string,"version": number
+            }[]
                            },
 "save_private_spot":
 { Args: { "p_base_version"?: number,"p_client_uuid": string,"p_label": string,"p_lat": number,"p_lng": number,"p_notes"?: string,"p_water_type": string }; Returns: {
               "id": string,"public_locality_id": string,"version": number
+            }[]
+                           },
+"save_trip":
+{ Args: { "p_base_version"?: number,"p_client_uuid": string,"p_ended_at"?: string,"p_notes"?: string,"p_spot_id"?: string,"p_started_at": string,"p_zero_catch"?: boolean }; Returns: {
+              "id": string,"version": number
             }[]
                            },
 "set_config_value":
