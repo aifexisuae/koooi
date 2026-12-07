@@ -5,8 +5,8 @@ import type { CSSProperties, ReactNode } from "react";
  * nothing connects to a database. Sign-in with mandatory MFA, roles and
  * audit come with the admin build (Phase 2/3). Not deployed.
  *
- * Staff-facing and English-only for now; whether admin needs the four
- * user languages is an open question for the owner.
+ * Staff-facing and English-only by owner decision (D-31 scope, 7 Dec 2026):
+ * the four-language rule covers user-facing surfaces, not admin.
  */
 
 const c = {
