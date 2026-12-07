@@ -20,6 +20,13 @@ npm run dev -w web
 | `/[locale]` | `(public)` | not yet (pre-launch `robots.txt` disallows all) |
 | `/[locale]/merchant` | `(portals)` | never |
 | `/[locale]/organiser` | `(portals)` | never |
+| `/[locale]/sign-in`, `/[locale]/account` | `(account)` | never |
+
+## Sign-in
+- Email code (and Google when the `auth.google_web` flag is on) at `/[locale]/sign-in`; profile setup and account at `/[locale]/account`; OAuth return at `/api/auth/callback`.
+- Pages show "not available yet" unless `NEXT_PUBLIC_AUTH_ENABLED=true` and the Supabase URL and publishable key are set. Production does not set it.
+- Server code reads the user with `getClaims()` (`src/lib/auth.ts`); the database enforces access. `src/proxy.ts` only refreshes the session cookie.
+- Local walkthrough: [docs/local-sign-in.md](../../docs/local-sign-in.md).
 
 ## Security headers
 Set in `next.config.ts`: CSP (no nonces yet, so pages stay static), HSTS, nosniff, frame denial, referrer and permissions policies. Vercel preview builds also allow the Vercel toolbar.

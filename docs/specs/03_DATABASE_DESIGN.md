@@ -71,3 +71,7 @@ Access: O owner, P approved public projection, S server-only writes, R role-scop
 
 ## 4. Migration order
 extensions/schemas/roles → identity, roles, consents → regions/geography → flags, config, audit, rate limits → diary and media → species and AI registry/usage → publication/community/moderation → content and notifications → support → clubs/events → shops/offers → commerce → finance → tests. Each migration reviewed; applied to hosted dev only with approval.
+
+## 5. Implementation status (Sprint 2, local only)
+Implemented as migrations in `supabase/migrations` with pgTAP tests, not yet applied to the hosted project: profiles, platform_roles, role_grants, consents, regions with region_translations, feature_flags, app_config, audit_log (in the `private` schema). Clients read flags, public config and localized regions through functions (`get_flags`, `get_config`, `list_regions`); admin changes go through audited functions. Region names use a translation table, as proposed for D-31.
+

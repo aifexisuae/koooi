@@ -9,12 +9,15 @@ Early development: nothing here is production-ready.
 |---|---|
 | `apps/mobile` | Flutter app (Android first) |
 | `apps/web` | Next.js customer web, merchant and organiser portals |
-| `supabase` | Local Supabase CLI config (migrations and tests later) |
+| `apps/admin` | Admin app skeleton (not deployed) |
+| `packages/contracts` | Database types generated from the migrations |
+| `supabase` | Migrations, pgTAP tests and local Supabase config |
 | `docs` | Specifications (v0.2) |
 
 ## Working on it
 - Read [CLAUDE.md](CLAUDE.md) and [docs/](docs/README.md) first.
 - Node version: see `.node-version`. Copy `apps/web/.env.example` to `apps/web/.env.local` and `apps/mobile/env.example.json` to `apps/mobile/env.json` and fill in dev values locally. Never commit them.
+- Try sign-in locally: [docs/local-sign-in.md](docs/local-sign-in.md).
 - Small PRs on feature branches; every PR is reviewed and merged by the owner.
 
 ## Security
