@@ -1,0 +1,2 @@
+-- Local-only synthetic seed data. Never put real user data here.
+-- Applied by `supabase db reset` on the LOCAL stack only.
