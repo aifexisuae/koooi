@@ -141,6 +141,86 @@ isOneToOne: false
       referencedColumns: ["key"]
     }
                   ]
+                },"species": {
+                  Row: {
+                    "conservation": string,"created_at": string,"habitat": string,"id": string,"origin": string,"release_advised": boolean,"review_state": string,"scientific_name": string,"slug": string,"sort_order": number,"source": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "conservation"?: string,"created_at"?: string,"habitat": string,"id"?: string,"origin"?: string,"release_advised"?: boolean,"review_state"?: string,"scientific_name": string,"slug": string,"sort_order"?: number,"source"?: string,"updated_at"?: string
+                  }
+                  Update: {
+                    "conservation"?: string,"created_at"?: string,"habitat"?: string,"id"?: string,"origin"?: string,"release_advised"?: boolean,"review_state"?: string,"scientific_name"?: string,"slug"?: string,"sort_order"?: number,"source"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"species_aliases": {
+                  Row: {
+                    "alias": string,"species_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "alias": string,"species_id": string
+                  }
+                  Update: {
+                    "alias"?: string,"species_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "species_aliases_species_id_fkey"
+      columns: ["species_id"]
+isOneToOne: false
+      referencedRelation: "species"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"species_regions": {
+                  Row: {
+                    "region_id": string,"species_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "region_id": string,"species_id": string
+                  }
+                  Update: {
+                    "region_id"?: string,"species_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "species_regions_region_id_fkey"
+      columns: ["region_id"]
+isOneToOne: false
+      referencedRelation: "regions"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "species_regions_species_id_fkey"
+      columns: ["species_id"]
+isOneToOne: false
+      referencedRelation: "species"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"species_translations": {
+                  Row: {
+                    "common_name": string,"description": string | null,"locale": string,"species_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "common_name": string,"description"?: string | null,"locale": string,"species_id": string
+                  }
+                  Update: {
+                    "common_name"?: string,"description"?: string | null,"locale"?: string,"species_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "species_translations_species_id_fkey"
+      columns: ["species_id"]
+isOneToOne: false
+      referencedRelation: "species"
+      referencedColumns: ["id"]
+    }
+                  ]
                 }
           }
           Views: {
@@ -157,12 +237,22 @@ isOneToOne: false
               "enabled": boolean,"key": string
             }[]
                            },
+"get_species":
+{ Args: { "p_locale"?: string,"p_slug": string }; Returns: {
+              "aliases": (string)[],"common_name": string,"conservation": string,"description": string,"habitat": string,"id": string,"names": Json,"origin": string,"release_advised": boolean,"scientific_name": string,"slug": string
+            }[]
+                           },
 "grant_role":
 { Args: { "p_expires_at"?: string,"p_reason": string,"p_role": string,"p_user": string }; Returns: string
                            },
 "list_regions":
 { Args: { "p_locale"?: string }; Returns: {
               "code": string,"id": string,"level": string,"name": string,"parent_id": string,"sort_order": number,"time_zone": string
+            }[]
+                           },
+"list_species":
+{ Args: { "p_habitat"?: string,"p_locale"?: string,"p_query"?: string,"p_region_code"?: string }; Returns: {
+              "common_name": string,"conservation": string,"habitat": string,"id": string,"malayalam_name": string,"origin": string,"release_advised": boolean,"scientific_name": string,"slug": string
             }[]
                            },
 "record_consent":
@@ -188,6 +278,12 @@ isOneToOne: false
                            },
 "set_flag":
 { Args: { "p_description"?: string,"p_enabled": boolean,"p_key": string,"p_reason": string,"p_rules": Json }; Returns: undefined
+                           },
+"set_species_name":
+{ Args: { "p_common_name": string,"p_description"?: string,"p_locale": string,"p_reason": string,"p_slug": string }; Returns: undefined
+                           },
+"set_species_review_state":
+{ Args: { "p_reason": string,"p_slug": string,"p_state": string }; Returns: undefined
                            },
 "withdraw_consent":
 { Args: { "p_type": string }; Returns: undefined
