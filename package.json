@@ -10,14 +10,19 @@
     "node": ">=24 <25"
   },
   "workspaces": [
-    "apps/web"
+    "apps/web",
+    "apps/admin"
   ],
   "scripts": {
     "web:dev": "npm run dev -w web",
     "web:build": "npm run build -w web",
     "web:lint": "npm run lint -w web",
     "web:typecheck": "npm run typecheck -w web",
-    "supabase": "supabase"
+    "supabase": "supabase",
+    "admin:dev": "npm run dev -w admin",
+    "admin:build": "npm run build -w admin",
+    "admin:lint": "npm run lint -w admin",
+    "admin:typecheck": "npm run typecheck -w admin"
   },
   "devDependencies": {
     "supabase": "3.5.0"

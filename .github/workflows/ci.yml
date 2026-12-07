@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   web:
-    name: Web (lint, typecheck, build)
+    name: Web and admin (lint, typecheck, build)
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -30,6 +30,11 @@ jobs:
       - run: npm run web:lint
       - run: npm run web:typecheck
       - run: npm run web:build
+        env:
+          NEXT_TELEMETRY_DISABLED: "1"
+      - run: npm run admin:lint
+      - run: npm run admin:typecheck
+      - run: npm run admin:build
         env:
           NEXT_TELEMETRY_DISABLED: "1"
 
