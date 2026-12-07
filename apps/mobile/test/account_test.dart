@@ -1,0 +1,270 @@
+import 'dart:async';
+
+import 'package:drift/native.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:koooi/app/app.dart';
+import 'package:koooi/app/providers.dart';
+import 'package:koooi/data/local_db.dart';
+import 'package:koooi/features/account/account_providers.dart';
+import 'package:koooi/features/account/auth_repository.dart';
+import 'package:material_ui/material_ui.dart';
+
+/// In-memory stand-in for Supabase. Mirrors the server outcomes the screens
+/// handle; access rules themselves are tested in supabase/tests.
+class FakeAuth implements AuthRepository {
+  FakeAuth({AuthUser? user, Profile? profile})
+    : _user = user, // ignore: prefer_initializing_formals
+      _profile =
+          profile ??
+          const Profile(
+            displayName: null,
+            regionId: null,
+            locale: 'ml',
+            onboarded: false,
+          );
+
+  final _changes = StreamController<AuthUser?>.broadcast();
+  AuthUser? _user;
+  Profile _profile;
+  String? sentTo;
+  String? sentLocale;
+  bool askAdult = false;
+  Map<String, Object?>? saved;
+
+  @override
+  bool get available => true;
+  @override
+  AuthUser? get currentUser => _user;
+  @override
+  Stream<AuthUser?> userChanges() => _changes.stream;
+
+  @override
+  Future<void> sendCode(String email, {required String locale}) async {
+    sentTo = email;
+    sentLocale = locale;
+  }
+
+  @override
+  Future<void> verifyCode(String email, String code) async {
+    if (code != '123456') throw const SignInException(AuthFailure.invalidCode);
+    _user = AuthUser(id: 'u1', email: email);
+    _changes.add(_user);
+  }
+
+  @override
+  Future<void> signOut() async {
+    _user = null;
+    _changes.add(null);
+  }
+
+  @override
+  Future<Profile> fetchProfile() async => _profile;
+
+  @override
+  Future<List<District>> districts(String locale) async => const [
+    District('d-tsr', 'Thrissur'),
+    District('d-ekm', 'Ernakulam'),
+  ];
+
+  @override
+  Future<bool> requiresAdultConfirmation() async => askAdult;
+
+  @override
+  Future<void> saveProfile({
+    required String displayName,
+    required String regionId,
+    required String locale,
+    required bool firstRun,
+  }) async {
+    saved = {
+      'displayName': displayName,
+      'regionId': regionId,
+      'locale': locale,
+      'firstRun': firstRun,
+    };
+    _profile = Profile(
+      displayName: displayName,
+      regionId: regionId,
+      locale: locale,
+      onboarded: true,
+    );
+  }
+}
+
+Future<LocalDb> pumpApp(
+  WidgetTester tester,
+  AuthRepository auth, {
+  String? locale,
+}) async {
+  final db = LocalDb(NativeDatabase.memory());
+  if (locale != null) await db.writeSetting('locale', locale);
+  await tester.pumpWidget(
+    ProviderScope(
+      overrides: [
+        localDbProvider.overrideWithValue(db),
+        authRepositoryProvider.overrideWithValue(auth),
+      ],
+      child: const KoooiApp(),
+    ),
+  );
+  await tester.pumpAndSettle();
+  return db;
+}
+
+Future<void> openAccount(WidgetTester tester) async {
+  await tester.tap(find.byIcon(Icons.account_circle_outlined).first);
+  await tester.pumpAndSettle();
+}
+
+void main() {
+  testWidgets(
+    'without Supabase settings the account screen says sign-in is not available',
+    (tester) async {
+      final db = await pumpApp(
+        tester,
+        const UnavailableAuthRepository(),
+        locale: 'en',
+      );
+      addTearDown(db.close);
+      await openAccount(tester);
+      expect(
+        find.textContaining('Sign-in is not available yet'),
+        findsOneWidget,
+      );
+    },
+  );
+
+  testWidgets('guests are asked to sign in before logging a catch', (
+    tester,
+  ) async {
+    final db = await pumpApp(tester, FakeAuth(), locale: 'en');
+    addTearDown(db.close);
+    await tester.tap(find.byIcon(Icons.add_a_photo_outlined));
+    await tester.pumpAndSettle();
+    expect(find.text('Sign in to log your catches'), findsOneWidget);
+
+    await tester.tap(find.widgetWithText(FilledButton, 'Sign in'));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('email')), findsOneWidget);
+  });
+
+  testWidgets('email code sign-in, first-run setup and language change', (
+    tester,
+  ) async {
+    final auth = FakeAuth();
+    final db = await pumpApp(tester, auth, locale: 'en');
+    addTearDown(db.close);
+    await openAccount(tester);
+
+    await tester.enterText(find.byKey(const Key('email')), 'not-an-email');
+    await tester.tap(find.widgetWithText(FilledButton, 'Send code'));
+    await tester.pumpAndSettle();
+    expect(find.text('Enter a valid email address.'), findsOneWidget);
+
+    await tester.enterText(
+      find.byKey(const Key('email')),
+      ' Angler@Example.test ',
+    );
+    await tester.tap(find.widgetWithText(FilledButton, 'Send code'));
+    await tester.pumpAndSettle();
+    expect(auth.sentTo, 'angler@example.test');
+    expect(auth.sentLocale, 'en');
+    expect(find.textContaining('angler@example.test'), findsOneWidget);
+
+    await tester.enterText(find.byKey(const Key('code')), '000000');
+    await tester.tap(find.widgetWithText(FilledButton, 'Sign in'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('That code is wrong'), findsOneWidget);
+
+    await tester.enterText(find.byKey(const Key('code')), '123456');
+    await tester.tap(find.widgetWithText(FilledButton, 'Sign in'));
+    await tester.pumpAndSettle();
+    expect(find.text('Set up your profile'), findsOneWidget);
+
+    await tester.enterText(find.byKey(const Key('displayName')), 'Test Angler');
+    await tester.tap(find.byKey(const Key('district')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Thrissur').last);
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byKey(const Key('save')));
+    await tester.pumpAndSettle();
+    expect(
+      find.text('Please accept the terms of use and the privacy notice.'),
+      findsOneWidget,
+    );
+    expect(auth.saved, isNull);
+
+    await tester.tap(find.byKey(const Key('language')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('العربية').last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('terms')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('save')));
+    await tester.pumpAndSettle();
+
+    expect(auth.saved, {
+      'displayName': 'Test Angler',
+      'regionId': 'd-tsr',
+      'locale': 'ar',
+      'firstRun': true,
+    });
+    expect(await db.readSetting('locale'), 'ar');
+    expect(find.text('حسابك'), findsWidgets);
+    final context = tester.element(find.byKey(const Key('save')));
+    expect(Directionality.of(context), TextDirection.rtl);
+  });
+
+  testWidgets('18+ confirmation is required when the server asks for it', (
+    tester,
+  ) async {
+    final auth = FakeAuth(
+      user: const AuthUser(id: 'u1', email: 'a@example.test'),
+    )..askAdult = true;
+    final db = await pumpApp(tester, auth, locale: 'en');
+    addTearDown(db.close);
+    await openAccount(tester);
+
+    await tester.enterText(find.byKey(const Key('displayName')), 'Test Angler');
+    await tester.tap(find.byKey(const Key('district')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Ernakulam').last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('terms')));
+    await tester.tap(find.byKey(const Key('save')));
+    await tester.pumpAndSettle();
+    expect(find.text('Please confirm you are 18 or older.'), findsOneWidget);
+    expect(auth.saved, isNull);
+  });
+
+  testWidgets('restored session adopts the language saved on the account', (
+    tester,
+  ) async {
+    final auth = FakeAuth(
+      user: const AuthUser(id: 'u1', email: 'a@example.test'),
+      profile: const Profile(
+        displayName: 'Angler',
+        regionId: 'd-ekm',
+        locale: 'hi',
+        onboarded: true,
+      ),
+    );
+    final db = await pumpApp(tester, auth, locale: 'en');
+    addTearDown(db.close);
+
+    // Signed-in users see the Log catch tab itself, not the prompt.
+    await tester.tap(find.byIcon(Icons.add_a_photo_outlined));
+    await tester.pumpAndSettle();
+    expect(find.text('Sign in to log your catches'), findsNothing);
+
+    await openAccount(tester);
+    expect(await db.readSetting('locale'), 'hi');
+    expect(find.text('आपका खाता'), findsWidgets);
+
+    await tester.tap(find.byKey(const Key('signOut')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('email')), findsOneWidget);
+  });
+}

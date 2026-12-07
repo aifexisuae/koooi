@@ -176,6 +176,204 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'العربية'**
   String get languageArabic;
+
+  /// No description provided for @account.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get account;
+
+  /// No description provided for @accountTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account'**
+  String get accountTitle;
+
+  /// No description provided for @signInTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get signInTitle;
+
+  /// No description provided for @signInIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'We will email you a code. New to Koooi? The same code creates your account.'**
+  String get signInIntro;
+
+  /// No description provided for @emailLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Email address'**
+  String get emailLabel;
+
+  /// No description provided for @sendCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Send code'**
+  String get sendCode;
+
+  /// No description provided for @codeSentTo.
+  ///
+  /// In en, this message translates to:
+  /// **'We sent a code to {email}. It expires in one hour.'**
+  String codeSentTo(String email);
+
+  /// No description provided for @codeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Code'**
+  String get codeLabel;
+
+  /// No description provided for @verifyCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get verifyCode;
+
+  /// No description provided for @useDifferentEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Use a different email'**
+  String get useDifferentEmail;
+
+  /// No description provided for @signInUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign-in is not available yet. We are still setting up accounts.'**
+  String get signInUnavailable;
+
+  /// No description provided for @setupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Set up your profile'**
+  String get setupTitle;
+
+  /// No description provided for @setupIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell us a little about you. You can change this later.'**
+  String get setupIntro;
+
+  /// No description provided for @displayName.
+  ///
+  /// In en, this message translates to:
+  /// **'Display name'**
+  String get displayName;
+
+  /// No description provided for @homeDistrict.
+  ///
+  /// In en, this message translates to:
+  /// **'Home district'**
+  String get homeDistrict;
+
+  /// No description provided for @appLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'App language'**
+  String get appLanguage;
+
+  /// No description provided for @acceptTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'I accept the terms of use and the privacy notice.'**
+  String get acceptTerms;
+
+  /// No description provided for @confirmAdult.
+  ///
+  /// In en, this message translates to:
+  /// **'I confirm I am 18 or older.'**
+  String get confirmAdult;
+
+  /// No description provided for @save.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get save;
+
+  /// No description provided for @saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved.'**
+  String get saved;
+
+  /// No description provided for @signedInAs.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed in as {email}'**
+  String signedInAs(String email);
+
+  /// No description provided for @signOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out'**
+  String get signOut;
+
+  /// No description provided for @profilePrivate.
+  ///
+  /// In en, this message translates to:
+  /// **'Your profile is private. Only you can see it.'**
+  String get profilePrivate;
+
+  /// No description provided for @signInToLog.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to log your catches'**
+  String get signInToLog;
+
+  /// No description provided for @signInToLogBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your catch diary is private and saved to your account.'**
+  String get signInToLogBody;
+
+  /// No description provided for @errorInvalidEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid email address.'**
+  String get errorInvalidEmail;
+
+  /// No description provided for @errorInvalidCode.
+  ///
+  /// In en, this message translates to:
+  /// **'That code is wrong or has expired. Check the latest email and try again.'**
+  String get errorInvalidCode;
+
+  /// No description provided for @errorTooMany.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many attempts. Please wait a few minutes and try again.'**
+  String get errorTooMany;
+
+  /// No description provided for @errorNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a display name (up to 60 characters).'**
+  String get errorNameRequired;
+
+  /// No description provided for @errorDistrictRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your home district.'**
+  String get errorDistrictRequired;
+
+  /// No description provided for @errorTermsRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please accept the terms of use and the privacy notice.'**
+  String get errorTermsRequired;
+
+  /// No description provided for @errorAdultRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please confirm you are 18 or older.'**
+  String get errorAdultRequired;
+
+  /// No description provided for @errorGeneric.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Please try again.'**
+  String get errorGeneric;
 }
 
 class _AppLocalizationsDelegate

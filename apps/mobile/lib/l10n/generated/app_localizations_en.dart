@@ -47,4 +47,114 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get languageArabic => 'العربية';
+
+  @override
+  String get account => 'Account';
+
+  @override
+  String get accountTitle => 'Your account';
+
+  @override
+  String get signInTitle => 'Sign in';
+
+  @override
+  String get signInIntro =>
+      'We will email you a code. New to Koooi? The same code creates your account.';
+
+  @override
+  String get emailLabel => 'Email address';
+
+  @override
+  String get sendCode => 'Send code';
+
+  @override
+  String codeSentTo(String email) {
+    return 'We sent a code to $email. It expires in one hour.';
+  }
+
+  @override
+  String get codeLabel => 'Code';
+
+  @override
+  String get verifyCode => 'Sign in';
+
+  @override
+  String get useDifferentEmail => 'Use a different email';
+
+  @override
+  String get signInUnavailable =>
+      'Sign-in is not available yet. We are still setting up accounts.';
+
+  @override
+  String get setupTitle => 'Set up your profile';
+
+  @override
+  String get setupIntro =>
+      'Tell us a little about you. You can change this later.';
+
+  @override
+  String get displayName => 'Display name';
+
+  @override
+  String get homeDistrict => 'Home district';
+
+  @override
+  String get appLanguage => 'App language';
+
+  @override
+  String get acceptTerms => 'I accept the terms of use and the privacy notice.';
+
+  @override
+  String get confirmAdult => 'I confirm I am 18 or older.';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get saved => 'Saved.';
+
+  @override
+  String signedInAs(String email) {
+    return 'Signed in as $email';
+  }
+
+  @override
+  String get signOut => 'Sign out';
+
+  @override
+  String get profilePrivate => 'Your profile is private. Only you can see it.';
+
+  @override
+  String get signInToLog => 'Sign in to log your catches';
+
+  @override
+  String get signInToLogBody =>
+      'Your catch diary is private and saved to your account.';
+
+  @override
+  String get errorInvalidEmail => 'Enter a valid email address.';
+
+  @override
+  String get errorInvalidCode =>
+      'That code is wrong or has expired. Check the latest email and try again.';
+
+  @override
+  String get errorTooMany =>
+      'Too many attempts. Please wait a few minutes and try again.';
+
+  @override
+  String get errorNameRequired => 'Enter a display name (up to 60 characters).';
+
+  @override
+  String get errorDistrictRequired => 'Choose your home district.';
+
+  @override
+  String get errorTermsRequired =>
+      'Please accept the terms of use and the privacy notice.';
+
+  @override
+  String get errorAdultRequired => 'Please confirm you are 18 or older.';
+
+  @override
+  String get errorGeneric => 'Something went wrong. Please try again.';
 }

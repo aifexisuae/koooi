@@ -47,4 +47,117 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get languageArabic => 'العربية';
+
+  @override
+  String get account => 'खाता';
+
+  @override
+  String get accountTitle => 'आपका खाता';
+
+  @override
+  String get signInTitle => 'साइन इन करें';
+
+  @override
+  String get signInIntro =>
+      'हम आपको एक कोड ईमेल करेंगे। Koooi पर नए हैं? वही कोड आपका खाता बना देगा।';
+
+  @override
+  String get emailLabel => 'ईमेल पता';
+
+  @override
+  String get sendCode => 'कोड भेजें';
+
+  @override
+  String codeSentTo(String email) {
+    return 'हमने $email पर एक कोड भेजा है। यह एक घंटे में समाप्त हो जाएगा।';
+  }
+
+  @override
+  String get codeLabel => 'कोड';
+
+  @override
+  String get verifyCode => 'साइन इन';
+
+  @override
+  String get useDifferentEmail => 'दूसरा ईमेल इस्तेमाल करें';
+
+  @override
+  String get signInUnavailable =>
+      'साइन इन अभी उपलब्ध नहीं है। हम अभी खाते तैयार कर रहे हैं।';
+
+  @override
+  String get setupTitle => 'अपनी प्रोफ़ाइल सेट करें';
+
+  @override
+  String get setupIntro =>
+      'अपने बारे में थोड़ा बताएँ। आप इसे बाद में बदल सकते हैं।';
+
+  @override
+  String get displayName => 'प्रदर्शन नाम';
+
+  @override
+  String get homeDistrict => 'गृह ज़िला';
+
+  @override
+  String get appLanguage => 'ऐप की भाषा';
+
+  @override
+  String get acceptTerms =>
+      'मैं उपयोग की शर्तें और गोपनीयता सूचना स्वीकार करता/करती हूँ।';
+
+  @override
+  String get confirmAdult =>
+      'मैं पुष्टि करता/करती हूँ कि मेरी उम्र 18 वर्ष या अधिक है।';
+
+  @override
+  String get save => 'सहेजें';
+
+  @override
+  String get saved => 'सहेजा गया।';
+
+  @override
+  String signedInAs(String email) {
+    return '$email के रूप में साइन इन';
+  }
+
+  @override
+  String get signOut => 'साइन आउट';
+
+  @override
+  String get profilePrivate =>
+      'आपकी प्रोफ़ाइल निजी है। केवल आप इसे देख सकते हैं।';
+
+  @override
+  String get signInToLog => 'अपनी पकड़ दर्ज करने के लिए साइन इन करें';
+
+  @override
+  String get signInToLogBody =>
+      'आपकी पकड़ डायरी निजी है और आपके खाते में सहेजी जाती है।';
+
+  @override
+  String get errorInvalidEmail => 'मान्य ईमेल पता दर्ज करें।';
+
+  @override
+  String get errorInvalidCode =>
+      'कोड गलत है या समाप्त हो गया है। नया ईमेल देखकर फिर कोशिश करें।';
+
+  @override
+  String get errorTooMany => 'बहुत अधिक प्रयास। कुछ मिनट बाद फिर कोशिश करें।';
+
+  @override
+  String get errorNameRequired => 'प्रदर्शन नाम दर्ज करें (60 अक्षरों तक)।';
+
+  @override
+  String get errorDistrictRequired => 'अपना ज़िला चुनें।';
+
+  @override
+  String get errorTermsRequired =>
+      'कृपया उपयोग की शर्तें और गोपनीयता सूचना स्वीकार करें।';
+
+  @override
+  String get errorAdultRequired =>
+      'कृपया पुष्टि करें कि आपकी उम्र 18 वर्ष या अधिक है।';
+
+  @override
+  String get errorGeneric => 'कुछ गलत हो गया। फिर कोशिश करें।';
 }

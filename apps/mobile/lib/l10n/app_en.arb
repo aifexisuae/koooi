@@ -12,5 +12,52 @@
   "languageMalayalam": "മലയാളം",
   "languageEnglish": "English",
   "languageHindi": "हिन्दी",
-  "languageArabic": "العربية"
+  "languageArabic": "العربية",
+  "account": "Account",
+  "accountTitle": "Your account",
+  "signInTitle": "Sign in",
+  "signInIntro": "We will email you a code. New to Koooi? The same code creates your account.",
+  "emailLabel": "Email address",
+  "sendCode": "Send code",
+  "codeSentTo": "We sent a code to {email}. It expires in one hour.",
+  "@codeSentTo": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "codeLabel": "Code",
+  "verifyCode": "Sign in",
+  "useDifferentEmail": "Use a different email",
+  "signInUnavailable": "Sign-in is not available yet. We are still setting up accounts.",
+  "setupTitle": "Set up your profile",
+  "setupIntro": "Tell us a little about you. You can change this later.",
+  "displayName": "Display name",
+  "homeDistrict": "Home district",
+  "appLanguage": "App language",
+  "acceptTerms": "I accept the terms of use and the privacy notice.",
+  "confirmAdult": "I confirm I am 18 or older.",
+  "save": "Save",
+  "saved": "Saved.",
+  "signedInAs": "Signed in as {email}",
+  "@signedInAs": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "signOut": "Sign out",
+  "profilePrivate": "Your profile is private. Only you can see it.",
+  "signInToLog": "Sign in to log your catches",
+  "signInToLogBody": "Your catch diary is private and saved to your account.",
+  "errorInvalidEmail": "Enter a valid email address.",
+  "errorInvalidCode": "That code is wrong or has expired. Check the latest email and try again.",
+  "errorTooMany": "Too many attempts. Please wait a few minutes and try again.",
+  "errorNameRequired": "Enter a display name (up to 60 characters).",
+  "errorDistrictRequired": "Choose your home district.",
+  "errorTermsRequired": "Please accept the terms of use and the privacy notice.",
+  "errorAdultRequired": "Please confirm you are 18 or older.",
+  "errorGeneric": "Something went wrong. Please try again."
 }

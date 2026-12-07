@@ -47,4 +47,118 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get languageArabic => 'العربية';
+
+  @override
+  String get account => 'അക്കൗണ്ട്';
+
+  @override
+  String get accountTitle => 'നിങ്ങളുടെ അക്കൗണ്ട്';
+
+  @override
+  String get signInTitle => 'സൈൻ ഇൻ ചെയ്യുക';
+
+  @override
+  String get signInIntro =>
+      'ഞങ്ങൾ നിങ്ങൾക്ക് ഒരു കോഡ് ഇമെയിൽ ചെയ്യും. Koooi-യിൽ പുതിയതാണോ? അതേ കോഡ് നിങ്ങളുടെ അക്കൗണ്ട് തുടങ്ങും.';
+
+  @override
+  String get emailLabel => 'ഇമെയിൽ വിലാസം';
+
+  @override
+  String get sendCode => 'കോഡ് അയയ്ക്കുക';
+
+  @override
+  String codeSentTo(String email) {
+    return '$email എന്ന വിലാസത്തിലേക്ക് ഞങ്ങൾ ഒരു കോഡ് അയച്ചു. ഇത് ഒരു മണിക്കൂറിനുള്ളിൽ കാലഹരണപ്പെടും.';
+  }
+
+  @override
+  String get codeLabel => 'കോഡ്';
+
+  @override
+  String get verifyCode => 'സൈൻ ഇൻ';
+
+  @override
+  String get useDifferentEmail => 'മറ്റൊരു ഇമെയിൽ ഉപയോഗിക്കുക';
+
+  @override
+  String get signInUnavailable =>
+      'സൈൻ ഇൻ ഇതുവരെ ലഭ്യമല്ല. അക്കൗണ്ടുകൾ സജ്ജമാക്കിക്കൊണ്ടിരിക്കുകയാണ്.';
+
+  @override
+  String get setupTitle => 'നിങ്ങളുടെ പ്രൊഫൈൽ സജ്ജമാക്കുക';
+
+  @override
+  String get setupIntro =>
+      'നിങ്ങളെക്കുറിച്ച് കുറച്ച് പറയൂ. ഇത് പിന്നീട് മാറ്റാം.';
+
+  @override
+  String get displayName => 'പ്രദർശന നാമം';
+
+  @override
+  String get homeDistrict => 'സ്വന്തം ജില്ല';
+
+  @override
+  String get appLanguage => 'ആപ്പ് ഭാഷ';
+
+  @override
+  String get acceptTerms =>
+      'ഉപയോഗ നിബന്ധനകളും സ്വകാര്യതാ അറിയിപ്പും ഞാൻ അംഗീകരിക്കുന്നു.';
+
+  @override
+  String get confirmAdult =>
+      'എനിക്ക് 18 വയസ്സോ അതിൽ കൂടുതലോ ഉണ്ടെന്ന് ഞാൻ സ്ഥിരീകരിക്കുന്നു.';
+
+  @override
+  String get save => 'സേവ് ചെയ്യുക';
+
+  @override
+  String get saved => 'സേവ് ചെയ്തു.';
+
+  @override
+  String signedInAs(String email) {
+    return '$email ആയി സൈൻ ഇൻ ചെയ്തിരിക്കുന്നു';
+  }
+
+  @override
+  String get signOut => 'സൈൻ ഔട്ട്';
+
+  @override
+  String get profilePrivate =>
+      'നിങ്ങളുടെ പ്രൊഫൈൽ സ്വകാര്യമാണ്. നിങ്ങൾക്ക് മാത്രമേ കാണാനാകൂ.';
+
+  @override
+  String get signInToLog => 'നിങ്ങളുടെ മീനുകൾ രേഖപ്പെടുത്താൻ സൈൻ ഇൻ ചെയ്യുക';
+
+  @override
+  String get signInToLogBody =>
+      'നിങ്ങളുടെ മീൻ ഡയറി സ്വകാര്യമാണ്, അത് നിങ്ങളുടെ അക്കൗണ്ടിൽ സൂക്ഷിക്കും.';
+
+  @override
+  String get errorInvalidEmail => 'ശരിയായ ഇമെയിൽ വിലാസം നൽകുക.';
+
+  @override
+  String get errorInvalidCode =>
+      'കോഡ് തെറ്റാണ് അല്ലെങ്കിൽ കാലഹരണപ്പെട്ടു. ഏറ്റവും പുതിയ ഇമെയിൽ നോക്കി വീണ്ടും ശ്രമിക്കുക.';
+
+  @override
+  String get errorTooMany =>
+      'ശ്രമങ്ങൾ കൂടുതലായി. കുറച്ച് മിനിറ്റ് കഴിഞ്ഞ് വീണ്ടും ശ്രമിക്കുക.';
+
+  @override
+  String get errorNameRequired => 'ഒരു പ്രദർശന നാമം നൽകുക (60 അക്ഷരങ്ങൾ വരെ).';
+
+  @override
+  String get errorDistrictRequired => 'നിങ്ങളുടെ ജില്ല തിരഞ്ഞെടുക്കുക.';
+
+  @override
+  String get errorTermsRequired =>
+      'ഉപയോഗ നിബന്ധനകളും സ്വകാര്യതാ അറിയിപ്പും അംഗീകരിക്കുക.';
+
+  @override
+  String get errorAdultRequired =>
+      'നിങ്ങൾക്ക് 18 വയസ്സോ അതിൽ കൂടുതലോ ഉണ്ടെന്ന് സ്ഥിരീകരിക്കുക.';
+
+  @override
+  String get errorGeneric => 'എന്തോ പിശക് സംഭവിച്ചു. വീണ്ടും ശ്രമിക്കുക.';
 }
