@@ -1,0 +1,116 @@
+"use server";
+
+import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
+
+import { authEnabled } from "@/lib/config";
+import { requireStaff } from "@/lib/staff";
+import { createClient } from "@/lib/supabase";
+
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+/** Email one-time code. Staff accounts are never created here. */
+export async function sendCode(form: FormData): Promise<void> {
+  if (!authEnabled) redirect("/");
+  const email = String(form.get("email") ?? "").trim().toLowerCase();
+  if (!EMAIL.test(email) || email.length > 254) redirect("/sign-in?error=email");
+  const supabase = await createClient();
+  const { error } = await supabase.auth.signInWithOtp({ email, options: { shouldCreateUser: false } });
+  // Same answer whether or not the address exists.
+  if (error && error.status === 429) redirect("/sign-in?error=too_many");
+  redirect(`/sign-in?sent=${encodeURIComponent(email)}`);
+}
+
+export async function verifyCode(form: FormData): Promise<void> {
+  if (!authEnabled) redirect("/");
+  const email = String(form.get("email") ?? "").trim().toLowerCase();
+  const token = String(form.get("code") ?? "").replace(/\s/g, "");
+  if (!EMAIL.test(email) || !/^\d{6,10}$/.test(token)) {
+    redirect(`/sign-in?sent=${encodeURIComponent(email)}&error=code`);
+  }
+  const supabase = await createClient();
+  const { error } = await supabase.auth.verifyOtp({ email, token, type: "email" });
+  if (error) redirect(`/sign-in?sent=${encodeURIComponent(email)}&error=code`);
+  redirect("/mfa");
+}
+
+export type Enrollment = { factorId: string; qr: string; secret: string } | { error: string };
+
+/** Starts authenticator (TOTP) set-up; stale unverified factors are removed first. */
+export async function startEnrollment(): Promise<Enrollment> {
+  if (!authEnabled) return { error: "unavailable" };
+  const supabase = await createClient();
+  const { data: user } = await supabase.auth.getUser();
+  if (!user.user) return { error: "signed_out" };
+  const { data: factors } = await supabase.auth.mfa.listFactors();
+  if (factors?.totp.some((f) => f.status === "verified")) return { error: "already_enrolled" };
+  for (const f of factors?.all ?? []) {
+    if (f.status !== "verified") await supabase.auth.mfa.unenroll({ factorId: f.id });
+  }
+  const { data, error } = await supabase.auth.mfa.enroll({
+    factorType: "totp",
+    friendlyName: "Koooi admin",
+  });
+  if (error || !data) return { error: "enroll_failed" };
+  return { factorId: data.id, qr: data.totp.qr_code, secret: data.totp.secret };
+}
+
+/** Checks an authenticator code; success upgrades the session to aal2. */
+export async function verifyFactor(form: FormData): Promise<void> {
+  if (!authEnabled) redirect("/");
+  const factorId = String(form.get("factor_id") ?? "");
+  const code = String(form.get("code") ?? "").replace(/\s/g, "");
+  if (!/^[0-9a-f-]{36}$/.test(factorId) || !/^\d{6}$/.test(code)) redirect("/mfa?error=code");
+  const supabase = await createClient();
+  const { error } = await supabase.auth.mfa.challengeAndVerify({ factorId, code });
+  if (error) redirect("/mfa?error=code");
+  redirect("/");
+}
+
+export async function signOut(): Promise<void> {
+  if (authEnabled) {
+    const supabase = await createClient();
+    await supabase.auth.signOut();
+  }
+  redirect("/sign-in");
+}
+
+function reasonFrom(form: FormData): string {
+  return String(form.get("reason") ?? "").trim().slice(0, 300);
+}
+
+/** Flag switch through set_flag (admin, aal2, reason, audited in the database). */
+export async function setFlag(form: FormData): Promise<void> {
+  await requireStaff();
+  const key = String(form.get("key") ?? "");
+  const enabled = form.get("enabled") === "true";
+  const reason = reasonFrom(form);
+  if (reason.length < 5) redirect("/?error=reason#flags");
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("set_flag", {
+    p_key: key,
+    p_enabled: enabled,
+    p_rules: {},
+    p_reason: reason,
+  });
+  revalidatePath("/");
+  redirect(`/?${error ? "error=denied" : "saved=flag"}#flags`);
+}
+
+/** Approve or retire a species (curator or admin, aal2, reason, audited). */
+export async function setSpeciesState(form: FormData): Promise<void> {
+  await requireStaff();
+  const slug = String(form.get("slug") ?? "");
+  const state = String(form.get("state") ?? "");
+  const reason = reasonFrom(form);
+  if (reason.length < 5) redirect("/?error=reason#species");
+  if (!["approved", "retired", "draft"].includes(state)) redirect("/?error=denied#species");
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("set_species_review_state", {
+    p_slug: slug,
+    p_state: state,
+    p_reason: reason,
+  });
+  revalidatePath("/");
+  redirect(`/?${error ? "error=denied" : "saved=species"}#species`);
+}
