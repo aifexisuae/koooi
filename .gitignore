@@ -40,3 +40,7 @@ build/
 # Local Supabase files
 supabase/.branches/
 supabase/.temp/
+
+# Local Flutter config and Android signing
+apps/mobile/env.json
+apps/mobile/android/key.properties
