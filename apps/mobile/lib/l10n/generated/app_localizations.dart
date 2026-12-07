@@ -482,6 +482,150 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Waning crescent'**
   String get moonWaningCrescent;
+
+  /// No description provided for @advisoryLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Advisory'**
+  String get advisoryLabel;
+
+  /// No description provided for @advisorySource.
+  ///
+  /// In en, this message translates to:
+  /// **'Source: {source} · until {date}'**
+  String advisorySource(String source, String date);
+
+  /// No description provided for @moonCardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Moon and feeding windows'**
+  String get moonCardTitle;
+
+  /// No description provided for @moonLit.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent} lit'**
+  String moonLit(String percent);
+
+  /// No description provided for @windowMajor.
+  ///
+  /// In en, this message translates to:
+  /// **'Major'**
+  String get windowMajor;
+
+  /// No description provided for @windowMinor.
+  ///
+  /// In en, this message translates to:
+  /// **'Minor'**
+  String get windowMinor;
+
+  /// No description provided for @windowNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Now'**
+  String get windowNow;
+
+  /// No description provided for @moonApproximate.
+  ///
+  /// In en, this message translates to:
+  /// **'Approximate times, worked out on your phone.'**
+  String get moonApproximate;
+
+  /// No description provided for @weatherCardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Weather'**
+  String get weatherCardTitle;
+
+  /// No description provided for @weatherWind.
+  ///
+  /// In en, this message translates to:
+  /// **'Wind {speed} km/h {direction}'**
+  String weatherWind(String speed, String direction);
+
+  /// No description provided for @weatherRain.
+  ///
+  /// In en, this message translates to:
+  /// **'Rain chance {percent}'**
+  String weatherRain(String percent);
+
+  /// No description provided for @weatherPartlyCloudy.
+  ///
+  /// In en, this message translates to:
+  /// **'Partly cloudy'**
+  String get weatherPartlyCloudy;
+
+  /// No description provided for @updatedMinutesAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated {minutes} min ago'**
+  String updatedMinutesAgo(int minutes);
+
+  /// No description provided for @staleWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'May be out of date. Check again before you go.'**
+  String get staleWarning;
+
+  /// No description provided for @tideCardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tides'**
+  String get tideCardTitle;
+
+  /// No description provided for @tideHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'High'**
+  String get tideHigh;
+
+  /// No description provided for @tideLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Low'**
+  String get tideLow;
+
+  /// No description provided for @tideStation.
+  ///
+  /// In en, this message translates to:
+  /// **'Station: {name}'**
+  String tideStation(String name);
+
+  /// No description provided for @tideUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Tide data is not available for inland waters.'**
+  String get tideUnavailable;
+
+  /// No description provided for @savedSpots.
+  ///
+  /// In en, this message translates to:
+  /// **'Your spots'**
+  String get savedSpots;
+
+  /// No description provided for @privateSpot.
+  ///
+  /// In en, this message translates to:
+  /// **'Private'**
+  String get privateSpot;
+
+  /// No description provided for @logCatchCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Log a catch'**
+  String get logCatchCta;
+
+  /// No description provided for @nearDistrict.
+  ///
+  /// In en, this message translates to:
+  /// **'Near {district}'**
+  String nearDistrict(String district);
+
+  /// No description provided for @diary.
+  ///
+  /// In en, this message translates to:
+  /// **'Diary'**
+  String get diary;
 }
 
 class _AppLocalizationsDelegate

@@ -433,3 +433,36 @@ abstract final class SampleData {
   static Spot spotById(String id) => spots.firstWhere((s) => s.id == id);
   static Shop shopById(String id) => shops.firstWhere((s) => s.id == id);
 }
+
+/// Sample conditions for the Today screen. Phase 3 replaces these with the
+/// weather, tide and advisory providers (doc 06) behind the provider registry.
+abstract final class SampleConditions {
+  static const homeDistrict = SampleData.districtKottayam;
+  static const savedSpotIds = ['kumarakom', 'thottappally', 'my-canal'];
+
+  static const advisory = LocalText(
+    'Rough sea expected along the north Kerala coast. Avoid breakwaters and rocks.',
+    'വടക്കൻ കേരള തീരത്ത് കടൽ പ്രക്ഷുബ്ധമാകാൻ സാധ്യത. പുലിമുട്ടുകളും പാറകളും ഒഴിവാക്കുക.',
+    hi: 'उत्तरी केरल तट पर समुद्र उग्र रहने की संभावना। ब्रेकवाटर और चट्टानों से दूर रहें।',
+    ar: 'يُتوقع بحر هائج على ساحل شمال كيرالا. تجنب حواجز الأمواج والصخور.',
+  );
+  static const advisorySource = 'Sample source';
+
+  static const tempC = 29;
+  static const windKmh = 12;
+  static const windDirection = 'SW';
+  static const rainChance = 0.2;
+
+  /// Minutes since the sample weather was fetched; over 60 shows a stale note.
+  static const weatherAgeMinutes = 85;
+
+  static const tideStation = LocalText('Kochi (sample)', 'കൊച്ചി (സാമ്പിൾ)');
+
+  /// (isHigh, hour, minute, metres) for the sample tide table.
+  static const tides = <(bool, int, int, double)>[
+    (true, 5, 42, 0.82),
+    (false, 11, 58, 0.21),
+    (true, 18, 10, 0.74),
+    (false, 23, 51, 0.33),
+  ];
+}

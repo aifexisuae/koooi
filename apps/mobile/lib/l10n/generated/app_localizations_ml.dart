@@ -216,4 +216,92 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get moonWaningCrescent => 'കുറയുന്ന ചന്ദ്രക്കല';
+
+  @override
+  String get advisoryLabel => 'മുന്നറിയിപ്പ്';
+
+  @override
+  String advisorySource(String source, String date) {
+    return 'ഉറവിടം: $source · $date വരെ';
+  }
+
+  @override
+  String get moonCardTitle => 'ചന്ദ്രനും തീറ്റ സമയവും';
+
+  @override
+  String moonLit(String percent) {
+    return '$percent പ്രകാശിതം';
+  }
+
+  @override
+  String get windowMajor => 'പ്രധാനം';
+
+  @override
+  String get windowMinor => 'ചെറുത്';
+
+  @override
+  String get windowNow => 'ഇപ്പോൾ';
+
+  @override
+  String get moonApproximate => 'ഏകദേശ സമയം, നിങ്ങളുടെ ഫോണിൽ കണക്കാക്കിയത്.';
+
+  @override
+  String get weatherCardTitle => 'കാലാവസ്ഥ';
+
+  @override
+  String weatherWind(String speed, String direction) {
+    return 'കാറ്റ് $speed കി.മീ/മണിക്കൂർ $direction';
+  }
+
+  @override
+  String weatherRain(String percent) {
+    return 'മഴ സാധ്യത $percent';
+  }
+
+  @override
+  String get weatherPartlyCloudy => 'ഭാഗികമായി മേഘാവൃതം';
+
+  @override
+  String updatedMinutesAgo(int minutes) {
+    return '$minutes മിനിറ്റ് മുമ്പ് പുതുക്കി';
+  }
+
+  @override
+  String get staleWarning =>
+      'പഴയതായിരിക്കാം. പോകുന്നതിന് മുമ്പ് വീണ്ടും നോക്കുക.';
+
+  @override
+  String get tideCardTitle => 'വേലിയേറ്റം';
+
+  @override
+  String get tideHigh => 'വേലിയേറ്റം';
+
+  @override
+  String get tideLow => 'വേലിയിറക്കം';
+
+  @override
+  String tideStation(String name) {
+    return 'സ്റ്റേഷൻ: $name';
+  }
+
+  @override
+  String get tideUnavailable =>
+      'ഉൾനാടൻ ജലാശയങ്ങൾക്ക് വേലിയേറ്റ വിവരം ലഭ്യമല്ല.';
+
+  @override
+  String get savedSpots => 'നിങ്ങളുടെ സ്ഥലങ്ങൾ';
+
+  @override
+  String get privateSpot => 'സ്വകാര്യം';
+
+  @override
+  String get logCatchCta => 'മീൻ രേഖപ്പെടുത്തുക';
+
+  @override
+  String nearDistrict(String district) {
+    return '$district സമീപം';
+  }
+
+  @override
+  String get diary => 'ഡയറി';
 }

@@ -39,9 +39,13 @@ class Fmt {
     : _locale = Localizations.localeOf(context).toLanguageTag();
   final String _locale;
 
-  String date(DateTime d) => DateFormat.MMMd(_locale).format(d);
-  String dateLong(DateTime d) => DateFormat.yMMMEd(_locale).format(d);
-  String time(DateTime d) => DateFormat.jm(_locale).format(d);
+  // Western digits everywhere so dates, times and numbers match (NumberFormat
+  // already uses them for Arabic); revisit in the native-speaker review.
+  String _f(DateFormat f, DateTime d) => (f..useNativeDigits = false).format(d);
+
+  String date(DateTime d) => _f(DateFormat.MMMd(_locale), d);
+  String dateLong(DateTime d) => _f(DateFormat.yMMMEd(_locale), d);
+  String time(DateTime d) => _f(DateFormat.jm(_locale), d);
   String dateTime(DateTime d) => '${date(d)}, ${time(d)}';
   String number(num n, {int decimals = 1}) => NumberFormat.decimalPatternDigits(
     locale: _locale,

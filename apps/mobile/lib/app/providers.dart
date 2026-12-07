@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../core/env.dart';
 import '../data/local_db.dart';
 
 /// Overridden in main() and in tests.
@@ -40,3 +41,9 @@ class LocaleController extends AsyncNotifier<Locale> {
         .writeSetting(_localeKey, locale.languageCode);
   }
 }
+
+/// Current time; overridden in tests so screens render deterministically.
+final nowProvider = Provider<DateTime>((ref) => DateTime.now());
+
+/// Prototype mode (sample data, device-only drafts). Overridable in tests.
+final prototypeModeProvider = Provider<bool>((ref) => Env.prototypeMode);

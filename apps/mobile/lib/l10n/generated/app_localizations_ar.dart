@@ -209,4 +209,90 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get moonWaningCrescent => 'هلال متناقص';
+
+  @override
+  String get advisoryLabel => 'تنبيه';
+
+  @override
+  String advisorySource(String source, String date) {
+    return 'المصدر: $source · حتى $date';
+  }
+
+  @override
+  String get moonCardTitle => 'القمر وأوقات التغذية';
+
+  @override
+  String moonLit(String percent) {
+    return '$percent مضاء';
+  }
+
+  @override
+  String get windowMajor => 'رئيسية';
+
+  @override
+  String get windowMinor => 'ثانوية';
+
+  @override
+  String get windowNow => 'الآن';
+
+  @override
+  String get moonApproximate => 'أوقات تقريبية، محسوبة على هاتفك.';
+
+  @override
+  String get weatherCardTitle => 'الطقس';
+
+  @override
+  String weatherWind(String speed, String direction) {
+    return 'الرياح $speed كم/س $direction';
+  }
+
+  @override
+  String weatherRain(String percent) {
+    return 'احتمال المطر $percent';
+  }
+
+  @override
+  String get weatherPartlyCloudy => 'غائم جزئيًا';
+
+  @override
+  String updatedMinutesAgo(int minutes) {
+    return 'حُدّث قبل $minutes دقيقة';
+  }
+
+  @override
+  String get staleWarning => 'قد تكون قديمة. تحقق مجددًا قبل الخروج.';
+
+  @override
+  String get tideCardTitle => 'المد والجزر';
+
+  @override
+  String get tideHigh => 'مد';
+
+  @override
+  String get tideLow => 'جزر';
+
+  @override
+  String tideStation(String name) {
+    return 'المحطة: $name';
+  }
+
+  @override
+  String get tideUnavailable => 'بيانات المد غير متاحة للمياه الداخلية.';
+
+  @override
+  String get savedSpots => 'أماكنك';
+
+  @override
+  String get privateSpot => 'خاص';
+
+  @override
+  String get logCatchCta => 'سجّل صيدًا';
+
+  @override
+  String nearDistrict(String district) {
+    return 'بالقرب من $district';
+  }
+
+  @override
+  String get diary => 'اليوميات';
 }
