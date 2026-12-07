@@ -3,13 +3,15 @@ import 'package:material_ui/material_ui.dart';
 
 import '../features/account/account_screen.dart';
 import '../features/account/sign_in_gate.dart';
+import '../features/community/community_screen.dart';
+import '../features/community/events_screen.dart';
 import '../features/diary/diary_screen.dart';
 import '../features/diary/share_screen.dart';
 import '../features/log/log_catch_screen.dart';
 import '../features/map/map_screen.dart';
 import '../features/map/spot_screen.dart';
-import '../features/placeholder/placeholder_screen.dart';
 import '../features/shell/home_shell.dart';
+import '../features/shops/shops_screen.dart';
 import '../features/today/today_screen.dart';
 import '../l10n/generated/app_localizations.dart';
 
@@ -28,14 +30,8 @@ GoRouter buildRouter() => GoRouter(
           (context) =>
               _signedIn(context, (l) => l.tabLogCatch, const LogCatchScreen()),
         ),
-        _branch(
-          '/community',
-          (context) => _placeholder(context, (l) => l.tabCommunity),
-        ),
-        _branch(
-          '/shops',
-          (context) => _placeholder(context, (l) => l.tabShops),
-        ),
+        _branch('/community', (context) => const CommunityScreen()),
+        _branch('/shops', (context) => const ShopsScreen()),
       ],
     ),
     GoRoute(
@@ -43,6 +39,17 @@ GoRouter buildRouter() => GoRouter(
       builder: (context, state) => const AccountScreen(),
     ),
     GoRoute(path: '/diary', builder: (context, state) => const DiaryScreen()),
+    GoRoute(path: '/events', builder: (context, state) => const EventsScreen()),
+    GoRoute(
+      path: '/events/:id',
+      builder: (context, state) =>
+          EventScreen(eventId: state.pathParameters['id']!),
+    ),
+    GoRoute(
+      path: '/offers/:id',
+      builder: (context, state) =>
+          OfferScreen(offerId: state.pathParameters['id']!),
+    ),
     GoRoute(
       path: '/share/:key',
       builder: (context, state) =>
@@ -62,11 +69,6 @@ StatefulShellBranch _branch(String path, WidgetBuilder screen) =>
         GoRoute(path: path, builder: (context, state) => screen(context)),
       ],
     );
-
-Widget _placeholder(
-  BuildContext context,
-  String Function(AppLocalizations) title,
-) => PlaceholderScreen(title: title(AppLocalizations.of(context)));
 
 /// Writing needs an account (FR-01). In prototype mode the gate lets guests
 /// through because drafts stay on the device only (see SignInGate).

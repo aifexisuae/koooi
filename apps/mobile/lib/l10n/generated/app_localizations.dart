@@ -1088,6 +1088,240 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Prototype: nothing was published.'**
   String get sharePublishPrototype;
+
+  /// No description provided for @feedAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get feedAll;
+
+  /// No description provided for @feedNearMe.
+  ///
+  /// In en, this message translates to:
+  /// **'Near me'**
+  String get feedNearMe;
+
+  /// No description provided for @feedCatches.
+  ///
+  /// In en, this message translates to:
+  /// **'Catches'**
+  String get feedCatches;
+
+  /// No description provided for @feedQuestions.
+  ///
+  /// In en, this message translates to:
+  /// **'Questions'**
+  String get feedQuestions;
+
+  /// No description provided for @clubsAndEvents.
+  ///
+  /// In en, this message translates to:
+  /// **'Clubs and events'**
+  String get clubsAndEvents;
+
+  /// No description provided for @postReact.
+  ///
+  /// In en, this message translates to:
+  /// **'Like'**
+  String get postReact;
+
+  /// No description provided for @postComments.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} comments'**
+  String postComments(int count);
+
+  /// No description provided for @postReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Report'**
+  String get postReport;
+
+  /// No description provided for @postBlock.
+  ///
+  /// In en, this message translates to:
+  /// **'Block {name}'**
+  String postBlock(String name);
+
+  /// No description provided for @postReportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Why are you reporting this?'**
+  String get postReportTitle;
+
+  /// No description provided for @reportSpam.
+  ///
+  /// In en, this message translates to:
+  /// **'Spam or selling'**
+  String get reportSpam;
+
+  /// No description provided for @reportUnsafe.
+  ///
+  /// In en, this message translates to:
+  /// **'Unsafe or illegal fishing'**
+  String get reportUnsafe;
+
+  /// No description provided for @reportAbuse.
+  ///
+  /// In en, this message translates to:
+  /// **'Abuse or harassment'**
+  String get reportAbuse;
+
+  /// No description provided for @reportSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Thanks. Moderators review reports in the full app.'**
+  String get reportSent;
+
+  /// No description provided for @blockedUser.
+  ///
+  /// In en, this message translates to:
+  /// **'You won\'t see posts from {name}.'**
+  String blockedUser(String name);
+
+  /// No description provided for @undo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get undo;
+
+  /// No description provided for @newPost.
+  ///
+  /// In en, this message translates to:
+  /// **'New post'**
+  String get newPost;
+
+  /// No description provided for @newPostHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Share a story or ask a question'**
+  String get newPostHint;
+
+  /// No description provided for @postAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Post'**
+  String get postAction;
+
+  /// No description provided for @postPrototype.
+  ///
+  /// In en, this message translates to:
+  /// **'Prototype: nothing was posted.'**
+  String get postPrototype;
+
+  /// No description provided for @feedEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No posts here yet.'**
+  String get feedEmpty;
+
+  /// No description provided for @eventEntries.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} entries'**
+  String eventEntries(int count);
+
+  /// No description provided for @eventRules.
+  ///
+  /// In en, this message translates to:
+  /// **'Rules'**
+  String get eventRules;
+
+  /// No description provided for @eventEnter.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter this event'**
+  String get eventEnter;
+
+  /// No description provided for @eventEnterPrototype.
+  ///
+  /// In en, this message translates to:
+  /// **'Prototype: entries open with club accounts.'**
+  String get eventEnterPrototype;
+
+  /// No description provided for @eventOrganiser.
+  ///
+  /// In en, this message translates to:
+  /// **'Organised by {club}'**
+  String eventOrganiser(String club);
+
+  /// No description provided for @shopsVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified shop'**
+  String get shopsVerified;
+
+  /// No description provided for @shopsPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Verification pending'**
+  String get shopsPending;
+
+  /// No description provided for @shopsOffers.
+  ///
+  /// In en, this message translates to:
+  /// **'Offers'**
+  String get shopsOffers;
+
+  /// No description provided for @shopsList.
+  ///
+  /// In en, this message translates to:
+  /// **'Shops'**
+  String get shopsList;
+
+  /// No description provided for @shopHours.
+  ///
+  /// In en, this message translates to:
+  /// **'Open {hours}'**
+  String shopHours(String hours);
+
+  /// No description provided for @offerSponsored.
+  ///
+  /// In en, this message translates to:
+  /// **'Sponsored'**
+  String get offerSponsored;
+
+  /// No description provided for @offerValidUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'Valid until {date}'**
+  String offerValidUntil(String date);
+
+  /// No description provided for @offerExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Expired'**
+  String get offerExpired;
+
+  /// No description provided for @offerTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms'**
+  String get offerTerms;
+
+  /// No description provided for @offerClaim.
+  ///
+  /// In en, this message translates to:
+  /// **'Claim offer'**
+  String get offerClaim;
+
+  /// No description provided for @offerShowAtCounter.
+  ///
+  /// In en, this message translates to:
+  /// **'Show this code at the counter. The shop confirms it once.'**
+  String get offerShowAtCounter;
+
+  /// No description provided for @offerSampleCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample code. It will not work in shops.'**
+  String get offerSampleCode;
+
+  /// No description provided for @offerNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This offer is not available.'**
+  String get offerNotFound;
 }
 
 class _AppLocalizationsDelegate

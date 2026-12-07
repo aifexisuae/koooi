@@ -543,4 +543,137 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get sharePublishPrototype => 'نموذج أولي: لم يُنشر أي شيء.';
+
+  @override
+  String get feedAll => 'الكل';
+
+  @override
+  String get feedNearMe => 'بالقرب مني';
+
+  @override
+  String get feedCatches => 'صيد';
+
+  @override
+  String get feedQuestions => 'أسئلة';
+
+  @override
+  String get clubsAndEvents => 'الأندية والفعاليات';
+
+  @override
+  String get postReact => 'إعجاب';
+
+  @override
+  String postComments(int count) {
+    return '$count تعليقات';
+  }
+
+  @override
+  String get postReport => 'إبلاغ';
+
+  @override
+  String postBlock(String name) {
+    return 'حظر $name';
+  }
+
+  @override
+  String get postReportTitle => 'لماذا تبلغ عن هذا؟';
+
+  @override
+  String get reportSpam => 'رسائل مزعجة أو بيع';
+
+  @override
+  String get reportUnsafe => 'صيد غير آمن أو غير قانوني';
+
+  @override
+  String get reportAbuse => 'إساءة أو تحرش';
+
+  @override
+  String get reportSent => 'شكرًا. يراجع المشرفون البلاغات في التطبيق الكامل.';
+
+  @override
+  String blockedUser(String name) {
+    return 'لن ترى منشورات $name.';
+  }
+
+  @override
+  String get undo => 'تراجع';
+
+  @override
+  String get newPost => 'منشور جديد';
+
+  @override
+  String get newPostHint => 'شارك قصة أو اطرح سؤالًا';
+
+  @override
+  String get postAction => 'نشر';
+
+  @override
+  String get postPrototype => 'نموذج أولي: لم يُنشر أي شيء.';
+
+  @override
+  String get feedEmpty => 'لا منشورات هنا بعد.';
+
+  @override
+  String eventEntries(int count) {
+    return '$count مشاركات';
+  }
+
+  @override
+  String get eventRules => 'القواعد';
+
+  @override
+  String get eventEnter => 'شارك في هذه الفعالية';
+
+  @override
+  String get eventEnterPrototype =>
+      'نموذج أولي: يفتح التسجيل مع حسابات الأندية.';
+
+  @override
+  String eventOrganiser(String club) {
+    return 'ينظمها $club';
+  }
+
+  @override
+  String get shopsVerified => 'متجر موثّق';
+
+  @override
+  String get shopsPending => 'التحقق قيد الانتظار';
+
+  @override
+  String get shopsOffers => 'العروض';
+
+  @override
+  String get shopsList => 'المتاجر';
+
+  @override
+  String shopHours(String hours) {
+    return 'مفتوح $hours';
+  }
+
+  @override
+  String get offerSponsored => 'مموّل';
+
+  @override
+  String offerValidUntil(String date) {
+    return 'صالح حتى $date';
+  }
+
+  @override
+  String get offerExpired => 'منتهي';
+
+  @override
+  String get offerTerms => 'الشروط';
+
+  @override
+  String get offerClaim => 'احصل على العرض';
+
+  @override
+  String get offerShowAtCounter =>
+      'اعرض هذا الرمز عند المحاسب. يؤكده المتجر مرة واحدة.';
+
+  @override
+  String get offerSampleCode => 'رمز تجريبي. لن يعمل في المتاجر.';
+
+  @override
+  String get offerNotFound => 'هذا العرض غير متاح.';
 }

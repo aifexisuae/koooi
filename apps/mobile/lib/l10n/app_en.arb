@@ -277,5 +277,93 @@
     }
   },
   "sharePublish": "Publish to community",
-  "sharePublishPrototype": "Prototype: nothing was published."
+  "sharePublishPrototype": "Prototype: nothing was published.",
+  "feedAll": "All",
+  "feedNearMe": "Near me",
+  "feedCatches": "Catches",
+  "feedQuestions": "Questions",
+  "clubsAndEvents": "Clubs and events",
+  "postReact": "Like",
+  "postComments": "{count} comments",
+  "@postComments": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "postReport": "Report",
+  "postBlock": "Block {name}",
+  "@postBlock": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "postReportTitle": "Why are you reporting this?",
+  "reportSpam": "Spam or selling",
+  "reportUnsafe": "Unsafe or illegal fishing",
+  "reportAbuse": "Abuse or harassment",
+  "reportSent": "Thanks. Moderators review reports in the full app.",
+  "blockedUser": "You won't see posts from {name}.",
+  "@blockedUser": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "undo": "Undo",
+  "newPost": "New post",
+  "newPostHint": "Share a story or ask a question",
+  "postAction": "Post",
+  "postPrototype": "Prototype: nothing was posted.",
+  "feedEmpty": "No posts here yet.",
+  "eventEntries": "{count} entries",
+  "@eventEntries": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "eventRules": "Rules",
+  "eventEnter": "Enter this event",
+  "eventEnterPrototype": "Prototype: entries open with club accounts.",
+  "eventOrganiser": "Organised by {club}",
+  "@eventOrganiser": {
+    "placeholders": {
+      "club": {
+        "type": "String"
+      }
+    }
+  },
+  "shopsVerified": "Verified shop",
+  "shopsPending": "Verification pending",
+  "shopsOffers": "Offers",
+  "shopsList": "Shops",
+  "shopHours": "Open {hours}",
+  "@shopHours": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "offerSponsored": "Sponsored",
+  "offerValidUntil": "Valid until {date}",
+  "@offerValidUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "offerExpired": "Expired",
+  "offerTerms": "Terms",
+  "offerClaim": "Claim offer",
+  "offerShowAtCounter": "Show this code at the counter. The shop confirms it once.",
+  "offerSampleCode": "Sample code. It will not work in shops.",
+  "offerNotFound": "This offer is not available."
 }

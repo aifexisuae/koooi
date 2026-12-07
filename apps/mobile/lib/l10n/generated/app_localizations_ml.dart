@@ -556,4 +556,139 @@ class AppLocalizationsMl extends AppLocalizations {
   @override
   String get sharePublishPrototype =>
       'പ്രോട്ടോടൈപ്പ്: ഒന്നും പ്രസിദ്ധീകരിച്ചിട്ടില്ല.';
+
+  @override
+  String get feedAll => 'എല്ലാം';
+
+  @override
+  String get feedNearMe => 'എന്റെ അടുത്ത്';
+
+  @override
+  String get feedCatches => 'മീനുകൾ';
+
+  @override
+  String get feedQuestions => 'ചോദ്യങ്ങൾ';
+
+  @override
+  String get clubsAndEvents => 'ക്ലബ്ബുകളും പരിപാടികളും';
+
+  @override
+  String get postReact => 'ഇഷ്ടം';
+
+  @override
+  String postComments(int count) {
+    return '$count കമന്റുകൾ';
+  }
+
+  @override
+  String get postReport => 'റിപ്പോർട്ട് ചെയ്യുക';
+
+  @override
+  String postBlock(String name) {
+    return '$name-നെ ബ്ലോക്ക് ചെയ്യുക';
+  }
+
+  @override
+  String get postReportTitle => 'എന്തുകൊണ്ടാണ് റിപ്പോർട്ട് ചെയ്യുന്നത്?';
+
+  @override
+  String get reportSpam => 'സ്പാം അല്ലെങ്കിൽ വിൽപ്പന';
+
+  @override
+  String get reportUnsafe =>
+      'സുരക്ഷിതമല്ലാത്ത അല്ലെങ്കിൽ നിയമവിരുദ്ധ മീൻപിടിത്തം';
+
+  @override
+  String get reportAbuse => 'അധിക്ഷേപം അല്ലെങ്കിൽ ഉപദ്രവം';
+
+  @override
+  String get reportSent =>
+      'നന്ദി. പൂർണ്ണ ആപ്പിൽ മോഡറേറ്റർമാർ റിപ്പോർട്ടുകൾ പരിശോധിക്കും.';
+
+  @override
+  String blockedUser(String name) {
+    return '$name-ന്റെ പോസ്റ്റുകൾ ഇനി കാണില്ല.';
+  }
+
+  @override
+  String get undo => 'പഴയപടിയാക്കുക';
+
+  @override
+  String get newPost => 'പുതിയ പോസ്റ്റ്';
+
+  @override
+  String get newPostHint => 'ഒരു കഥ പങ്കുവയ്ക്കൂ അല്ലെങ്കിൽ ചോദ്യം ചോദിക്കൂ';
+
+  @override
+  String get postAction => 'പോസ്റ്റ് ചെയ്യുക';
+
+  @override
+  String get postPrototype => 'പ്രോട്ടോടൈപ്പ്: ഒന്നും പോസ്റ്റ് ചെയ്തിട്ടില്ല.';
+
+  @override
+  String get feedEmpty => 'ഇവിടെ ഇതുവരെ പോസ്റ്റുകളില്ല.';
+
+  @override
+  String eventEntries(int count) {
+    return '$count എൻട്രികൾ';
+  }
+
+  @override
+  String get eventRules => 'നിയമങ്ങൾ';
+
+  @override
+  String get eventEnter => 'ഈ പരിപാടിയിൽ ചേരുക';
+
+  @override
+  String get eventEnterPrototype =>
+      'പ്രോട്ടോടൈപ്പ്: ക്ലബ് അക്കൗണ്ടുകൾ വരുമ്പോൾ എൻട്രി തുറക്കും.';
+
+  @override
+  String eventOrganiser(String club) {
+    return 'സംഘാടകർ: $club';
+  }
+
+  @override
+  String get shopsVerified => 'പരിശോധിച്ച കട';
+
+  @override
+  String get shopsPending => 'പരിശോധന ബാക്കി';
+
+  @override
+  String get shopsOffers => 'ഓഫറുകൾ';
+
+  @override
+  String get shopsList => 'കടകൾ';
+
+  @override
+  String shopHours(String hours) {
+    return 'തുറക്കുന്ന സമയം $hours';
+  }
+
+  @override
+  String get offerSponsored => 'സ്പോൺസർ ചെയ്തത്';
+
+  @override
+  String offerValidUntil(String date) {
+    return '$date വരെ സാധുവാണ്';
+  }
+
+  @override
+  String get offerExpired => 'കാലാവധി കഴിഞ്ഞു';
+
+  @override
+  String get offerTerms => 'നിബന്ധനകൾ';
+
+  @override
+  String get offerClaim => 'ഓഫർ നേടുക';
+
+  @override
+  String get offerShowAtCounter =>
+      'ഈ കോഡ് കൗണ്ടറിൽ കാണിക്കുക. കട ഒരിക്കൽ മാത്രം സ്ഥിരീകരിക്കും.';
+
+  @override
+  String get offerSampleCode => 'സാമ്പിൾ കോഡ്. കടകളിൽ ഇത് പ്രവർത്തിക്കില്ല.';
+
+  @override
+  String get offerNotFound => 'ഈ ഓഫർ ലഭ്യമല്ല.';
 }

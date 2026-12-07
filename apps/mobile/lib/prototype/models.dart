@@ -16,7 +16,9 @@ class LocalText {
   String of(Locale locale) => switch (locale.languageCode) {
     'ml' => ml,
     'hi' => hi ?? en,
-    'ar' => ar ?? en,
+    // English shown inside Arabic is isolated so punctuation and numbers
+    // keep their left-to-right order.
+    'ar' => ar ?? '\u2068$en\u2069',
     _ => en,
   };
 }
