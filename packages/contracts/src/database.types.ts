@@ -93,6 +93,26 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
+                },"appeals": {
+                  Row: {
+                    "action_id": string,"appellant_id": string,"body": string,"created_at": string,"decided_at": string | null,"decision_note": string | null,"id": string,"reviewer_id": string | null,"state": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "action_id": string,"appellant_id": string,"body": string,"created_at"?: string,"decided_at"?: string | null,"decision_note"?: string | null,"id"?: string,"reviewer_id"?: string | null,"state"?: string
+                  }
+                  Update: {
+                    "action_id"?: string,"appellant_id"?: string,"body"?: string,"created_at"?: string,"decided_at"?: string | null,"decision_note"?: string | null,"id"?: string,"reviewer_id"?: string | null,"state"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "appeals_action_id_fkey"
+      columns: ["action_id"]
+isOneToOne: true
+      referencedRelation: "moderation_actions"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"blocks": {
                   Row: {
                     "blocked_id": string,"blocker_id": string,"created_at": string,"id": string
@@ -266,6 +286,20 @@ isOneToOne: false
       referencedRelation: "ai_providers"
       referencedColumns: ["key"]
     }
+                  ]
+                },"moderation_actions": {
+                  Row: {
+                    "author_id": string | null,"created_at": string,"decision": string,"id": string,"moderator_id": string | null,"reason": string,"target_id": string,"target_kind": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "author_id"?: string | null,"created_at"?: string,"decision": string,"id"?: string,"moderator_id"?: string | null,"reason": string,"target_id": string,"target_kind": string
+                  }
+                  Update: {
+                    "author_id"?: string | null,"created_at"?: string,"decision"?: string,"id"?: string,"moderator_id"?: string | null,"reason"?: string,"target_id"?: string,"target_kind"?: string
+                  }
+                  Relationships: [
+                    
                   ]
                 },"platform_roles": {
                   Row: {
@@ -656,14 +690,14 @@ isOneToOne: false
             "add_comment":
 { Args: { "p_body": string,"p_post_id": string }; Returns: string
                            },
-"admin_audit_log":
-{ Args: { "p_limit"?: number,"p_reason"?: string }; Returns: {
-              "action": string,"actor_aal": string,"actor_email": string,"entity_id": string,"entity_type": string,"id": number,"occurred_at": string,"reason": string
-            }[]
-                           },
 "admin_appeal_queue":
 { Args: { "p_reason"?: string }; Returns: {
               "appeal_body": string,"appeal_id": string,"appealed_at": string,"can_decide": boolean,"excerpt": string,"removal_reason": string,"target_id": string,"target_kind": string
+            }[]
+                           },
+"admin_audit_log":
+{ Args: { "p_limit"?: number,"p_reason"?: string }; Returns: {
+              "action": string,"actor_aal": string,"actor_email": string,"entity_id": string,"entity_type": string,"id": number,"occurred_at": string,"reason": string
             }[]
                            },
 "admin_decide_appeal":
