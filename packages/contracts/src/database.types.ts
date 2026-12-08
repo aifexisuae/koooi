@@ -5,7 +5,47 @@ export type Database = {
   
   "public": {
           Tables: {
-            "ai_budgets": {
+            "advisories": {
+                  Row: {
+                    "created_at": string,"created_by": string | null,"ends_at": string,"id": string,"region_id": string,"severity": string,"starts_at": string,"withdrawn_at": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"created_by"?: string | null,"ends_at": string,"id"?: string,"region_id": string,"severity": string,"starts_at"?: string,"withdrawn_at"?: string | null
+                  }
+                  Update: {
+                    "created_at"?: string,"created_by"?: string | null,"ends_at"?: string,"id"?: string,"region_id"?: string,"severity"?: string,"starts_at"?: string,"withdrawn_at"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "advisories_region_id_fkey"
+      columns: ["region_id"]
+isOneToOne: false
+      referencedRelation: "regions"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"advisory_translations": {
+                  Row: {
+                    "advisory_id": string,"body": string | null,"locale": string,"title": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "advisory_id": string,"body"?: string | null,"locale": string,"title": string
+                  }
+                  Update: {
+                    "advisory_id"?: string,"body"?: string | null,"locale"?: string,"title"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "advisory_translations_advisory_id_fkey"
+      columns: ["advisory_id"]
+isOneToOne: false
+      referencedRelation: "advisories"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"ai_budgets": {
                   Row: {
                     "limit_minor": number,"period": string,"provider_key": string
                   }
