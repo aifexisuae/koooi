@@ -1124,4 +1124,136 @@ class AppLocalizationsHi extends AppLocalizations {
   String offerWasPrice(String price) {
     return 'पहले ₹$price';
   }
+
+  @override
+  String get eventsNone => 'अभी कोई खुली प्रतियोगिता नहीं।';
+
+  @override
+  String get eventsLoadFailed =>
+      'प्रतियोगिताएँ लोड नहीं हो सकीं। फिर कोशिश के लिए नीचे खींचें।';
+
+  @override
+  String get eventRegister => 'पंजीकरण करें';
+
+  @override
+  String get eventRegistered => 'आप पंजीकृत हैं।';
+
+  @override
+  String get eventJoinClub => 'क्लब से जुड़ें';
+
+  @override
+  String get eventMembersOnly => 'केवल क्लब सदस्य';
+
+  @override
+  String get eventSignIn => 'भाग लेने के लिए साइन इन करें';
+
+  @override
+  String get eventNotOpenYet =>
+      'प्रतियोगिता शुरू होने पर आप मछलियाँ दर्ज कर सकते हैं।';
+
+  @override
+  String get eventClosed => 'प्रविष्टियाँ बंद हैं।';
+
+  @override
+  String get eventSubmitTitle => 'एक मछली दर्ज करें';
+
+  @override
+  String get eventSubmitHelp =>
+      'अपनी डायरी से सिंक हुई एक मछली चुनें। आयोजक प्रजाति, आकार, समय और फ़ोटो देखते हैं, आपकी जगह या चारा कभी नहीं।';
+
+  @override
+  String get eventNoCatches =>
+      'पहले अपनी डायरी में मछली दर्ज करें। सिंक होने पर यहाँ दिखेगी।';
+
+  @override
+  String get eventEntryOk => 'प्रविष्टि भेज दी गई। आयोजक इसकी जाँच करेंगे।';
+
+  @override
+  String get eventErrRegister => 'पहले प्रतियोगिता के लिए पंजीकरण करें।';
+
+  @override
+  String get eventErrEligible =>
+      'यह मछली प्रतियोगिता के नियमों (प्रजाति, जल, वज़न या लंबाई) पर खरी नहीं उतरती।';
+
+  @override
+  String get eventErrLimit => 'आपने अपनी सभी प्रविष्टियाँ इस्तेमाल कर ली हैं।';
+
+  @override
+  String get eventErrAlready => 'यह मछली पहले ही दर्ज है।';
+
+  @override
+  String get eventErrMembers => 'यह प्रतियोगिता केवल क्लब सदस्यों के लिए है।';
+
+  @override
+  String get eventErrFailed => 'कुछ गड़बड़ हुई। कृपया फिर कोशिश करें।';
+
+  @override
+  String get eventMyEntries => 'आपकी प्रविष्टियाँ';
+
+  @override
+  String get eventWithdraw => 'वापस लें';
+
+  @override
+  String get eventStatePending => 'जाँच की प्रतीक्षा';
+
+  @override
+  String get eventStateAccepted => 'स्वीकृत';
+
+  @override
+  String get eventStateRejected => 'अस्वीकृत';
+
+  @override
+  String get eventStateWithdrawn => 'वापस ली गई';
+
+  @override
+  String get eventResults => 'नतीजे';
+
+  @override
+  String get eventYou => 'आप';
+
+  @override
+  String get eventAngler => 'मछुआरा';
+
+  @override
+  String get eventScoringHeaviest => 'सबसे भारी मछली जीतती है';
+
+  @override
+  String get eventScoringLongest => 'सबसे लंबी मछली जीतती है';
+
+  @override
+  String get eventScoringCount => 'सबसे ज़्यादा मछलियाँ जीतती हैं';
+
+  @override
+  String get eventAnySpecies => 'कोई भी प्रजाति';
+
+  @override
+  String get eventAnyWater => 'कोई भी जल';
+
+  @override
+  String get waterLake => 'झील';
+
+  @override
+  String eventSponsored(String name) {
+    return 'प्रायोजक: $name';
+  }
+
+  @override
+  String eventSubmitUntil(String time) {
+    return 'प्रविष्टियाँ $time पर बंद';
+  }
+
+  @override
+  String eventMaxEntries(int count) {
+    return 'प्रति मछुआरा अधिकतम $count प्रविष्टियाँ';
+  }
+
+  @override
+  String eventGrams(int value) {
+    return '$value ग्राम';
+  }
+
+  @override
+  String eventMm(int value) {
+    return '$value मिमी';
+  }
 }

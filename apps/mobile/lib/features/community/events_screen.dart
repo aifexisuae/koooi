@@ -1,21 +1,26 @@
 import '../../app/palette.dart';
 
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../data/data_providers.dart';
 import '../../design/tokens.g.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../../prototype/sample_data.dart';
 import '../../ui/labels.dart';
 import '../../ui/widgets.dart';
 import '../../ui/brand.dart';
+import 'live_events.dart';
 
-/// Clubs and events list (FR-09).
-class EventsScreen extends StatelessWidget {
+/// Clubs and events list (FR-09). Live once the clubs.events flag is on;
+/// samples until then.
+class EventsScreen extends ConsumerWidget {
   const EventsScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    if (ref.watch(liveEventsProvider)) return const LiveEventsScreen();
     final l = AppLocalizations.of(context);
     final locale = Localizations.localeOf(context);
     final fmt = Fmt(context);
@@ -64,12 +69,15 @@ class EventsScreen extends StatelessWidget {
 }
 
 /// Event details: rules, date, entries and an entry button (FR-09).
-class EventScreen extends StatelessWidget {
+class EventScreen extends ConsumerWidget {
   const EventScreen({super.key, required this.eventId});
   final String eventId;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    if (ref.watch(liveEventsProvider)) {
+      return LiveEventScreen(eventId: eventId);
+    }
     final l = AppLocalizations.of(context);
     final locale = Localizations.localeOf(context);
     final fmt = Fmt(context);

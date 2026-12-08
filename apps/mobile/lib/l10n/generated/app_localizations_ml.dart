@@ -1135,4 +1135,135 @@ class AppLocalizationsMl extends AppLocalizations {
   String offerWasPrice(String price) {
     return 'മുമ്പ് ₹$price';
   }
+
+  @override
+  String get eventsNone => 'ഇപ്പോൾ തുറന്ന മത്സരങ്ങളില്ല.';
+
+  @override
+  String get eventsLoadFailed =>
+      'മത്സരങ്ങൾ ലോഡ് ചെയ്യാനായില്ല. വീണ്ടും ശ്രമിക്കാൻ താഴേക്ക് വലിക്കുക.';
+
+  @override
+  String get eventRegister => 'രജിസ്റ്റർ ചെയ്യുക';
+
+  @override
+  String get eventRegistered => 'നിങ്ങൾ രജിസ്റ്റർ ചെയ്തു.';
+
+  @override
+  String get eventJoinClub => 'ക്ലബ്ബിൽ ചേരുക';
+
+  @override
+  String get eventMembersOnly => 'ക്ലബ് അംഗങ്ങൾക്ക് മാത്രം';
+
+  @override
+  String get eventSignIn => 'പങ്കെടുക്കാൻ സൈൻ ഇൻ ചെയ്യുക';
+
+  @override
+  String get eventNotOpenYet => 'മത്സരം ആരംഭിച്ചാൽ മീനുകൾ സമർപ്പിക്കാം.';
+
+  @override
+  String get eventClosed => 'എൻട്രികൾ അടച്ചു.';
+
+  @override
+  String get eventSubmitTitle => 'ഒരു മീൻ സമർപ്പിക്കുക';
+
+  @override
+  String get eventSubmitHelp =>
+      'ഡയറിയിൽ നിന്ന് സിങ്ക് ചെയ്ത ഒരു മീൻ തിരഞ്ഞെടുക്കുക. സംഘാടകർ ഇനം, വലുപ്പം, സമയം, ഫോട്ടോകൾ കാണും; നിങ്ങളുടെ സ്ഥലമോ ഇരയോ ഒരിക്കലും കാണില്ല.';
+
+  @override
+  String get eventNoCatches =>
+      'ആദ്യം ഡയറിയിൽ മീൻ രേഖപ്പെടുത്തുക. സിങ്ക് ആയാൽ ഇവിടെ കാണാം.';
+
+  @override
+  String get eventEntryOk => 'എൻട്രി സമർപ്പിച്ചു. സംഘാടകർ പരിശോധിക്കും.';
+
+  @override
+  String get eventErrRegister => 'ആദ്യം മത്സരത്തിന് രജിസ്റ്റർ ചെയ്യുക.';
+
+  @override
+  String get eventErrEligible =>
+      'ഈ മീൻ മത്സര നിയമങ്ങൾ പാലിക്കുന്നില്ല (ഇനം, ജലാശയം, ഭാരം അല്ലെങ്കിൽ നീളം).';
+
+  @override
+  String get eventErrLimit => 'നിങ്ങളുടെ എല്ലാ എൻട്രികളും ഉപയോഗിച്ചു.';
+
+  @override
+  String get eventErrAlready => 'ആ മീൻ ഇതിനകം സമർപ്പിച്ചു.';
+
+  @override
+  String get eventErrMembers => 'ഈ മത്സരം ക്ലബ് അംഗങ്ങൾക്ക് മാത്രമാണ്.';
+
+  @override
+  String get eventErrFailed => 'എന്തോ പിഴവ് സംഭവിച്ചു. വീണ്ടും ശ്രമിക്കുക.';
+
+  @override
+  String get eventMyEntries => 'നിങ്ങളുടെ എൻട്രികൾ';
+
+  @override
+  String get eventWithdraw => 'പിൻവലിക്കുക';
+
+  @override
+  String get eventStatePending => 'പരിശോധനയ്ക്ക് കാത്തിരിക്കുന്നു';
+
+  @override
+  String get eventStateAccepted => 'സ്വീകരിച്ചു';
+
+  @override
+  String get eventStateRejected => 'നിരസിച്ചു';
+
+  @override
+  String get eventStateWithdrawn => 'പിൻവലിച്ചു';
+
+  @override
+  String get eventResults => 'ഫലങ്ങൾ';
+
+  @override
+  String get eventYou => 'നിങ്ങൾ';
+
+  @override
+  String get eventAngler => 'ചൂണ്ടക്കാരൻ';
+
+  @override
+  String get eventScoringHeaviest => 'ഏറ്റവും ഭാരമുള്ള മീൻ ജയിക്കും';
+
+  @override
+  String get eventScoringLongest => 'ഏറ്റവും നീളമുള്ള മീൻ ജയിക്കും';
+
+  @override
+  String get eventScoringCount => 'ഏറ്റവും കൂടുതൽ മീൻ ജയിക്കും';
+
+  @override
+  String get eventAnySpecies => 'ഏത് ഇനവും';
+
+  @override
+  String get eventAnyWater => 'ഏത് ജലാശയവും';
+
+  @override
+  String get waterLake => 'തടാകം';
+
+  @override
+  String eventSponsored(String name) {
+    return 'സ്പോൺസർ: $name';
+  }
+
+  @override
+  String eventSubmitUntil(String time) {
+    return 'എൻട്രികൾ അടയ്ക്കുന്നത് $time';
+  }
+
+  @override
+  String eventMaxEntries(int count) {
+    return 'ഒരാൾക്ക് $count എൻട്രികൾ വരെ';
+  }
+
+  @override
+  String eventGrams(int value) {
+    return '$value ഗ്രാം';
+  }
+
+  @override
+  String eventMm(int value) {
+    return '$value മി.മീ.';
+  }
 }
