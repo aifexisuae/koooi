@@ -1863,6 +1863,78 @@ abstract class AppLocalizations {
   /// **'Not in your language yet, so shown in English.'**
   String get learnFallback;
 
+  /// No description provided for @inboxTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get inboxTitle;
+
+  /// No description provided for @inboxEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing new. We\'ll tell you when someone comments, likes or follows.'**
+  String get inboxEmpty;
+
+  /// No description provided for @inboxMarkAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark all as read'**
+  String get inboxMarkAll;
+
+  /// No description provided for @inboxComment.
+  ///
+  /// In en, this message translates to:
+  /// **'Someone commented on your post.'**
+  String get inboxComment;
+
+  /// No description provided for @inboxLike.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Someone liked your post.} other{{count} people liked your post.}}'**
+  String inboxLike(int count);
+
+  /// No description provided for @inboxFollow.
+  ///
+  /// In en, this message translates to:
+  /// **'Someone started following you.'**
+  String get inboxFollow;
+
+  /// No description provided for @inboxRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'A moderator removed something you posted. You can appeal on the website.'**
+  String get inboxRemoved;
+
+  /// No description provided for @inboxAppealUpheld.
+  ///
+  /// In en, this message translates to:
+  /// **'Your appeal was reviewed. The removal stands.'**
+  String get inboxAppealUpheld;
+
+  /// No description provided for @inboxAppealOverturned.
+  ///
+  /// In en, this message translates to:
+  /// **'Your appeal was accepted. Your post is visible again.'**
+  String get inboxAppealOverturned;
+
+  /// No description provided for @inboxSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'What to tell me about'**
+  String get inboxSettings;
+
+  /// No description provided for @inboxPrefSocial.
+  ///
+  /// In en, this message translates to:
+  /// **'Comments, likes and follows'**
+  String get inboxPrefSocial;
+
+  /// No description provided for @inboxPrefModeration.
+  ///
+  /// In en, this message translates to:
+  /// **'Moderation decisions about my posts'**
+  String get inboxPrefModeration;
+
   /// No description provided for @deleteAccount.
   ///
   /// In en, this message translates to:

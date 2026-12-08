@@ -974,6 +974,53 @@ class AppLocalizationsHi extends AppLocalizations {
       'अभी आपकी भाषा में नहीं है, इसलिए अंग्रेज़ी में दिखाया गया है।';
 
   @override
+  String get inboxTitle => 'सूचनाएँ';
+
+  @override
+  String get inboxEmpty =>
+      'कुछ नया नहीं। कोई टिप्पणी, लाइक या फ़ॉलो करे तो हम बताएँगे।';
+
+  @override
+  String get inboxMarkAll => 'सभी को पढ़ा हुआ मानें';
+
+  @override
+  String get inboxComment => 'किसी ने आपकी पोस्ट पर टिप्पणी की।';
+
+  @override
+  String inboxLike(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count लोगों ने आपकी पोस्ट लाइक की।',
+      one: 'किसी ने आपकी पोस्ट लाइक की।',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get inboxFollow => 'किसी ने आपको फ़ॉलो करना शुरू किया।';
+
+  @override
+  String get inboxRemoved =>
+      'एक मॉडरेटर ने आपकी पोस्ट की गई सामग्री हटा दी। आप वेबसाइट पर अपील कर सकते हैं।';
+
+  @override
+  String get inboxAppealUpheld => 'आपकी अपील की समीक्षा हुई। हटाना बरकरार है।';
+
+  @override
+  String get inboxAppealOverturned =>
+      'आपकी अपील स्वीकार हुई। आपकी पोस्ट फिर से दिख रही है।';
+
+  @override
+  String get inboxSettings => 'किन बातों की सूचना दें';
+
+  @override
+  String get inboxPrefSocial => 'टिप्पणियाँ, लाइक और फ़ॉलो';
+
+  @override
+  String get inboxPrefModeration => 'मेरी पोस्ट पर मॉडरेशन के फ़ैसले';
+
+  @override
   String get deleteAccount => 'खाता हटाएँ';
 
   @override

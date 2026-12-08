@@ -19,9 +19,16 @@ type IconName =
   | "moon"
   | "cloud"
   | "waves"
-  | "alert";
+  | "alert"
+  | "bell";
 
 const paths: Record<IconName, ReactNode> = {
+  bell: (
+    <>
+      <path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15Z" />
+      <path d="M10 20.5a2 2 0 0 0 4 0" />
+    </>
+  ),
   hook: (
     <>
       <path d="M2.5 12c3-4.2 8.2-5.2 12.3-2.7L19.5 6v12l-4.7-3.3C10.7 17.2 5.5 16.2 2.5 12Z" />

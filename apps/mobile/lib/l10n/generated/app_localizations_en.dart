@@ -967,6 +967,54 @@ class AppLocalizationsEn extends AppLocalizations {
   String get learnFallback => 'Not in your language yet, so shown in English.';
 
   @override
+  String get inboxTitle => 'Notifications';
+
+  @override
+  String get inboxEmpty =>
+      'Nothing new. We\'ll tell you when someone comments, likes or follows.';
+
+  @override
+  String get inboxMarkAll => 'Mark all as read';
+
+  @override
+  String get inboxComment => 'Someone commented on your post.';
+
+  @override
+  String inboxLike(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count people liked your post.',
+      one: 'Someone liked your post.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get inboxFollow => 'Someone started following you.';
+
+  @override
+  String get inboxRemoved =>
+      'A moderator removed something you posted. You can appeal on the website.';
+
+  @override
+  String get inboxAppealUpheld =>
+      'Your appeal was reviewed. The removal stands.';
+
+  @override
+  String get inboxAppealOverturned =>
+      'Your appeal was accepted. Your post is visible again.';
+
+  @override
+  String get inboxSettings => 'What to tell me about';
+
+  @override
+  String get inboxPrefSocial => 'Comments, likes and follows';
+
+  @override
+  String get inboxPrefModeration => 'Moderation decisions about my posts';
+
+  @override
   String get deleteAccount => 'Delete account';
 
   @override
