@@ -958,6 +958,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reportPrivateInfo => 'Shares private information';
 
   @override
+  String get learnTitle => 'Learn';
+
+  @override
+  String get learnEmpty => 'No articles yet. Check back soon.';
+
+  @override
+  String get learnFallback => 'Not in your language yet, so shown in English.';
+
+  @override
   String get deleteAccount => 'Delete account';
 
   @override

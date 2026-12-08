@@ -964,6 +964,16 @@ class AppLocalizationsHi extends AppLocalizations {
   String get reportPrivateInfo => 'निजी जानकारी साझा करता है';
 
   @override
+  String get learnTitle => 'सीखें';
+
+  @override
+  String get learnEmpty => 'अभी कोई लेख नहीं। जल्द फिर देखें।';
+
+  @override
+  String get learnFallback =>
+      'अभी आपकी भाषा में नहीं है, इसलिए अंग्रेज़ी में दिखाया गया है।';
+
+  @override
   String get deleteAccount => 'खाता हटाएँ';
 
   @override

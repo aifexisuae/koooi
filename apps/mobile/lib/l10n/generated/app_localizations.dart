@@ -1845,6 +1845,24 @@ abstract class AppLocalizations {
   /// **'Shares private information'**
   String get reportPrivateInfo;
 
+  /// No description provided for @learnTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Learn'**
+  String get learnTitle;
+
+  /// No description provided for @learnEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No articles yet. Check back soon.'**
+  String get learnEmpty;
+
+  /// No description provided for @learnFallback.
+  ///
+  /// In en, this message translates to:
+  /// **'Not in your language yet, so shown in English.'**
+  String get learnFallback;
+
   /// No description provided for @deleteAccount.
   ///
   /// In en, this message translates to:

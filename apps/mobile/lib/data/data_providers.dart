@@ -10,6 +10,7 @@ import '../features/account/account_providers.dart';
 import '../prototype/models.dart';
 import '../prototype/sample_data.dart';
 import 'catch_sync.dart';
+import 'articles_api.dart';
 import 'community_api.dart';
 import 'conditions_api.dart';
 import 'diary_api.dart';
@@ -212,3 +213,6 @@ final liveCommunityProvider = Provider<bool>((ref) {
   return ref.watch(enabledFlagsProvider).value?.contains('community.posts') ??
       false;
 });
+
+/// Published articles (Learn). Null when the backend is not configured.
+final articlesApiProvider = Provider<ArticlesApi?>((ref) => null);

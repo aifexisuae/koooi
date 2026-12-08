@@ -10,6 +10,7 @@ import '../../l10n/generated/app_localizations.dart';
 import '../../ui/brand.dart';
 import '../../ui/labels.dart';
 import '../common/app_bar_actions.dart';
+import '../learn/learn_screen.dart';
 
 enum _LiveFeed { all, following, catches, stories }
 
@@ -194,7 +195,7 @@ class _LiveCommunityScreenState extends ConsumerState<LiveCommunityScreen> {
       appBar: AppBar(
         flexibleSpace: const HeroGradient(),
         title: Text(l.tabCommunity),
-        actions: commonAppBarActions(context),
+        actions: [learnButton(context), ...commonAppBarActions(context)],
       ),
       floatingActionButton: FloatingActionButton.extended(
         key: const Key('composeStory'),

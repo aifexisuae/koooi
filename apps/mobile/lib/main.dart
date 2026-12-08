@@ -5,6 +5,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'app/app.dart';
 import 'app/providers.dart';
 import 'core/env.dart';
+import 'data/articles_api.dart';
 import 'data/community_api.dart';
 import 'data/conditions_api.dart';
 import 'data/data_providers.dart';
@@ -22,6 +23,7 @@ Future<void> main() async {
   DiaryApi? diary;
   ConditionsApi? conditions;
   CommunityApi? community;
+  ArticlesApi? articles;
   if (Env.authConfigured) {
     await Supabase.initialize(
       url: Env.supabaseUrl,
@@ -31,6 +33,7 @@ Future<void> main() async {
     diary = SupabaseDiaryApi(Supabase.instance.client);
     conditions = SupabaseConditionsApi(Supabase.instance.client);
     community = SupabaseCommunityApi(Supabase.instance.client);
+    articles = SupabaseArticlesApi(Supabase.instance.client);
   }
 
   runApp(
@@ -41,6 +44,7 @@ Future<void> main() async {
         diaryApiProvider.overrideWithValue(diary),
         conditionsApiProvider.overrideWithValue(conditions),
         communityApiProvider.overrideWithValue(community),
+        articlesApiProvider.overrideWithValue(articles),
       ],
       child: const KoooiApp(),
     ),
