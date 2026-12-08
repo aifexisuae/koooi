@@ -1,8 +1,10 @@
 import '../../app/palette.dart';
 
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../data/data_providers.dart';
 import '../../design/tokens.g.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../../prototype/models.dart';
@@ -11,19 +13,32 @@ import '../../ui/labels.dart';
 import '../../ui/widgets.dart';
 import '../common/app_bar_actions.dart';
 import '../../ui/brand.dart';
+import 'live_community.dart';
 
 enum _Feed { all, nearMe, catches, questions }
 
 /// Community (FR-08): feeds, catch and story posts, reactions, comments,
 /// report and block, and the entry point to clubs and events (FR-09).
-class CommunityScreen extends StatefulWidget {
+/// Signed-in members get the live feed once the community.posts flag is
+/// on; everyone else sees the sample feed.
+class CommunityScreen extends ConsumerWidget {
   const CommunityScreen({super.key});
 
   @override
-  State<CommunityScreen> createState() => _CommunityScreenState();
+  Widget build(BuildContext context, WidgetRef ref) =>
+      ref.watch(liveCommunityProvider)
+      ? const LiveCommunityScreen()
+      : const _SampleCommunity();
 }
 
-class _CommunityScreenState extends State<CommunityScreen> {
+class _SampleCommunity extends StatefulWidget {
+  const _SampleCommunity();
+
+  @override
+  State<_SampleCommunity> createState() => _CommunityScreenState();
+}
+
+class _CommunityScreenState extends State<_SampleCommunity> {
   _Feed _feed = _Feed.all;
   final _liked = <String>{};
   final _blocked = <String>{};
