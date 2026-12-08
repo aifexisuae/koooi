@@ -340,3 +340,16 @@ export async function decideShop(form: FormData): Promise<void> {
   revalidatePath("/");
   redirect(`/?${error ? "error=denied" : "saved=shop"}#shops`);
 }
+
+export async function decideClub(form: FormData): Promise<void> {
+  await requireStaff();
+  const id = String(form.get("id") ?? "");
+  const state = String(form.get("state") ?? "");
+  const reason = reasonFrom(form);
+  if (reason.length < 5) redirect("/?error=reason#clubs");
+  if (!UUID.test(id) || !["verified", "rejected", "suspended"].includes(state)) redirect("/?error=denied#clubs");
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("admin_set_club_state", { p_club: id, p_state: state, p_reason: reason });
+  revalidatePath("/");
+  redirect(`/?${error ? "error=denied" : "saved=club"}#clubs`);
+}

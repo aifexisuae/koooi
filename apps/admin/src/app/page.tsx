@@ -7,6 +7,7 @@ import { createClient } from "@/lib/supabase";
 
 import { ArticlesSection } from "./articles";
 import { ShopsSection } from "./shops";
+import { ClubsSection } from "./clubs";
 import { SupportSection } from "./support";
 import {
   decideAppeal,
@@ -218,6 +219,12 @@ async function Dashboard({ searchParams }: { searchParams: PageProps<"/">["searc
         {isAdmin && (
           <Section id="shops" title="Shop verification">
             <ShopsSection />
+          </Section>
+        )}
+
+        {isAdmin && (
+          <Section id="clubs" title="Club verification">
+            <ClubsSection />
           </Section>
         )}
 
