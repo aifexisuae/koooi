@@ -351,14 +351,14 @@ isOneToOne: false
                   ]
                 },"notifications": {
                   Row: {
-                    "category": string,"count": number,"created_at": string,"id": string,"kind": string,"post_id": string | null,"read_at": string | null,"user_id": string
+                    "category": string,"count": number,"created_at": string,"id": string,"kind": string,"post_id": string | null,"read_at": string | null,"ticket_id": string | null,"user_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "category": string,"count"?: number,"created_at"?: string,"id"?: string,"kind": string,"post_id"?: string | null,"read_at"?: string | null,"user_id": string
+                    "category": string,"count"?: number,"created_at"?: string,"id"?: string,"kind": string,"post_id"?: string | null,"read_at"?: string | null,"ticket_id"?: string | null,"user_id": string
                   }
                   Update: {
-                    "category"?: string,"count"?: number,"created_at"?: string,"id"?: string,"kind"?: string,"post_id"?: string | null,"read_at"?: string | null,"user_id"?: string
+                    "category"?: string,"count"?: number,"created_at"?: string,"id"?: string,"kind"?: string,"post_id"?: string | null,"read_at"?: string | null,"ticket_id"?: string | null,"user_id"?: string
                   }
                   Relationships: [
                     {
@@ -366,6 +366,12 @@ isOneToOne: false
       columns: ["post_id"]
 isOneToOne: false
       referencedRelation: "posts"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "notifications_ticket_id_fkey"
+      columns: ["ticket_id"]
+isOneToOne: false
+      referencedRelation: "tickets"
       referencedColumns: ["id"]
     }
                   ]
@@ -728,6 +734,40 @@ isOneToOne: false
       referencedRelation: "species"
       referencedColumns: ["id"]
     }
+                  ]
+                },"ticket_messages": {
+                  Row: {
+                    "author_id": string | null,"body": string,"created_at": string,"from_staff": boolean,"id": string,"ticket_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "author_id"?: string | null,"body": string,"created_at"?: string,"from_staff"?: boolean,"id"?: string,"ticket_id": string
+                  }
+                  Update: {
+                    "author_id"?: string | null,"body"?: string,"created_at"?: string,"from_staff"?: boolean,"id"?: string,"ticket_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "ticket_messages_ticket_id_fkey"
+      columns: ["ticket_id"]
+isOneToOne: false
+      referencedRelation: "tickets"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"tickets": {
+                  Row: {
+                    "category": string,"created_at": string,"id": string,"state": string,"subject": string,"updated_at": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "category": string,"created_at"?: string,"id"?: string,"state"?: string,"subject": string,"updated_at"?: string,"user_id": string
+                  }
+                  Update: {
+                    "category"?: string,"created_at"?: string,"id"?: string,"state"?: string,"subject"?: string,"updated_at"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    
                   ]
                 },"trips": {
                   Row: {
