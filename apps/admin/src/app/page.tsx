@@ -5,7 +5,16 @@ import { authEnabled } from "@/lib/config";
 import { requireStaff } from "@/lib/staff";
 import { createClient } from "@/lib/supabase";
 
-import { postAdvisory, resolveSuggestion, setFlag, setSpeciesState, signOut, withdrawAdvisory } from "./actions";
+import {
+  decideAppeal,
+  moderate,
+  postAdvisory,
+  resolveSuggestion,
+  setFlag,
+  setSpeciesState,
+  signOut,
+  withdrawAdvisory,
+} from "./actions";
 import { Alert, button, colours, input } from "./ui";
 import { Wireframe } from "./wireframe";
 
@@ -49,8 +58,9 @@ async function Dashboard({ searchParams }: { searchParams: PageProps<"/">["searc
   const staff = await requireStaff();
   const isAdmin = staff.roles.includes("admin");
   const canCurate = isAdmin || staff.roles.includes("curator");
+  const canModerate = isAdmin || staff.roles.includes("moderator");
   const supabase = await createClient();
-  const [flags, usage, audit, queue, suggestions, catalogue, advisories, regions] = await Promise.all([
+  const [flags, usage, audit, queue, suggestions, catalogue, advisories, regions, reports, appeals] = await Promise.all([
     isAdmin ? supabase.rpc("admin_list_flags", {}) : null,
     isAdmin ? supabase.rpc("ai_provider_usage", {}) : null,
     isAdmin ? supabase.rpc("admin_audit_log", { p_limit: 25 }) : null,
@@ -59,6 +69,8 @@ async function Dashboard({ searchParams }: { searchParams: PageProps<"/">["searc
     canCurate ? supabase.rpc("list_species", { p_locale: "en" }) : null,
     canCurate ? supabase.rpc("admin_list_advisories", {}) : null,
     canCurate ? supabase.rpc("list_regions", { p_locale: "en" }) : null,
+    canModerate ? supabase.rpc("admin_moderation_queue", {}) : null,
+    canModerate ? supabase.rpc("admin_appeal_queue", {}) : null,
   ]);
   const { saved, error } = await searchParams;
 
@@ -190,6 +202,93 @@ async function Dashboard({ searchParams }: { searchParams: PageProps<"/">["searc
                       Retire
                     </button>
                   </form>
+                </li>
+              ))}
+            </ul>
+          </Section>
+        )}
+
+        {reports && (
+          <Section id="moderation" title="Moderation queue">
+            <p style={{ color: colours.muted, marginTop: 0 }}>
+              Reported posts and comments. Three open reports hide an item until you decide. Reporters stay anonymous.
+            </p>
+            {(reports.data ?? []).length === 0 && <p>Nothing to review.</p>}
+            <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: 8 }}>
+              {(reports.data ?? []).map((r) => (
+                <li key={r.target_id} style={{ padding: 12, borderRadius: 8, background: colours.surface }}>
+                  <div style={{ color: colours.muted, fontSize: 14 }}>
+                    {r.target_kind} · {r.district_name} · {r.author_name ?? "private profile"} · {r.moderation_state} ·{" "}
+                    {r.open_reports} open report{r.open_reports === 1 ? "" : "s"}
+                    {(r.reasons ?? []).length > 0 && ` (${(r.reasons ?? []).join(", ")})`}
+                  </div>
+                  <p style={{ margin: "8px 0", whiteSpace: "pre-wrap" }}>{r.body || "(photo only)"}</p>
+                  <form action={moderate} style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+                    <input type="hidden" name="kind" value={r.target_kind} />
+                    <input type="hidden" name="id" value={r.target_id} />
+                    <input
+                      name="reason"
+                      aria-label={`Reason for ${r.target_kind} ${r.target_id}`}
+                      placeholder="Reason (shown to the author)"
+                      required
+                      minLength={5}
+                      style={{ ...input, flex: 1, minWidth: 200 }}
+                    />
+                    <button type="submit" name="decision" value="remove" style={{ ...button, background: colours.danger }}>
+                      Remove
+                    </button>
+                    <button type="submit" name="decision" value="restore" style={button}>
+                      Keep
+                    </button>
+                  </form>
+                </li>
+              ))}
+            </ul>
+          </Section>
+        )}
+
+        {appeals && (
+          <Section id="appeals" title="Appeals">
+            <p style={{ color: colours.muted, marginTop: 0 }}>
+              Authors can appeal a removal once. A different moderator from the one who removed it decides.
+            </p>
+            {(appeals.data ?? []).length === 0 && <p>No open appeals.</p>}
+            <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: 8 }}>
+              {(appeals.data ?? []).map((a) => (
+                <li key={a.appeal_id} style={{ padding: 12, borderRadius: 8, background: colours.surface }}>
+                  <div style={{ color: colours.muted, fontSize: 14 }}>
+                    {a.target_kind} · removed for: {a.removal_reason}
+                  </div>
+                  <p style={{ margin: "8px 0", whiteSpace: "pre-wrap" }}>{a.excerpt}</p>
+                  <p style={{ margin: "8px 0" }}>
+                    <strong>Appeal:</strong> {a.appeal_body}
+                  </p>
+                  {a.can_decide ? (
+                    <form action={decideAppeal} style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+                      <input type="hidden" name="id" value={a.appeal_id} />
+                      <input
+                        name="reason"
+                        aria-label={`Reason for appeal ${a.appeal_id}`}
+                        placeholder="Reason (shown to the author)"
+                        required
+                        minLength={5}
+                        style={{ ...input, flex: 1, minWidth: 200 }}
+                      />
+                      <button type="submit" name="decision" value="overturn" style={button}>
+                        Restore
+                      </button>
+                      <button
+                        type="submit"
+                        name="decision"
+                        value="uphold"
+                        style={{ ...button, background: colours.danger }}
+                      >
+                        Keep removed
+                      </button>
+                    </form>
+                  ) : (
+                    <p style={{ color: colours.muted, margin: 0 }}>You removed this item, so another moderator decides.</p>
+                  )}
                 </li>
               ))}
             </ul>
