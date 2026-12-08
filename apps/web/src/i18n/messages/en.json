@@ -69,5 +69,105 @@
     "signedInAs": "Signed in as {email}",
     "signOut": "Sign out",
     "privateNote": "Your profile is private. Only you can see it."
+  },
+  "site": {
+    "today": "Today",
+    "spots": "Places",
+    "species": "Fish",
+    "community": "Community",
+    "shops": "Shops",
+    "mainNav": "Main",
+    "skipToContent": "Skip to content",
+    "getApp": "The Koooi app for Android is coming soon.",
+    "footerNote": "Koooi prototype. Sample data only.",
+    "portals": "For shops and clubs"
+  },
+  "proto": {
+    "sample": "Sample data",
+    "notice": "Prototype: everything here is sample data. Nothing is saved."
+  },
+  "today": {
+    "title": "Fishing today in Kerala",
+    "intro": "Moon windows, conditions, places and catches from anglers near you.",
+    "advisory": "Advisory",
+    "moonTitle": "Moon and feeding windows",
+    "lit": "{percent} lit",
+    "major": "Major",
+    "minor": "Minor",
+    "approximate": "Approximate times in Kerala time, worked out in your browser.",
+    "loading": "Working out today's windows…",
+    "weather": "Weather",
+    "weatherBody": "29°C, partly cloudy. Wind 12 km/h SW. Rain chance 20%.",
+    "tides": "Tides at Kochi",
+    "tidesBody": "High 05:42 · Low 11:58 · High 18:10 · Low 23:51",
+    "places": "Popular places",
+    "recentCatches": "Recent catches",
+    "seeAll": "See all",
+    "offers": "Offers from local shops"
+  },
+  "spots": {
+    "title": "Fishing places",
+    "intro": "Public places only. Private spots stay in the app, visible only to their owner.",
+    "mapLabel": "Sample outline map of Kerala with places",
+    "mapNote": "Sample outline map. Real map tiles come in the next phase.",
+    "access": "Access",
+    "water": "Water",
+    "district": "District",
+    "shopNearby": "Tackle shop nearby",
+    "localityNote": "Shown at locality level.",
+    "catchesHere": "Recent public catches here",
+    "noCatches": "No public catches yet.",
+    "openInApp": "Save privately and log catches in the app.",
+    "released": "Released"
+  },
+  "water": {
+    "backwater": "Backwater",
+    "river": "River",
+    "sea": "Sea",
+    "reservoir": "Reservoir",
+    "pond": "Pond or canal"
+  },
+  "habitat": {
+    "freshwater": "Freshwater",
+    "brackish": "Brackish",
+    "marine": "Sea"
+  },
+  "moon": {
+    "newMoon": "New moon",
+    "waxingCrescent": "Waxing crescent",
+    "firstQuarter": "First quarter",
+    "waxingGibbous": "Waxing gibbous",
+    "fullMoon": "Full moon",
+    "waningGibbous": "Waning gibbous",
+    "lastQuarter": "Last quarter",
+    "waningCrescent": "Waning crescent"
+  },
+  "speciesPage": {
+    "title": "Fish of Kerala",
+    "intro": "Malayalam, English and scientific names for common sport fish.",
+    "malayalam": "Malayalam name",
+    "scientific": "Scientific name",
+    "habitat": "Habitat",
+    "whereCaught": "Where anglers caught it",
+    "idInApp": "Not sure what you caught? The app suggests species from a photo, and you confirm."
+  },
+  "communityPage": {
+    "title": "Community",
+    "intro": "Catches, stories and questions from anglers. Join in the app.",
+    "comments": "{count} comments",
+    "reactions": "{count} likes",
+    "events": "Club events",
+    "entries": "{count} entries"
+  },
+  "shopsPage": {
+    "title": "Tackle shops and offers",
+    "intro": "Verified local shops. Claim offers in the app and show the code at the counter.",
+    "verified": "Verified shop",
+    "pending": "Verification pending",
+    "hours": "Open {hours}",
+    "sponsored": "Sponsored",
+    "validUntil": "Valid until {date}",
+    "offers": "Offers",
+    "shopsList": "Shops"
   }
 }
