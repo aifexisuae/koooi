@@ -305,5 +305,6 @@
   "inboxAppealOverturned": "قُبل طعنك. منشورك مرئي مجددًا.",
   "inboxSettings": "ما الذي تريد أن نخبرك به",
   "inboxPrefSocial": "التعليقات والإعجابات والمتابعات",
-  "inboxPrefModeration": "قرارات الإشراف على منشوراتي"
+  "inboxPrefModeration": "قرارات الإشراف على منشوراتي",
+  "inboxTicketReply": "رد دعم Koooi على سؤالك. اقرأه في قسم المساعدة على الموقع."
 }

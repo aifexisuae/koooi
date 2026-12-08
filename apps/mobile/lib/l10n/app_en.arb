@@ -495,5 +495,6 @@
   "inboxAppealOverturned": "Your appeal was accepted. Your post is visible again.",
   "inboxSettings": "What to tell me about",
   "inboxPrefSocial": "Comments, likes and follows",
-  "inboxPrefModeration": "Moderation decisions about my posts"
+  "inboxPrefModeration": "Moderation decisions about my posts",
+  "inboxTicketReply": "Koooi support answered your question. Read it under Help on the website."
 }

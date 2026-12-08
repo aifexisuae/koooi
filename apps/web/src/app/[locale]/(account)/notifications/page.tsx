@@ -90,6 +90,14 @@ async function Inbox({
               </p>
               <p className="text-sm text-muted">
                 <time dateTime={n.created_at}>{when.format(new Date(n.created_at))}</time>
+                {n.ticket_id && (
+                  <>
+                    {" · "}
+                    <Link href={`/${locale}/support/${n.ticket_id}`} className="font-semibold text-primary">
+                      {p.viewTicket}
+                    </Link>
+                  </>
+                )}
                 {n.post_id && n.kind !== "removed" && (
                   <>
                     {" · "}

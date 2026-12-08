@@ -1019,4 +1019,8 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get inboxPrefModeration => 'मेरी पोस्ट पर मॉडरेशन के फ़ैसले';
+
+  @override
+  String get inboxTicketReply =>
+      'Koooi सहायता ने आपके सवाल का जवाब दिया। वेबसाइट पर मदद में पढ़ें।';
 }

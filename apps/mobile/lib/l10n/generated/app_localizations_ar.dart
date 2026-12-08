@@ -1005,4 +1005,8 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get inboxPrefModeration => 'قرارات الإشراف على منشوراتي';
+
+  @override
+  String get inboxTicketReply =>
+      'رد دعم Koooi على سؤالك. اقرأه في قسم المساعدة على الموقع.';
 }

@@ -306,3 +306,23 @@ export async function moveArticle(form: FormData): Promise<void> {
   revalidatePath("/");
   redirect(`/?${error ? "error=denied" : "saved=article"}#articles`);
 }
+
+/** Answer or close a support ticket (support role, aal2, reason, audited). */
+export async function answerTicket(form: FormData): Promise<void> {
+  await requireStaff();
+  const id = String(form.get("id") ?? "");
+  const body = String(form.get("body") ?? "").trim().slice(0, 4000);
+  const close = form.get("close") === "1";
+  const reason = reasonFrom(form);
+  if (reason.length < 5) redirect("/?error=reason#support");
+  if (!UUID.test(id) || (!close && body.length < 2)) redirect("/?error=denied#support");
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("admin_answer_ticket", {
+    p_ticket_id: id,
+    p_body: body,
+    p_close: close,
+    p_reason: reason,
+  });
+  revalidatePath("/");
+  redirect(`/?${error ? "error=denied" : "saved=ticket"}#support`);
+}

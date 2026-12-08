@@ -83,6 +83,7 @@ class _InboxScreenState extends ConsumerState<InboxScreen> {
     'removed' => l.inboxRemoved,
     'appeal_upheld' => l.inboxAppealUpheld,
     'appeal_overturned' => l.inboxAppealOverturned,
+    'ticket_reply' => l.inboxTicketReply,
     _ => n.kind,
   };
 

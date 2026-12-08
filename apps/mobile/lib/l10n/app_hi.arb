@@ -305,5 +305,6 @@
   "inboxAppealOverturned": "आपकी अपील स्वीकार हुई। आपकी पोस्ट फिर से दिख रही है।",
   "inboxSettings": "किन बातों की सूचना दें",
   "inboxPrefSocial": "टिप्पणियाँ, लाइक और फ़ॉलो",
-  "inboxPrefModeration": "मेरी पोस्ट पर मॉडरेशन के फ़ैसले"
+  "inboxPrefModeration": "मेरी पोस्ट पर मॉडरेशन के फ़ैसले",
+  "inboxTicketReply": "Koooi सहायता ने आपके सवाल का जवाब दिया। वेबसाइट पर मदद में पढ़ें।"
 }

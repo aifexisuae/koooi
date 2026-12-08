@@ -6,6 +6,7 @@ import { requireStaff } from "@/lib/staff";
 import { createClient } from "@/lib/supabase";
 
 import { ArticlesSection } from "./articles";
+import { SupportSection } from "./support";
 import {
   decideAppeal,
   moderate,
@@ -60,6 +61,7 @@ async function Dashboard({ searchParams }: { searchParams: PageProps<"/">["searc
   const isAdmin = staff.roles.includes("admin");
   const canCurate = isAdmin || staff.roles.includes("curator");
   const canModerate = isAdmin || staff.roles.includes("moderator");
+  const canSupport = isAdmin || staff.roles.includes("support");
   const supabase = await createClient();
   const [flags, usage, audit, queue, suggestions, catalogue, advisories, regions, reports, appeals, articles] =
     await Promise.all([
@@ -209,6 +211,12 @@ async function Dashboard({ searchParams }: { searchParams: PageProps<"/">["searc
                 </li>
               ))}
             </ul>
+          </Section>
+        )}
+
+        {canSupport && (
+          <Section id="support" title="Support tickets">
+            <SupportSection />
           </Section>
         )}
 
