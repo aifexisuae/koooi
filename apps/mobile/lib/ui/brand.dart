@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import 'package:flutter/services.dart' show SystemUiOverlayStyle;
 import 'package:material_ui/material_ui.dart';
 
 import '../app/palette.dart';
@@ -253,34 +254,55 @@ class KoooiHeroScaffold extends StatelessWidget {
   final double bottomPadding;
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    floatingActionButton: floatingActionButton,
-    // One column, so the cards paint above the hero they overlap.
-    body: SingleChildScrollView(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
+  Widget build(BuildContext context) => AnnotatedRegion<SystemUiOverlayStyle>(
+    // White status bar icons on the blue header; a blue strip stays behind
+    // them when the content scrolls up, so they stay readable.
+    value: SystemUiOverlayStyle.light,
+    child: Scaffold(
+      floatingActionButton: floatingActionButton,
+      body: Stack(
         children: [
-          hero,
-          Transform.translate(
-            offset: Offset(0, -overlap),
-            child: Padding(
-              padding: const EdgeInsetsDirectional.symmetric(
-                horizontal: KoooiTokens.space4,
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  for (var i = 0; i < children.length; i++) ...[
-                    if (i > 0) const SizedBox(height: KoooiTokens.space3),
-                    children[i],
-                  ],
-                ],
-              ),
+          _scroll(),
+          PositionedDirectional(
+            top: 0,
+            start: 0,
+            end: 0,
+            height: MediaQuery.paddingOf(context).top,
+            child: ColoredBox(
+              key: const Key('statusBarScrim'),
+              color: context.palette.blue700,
             ),
           ),
-          SizedBox(height: math.max(0, bottomPadding - overlap)),
         ],
       ),
+    ),
+  );
+
+  // One column, so the cards paint above the hero they overlap.
+  Widget _scroll() => SingleChildScrollView(
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        hero,
+        Transform.translate(
+          offset: Offset(0, -overlap),
+          child: Padding(
+            padding: const EdgeInsetsDirectional.symmetric(
+              horizontal: KoooiTokens.space4,
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                for (var i = 0; i < children.length; i++) ...[
+                  if (i > 0) const SizedBox(height: KoooiTokens.space3),
+                  children[i],
+                ],
+              ],
+            ),
+          ),
+        ),
+        SizedBox(height: math.max(0, bottomPadding - overlap)),
+      ],
     ),
   );
 }

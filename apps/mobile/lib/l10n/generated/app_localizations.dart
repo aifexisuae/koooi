@@ -1940,6 +1940,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Koooi support answered your question. Read it under Help on the website.'**
   String get inboxTicketReply;
+
+  /// No description provided for @deleteAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete account'**
+  String get deleteAccount;
+
+  /// No description provided for @deleteAccountSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Removes your diary, spots and photos for good'**
+  String get deleteAccountSubtitle;
+
+  /// No description provided for @deleteAccountTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete your account?'**
+  String get deleteAccountTitle;
+
+  /// No description provided for @deleteAccountBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This permanently deletes your account, diary, spots, photos and share links. It cannot be undone. Type DELETE to confirm.'**
+  String get deleteAccountBody;
+
+  /// No description provided for @deleteAccountTypeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Type DELETE'**
+  String get deleteAccountTypeHint;
+
+  /// No description provided for @deleteAccountConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete for good'**
+  String get deleteAccountConfirm;
+
+  /// No description provided for @deleteAccountDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account has been deleted.'**
+  String get deleteAccountDone;
+
+  /// No description provided for @deleteAccountFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'That did not delete. Please try again.'**
+  String get deleteAccountFailed;
+
+  /// No description provided for @deleteAccountStaff.
+  ///
+  /// In en, this message translates to:
+  /// **'Staff accounts are closed by an administrator.'**
+  String get deleteAccountStaff;
 }
 
 class _AppLocalizationsDelegate

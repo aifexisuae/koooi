@@ -452,6 +452,37 @@ class _ProfileFormState extends ConsumerState<ProfileForm> {
     super.dispose();
   }
 
+  /// Asks the angler to type DELETE, then deletes the account on the server.
+  Future<void> _deleteAccount() async {
+    final l = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => const _DeleteDialog(),
+    );
+    if (confirmed != true || !mounted) return;
+    setState(() => _busy = true);
+    try {
+      await ref.read(authRepositoryProvider).deleteAccount();
+      messenger.showSnackBar(SnackBar(content: Text(l.deleteAccountDone)));
+      if (mounted) context.go('/today');
+    } on DeleteRefused catch (e) {
+      messenger.showSnackBar(
+        SnackBar(
+          content: Text(
+            e.reason == 'staff_account'
+                ? l.deleteAccountStaff
+                : l.deleteAccountFailed,
+          ),
+        ),
+      );
+    } catch (_) {
+      messenger.showSnackBar(SnackBar(content: Text(l.deleteAccountFailed)));
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
   Future<void> _save() async {
     final l = AppLocalizations.of(context);
     final name = _name.text.trim();
@@ -692,6 +723,16 @@ class _ProfileFormState extends ConsumerState<ProfileForm> {
               destructive: true,
               onTap: () => ref.read(authRepositoryProvider).signOut(),
             ),
+            if (!_firstRun)
+              GroupedTile(
+                key: const Key('deleteAccount'),
+                icon: Icons.delete_forever_outlined,
+                tone: TileTone.coral,
+                title: l.deleteAccount,
+                subtitle: l.deleteAccountSubtitle,
+                destructive: true,
+                onTap: _busy ? null : _deleteAccount,
+              ),
           ],
         ),
       ],
@@ -743,4 +784,62 @@ class _Avatar extends StatelessWidget {
             ),
           ),
   );
+}
+
+/// Confirmation that needs the word DELETE typed, so a stray tap cannot
+/// erase an angler's diary.
+class _DeleteDialog extends StatefulWidget {
+  const _DeleteDialog();
+  @override
+  State<_DeleteDialog> createState() => _DeleteDialogState();
+}
+
+class _DeleteDialogState extends State<_DeleteDialog> {
+  final _text = TextEditingController();
+
+  @override
+  void dispose() {
+    _text.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final ok = _text.text.trim() == 'DELETE';
+    return AlertDialog(
+      title: Text(l.deleteAccountTitle),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(l.deleteAccountBody),
+          const SizedBox(height: KoooiTokens.space3),
+          TextField(
+            key: const Key('deleteConfirm'),
+            controller: _text,
+            autocorrect: false,
+            textDirection: TextDirection.ltr,
+            decoration: InputDecoration(labelText: l.deleteAccountTypeHint),
+            onChanged: (_) => setState(() {}),
+          ),
+        ],
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(false),
+          child: Text(l.cancel),
+        ),
+        FilledButton(
+          key: const Key('deleteConfirmButton'),
+          style: FilledButton.styleFrom(
+            backgroundColor: Theme.of(context).colorScheme.error,
+            foregroundColor: Theme.of(context).colorScheme.onError,
+          ),
+          onPressed: ok ? () => Navigator.of(context).pop(true) : null,
+          child: Text(l.deleteAccountConfirm),
+        ),
+      ],
+    );
+  }
 }
