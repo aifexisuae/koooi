@@ -242,6 +242,22 @@ class AppLocalizationsHi extends AppLocalizations {
   String get windowNow => 'अभी';
 
   @override
+  String get nextWindowTitle => 'अगला भोजन समय';
+
+  @override
+  String get windowOnNowTitle => 'अभी भोजन समय';
+
+  @override
+  String windowStartsAt(String time) {
+    return '$time बजे शुरू';
+  }
+
+  @override
+  String windowUntil(String time) {
+    return '$time तक';
+  }
+
+  @override
   String get moonApproximate => 'अनुमानित समय, आपके फ़ोन पर गणना किया गया।';
 
   @override

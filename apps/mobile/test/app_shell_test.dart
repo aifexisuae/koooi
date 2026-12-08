@@ -54,7 +54,13 @@ void main() {
     await tester.tap(find.text('English').last);
     await tester.pumpAndSettle();
 
-    expect(find.widgetWithText(AppBar, 'Today'), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.byKey(const Key('todayHero')),
+        matching: find.text('Today'),
+      ),
+      findsOneWidget,
+    );
     expect(await db.readSetting('locale'), 'en');
   });
 
@@ -73,7 +79,13 @@ void main() {
     await db.writeSetting('locale', 'ar');
 
     await _pumpApp(tester, db: db);
-    expect(find.widgetWithText(AppBar, 'اليوم'), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.byKey(const Key('todayHero')),
+        matching: find.text('اليوم'),
+      ),
+      findsOneWidget,
+    );
     final context = tester.element(find.byType(KoooiNavBar));
     expect(Directionality.of(context), TextDirection.rtl);
   });
@@ -84,7 +96,13 @@ void main() {
     await db.writeSetting('locale', 'hi');
 
     await _pumpApp(tester, db: db);
-    expect(find.widgetWithText(AppBar, 'आज'), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.byKey(const Key('todayHero')),
+        matching: find.text('आज'),
+      ),
+      findsOneWidget,
+    );
     final context = tester.element(find.byType(KoooiNavBar));
     expect(Directionality.of(context), TextDirection.ltr);
   });

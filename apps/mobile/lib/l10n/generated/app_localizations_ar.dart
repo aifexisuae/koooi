@@ -236,6 +236,22 @@ class AppLocalizationsAr extends AppLocalizations {
   String get windowNow => 'الآن';
 
   @override
+  String get nextWindowTitle => 'نافذة التغذية التالية';
+
+  @override
+  String get windowOnNowTitle => 'نافذة التغذية الآن';
+
+  @override
+  String windowStartsAt(String time) {
+    return 'تبدأ الساعة $time';
+  }
+
+  @override
+  String windowUntil(String time) {
+    return 'حتى $time';
+  }
+
+  @override
   String get moonApproximate => 'أوقات تقريبية، محسوبة على هاتفك.';
 
   @override

@@ -102,6 +102,24 @@
   "windowMajor": "Major",
   "windowMinor": "Minor",
   "windowNow": "Now",
+  "nextWindowTitle": "Next feeding window",
+  "windowOnNowTitle": "Feeding window now",
+  "windowStartsAt": "Starts at {time}",
+  "@windowStartsAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "windowUntil": "Until {time}",
+  "@windowUntil": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "moonApproximate": "Approximate times, worked out on your phone.",
   "weatherCardTitle": "Weather",
   "weatherWind": "Wind {speed} km/h {direction}",

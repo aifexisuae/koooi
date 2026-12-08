@@ -243,6 +243,22 @@ class AppLocalizationsMl extends AppLocalizations {
   String get windowNow => 'ഇപ്പോൾ';
 
   @override
+  String get nextWindowTitle => 'അടുത്ത തീറ്റ സമയം';
+
+  @override
+  String get windowOnNowTitle => 'ഇപ്പോൾ തീറ്റ സമയം';
+
+  @override
+  String windowStartsAt(String time) {
+    return '$time-ന് തുടങ്ങും';
+  }
+
+  @override
+  String windowUntil(String time) {
+    return '$time വരെ';
+  }
+
+  @override
   String get moonApproximate => 'ഏകദേശ സമയം, നിങ്ങളുടെ ഫോണിൽ കണക്കാക്കിയത്.';
 
   @override
