@@ -239,6 +239,66 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"club_invites": {
+                  Row: {
+                    "club_id": string,"code_hash": string,"created_at": string,"created_by": string | null,"expires_at": string,"id": string,"used_at": string | null,"used_by": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "club_id": string,"code_hash": string,"created_at"?: string,"created_by"?: string | null,"expires_at"?: string,"id"?: string,"used_at"?: string | null,"used_by"?: string | null
+                  }
+                  Update: {
+                    "club_id"?: string,"code_hash"?: string,"created_at"?: string,"created_by"?: string | null,"expires_at"?: string,"id"?: string,"used_at"?: string | null,"used_by"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "club_invites_club_id_fkey"
+      columns: ["club_id"]
+isOneToOne: false
+      referencedRelation: "clubs"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"club_members": {
+                  Row: {
+                    "club_id": string,"joined_at": string,"role": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "club_id": string,"joined_at"?: string,"role": string,"user_id": string
+                  }
+                  Update: {
+                    "club_id"?: string,"joined_at"?: string,"role"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "club_members_club_id_fkey"
+      columns: ["club_id"]
+isOneToOne: false
+      referencedRelation: "clubs"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"clubs": {
+                  Row: {
+                    "about": string | null,"contact": string | null,"created_at": string,"created_by": string | null,"evidence_note": string | null,"id": string,"name": string,"region_id": string,"slug": string,"state": string,"state_reason": string | null,"updated_at": string,"verified_at": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "about"?: string | null,"contact"?: string | null,"created_at"?: string,"created_by"?: string | null,"evidence_note"?: string | null,"id"?: string,"name": string,"region_id": string,"slug": string,"state"?: string,"state_reason"?: string | null,"updated_at"?: string,"verified_at"?: string | null
+                  }
+                  Update: {
+                    "about"?: string | null,"contact"?: string | null,"created_at"?: string,"created_by"?: string | null,"evidence_note"?: string | null,"id"?: string,"name"?: string,"region_id"?: string,"slug"?: string,"state"?: string,"state_reason"?: string | null,"updated_at"?: string,"verified_at"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "clubs_region_id_fkey"
+      columns: ["region_id"]
+isOneToOne: false
+      referencedRelation: "regions"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"conditions_cache": {
                   Row: {
                     "cell": string,"fetched_at": string,"payload": NonNullable<Json>
@@ -266,6 +326,124 @@ isOneToOne: false
                   }
                   Relationships: [
                     
+                  ]
+                },"event_entries": {
+                  Row: {
+                    "catch_id": string,"caught_at": string,"event_id": string,"flag_duplicate": boolean,"flag_late_log": boolean,"flag_outside": boolean,"id": string,"length_mm": number | null,"review_reason": string | null,"review_state": string,"reviewed_at": string | null,"reviewed_by": string | null,"species_id": string | null,"submitted_at": string,"user_id": string,"weight_g": number | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "catch_id": string,"caught_at": string,"event_id": string,"flag_duplicate"?: boolean,"flag_late_log"?: boolean,"flag_outside"?: boolean,"id"?: string,"length_mm"?: number | null,"review_reason"?: string | null,"review_state"?: string,"reviewed_at"?: string | null,"reviewed_by"?: string | null,"species_id"?: string | null,"submitted_at"?: string,"user_id": string,"weight_g"?: number | null
+                  }
+                  Update: {
+                    "catch_id"?: string,"caught_at"?: string,"event_id"?: string,"flag_duplicate"?: boolean,"flag_late_log"?: boolean,"flag_outside"?: boolean,"id"?: string,"length_mm"?: number | null,"review_reason"?: string | null,"review_state"?: string,"reviewed_at"?: string | null,"reviewed_by"?: string | null,"species_id"?: string | null,"submitted_at"?: string,"user_id"?: string,"weight_g"?: number | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "event_entries_catch_id_fkey"
+      columns: ["catch_id"]
+isOneToOne: false
+      referencedRelation: "catches"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "event_entries_event_id_fkey"
+      columns: ["event_id"]
+isOneToOne: false
+      referencedRelation: "events"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "event_entries_species_id_fkey"
+      columns: ["species_id"]
+isOneToOne: false
+      referencedRelation: "species"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"event_registrations": {
+                  Row: {
+                    "event_id": string,"registered_at": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "event_id": string,"registered_at"?: string,"user_id": string
+                  }
+                  Update: {
+                    "event_id"?: string,"registered_at"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "event_registrations_event_id_fkey"
+      columns: ["event_id"]
+isOneToOne: false
+      referencedRelation: "events"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"event_results": {
+                  Row: {
+                    "catches": number,"display_name": string | null,"event_id": string,"rank": number,"score": number,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "catches": number,"display_name"?: string | null,"event_id": string,"rank": number,"score": number,"user_id": string
+                  }
+                  Update: {
+                    "catches"?: number,"display_name"?: string | null,"event_id"?: string,"rank"?: number,"score"?: number,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "event_results_event_id_fkey"
+      columns: ["event_id"]
+isOneToOne: false
+      referencedRelation: "events"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"event_translations": {
+                  Row: {
+                    "event_id": string,"locale": string,"rules": string | null,"title": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "event_id": string,"locale": string,"rules"?: string | null,"title": string
+                  }
+                  Update: {
+                    "event_id"?: string,"locale"?: string,"rules"?: string | null,"title"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "event_translations_event_id_fkey"
+      columns: ["event_id"]
+isOneToOne: false
+      referencedRelation: "events"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"events": {
+                  Row: {
+                    "club_id": string,"created_at": string,"created_by": string | null,"ends_at": string,"id": string,"max_entries": number,"members_only": boolean,"published_at": string | null,"region_id": string,"results_at": string | null,"scoring": string,"species_ids": (string)[],"sponsor_name": string | null,"sponsored": boolean,"starts_at": string,"state": string,"updated_at": string,"water_types": (string)[]
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "club_id": string,"created_at"?: string,"created_by"?: string | null,"ends_at": string,"id"?: string,"max_entries"?: number,"members_only"?: boolean,"published_at"?: string | null,"region_id": string,"results_at"?: string | null,"scoring"?: string,"species_ids"?: (string)[],"sponsor_name"?: string | null,"sponsored"?: boolean,"starts_at": string,"state"?: string,"updated_at"?: string,"water_types"?: (string)[]
+                  }
+                  Update: {
+                    "club_id"?: string,"created_at"?: string,"created_by"?: string | null,"ends_at"?: string,"id"?: string,"max_entries"?: number,"members_only"?: boolean,"published_at"?: string | null,"region_id"?: string,"results_at"?: string | null,"scoring"?: string,"species_ids"?: (string)[],"sponsor_name"?: string | null,"sponsored"?: boolean,"starts_at"?: string,"state"?: string,"updated_at"?: string,"water_types"?: (string)[]
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "events_club_id_fkey"
+      columns: ["club_id"]
+isOneToOne: false
+      referencedRelation: "clubs"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "events_region_id_fkey"
+      columns: ["region_id"]
+isOneToOne: false
+      referencedRelation: "regions"
+      referencedColumns: ["id"]
+    }
                   ]
                 },"feature_flags": {
                   Row: {
@@ -941,7 +1119,10 @@ isOneToOne: false
             [_ in never]: never
           }
           Functions: {
-            "accept_shop_invite":
+            "accept_club_invite":
+{ Args: { "p_code": string }; Returns: string
+                           },
+"accept_shop_invite":
 { Args: { "p_code": string }; Returns: string
                            },
 "add_comment":
@@ -961,6 +1142,11 @@ isOneToOne: false
 "admin_audit_log":
 { Args: { "p_limit"?: number,"p_reason"?: string }; Returns: {
               "action": string,"actor_aal": string,"actor_email": string,"entity_id": string,"entity_type": string,"id": number,"occurred_at": string,"reason": string
+            }[]
+                           },
+"admin_club_queue":
+{ Args: { "p_reason"?: string,"p_state"?: string }; Returns: {
+              "contact": string,"created_at": string,"evidence_note": string,"id": string,"name": string,"owner_name": string,"region_code": string,"slug": string,"state": string
             }[]
                            },
 "admin_decide_appeal":
@@ -994,6 +1180,9 @@ isOneToOne: false
                            },
 "admin_save_article":
 { Args: { "p_reason": string,"p_slug": string,"p_texts": Json,"p_topic": string }; Returns: string
+                           },
+"admin_set_club_state":
+{ Args: { "p_club": string,"p_reason": string,"p_state": string }; Returns: undefined
                            },
 "admin_set_shop_state":
 { Args: { "p_reason": string,"p_shop": string,"p_state": string }; Returns: undefined
@@ -1039,6 +1228,9 @@ isOneToOne: false
 "appeal_moderation":
 { Args: { "p_action_id": string,"p_body": string }; Returns: string
                            },
+"apply_club":
+{ Args: { "p_about"?: string,"p_contact"?: string,"p_evidence_note"?: string,"p_name": string,"p_region_code": string }; Returns: string
+                           },
 "apply_shop":
 { Args: { "p_about"?: string,"p_address": string,"p_delivery"?: boolean,"p_evidence_note"?: string,"p_hours"?: string,"p_name": string,"p_phone"?: string,"p_pickup"?: boolean,"p_region_code": string }; Returns: string
                            },
@@ -1069,8 +1261,26 @@ isOneToOne: false
 "close_ticket":
 { Args: { "p_ticket_id": string }; Returns: undefined
                            },
+"club_details":
+{ Args: { "p_club": string }; Returns: {
+              "about": string,"contact": string,"id": string,"members": number,"name": string,"region_code": string,"role": string,"slug": string,"state": string,"state_reason": string
+            }[]
+                           },
+"club_events":
+{ Args: { "p_club": string }; Returns: {
+              "accepted": number,"ends_at": string,"id": string,"max_entries": number,"members_only": boolean,"pending": number,"region_code": string,"registrations": number,"scoring": string,"species_slugs": (string)[],"sponsor_name": string,"starts_at": string,"state": string,"texts": Json,"title": string,"water_types": (string)[]
+            }[]
+                           },
+"club_member_list":
+{ Args: { "p_club": string }; Returns: {
+              "display_name": string,"is_me": boolean,"joined_at": string,"role": string,"user_id": string
+            }[]
+                           },
 "confirm_catch_photo":
 { Args: { "p_media_id": string }; Returns: string
+                           },
+"create_club_invite":
+{ Args: { "p_club": string }; Returns: string
                            },
 "create_shop_invite":
 { Args: { "p_role": string,"p_shop": string }; Returns: string
@@ -1089,6 +1299,21 @@ isOneToOne: false
                            },
 "delete_trip":
 { Args: { "p_id": string }; Returns: undefined
+                           },
+"event_ranking_preview":
+{ Args: { "p_event": string }; Returns: {
+              "catches": number,"display_name": string,"rank": number,"score": number
+            }[]
+                           },
+"event_results":
+{ Args: { "p_event": string }; Returns: {
+              "catches": number,"display_name": string,"is_me": boolean,"rank": number,"score": number
+            }[]
+                           },
+"event_review_queue":
+{ Args: { "p_event": string }; Returns: {
+              "caught_at": string,"entrant_name": string,"flag_duplicate": boolean,"flag_late_log": boolean,"flag_outside": boolean,"id": string,"is_mine": boolean,"length_mm": number,"photos": number,"review_reason": string,"review_state": string,"species_name": string,"submitted_at": string,"weight_g": number
+            }[]
                            },
 "export_my_data":
 { Args: Record<PropertyKey, never>; Returns: Json
@@ -1147,9 +1372,22 @@ isOneToOne: false
 "grant_role":
 { Args: { "p_expires_at"?: string,"p_reason": string,"p_role": string,"p_user": string }; Returns: string
                            },
+"join_club":
+{ Args: { "p_slug": string }; Returns: string
+                           },
 "list_articles":
 { Args: { "p_limit"?: number,"p_locale"?: string,"p_topic"?: string }; Returns: {
               "locale": string,"published_at": string,"slug": string,"summary": string,"title": string,"topic": string
+            }[]
+                           },
+"list_clubs":
+{ Args: { "p_locale"?: string,"p_region_code"?: string }; Returns: {
+              "about": string,"district_code": string,"district_name": string,"is_member": boolean,"members": number,"name": string,"slug": string
+            }[]
+                           },
+"list_events":
+{ Args: { "p_club_slug"?: string,"p_event_id"?: string,"p_locale"?: string,"p_region_code"?: string }; Returns: {
+              "club_name": string,"club_slug": string,"district_code": string,"district_name": string,"ends_at": string,"id": string,"max_entries": number,"members_only": boolean,"registered": boolean,"registrations": number,"rules": string,"scoring": string,"species_names": (string)[],"sponsor_name": string,"starts_at": string,"state": string,"submit_until": string,"text_locale": string,"title": string,"water_types": (string)[]
             }[]
                            },
 "list_my_catches":
@@ -1205,8 +1443,18 @@ isOneToOne: false
               "code_hint": string,"created_at": string,"expires_at": string,"id": string,"offer_id": string,"redeemed_at": string,"shop_name": string,"shop_slug": string,"state": string,"title": string
             }[]
                            },
+"my_clubs":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "id": string,"name": string,"region_code": string,"role": string,"slug": string,"state": string,"state_reason": string
+            }[]
+                           },
 "my_diary_stats":
 { Args: { "p_from"?: string,"p_locale"?: string }; Returns: Json
+                           },
+"my_entries":
+{ Args: { "p_event"?: string,"p_locale"?: string }; Returns: {
+              "catch_id": string,"caught_at": string,"event_id": string,"id": string,"length_mm": number,"review_reason": string,"review_state": string,"species_name": string,"submitted_at": string,"weight_g": number
+            }[]
                            },
 "my_identification":
 { Args: { "p_locale"?: string,"p_run_id": string }; Returns: {
@@ -1268,6 +1516,9 @@ isOneToOne: false
 "publish_catch":
 { Args: { "p_body"?: string,"p_catch_id": string,"p_locale"?: string,"p_region_code"?: string }; Returns: string
                            },
+"publish_results":
+{ Args: { "p_event": string }; Returns: number
+                           },
 "publish_story":
 { Args: { "p_body": string,"p_locale"?: string,"p_region_code": string,"p_species_slug"?: string,"p_water_type"?: string }; Returns: string
                            },
@@ -1299,6 +1550,9 @@ isOneToOne: false
               "id": string,"object_path": string,"upload_state": string
             }[]
                            },
+"register_event":
+{ Args: { "p_event": string }; Returns: undefined
+                           },
 "reissue_claim_code":
 { Args: { "p_claim": string }; Returns: string
                            },
@@ -1311,6 +1565,9 @@ isOneToOne: false
 "resolve_species_suggestion":
 { Args: { "p_id": string,"p_reason": string,"p_species_slug"?: string,"p_state": string }; Returns: undefined
                            },
+"review_entry":
+{ Args: { "p_entry": string,"p_reason": string,"p_state": string }; Returns: undefined
+                           },
 "revoke_role":
 { Args: { "p_reason": string,"p_role": string,"p_user": string }; Returns: undefined
                            },
@@ -1318,6 +1575,9 @@ isOneToOne: false
 { Args: { "p_bait"?: string,"p_base_version"?: number,"p_caught_at": string,"p_client_uuid": string,"p_lat"?: number,"p_length_mm"?: number,"p_lng"?: number,"p_released"?: boolean,"p_species_note"?: string,"p_species_slug"?: string,"p_spot_id"?: string,"p_story"?: string,"p_trip_id"?: string,"p_water_type"?: string,"p_weight_g"?: number }; Returns: {
               "id": string,"public_locality_id": string,"version": number
             }[]
+                           },
+"save_event":
+{ Args: { "p_club": string,"p_ends_at": string,"p_event": string,"p_max_entries": number,"p_members_only": boolean,"p_region_code": string,"p_scoring": string,"p_species_slugs": (string)[],"p_sponsor_name": string,"p_starts_at": string,"p_texts": Json,"p_water_types": (string)[] }; Returns: string
                            },
 "save_offer":
 { Args: { "p_claim_days"?: number,"p_ends_at": string,"p_fulfilment": string,"p_max_claims": number,"p_offer": string,"p_original_price": number,"p_price": number,"p_shop": string,"p_sponsored": boolean,"p_starts_at": string,"p_stock": string,"p_texts": Json }; Returns: string
@@ -1335,8 +1595,14 @@ isOneToOne: false
 "set_ai_provider":
 { Args: { "p_day_limit_minor": number,"p_enabled": boolean,"p_key": string,"p_month_limit_minor": number,"p_reason": string }; Returns: undefined
                            },
+"set_club_member":
+{ Args: { "p_club": string,"p_role": string,"p_user": string }; Returns: undefined
+                           },
 "set_config_value":
 { Args: { "p_key": string,"p_reason": string,"p_value": Json }; Returns: undefined
+                           },
+"set_event_state":
+{ Args: { "p_event": string,"p_state": string }; Returns: undefined
                            },
 "set_flag":
 { Args: { "p_description"?: string,"p_enabled": boolean,"p_key": string,"p_reason": string,"p_rules": Json }; Returns: undefined
@@ -1393,6 +1659,9 @@ isOneToOne: false
 "store_conditions":
 { Args: { "p_cell": string,"p_payload": Json }; Returns: undefined
                            },
+"submit_entry":
+{ Args: { "p_catch": string,"p_event": string }; Returns: string
+                           },
 "suggest_species":
 { Args: { "p_locale": string,"p_name": string,"p_note"?: string,"p_scientific"?: string }; Returns: string
                            },
@@ -1405,11 +1674,17 @@ isOneToOne: false
 "unshare_catch":
 { Args: { "p_catch_id": string }; Returns: undefined
                            },
+"update_club":
+{ Args: { "p_about": string,"p_club": string,"p_contact": string,"p_name": string,"p_region_code": string }; Returns: undefined
+                           },
 "update_shop":
 { Args: { "p_about": string,"p_address": string,"p_delivery": boolean,"p_hours": string,"p_name": string,"p_phone": string,"p_pickup": boolean,"p_region_code": string,"p_shop": string }; Returns: undefined
                            },
 "withdraw_consent":
 { Args: { "p_type": string }; Returns: undefined
+                           },
+"withdraw_entry":
+{ Args: { "p_entry": string }; Returns: undefined
                            }
           }
           Enums: {
