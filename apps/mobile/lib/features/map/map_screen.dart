@@ -11,6 +11,7 @@ import '../../prototype/sample_data.dart';
 import '../../ui/labels.dart';
 import '../common/app_bar_actions.dart';
 import '../../data/data_providers.dart';
+import '../../ui/brand.dart';
 import 'kerala_outline.dart';
 import 'tile_map_view.dart';
 
@@ -47,6 +48,7 @@ class _MapScreenState extends ConsumerState<MapScreen> {
     final spots = _visible;
     return Scaffold(
       appBar: AppBar(
+        flexibleSpace: const HeroGradient(),
         title: Text(l.tabMap),
         actions: [
           IconButton(
@@ -106,13 +108,11 @@ class _MapScreenState extends ConsumerState<MapScreen> {
           ),
           Expanded(
             child: spots.isEmpty
-                ? Center(
-                    child: Padding(
-                      padding: const EdgeInsetsDirectional.all(
-                        KoooiTokens.space6,
-                      ),
-                      child: Text(l.mapNoResults, textAlign: TextAlign.center),
+                ? ListView(
+                    padding: const EdgeInsetsDirectional.all(
+                      KoooiTokens.space4,
                     ),
+                    children: [EmptyState(title: l.mapNoResults)],
                   )
                 : _list
                 ? _SpotList(spots: spots)

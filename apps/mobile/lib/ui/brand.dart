@@ -507,12 +507,12 @@ class EmptyState extends StatelessWidget {
   const EmptyState({
     super.key,
     required this.title,
-    required this.body,
+    this.body,
     this.action,
     this.picture = const EmptyPicture(),
   });
   final String title;
-  final String body;
+  final String? body;
   final Widget? action;
   final Widget picture;
 
@@ -530,12 +530,14 @@ class EmptyState extends StatelessWidget {
             picture,
             const SizedBox(height: KoooiTokens.space4),
             Text(title, style: theme.titleLarge, textAlign: TextAlign.center),
-            const SizedBox(height: KoooiTokens.space2),
-            Text(
-              body,
-              textAlign: TextAlign.center,
-              style: theme.bodyMedium?.copyWith(color: KoooiTokens.textMuted),
-            ),
+            if (body != null) ...[
+              const SizedBox(height: KoooiTokens.space2),
+              Text(
+                body!,
+                textAlign: TextAlign.center,
+                style: theme.bodyMedium?.copyWith(color: KoooiTokens.textMuted),
+              ),
+            ],
             if (action != null) ...[
               const SizedBox(height: KoooiTokens.space5),
               SizedBox(width: double.infinity, child: action),
@@ -545,6 +547,19 @@ class EmptyState extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Gradient background for plain app bars, so every screen header
+/// matches the hero (use as `AppBar(flexibleSpace: const HeroGradient())`).
+class HeroGradient extends StatelessWidget {
+  const HeroGradient({super.key});
+
+  @override
+  Widget build(BuildContext context) => SizedBox.expand(
+    child: DecoratedBox(
+      decoration: BoxDecoration(gradient: heroGradient(context.palette)),
+    ),
+  );
 }
 
 /// Default empty-state picture: a diary page with a fish over water.

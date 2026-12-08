@@ -8,6 +8,7 @@ import '../../prototype/models.dart';
 import '../../prototype/sample_data.dart';
 import '../../ui/labels.dart';
 import '../../ui/widgets.dart';
+import '../../ui/brand.dart';
 
 /// Place details (FR-02/FR-03): access, source and verification date,
 /// recent public catches, save privately, suggest a correction.
@@ -32,7 +33,7 @@ class _SpotScreenState extends State<SpotScreen> {
         .firstOrNull;
     if (spot == null) {
       return Scaffold(
-        appBar: AppBar(),
+        appBar: AppBar(flexibleSpace: const HeroGradient()),
         body: Center(child: Text(l.spotNotFound)),
       );
     }
@@ -42,7 +43,10 @@ class _SpotScreenState extends State<SpotScreen> {
     final messenger = ScaffoldMessenger.of(context);
 
     return Scaffold(
-      appBar: AppBar(title: Text(spot.name.of(locale))),
+      appBar: AppBar(
+        flexibleSpace: const HeroGradient(),
+        title: Text(spot.name.of(locale)),
+      ),
       body: ListView(
         padding: const EdgeInsetsDirectional.all(KoooiTokens.space4),
         children: [
