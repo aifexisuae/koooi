@@ -2,7 +2,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../design/tokens.g.dart';
 import '../../l10n/generated/app_localizations.dart';
+import '../../ui/brand.dart';
 import '../../app/providers.dart';
 import 'account_providers.dart';
 
@@ -23,27 +25,18 @@ class SignInGate extends ConsumerWidget {
     final l = AppLocalizations.of(context);
     return Scaffold(
       appBar: AppBar(title: Text(title)),
-      body: Center(
-        child: Padding(
-          padding: const EdgeInsets.all(24),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(
-                l.signInToLog,
-                textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.headlineSmall,
-              ),
-              const SizedBox(height: 8),
-              Text(l.signInToLogBody, textAlign: TextAlign.center),
-              const SizedBox(height: 16),
-              FilledButton(
-                onPressed: () => context.push('/account'),
-                child: Text(l.signInTitle),
-              ),
-            ],
+      body: ListView(
+        padding: const EdgeInsetsDirectional.all(KoooiTokens.space4),
+        children: [
+          EmptyState(
+            title: l.signInToLog,
+            body: l.signInToLogBody,
+            action: FilledButton(
+              onPressed: () => context.push('/account'),
+              child: Text(l.signInTitle),
+            ),
           ),
-        ),
+        ],
       ),
     );
   }

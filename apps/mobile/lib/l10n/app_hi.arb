@@ -234,5 +234,11 @@
   "themeOcean": "समुद्री नीला और धूप",
   "themeElectric": "इलेक्ट्रिक नीला और मूंगा",
   "themeIndigo": "नील और गुलाबी",
-  "themeNavy": "नेवी नीला और लाइम"
+  "themeNavy": "नेवी नीला और लाइम",
+  "welcomeHeadline": "हर यात्रा में बेहतर मछली पकड़ें",
+  "welcomeTagline": "जानें आपने कौन सी मछली पकड़ी और मछली कब काटती है, और हर यात्रा की निजी डायरी रखें।",
+  "exploreAsGuest": "मेहमान के रूप में देखें",
+  "groupProfile": "प्रोफ़ाइल",
+  "groupMore": "और",
+  "privateProfileShort": "निजी प्रोफ़ाइल"
 }

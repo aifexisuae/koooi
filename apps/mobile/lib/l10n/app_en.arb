@@ -396,5 +396,11 @@
   "themeOcean": "Ocean blue and sunshine",
   "themeElectric": "Electric blue and coral",
   "themeIndigo": "Indigo and pink",
-  "themeNavy": "Navy and lime"
+  "themeNavy": "Navy and lime",
+  "welcomeHeadline": "Fish smarter, every trip",
+  "welcomeTagline": "Know what you caught, when fish bite, and keep a private diary of every trip.",
+  "exploreAsGuest": "Explore as guest",
+  "groupProfile": "Profile",
+  "groupMore": "More",
+  "privateProfileShort": "Private profile"
 }

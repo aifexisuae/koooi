@@ -789,4 +789,23 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get themeNavy => 'നേവി നീലയും നാരങ്ങപ്പച്ചയും';
+
+  @override
+  String get welcomeHeadline => 'ഓരോ യാത്രയിലും മികച്ച മീൻപിടിത്തം';
+
+  @override
+  String get welcomeTagline =>
+      'പിടിച്ച മീൻ ഏതെന്നും മീൻ കൊത്തുന്ന സമയവും അറിയൂ. ഓരോ യാത്രയുടെയും സ്വകാര്യ ഡയറി സൂക്ഷിക്കൂ.';
+
+  @override
+  String get exploreAsGuest => 'അതിഥിയായി കാണുക';
+
+  @override
+  String get groupProfile => 'പ്രൊഫൈൽ';
+
+  @override
+  String get groupMore => 'കൂടുതൽ';
+
+  @override
+  String get privateProfileShort => 'സ്വകാര്യ പ്രൊഫൈൽ';
 }

@@ -234,5 +234,11 @@
   "themeOcean": "أزرق المحيط وأشعة الشمس",
   "themeElectric": "الأزرق الكهربائي والمرجاني",
   "themeIndigo": "النيلي والوردي",
-  "themeNavy": "الكحلي والليموني"
+  "themeNavy": "الكحلي والليموني",
+  "welcomeHeadline": "صيد أذكى في كل رحلة",
+  "welcomeTagline": "اعرف ما اصطدته ومتى تنشط الأسماك، واحتفظ بمذكرات خاصة لكل رحلة.",
+  "exploreAsGuest": "تصفّح كضيف",
+  "groupProfile": "الملف الشخصي",
+  "groupMore": "المزيد",
+  "privateProfileShort": "ملف خاص"
 }

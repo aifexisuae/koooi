@@ -772,4 +772,23 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get themeNavy => 'الكحلي والليموني';
+
+  @override
+  String get welcomeHeadline => 'صيد أذكى في كل رحلة';
+
+  @override
+  String get welcomeTagline =>
+      'اعرف ما اصطدته ومتى تنشط الأسماك، واحتفظ بمذكرات خاصة لكل رحلة.';
+
+  @override
+  String get exploreAsGuest => 'تصفّح كضيف';
+
+  @override
+  String get groupProfile => 'الملف الشخصي';
+
+  @override
+  String get groupMore => 'المزيد';
+
+  @override
+  String get privateProfileShort => 'ملف خاص';
 }
