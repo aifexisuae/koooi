@@ -962,4 +962,34 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get reportPrivateInfo => 'निजी जानकारी साझा करता है';
+
+  @override
+  String get deleteAccount => 'खाता हटाएँ';
+
+  @override
+  String get deleteAccountSubtitle =>
+      'आपकी डायरी, जगहें और फ़ोटो हमेशा के लिए हटाता है';
+
+  @override
+  String get deleteAccountTitle => 'अपना खाता हटाएँ?';
+
+  @override
+  String get deleteAccountBody =>
+      'यह आपका खाता, डायरी, जगहें, फ़ोटो और शेयर लिंक हमेशा के लिए हटा देगा। इसे वापस नहीं किया जा सकता। पुष्टि के लिए DELETE टाइप करें।';
+
+  @override
+  String get deleteAccountTypeHint => 'DELETE टाइप करें';
+
+  @override
+  String get deleteAccountConfirm => 'हमेशा के लिए हटाएँ';
+
+  @override
+  String get deleteAccountDone => 'आपका खाता हटा दिया गया है।';
+
+  @override
+  String get deleteAccountFailed =>
+      'हटाया नहीं जा सका। कृपया फिर से कोशिश करें।';
+
+  @override
+  String get deleteAccountStaff => 'स्टाफ़ खाते एक व्यवस्थापक बंद करता है।';
 }

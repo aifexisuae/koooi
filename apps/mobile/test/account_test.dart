@@ -58,6 +58,16 @@ class FakeAuth implements AuthRepository {
     _changes.add(null);
   }
 
+  int deletes = 0;
+  String? refuseDelete;
+
+  @override
+  Future<void> deleteAccount() async {
+    if (refuseDelete != null) throw DeleteRefused(refuseDelete!);
+    deletes++;
+    await signOut();
+  }
+
   @override
   Future<Profile> fetchProfile() async => _profile;
 
@@ -306,5 +316,49 @@ void main() {
     await tapVisible(tester, find.byKey(const Key('signOut')));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('email')), findsOneWidget);
+  });
+
+  testWidgets('deleting the account needs DELETE typed and signs out', (
+    tester,
+  ) async {
+    final auth = FakeAuth(
+      user: const AuthUser(id: 'u1', email: 'a@example.test'),
+      profile: const Profile(
+        displayName: 'Angler',
+        regionId: 'd-ekm',
+        locale: 'en',
+        onboarded: true,
+      ),
+    )..refuseDelete = 'staff_account';
+    final db = await pumpApp(tester, auth, locale: 'en');
+    addTearDown(db.close);
+    await openAccount(tester);
+
+    await tapVisible(tester, find.byKey(const Key('deleteAccount')));
+    await tester.pumpAndSettle();
+    final confirm = find.byKey(const Key('deleteConfirmButton'));
+    expect(tester.widget<FilledButton>(confirm).onPressed, isNull);
+    await tester.enterText(find.byKey(const Key('deleteConfirm')), 'delete');
+    await tester.pump();
+    expect(tester.widget<FilledButton>(confirm).onPressed, isNull);
+    await tester.enterText(find.byKey(const Key('deleteConfirm')), 'DELETE');
+    await tester.pump();
+    await tester.tap(confirm);
+    await tester.pumpAndSettle();
+    expect(
+      find.text('Staff accounts are closed by an administrator.'),
+      findsOneWidget,
+    );
+    expect(auth.deletes, 0);
+
+    auth.refuseDelete = null;
+    await tapVisible(tester, find.byKey(const Key('deleteAccount')));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byKey(const Key('deleteConfirm')), 'DELETE');
+    await tester.pump();
+    await tester.tap(find.byKey(const Key('deleteConfirmButton')));
+    await tester.pumpAndSettle();
+    expect(auth.deletes, 1);
+    expect(auth.currentUser, isNull);
   });
 }

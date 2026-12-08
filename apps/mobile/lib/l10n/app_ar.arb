@@ -290,5 +290,14 @@
   "feedFollowing": "المتابَعون",
   "feedStories": "قصص",
   "reportOther": "شيء آخر",
-  "reportPrivateInfo": "يشارك معلومات خاصة"
+  "reportPrivateInfo": "يشارك معلومات خاصة",
+  "deleteAccount": "حذف الحساب",
+  "deleteAccountSubtitle": "يحذف مذكرتك ومواقعك وصورك نهائيًا",
+  "deleteAccountTitle": "هل تريد حذف حسابك؟",
+  "deleteAccountBody": "سيؤدي هذا إلى حذف حسابك ومذكرتك ومواقعك وصورك وروابط المشاركة نهائيًا. لا يمكن التراجع عن ذلك. اكتب DELETE للتأكيد.",
+  "deleteAccountTypeHint": "اكتب DELETE",
+  "deleteAccountConfirm": "احذف نهائيًا",
+  "deleteAccountDone": "تم حذف حسابك.",
+  "deleteAccountFailed": "لم يتم الحذف. حاول مرة أخرى.",
+  "deleteAccountStaff": "يغلق المسؤول حسابات الموظفين."
 }
