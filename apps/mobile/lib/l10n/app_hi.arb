@@ -290,5 +290,14 @@
   "feedFollowing": "फ़ॉलो किए गए",
   "feedStories": "कहानियाँ",
   "reportOther": "कुछ और",
-  "reportPrivateInfo": "निजी जानकारी साझा करता है"
+  "reportPrivateInfo": "निजी जानकारी साझा करता है",
+  "deleteAccount": "खाता हटाएँ",
+  "deleteAccountSubtitle": "आपकी डायरी, जगहें और फ़ोटो हमेशा के लिए हटाता है",
+  "deleteAccountTitle": "अपना खाता हटाएँ?",
+  "deleteAccountBody": "यह आपका खाता, डायरी, जगहें, फ़ोटो और शेयर लिंक हमेशा के लिए हटा देगा। इसे वापस नहीं किया जा सकता। पुष्टि के लिए DELETE टाइप करें।",
+  "deleteAccountTypeHint": "DELETE टाइप करें",
+  "deleteAccountConfirm": "हमेशा के लिए हटाएँ",
+  "deleteAccountDone": "आपका खाता हटा दिया गया है।",
+  "deleteAccountFailed": "हटाया नहीं जा सका। कृपया फिर से कोशिश करें।",
+  "deleteAccountStaff": "स्टाफ़ खाते एक व्यवस्थापक बंद करता है।"
 }

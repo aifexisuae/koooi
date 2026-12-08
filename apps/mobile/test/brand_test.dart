@@ -1,7 +1,10 @@
+import 'package:flutter/services.dart' show SystemUiOverlayStyle;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:koooi/app/theme.dart';
 import 'package:koooi/ui/brand.dart';
 import 'package:material_ui/material_ui.dart';
+
+import 'test_app.dart';
 
 Future<void> _pump(
   WidgetTester tester,
@@ -113,5 +116,17 @@ void main() {
     );
     expect(tester.takeException(), isNull);
     expect(find.text('Koooi'), findsOneWidget);
+  });
+
+  testWidgets('status bar icons are light on the blue header', (tester) async {
+    await pumpKoooi(tester);
+    final regions = tester.widgetList<AnnotatedRegion<SystemUiOverlayStyle>>(
+      find.byType(AnnotatedRegion<SystemUiOverlayStyle>),
+    );
+    expect(
+      regions.map((r) => r.value.statusBarIconBrightness),
+      contains(Brightness.light),
+    );
+    expect(find.byKey(const Key('statusBarScrim')), findsOneWidget);
   });
 }

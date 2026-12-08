@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart' show SystemUiOverlayStyle;
 import 'package:material_ui/material_ui.dart';
 
 import '../design/tokens.g.dart';
@@ -127,6 +128,8 @@ ThemeData buildTheme([String themeId = koooiDefaultThemeId]) {
     // Vibrant blue app bar (owner feedback, 7 Dec 2026). Screens with a
     // hero header (KoooiHeroScaffold) draw their own gradient instead.
     appBarTheme: AppBarTheme(
+      // White status bar icons on the blue bar.
+      systemOverlayStyle: SystemUiOverlayStyle.light,
       backgroundColor: p.primary,
       foregroundColor: KoooiTokens.onPrimary,
       surfaceTintColor: Colors.transparent,
