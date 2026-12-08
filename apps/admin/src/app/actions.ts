@@ -114,3 +114,101 @@ export async function setSpeciesState(form: FormData): Promise<void> {
   revalidatePath("/");
   redirect(`/?${error ? "error=denied" : "saved=species"}#species`);
 }
+
+const LOCALES = ["ml", "en", "hi", "ar"] as const;
+
+/** Save one language's species name (curator, aal2, reason, audited). */
+export async function saveSpeciesName(form: FormData): Promise<void> {
+  await requireStaff();
+  const slug = String(form.get("slug") ?? "");
+  const locale = String(form.get("locale") ?? "");
+  const name = String(form.get("common_name") ?? "").trim();
+  const description = String(form.get("description") ?? "").trim();
+  const reason = reasonFrom(form);
+  const back = `/species/${encodeURIComponent(slug)}`;
+  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) redirect("/?error=denied#species");
+  if (!(LOCALES as readonly string[]).includes(locale) || name.length < 1 || name.length > 80) {
+    redirect(`${back}?error=invalid`);
+  }
+  if (reason.length < 5) redirect(`${back}?error=reason`);
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("set_species_name", {
+    p_slug: slug,
+    p_locale: locale,
+    p_common_name: name,
+    p_reason: reason,
+    p_description: description || undefined,
+  });
+  revalidatePath(back);
+  redirect(`${back}?${error ? "error=denied" : `saved=${locale}`}`);
+}
+
+/** Accept or reject an angler's species suggestion (curator, aal2, reason). */
+export async function resolveSuggestion(form: FormData): Promise<void> {
+  await requireStaff();
+  const id = String(form.get("id") ?? "");
+  const state = String(form.get("state") ?? "");
+  const slug = String(form.get("species") ?? "");
+  const reason = reasonFrom(form);
+  if (reason.length < 5) redirect("/?error=reason#suggestions");
+  if (!["accepted", "rejected"].includes(state)) redirect("/?error=denied#suggestions");
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("resolve_species_suggestion", {
+    p_id: id,
+    p_state: state,
+    p_reason: reason,
+    p_species_slug: slug || undefined,
+  });
+  revalidatePath("/");
+  redirect(`/?${error ? "error=denied" : "saved=suggestion"}#suggestions`);
+}
+
+const SEVERITIES = ["info", "caution", "danger"] as const;
+
+/** Post a district or state safety notice (curator, aal2, reason, audited). */
+export async function postAdvisory(form: FormData): Promise<void> {
+  await requireStaff();
+  const region = String(form.get("region") ?? "");
+  const severity = String(form.get("severity") ?? "");
+  const hours = Number(form.get("hours"));
+  const reason = reasonFrom(form);
+  if (reason.length < 5) redirect("/?error=reason#advisories");
+  if (
+    !/^[A-Z]{2}(-[A-Z0-9]{2,4}){0,2}$/.test(region) ||
+    !(SEVERITIES as readonly string[]).includes(severity) ||
+    !Number.isInteger(hours) ||
+    hours < 1 ||
+    hours > 24 * 31
+  ) {
+    redirect("/?error=denied#advisories");
+  }
+  const texts: Record<string, { title: string; body?: string }> = {};
+  for (const l of LOCALES) {
+    const title = String(form.get(`title_${l}`) ?? "").trim().slice(0, 120);
+    const body = String(form.get(`body_${l}`) ?? "").trim().slice(0, 1000);
+    if (title) texts[l] = body ? { title, body } : { title };
+  }
+  if (!texts.en) redirect("/?error=english#advisories");
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("admin_post_advisory", {
+    p_region_code: region,
+    p_severity: severity,
+    p_ends_at: new Date(Date.now() + hours * 3_600_000).toISOString(),
+    p_texts: texts,
+    p_reason: reason,
+  });
+  revalidatePath("/");
+  redirect(`/?${error ? "error=denied" : "saved=advisory"}#advisories`);
+}
+
+/** Withdraw a live notice early (curator, aal2, reason, audited). */
+export async function withdrawAdvisory(form: FormData): Promise<void> {
+  await requireStaff();
+  const id = String(form.get("id") ?? "");
+  const reason = reasonFrom(form);
+  if (reason.length < 5) redirect("/?error=reason#advisories");
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("admin_withdraw_advisory", { p_id: id, p_reason: reason });
+  revalidatePath("/");
+  redirect(`/?${error ? "error=denied" : "saved=advisory"}#advisories`);
+}

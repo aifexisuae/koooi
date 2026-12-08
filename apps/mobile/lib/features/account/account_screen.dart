@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/providers.dart';
@@ -230,7 +231,6 @@ class _ProfileFormState extends ConsumerState<ProfileForm> {
   bool _askAdult = false;
   List<District>? _districts;
   String? _error;
-  String? _status;
   bool _busy = false;
 
   bool get _firstRun => !widget.profile.onboarded;
@@ -285,7 +285,6 @@ class _ProfileFormState extends ConsumerState<ProfileForm> {
     setState(() {
       _busy = true;
       _error = null;
-      _status = null;
     });
     try {
       await ref
@@ -302,7 +301,18 @@ class _ProfileFormState extends ConsumerState<ProfileForm> {
             supportedLocales.firstWhere((x) => x.languageCode == _locale),
           );
       ref.invalidate(profileProvider);
-      if (mounted) setState(() => _status = AppLocalizations.of(context).saved);
+      if (!mounted) return;
+      // Confirm, then go back to where the person came from (or Today), so
+      // saving the profile moves them on into the app.
+      final saved = AppLocalizations.of(context).saved;
+      ScaffoldMessenger.of(context)
+        ..hideCurrentSnackBar()
+        ..showSnackBar(SnackBar(content: Text(saved)));
+      if (context.canPop()) {
+        context.pop();
+      } else {
+        context.go('/today');
+      }
     } catch (e) {
       if (mounted) {
         setState(() => _error = _failureText(AppLocalizations.of(context), e));
@@ -392,7 +402,6 @@ class _ProfileFormState extends ConsumerState<ProfileForm> {
             style: TextStyle(color: Theme.of(context).colorScheme.error),
           ),
         ],
-        if (_status != null) ...[const SizedBox(height: 8), Text(_status!)],
         const SizedBox(height: 16),
         FilledButton(
           key: const Key('save'),
