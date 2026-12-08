@@ -212,4 +212,90 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get moonWaningCrescent => 'Waning crescent';
+
+  @override
+  String get advisoryLabel => 'Advisory';
+
+  @override
+  String advisorySource(String source, String date) {
+    return 'Source: $source · until $date';
+  }
+
+  @override
+  String get moonCardTitle => 'Moon and feeding windows';
+
+  @override
+  String moonLit(String percent) {
+    return '$percent lit';
+  }
+
+  @override
+  String get windowMajor => 'Major';
+
+  @override
+  String get windowMinor => 'Minor';
+
+  @override
+  String get windowNow => 'Now';
+
+  @override
+  String get moonApproximate => 'Approximate times, worked out on your phone.';
+
+  @override
+  String get weatherCardTitle => 'Weather';
+
+  @override
+  String weatherWind(String speed, String direction) {
+    return 'Wind $speed km/h $direction';
+  }
+
+  @override
+  String weatherRain(String percent) {
+    return 'Rain chance $percent';
+  }
+
+  @override
+  String get weatherPartlyCloudy => 'Partly cloudy';
+
+  @override
+  String updatedMinutesAgo(int minutes) {
+    return 'Updated $minutes min ago';
+  }
+
+  @override
+  String get staleWarning => 'May be out of date. Check again before you go.';
+
+  @override
+  String get tideCardTitle => 'Tides';
+
+  @override
+  String get tideHigh => 'High';
+
+  @override
+  String get tideLow => 'Low';
+
+  @override
+  String tideStation(String name) {
+    return 'Station: $name';
+  }
+
+  @override
+  String get tideUnavailable => 'Tide data is not available for inland waters.';
+
+  @override
+  String get savedSpots => 'Your spots';
+
+  @override
+  String get privateSpot => 'Private';
+
+  @override
+  String get logCatchCta => 'Log a catch';
+
+  @override
+  String nearDistrict(String district) {
+    return 'Near $district';
+  }
+
+  @override
+  String get diary => 'Diary';
 }

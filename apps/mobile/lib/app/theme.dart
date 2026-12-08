@@ -6,6 +6,13 @@ import '../design/tokens.g.dart';
 /// Latin text uses the platform font; Malayalam, Devanagari (Hindi) and
 /// Arabic fall back to bundled Noto fonts so shaping is consistent.
 /// Paddings use EdgeInsetsDirectional so Arabic mirrors correctly.
+/// Bundled fonts for scripts the platform font may lack.
+const scriptFallbacks = [
+  'NotoSansMalayalam',
+  'NotoSansDevanagari',
+  'NotoSansArabic',
+];
+
 ThemeData buildTheme() {
   final scheme =
       ColorScheme.fromSeed(
@@ -48,16 +55,9 @@ ThemeData buildTheme() {
   );
 
   return base.copyWith(
+    // Sizes first, then colours and script fallbacks so every style keeps
+    // the Malayalam, Devanagari and Arabic fallbacks.
     textTheme: base.textTheme
-        .apply(
-          bodyColor: KoooiTokens.text,
-          displayColor: KoooiTokens.text,
-          fontFamilyFallback: const [
-            'NotoSansMalayalam',
-            'NotoSansDevanagari',
-            'NotoSansArabic',
-          ],
-        )
         .copyWith(
           titleLarge: base.textTheme.titleLarge?.copyWith(
             fontSize: KoooiTokens.fontSizeXl,
@@ -75,6 +75,11 @@ ThemeData buildTheme() {
             fontSize: KoooiTokens.fontSizeSm,
             height: KoooiTokens.lineHeightNormal,
           ),
+        )
+        .apply(
+          bodyColor: KoooiTokens.text,
+          displayColor: KoooiTokens.text,
+          fontFamilyFallback: scriptFallbacks,
         ),
     appBarTheme: const AppBarTheme(
       backgroundColor: KoooiTokens.background,
@@ -121,6 +126,10 @@ ThemeData buildTheme() {
       backgroundColor: KoooiTokens.surface,
       indicatorColor: KoooiTokens.colorTeal100,
       height: 72,
+    ),
+    floatingActionButtonTheme: const FloatingActionButtonThemeData(
+      backgroundColor: KoooiTokens.primary,
+      foregroundColor: KoooiTokens.onPrimary,
     ),
     dividerTheme: const DividerThemeData(color: KoooiTokens.colorNeutral100),
   );

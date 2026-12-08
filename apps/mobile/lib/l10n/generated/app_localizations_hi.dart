@@ -215,4 +215,91 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get moonWaningCrescent => 'घटता अर्धचंद्र';
+
+  @override
+  String get advisoryLabel => 'चेतावनी';
+
+  @override
+  String advisorySource(String source, String date) {
+    return 'स्रोत: $source · $date तक';
+  }
+
+  @override
+  String get moonCardTitle => 'चंद्रमा और भोजन का समय';
+
+  @override
+  String moonLit(String percent) {
+    return '$percent प्रकाशित';
+  }
+
+  @override
+  String get windowMajor => 'मुख्य';
+
+  @override
+  String get windowMinor => 'गौण';
+
+  @override
+  String get windowNow => 'अभी';
+
+  @override
+  String get moonApproximate => 'अनुमानित समय, आपके फ़ोन पर गणना किया गया।';
+
+  @override
+  String get weatherCardTitle => 'मौसम';
+
+  @override
+  String weatherWind(String speed, String direction) {
+    return 'हवा $speed कि.मी./घंटा $direction';
+  }
+
+  @override
+  String weatherRain(String percent) {
+    return 'बारिश की संभावना $percent';
+  }
+
+  @override
+  String get weatherPartlyCloudy => 'आंशिक रूप से बादल';
+
+  @override
+  String updatedMinutesAgo(int minutes) {
+    return '$minutes मिनट पहले अपडेट';
+  }
+
+  @override
+  String get staleWarning => 'पुराना हो सकता है। जाने से पहले दोबारा देखें।';
+
+  @override
+  String get tideCardTitle => 'ज्वार-भाटा';
+
+  @override
+  String get tideHigh => 'ज्वार';
+
+  @override
+  String get tideLow => 'भाटा';
+
+  @override
+  String tideStation(String name) {
+    return 'स्टेशन: $name';
+  }
+
+  @override
+  String get tideUnavailable =>
+      'अंतर्देशीय जल के लिए ज्वार डेटा उपलब्ध नहीं है।';
+
+  @override
+  String get savedSpots => 'आपकी जगहें';
+
+  @override
+  String get privateSpot => 'निजी';
+
+  @override
+  String get logCatchCta => 'पकड़ दर्ज करें';
+
+  @override
+  String nearDistrict(String district) {
+    return '$district के पास';
+  }
+
+  @override
+  String get diary => 'डायरी';
 }

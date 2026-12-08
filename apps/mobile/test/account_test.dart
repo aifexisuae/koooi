@@ -96,6 +96,7 @@ Future<LocalDb> pumpApp(
   WidgetTester tester,
   AuthRepository auth, {
   String? locale,
+  bool prototype = false,
 }) async {
   final db = LocalDb(NativeDatabase.memory());
   if (locale != null) await db.writeSetting('locale', locale);
@@ -104,6 +105,7 @@ Future<LocalDb> pumpApp(
       overrides: [
         localDbProvider.overrideWithValue(db),
         authRepositoryProvider.overrideWithValue(auth),
+        prototypeModeProvider.overrideWithValue(prototype),
       ],
       child: const KoooiApp(),
     ),
@@ -147,6 +149,16 @@ void main() {
     await tester.tap(find.widgetWithText(FilledButton, 'Sign in'));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('email')), findsOneWidget);
+  });
+
+  testWidgets('prototype mode lets guests try logging on the device', (
+    tester,
+  ) async {
+    final db = await pumpApp(tester, FakeAuth(), locale: 'en', prototype: true);
+    addTearDown(db.close);
+    await tester.tap(find.byIcon(Icons.add_a_photo_outlined));
+    await tester.pumpAndSettle();
+    expect(find.text('Sign in to log your catches'), findsNothing);
   });
 
   testWidgets('email code sign-in, first-run setup and language change', (

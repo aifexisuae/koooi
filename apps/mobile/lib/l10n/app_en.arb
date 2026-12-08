@@ -77,5 +77,84 @@
   "moonFull": "Full moon",
   "moonWaningGibbous": "Waning gibbous",
   "moonLastQuarter": "Last quarter",
-  "moonWaningCrescent": "Waning crescent"
+  "moonWaningCrescent": "Waning crescent",
+  "advisoryLabel": "Advisory",
+  "advisorySource": "Source: {source} · until {date}",
+  "@advisorySource": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "moonCardTitle": "Moon and feeding windows",
+  "moonLit": "{percent} lit",
+  "@moonLit": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "windowMajor": "Major",
+  "windowMinor": "Minor",
+  "windowNow": "Now",
+  "moonApproximate": "Approximate times, worked out on your phone.",
+  "weatherCardTitle": "Weather",
+  "weatherWind": "Wind {speed} km/h {direction}",
+  "@weatherWind": {
+    "placeholders": {
+      "speed": {
+        "type": "String"
+      },
+      "direction": {
+        "type": "String"
+      }
+    }
+  },
+  "weatherRain": "Rain chance {percent}",
+  "@weatherRain": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "weatherPartlyCloudy": "Partly cloudy",
+  "updatedMinutesAgo": "Updated {minutes} min ago",
+  "@updatedMinutesAgo": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "staleWarning": "May be out of date. Check again before you go.",
+  "tideCardTitle": "Tides",
+  "tideHigh": "High",
+  "tideLow": "Low",
+  "tideStation": "Station: {name}",
+  "@tideStation": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tideUnavailable": "Tide data is not available for inland waters.",
+  "savedSpots": "Your spots",
+  "privateSpot": "Private",
+  "logCatchCta": "Log a catch",
+  "nearDistrict": "Near {district}",
+  "@nearDistrict": {
+    "placeholders": {
+      "district": {
+        "type": "String"
+      }
+    }
+  },
+  "diary": "Diary"
 }
