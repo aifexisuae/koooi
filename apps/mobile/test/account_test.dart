@@ -114,8 +114,15 @@ Future<LocalDb> pumpApp(
   return db;
 }
 
+/// Scrolls [finder] into view, then taps it: the account screens scroll.
+Future<void> tapVisible(WidgetTester tester, Finder finder) async {
+  await tester.ensureVisible(finder);
+  await tester.pumpAndSettle();
+  await tester.tap(finder);
+}
+
 Future<void> openAccount(WidgetTester tester) async {
-  await tester.tap(find.byIcon(Icons.account_circle_outlined).first);
+  await tapVisible(tester, find.byIcon(Icons.account_circle_outlined).first);
   await tester.pumpAndSettle();
 }
 
@@ -137,16 +144,27 @@ void main() {
     },
   );
 
+  testWidgets('welcome language chips switch the app language', (tester) async {
+    final db = await pumpApp(tester, FakeAuth(), locale: 'en');
+    addTearDown(db.close);
+    await openAccount(tester);
+    expect(find.text('Fish smarter, every trip'), findsOneWidget);
+    await tapVisible(tester, find.text('हिन्दी'));
+    await tester.pumpAndSettle();
+    expect(await db.readSetting('locale'), 'hi');
+    expect(find.text('हर यात्रा में बेहतर मछली पकड़ें'), findsOneWidget);
+  });
+
   testWidgets('guests are asked to sign in before logging a catch', (
     tester,
   ) async {
     final db = await pumpApp(tester, FakeAuth(), locale: 'en');
     addTearDown(db.close);
-    await tester.tap(find.byIcon(Icons.add_a_photo_outlined));
+    await tapVisible(tester, find.byIcon(Icons.add_a_photo_outlined));
     await tester.pumpAndSettle();
     expect(find.text('Sign in to log your catches'), findsOneWidget);
 
-    await tester.tap(find.widgetWithText(FilledButton, 'Sign in'));
+    await tapVisible(tester, find.widgetWithText(FilledButton, 'Sign in'));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('email')), findsOneWidget);
   });
@@ -156,7 +174,7 @@ void main() {
   ) async {
     final db = await pumpApp(tester, FakeAuth(), locale: 'en', prototype: true);
     addTearDown(db.close);
-    await tester.tap(find.byIcon(Icons.add_a_photo_outlined));
+    await tapVisible(tester, find.byIcon(Icons.add_a_photo_outlined));
     await tester.pumpAndSettle();
     expect(find.text('Sign in to log your catches'), findsNothing);
   });
@@ -170,7 +188,7 @@ void main() {
     await openAccount(tester);
 
     await tester.enterText(find.byKey(const Key('email')), 'not-an-email');
-    await tester.tap(find.widgetWithText(FilledButton, 'Send code'));
+    await tapVisible(tester, find.widgetWithText(FilledButton, 'Send code'));
     await tester.pumpAndSettle();
     expect(find.text('Enter a valid email address.'), findsOneWidget);
 
@@ -178,29 +196,29 @@ void main() {
       find.byKey(const Key('email')),
       ' Angler@Example.test ',
     );
-    await tester.tap(find.widgetWithText(FilledButton, 'Send code'));
+    await tapVisible(tester, find.widgetWithText(FilledButton, 'Send code'));
     await tester.pumpAndSettle();
     expect(auth.sentTo, 'angler@example.test');
     expect(auth.sentLocale, 'en');
     expect(find.textContaining('angler@example.test'), findsOneWidget);
 
     await tester.enterText(find.byKey(const Key('code')), '000000');
-    await tester.tap(find.widgetWithText(FilledButton, 'Sign in'));
+    await tapVisible(tester, find.widgetWithText(FilledButton, 'Sign in'));
     await tester.pumpAndSettle();
     expect(find.textContaining('That code is wrong'), findsOneWidget);
 
     await tester.enterText(find.byKey(const Key('code')), '123456');
-    await tester.tap(find.widgetWithText(FilledButton, 'Sign in'));
+    await tapVisible(tester, find.widgetWithText(FilledButton, 'Sign in'));
     await tester.pumpAndSettle();
     expect(find.text('Set up your profile'), findsOneWidget);
 
     await tester.enterText(find.byKey(const Key('displayName')), 'Test Angler');
-    await tester.tap(find.byKey(const Key('district')));
+    await tapVisible(tester, find.byKey(const Key('district')));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Thrissur').last);
+    await tapVisible(tester, find.text('Thrissur').last);
     await tester.pumpAndSettle();
 
-    await tester.tap(find.byKey(const Key('save')));
+    await tapVisible(tester, find.byKey(const Key('save')));
     await tester.pumpAndSettle();
     expect(
       find.text('Please accept the terms of use and the privacy notice.'),
@@ -208,13 +226,13 @@ void main() {
     );
     expect(auth.saved, isNull);
 
-    await tester.tap(find.byKey(const Key('language')));
+    await tapVisible(tester, find.byKey(const Key('language')));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('العربية').last);
+    await tapVisible(tester, find.text('العربية').last);
     await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const Key('terms')));
+    await tapVisible(tester, find.byKey(const Key('terms')));
     await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const Key('save')));
+    await tapVisible(tester, find.byKey(const Key('save')));
     await tester.pumpAndSettle();
 
     expect(auth.saved, {
@@ -233,7 +251,7 @@ void main() {
     // Editing later also returns to the app after saving.
     await openAccount(tester);
     expect(find.text('حسابك'), findsWidgets);
-    await tester.tap(find.byKey(const Key('save')));
+    await tapVisible(tester, find.byKey(const Key('save')));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('save')), findsNothing);
     expect(auth.saved?['firstRun'], false);
@@ -250,12 +268,12 @@ void main() {
     await openAccount(tester);
 
     await tester.enterText(find.byKey(const Key('displayName')), 'Test Angler');
-    await tester.tap(find.byKey(const Key('district')));
+    await tapVisible(tester, find.byKey(const Key('district')));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Ernakulam').last);
+    await tapVisible(tester, find.text('Ernakulam').last);
     await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const Key('terms')));
-    await tester.tap(find.byKey(const Key('save')));
+    await tapVisible(tester, find.byKey(const Key('terms')));
+    await tapVisible(tester, find.byKey(const Key('save')));
     await tester.pumpAndSettle();
     expect(find.text('Please confirm you are 18 or older.'), findsOneWidget);
     expect(auth.saved, isNull);
@@ -277,7 +295,7 @@ void main() {
     addTearDown(db.close);
 
     // Signed-in users see the Log catch tab itself, not the prompt.
-    await tester.tap(find.byIcon(Icons.add_a_photo_outlined));
+    await tapVisible(tester, find.byIcon(Icons.add_a_photo_outlined));
     await tester.pumpAndSettle();
     expect(find.text('Sign in to log your catches'), findsNothing);
 
@@ -285,7 +303,7 @@ void main() {
     expect(await db.readSetting('locale'), 'hi');
     expect(find.text('आपका खाता'), findsWidgets);
 
-    await tester.tap(find.byKey(const Key('signOut')));
+    await tapVisible(tester, find.byKey(const Key('signOut')));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('email')), findsOneWidget);
   });

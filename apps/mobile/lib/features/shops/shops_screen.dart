@@ -12,6 +12,7 @@ import '../../prototype/sample_data.dart';
 import '../../ui/labels.dart';
 import '../../ui/widgets.dart';
 import '../common/app_bar_actions.dart';
+import '../../ui/brand.dart';
 
 /// Shops (FR-10): verified shop profiles and offers. Commerce stays off.
 class ShopsScreen extends ConsumerWidget {
@@ -26,6 +27,7 @@ class ShopsScreen extends ConsumerWidget {
       length: 2,
       child: Scaffold(
         appBar: AppBar(
+          flexibleSpace: const HeroGradient(),
           title: Text(l.tabShops),
           actions: commonAppBarActions(context),
           bottom: TabBar(
@@ -113,33 +115,49 @@ class OfferCard extends StatelessWidget {
     final expired = offer.validUntil.isBefore(now);
     return Card(
       child: InkWell(
-        borderRadius: BorderRadius.circular(KoooiTokens.radiusLg),
+        borderRadius: BorderRadius.circular(KoooiTokens.radiusXl),
         onTap: () => context.push('/offers/${offer.id}'),
         child: Padding(
           padding: const EdgeInsetsDirectional.all(KoooiTokens.space4),
-          child: Column(
+          child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Wrap(
-                spacing: KoooiTokens.space2,
-                runSpacing: KoooiTokens.space1,
-                children: [
-                  if (offer.sponsored) _Tag(text: l.offerSponsored),
-                  if (expired)
-                    _Tag(text: l.offerExpired, colour: KoooiTokens.danger),
-                  const SampleBadge(),
-                ],
+              ToneTile(
+                Icons.local_offer_outlined,
+                expired ? TileTone.slate : TileTone.sun,
+                size: 44,
               ),
-              const SizedBox(height: KoooiTokens.space2),
-              Text(
-                offer.title.of(locale),
-                style: Theme.of(context).textTheme.titleMedium,
-              ),
-              Text(shop.name.of(locale)),
-              const SizedBox(height: KoooiTokens.space1),
-              Text(
-                l.offerValidUntil(fmt.date(offer.validUntil)),
-                style: Theme.of(context).textTheme.bodySmall,
+              const SizedBox(width: KoooiTokens.space3),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Wrap(
+                      spacing: KoooiTokens.space2,
+                      runSpacing: KoooiTokens.space1,
+                      children: [
+                        if (offer.sponsored) _Tag(text: l.offerSponsored),
+                        if (expired)
+                          _Tag(
+                            text: l.offerExpired,
+                            colour: KoooiTokens.danger,
+                          ),
+                        const SampleBadge(),
+                      ],
+                    ),
+                    const SizedBox(height: KoooiTokens.space2),
+                    Text(
+                      offer.title.of(locale),
+                      style: Theme.of(context).textTheme.titleMedium,
+                    ),
+                    Text(shop.name.of(locale)),
+                    const SizedBox(height: KoooiTokens.space1),
+                    Text(
+                      l.offerValidUntil(fmt.date(offer.validUntil)),
+                      style: Theme.of(context).textTheme.bodySmall,
+                    ),
+                  ],
+                ),
               ),
             ],
           ),
@@ -197,14 +215,17 @@ class _OfferScreenState extends ConsumerState<OfferScreen> {
         .firstOrNull;
     if (offer == null) {
       return Scaffold(
-        appBar: AppBar(),
+        appBar: AppBar(flexibleSpace: const HeroGradient()),
         body: Center(child: Text(l.offerNotFound)),
       );
     }
     final shop = SampleData.shopById(offer.shopId);
     final expired = offer.validUntil.isBefore(ref.watch(nowProvider));
     return Scaffold(
-      appBar: AppBar(title: Text(shop.name.of(locale))),
+      appBar: AppBar(
+        flexibleSpace: const HeroGradient(),
+        title: Text(shop.name.of(locale)),
+      ),
       body: ListView(
         padding: const EdgeInsetsDirectional.all(KoooiTokens.space4),
         children: [

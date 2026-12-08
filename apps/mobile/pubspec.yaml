@@ -72,6 +72,15 @@ flutter:
   generate: true
 
   fonts:
+    - family: NotoSans
+      fonts:
+        - asset: assets/fonts/NotoSans-Regular.ttf
+        - asset: assets/fonts/NotoSans-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/NotoSans-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/NotoSans-ExtraBold.ttf
+          weight: 800
     - family: NotoSansMalayalam
       fonts:
         - asset: assets/fonts/NotoSansMalayalam-Regular.ttf

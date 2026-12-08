@@ -24,7 +24,7 @@ const ratio = (a, b) => {
 };
 const pairs = [
   ["text", "background"], ["text", "surface"], ["text-muted", "background"],
-  ["text-muted", "surface"], ["on-primary", "primary"], ["primary", "background"],
+  ["text-muted", "surface"], ["text", "canvas"], ["text-muted", "canvas"], ["on-primary", "primary"], ["primary", "background"],
   ["secondary", "background"], ["success", "background"], ["warning", "background"],
   ["danger", "background"], ["info", "background"],
 ];
@@ -84,7 +84,7 @@ const dart = [`// ${header}`, "// ignore_for_file: constant_identifier_names", "
 for (const [k, v] of Object.entries(tokens.color)) dart.push(`  static const ${dartId("color", k)} = Color(0xFF${v.slice(1).toUpperCase()});`);
 for (const [k, v] of Object.entries(tokens.semantic)) dart.push(`  static const ${camel(k)} = ${dartId("color", v)};`);
 for (const [k, v] of Object.entries(tokens.space)) dart.push(`  static const double ${dartId("space", k)} = ${v};`);
-for (const [k, v] of Object.entries(tokens.radius)) dart.push(`  static const double ${dartId("radius", k)} = ${v};`);
+for (const [k, v] of Object.entries(tokens.radius)) dart.push(`  static const double ${dartId("radius", k.replace(/^(\d)/, "x$1"))} = ${v};`);
 for (const [k, v] of Object.entries(tokens["font-size"])) dart.push(`  static const double ${dartId("fontSize", k.replace(/^(\d)/, "x$1"))} = ${v};`);
 for (const [k, v] of Object.entries(tokens["line-height"])) dart.push(`  static const double ${dartId("lineHeight", k)} = ${v};`);
 dart.push(`  static const double touchTargetMin = ${tokens["touch-target"].min};`);

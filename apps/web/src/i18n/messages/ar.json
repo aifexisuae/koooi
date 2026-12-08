@@ -51,7 +51,9 @@
       "adultRequired": "يُرجى تأكيد أن عمرك 18 عامًا أو أكثر.",
       "oauth": "لم يكتمل تسجيل الدخول عبر Google. حاول مجددًا.",
       "generic": "حدث خطأ ما. حاول مجددًا."
-    }
+    },
+    "welcomeHeadline": "صيد أذكى في كل رحلة",
+    "welcomeTagline": "اعرف ما اصطدته ومتى تنشط الأسماك، واحتفظ بمذكرات خاصة لكل رحلة."
   },
   "account": {
     "title": "حسابك",
@@ -69,6 +71,10 @@
     "signedInAs": "مسجّل الدخول باسم {email}",
     "signOut": "تسجيل الخروج",
     "privateNote": "ملفك الشخصي خاص. لا يراه أحد غيرك.",
+    "profileHeading": "الملف الشخصي",
+    "moreHeading": "المزيد",
+    "privateBadge": "ملف خاص",
+    "colourTheme": "سمة الألوان",
     "myDataTitle": "بياناتك",
     "myDataIntro": "نزّل كل ما يحتفظ به Koooi عنك، أو احذف حسابك.",
     "download": "تنزيل بياناتي",
@@ -91,7 +97,8 @@
     "getApp": "تطبيق Koooi لنظام Android قادم قريبًا.",
     "footerNote": "نموذج Koooi الأولي. بيانات تجريبية فقط.",
     "portals": "للمتاجر والأندية",
-    "settings": "الإعدادات"
+    "settings": "الإعدادات",
+    "account": "الحساب"
   },
   "proto": {
     "sample": "بيانات تجريبية",

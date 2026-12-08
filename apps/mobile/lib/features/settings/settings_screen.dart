@@ -5,6 +5,7 @@ import '../../app/palette.dart';
 import '../../app/providers.dart';
 import '../../design/tokens.g.dart';
 import '../../l10n/generated/app_localizations.dart';
+import '../../ui/brand.dart';
 
 String themeName(AppLocalizations l, String id) => switch (id) {
   'electric' => l.themeElectric,
@@ -25,7 +26,10 @@ class SettingsScreen extends ConsumerWidget {
     final locale = Localizations.localeOf(context).languageCode;
     final text = Theme.of(context).textTheme;
     return Scaffold(
-      appBar: AppBar(title: Text(l.settings)),
+      appBar: AppBar(
+        flexibleSpace: const HeroGradient(),
+        title: Text(l.settings),
+      ),
       body: ListView(
         padding: const EdgeInsetsDirectional.all(KoooiTokens.space4),
         children: [

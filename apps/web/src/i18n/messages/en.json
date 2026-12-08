@@ -51,7 +51,9 @@
       "adultRequired": "Please confirm you are 18 or older.",
       "oauth": "Google sign-in did not finish. Please try again.",
       "generic": "Something went wrong. Please try again."
-    }
+    },
+    "welcomeHeadline": "Fish smarter, every trip",
+    "welcomeTagline": "Know what you caught, when fish bite, and keep a private diary of every trip."
   },
   "account": {
     "title": "Your account",
@@ -69,6 +71,10 @@
     "signedInAs": "Signed in as {email}",
     "signOut": "Sign out",
     "privateNote": "Your profile is private. Only you can see it.",
+    "profileHeading": "Profile",
+    "moreHeading": "More",
+    "privateBadge": "Private profile",
+    "colourTheme": "Colour theme",
     "myDataTitle": "Your data",
     "myDataIntro": "Download everything Koooi holds about you, or delete your account.",
     "download": "Download my data",
@@ -91,7 +97,8 @@
     "getApp": "The Koooi app for Android is coming soon.",
     "footerNote": "Koooi prototype. Sample data only.",
     "portals": "For shops and clubs",
-    "settings": "Settings"
+    "settings": "Settings",
+    "account": "Account"
   },
   "proto": {
     "sample": "Sample data",

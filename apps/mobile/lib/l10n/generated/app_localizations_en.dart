@@ -125,6 +125,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String get profilePrivate => 'Your profile is private. Only you can see it.';
 
   @override
+  String get welcomeHeadline => 'Fish smarter, every trip';
+
+  @override
+  String get welcomeTagline =>
+      'Know what you caught, when fish bite, and keep a private diary of every trip.';
+
+  @override
+  String get exploreAsGuest => 'Explore as guest';
+
+  @override
+  String get groupProfile => 'Profile';
+
+  @override
+  String get groupMore => 'More';
+
+  @override
+  String get privateProfileShort => 'Private profile';
+
+  @override
   String get signInToLog => 'Sign in to log your catches';
 
   @override
@@ -237,6 +256,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get windowNow => 'Now';
+
+  @override
+  String get nextWindowTitle => 'Next feeding window';
+
+  @override
+  String get windowOnNowTitle => 'Feeding window now';
+
+  @override
+  String windowStartsAt(String time) {
+    return 'Starts at $time';
+  }
+
+  @override
+  String windowUntil(String time) {
+    return 'Until $time';
+  }
 
   @override
   String get moonApproximate => 'Approximate times, worked out on your phone.';
