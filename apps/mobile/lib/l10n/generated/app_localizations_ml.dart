@@ -853,4 +853,19 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get themeNavy => 'നേവി നീലയും നാരങ്ങപ്പച്ചയും';
+
+  @override
+  String get liveHighTide => 'വേലിയേറ്റം';
+
+  @override
+  String get liveLowTide => 'വേലിയിറക്കം';
+
+  @override
+  String get liveTideNote =>
+      'വേലിയേറ്റ സമയങ്ങൾ ഒരു പ്രവചന മാതൃകയാണ്, ഔദ്യോഗിക പട്ടികയല്ല.';
+
+  @override
+  String advisoryFor(String region) {
+    return '$region അറിയിപ്പ്';
+  }
 }

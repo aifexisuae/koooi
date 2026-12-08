@@ -17,7 +17,28 @@ export type Conditions = {
   };
   daily: { date: string; sunrise: string; sunset: string; rain_chance_pct: number | null }[];
   marine: { wave_m: number | null; wave_period_s: number | null; sea_temp_c: number | null } | null;
+  // Turning points of the modelled sea level over the next two days, local
+  // wall-clock times. A model, not an official tide table.
+  tides: Tide[];
 };
+
+export type Tide = { time: string; kind: "high" | "low"; height_m: number };
+
+// High and low water from an hourly sea level series: a point higher (or
+// lower) than both neighbours, ignoring flat wiggles under 5 cm.
+export function tideTurns(times: unknown[], levels: unknown[]): Tide[] {
+  const out: Tide[] = [];
+  for (let i = 1; i < levels.length - 1; i++) {
+    const [a, b, c] = [num(levels[i - 1]), num(levels[i]), num(levels[i + 1])];
+    if (a === null || b === null || c === null) continue;
+    const kind = b > a && b >= c ? "high" : b < a && b <= c ? "low" : null;
+    if (!kind) continue;
+    const prev = out[out.length - 1];
+    if (prev && Math.abs(prev.height_m - b) < 0.05) continue;
+    out.push({ time: String(times[i]), kind, height_m: Math.round(b * 100) / 100 });
+  }
+  return out;
+}
 
 type Json = Record<string, unknown>;
 const num = (v: unknown) => (typeof v === "number" && Number.isFinite(v) ? v : null);
@@ -39,7 +60,8 @@ export async function fetchConditions(lat: number, lng: number, timeoutMs = 6000
   );
   // Inland cells have no marine data; the forecast still counts.
   const marine = await getJson(
-    `https://marine-api.open-meteo.com/v1/marine?${at}&current=wave_height,wave_period,sea_surface_temperature`,
+    `https://marine-api.open-meteo.com/v1/marine?${at}&forecast_days=2` +
+      "&current=wave_height,wave_period,sea_surface_temperature&hourly=sea_level_height_msl",
     timeoutMs,
   ).catch(() => null);
 
@@ -47,6 +69,7 @@ export async function fetchConditions(lat: number, lng: number, timeoutMs = 6000
   const daily = (forecast.daily ?? {}) as Json;
   const mcur = (marine?.current ?? null) as Json | null;
   const wave = mcur ? num(mcur.wave_height) : null;
+  const hourly = (marine?.hourly ?? {}) as Json;
   return {
     source: "open-meteo",
     attribution: "Weather data by Open-Meteo.com (CC BY 4.0)",
@@ -69,5 +92,6 @@ export async function fetchConditions(lat: number, lng: number, timeoutMs = 6000
       mcur && wave !== null
         ? { wave_m: wave, wave_period_s: num(mcur.wave_period), sea_temp_c: num(mcur.sea_surface_temperature) }
         : null,
+    tides: tideTurns(arr(hourly.time), arr(hourly.sea_level_height_msl)),
   };
 }

@@ -254,5 +254,9 @@
   "themeOcean": "समुद्री नीला और धूप",
   "themeElectric": "इलेक्ट्रिक नीला और मूंगा",
   "themeIndigo": "नील और गुलाबी",
-  "themeNavy": "नेवी नीला और लाइम"
+  "themeNavy": "नेवी नीला और लाइम",
+  "liveHighTide": "ज्वार",
+  "liveLowTide": "भाटा",
+  "liveTideNote": "ज्वार का समय एक पूर्वानुमान मॉडल है, आधिकारिक ज्वार तालिका नहीं।",
+  "advisoryFor": "{region} के लिए सूचना"
 }

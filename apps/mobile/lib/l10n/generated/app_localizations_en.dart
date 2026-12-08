@@ -839,4 +839,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get themeNavy => 'Navy and lime';
+
+  @override
+  String get liveHighTide => 'High tide';
+
+  @override
+  String get liveLowTide => 'Low tide';
+
+  @override
+  String get liveTideNote =>
+      'Tide times are a forecast model, not an official tide table.';
+
+  @override
+  String advisoryFor(String region) {
+    return 'Notice for $region';
+  }
 }

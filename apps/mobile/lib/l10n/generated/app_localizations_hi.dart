@@ -844,4 +844,19 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get themeNavy => 'नेवी नीला और लाइम';
+
+  @override
+  String get liveHighTide => 'ज्वार';
+
+  @override
+  String get liveLowTide => 'भाटा';
+
+  @override
+  String get liveTideNote =>
+      'ज्वार का समय एक पूर्वानुमान मॉडल है, आधिकारिक ज्वार तालिका नहीं।';
+
+  @override
+  String advisoryFor(String region) {
+    return '$region के लिए सूचना';
+  }
 }
