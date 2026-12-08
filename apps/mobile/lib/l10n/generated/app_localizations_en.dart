@@ -902,4 +902,34 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get communityNeedsDistrict =>
       'This catch has no place yet. Add a spot to it, or share it from the website and choose a district.';
+
+  @override
+  String get deleteAccount => 'Delete account';
+
+  @override
+  String get deleteAccountSubtitle =>
+      'Removes your diary, spots and photos for good';
+
+  @override
+  String get deleteAccountTitle => 'Delete your account?';
+
+  @override
+  String get deleteAccountBody =>
+      'This permanently deletes your account, diary, spots, photos and share links. It cannot be undone. Type DELETE to confirm.';
+
+  @override
+  String get deleteAccountTypeHint => 'Type DELETE';
+
+  @override
+  String get deleteAccountConfirm => 'Delete for good';
+
+  @override
+  String get deleteAccountDone => 'Your account has been deleted.';
+
+  @override
+  String get deleteAccountFailed => 'That did not delete. Please try again.';
+
+  @override
+  String get deleteAccountStaff =>
+      'Staff accounts are closed by an administrator.';
 }

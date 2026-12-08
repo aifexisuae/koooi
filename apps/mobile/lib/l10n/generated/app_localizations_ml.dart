@@ -916,4 +916,34 @@ class AppLocalizationsMl extends AppLocalizations {
   @override
   String get communityNeedsDistrict =>
       'ഈ മീനിന് ഇതുവരെ സ്ഥലമില്ല. ഒരു സ്ഥലം ചേർക്കുക, അല്ലെങ്കിൽ വെബ്സൈറ്റിൽ നിന്ന് ജില്ല തിരഞ്ഞെടുത്ത് പങ്കിടുക.';
+
+  @override
+  String get deleteAccount => 'അക്കൗണ്ട് ഇല്ലാതാക്കുക';
+
+  @override
+  String get deleteAccountSubtitle =>
+      'നിങ്ങളുടെ ഡയറി, സ്ഥലങ്ങൾ, ഫോട്ടോകൾ എന്നിവ സ്ഥിരമായി നീക്കം ചെയ്യുന്നു';
+
+  @override
+  String get deleteAccountTitle => 'നിങ്ങളുടെ അക്കൗണ്ട് ഇല്ലാതാക്കണോ?';
+
+  @override
+  String get deleteAccountBody =>
+      'ഇത് നിങ്ങളുടെ അക്കൗണ്ട്, ഡയറി, സ്ഥലങ്ങൾ, ഫോട്ടോകൾ, പങ്കിടൽ ലിങ്കുകൾ എന്നിവ സ്ഥിരമായി ഇല്ലാതാക്കും. ഇത് തിരിച്ചെടുക്കാനാവില്ല. സ്ഥിരീകരിക്കാൻ DELETE എന്ന് ടൈപ്പ് ചെയ്യുക.';
+
+  @override
+  String get deleteAccountTypeHint => 'DELETE എന്ന് ടൈപ്പ് ചെയ്യുക';
+
+  @override
+  String get deleteAccountConfirm => 'സ്ഥിരമായി ഇല്ലാതാക്കുക';
+
+  @override
+  String get deleteAccountDone => 'നിങ്ങളുടെ അക്കൗണ്ട് ഇല്ലാതാക്കി.';
+
+  @override
+  String get deleteAccountFailed => 'ഇല്ലാതാക്കാനായില്ല. വീണ്ടും ശ്രമിക്കുക.';
+
+  @override
+  String get deleteAccountStaff =>
+      'സ്റ്റാഫ് അക്കൗണ്ടുകൾ ഒരു അഡ്മിനിസ്ട്രേറ്റർ ആണ് അടയ്ക്കുന്നത്.';
 }
