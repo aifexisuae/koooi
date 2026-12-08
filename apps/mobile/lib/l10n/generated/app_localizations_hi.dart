@@ -551,4 +551,138 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get sharePublishPrototype => 'प्रोटोटाइप: कुछ भी प्रकाशित नहीं हुआ।';
+
+  @override
+  String get feedAll => 'सभी';
+
+  @override
+  String get feedNearMe => 'मेरे पास';
+
+  @override
+  String get feedCatches => 'पकड़';
+
+  @override
+  String get feedQuestions => 'सवाल';
+
+  @override
+  String get clubsAndEvents => 'क्लब और आयोजन';
+
+  @override
+  String get postReact => 'पसंद';
+
+  @override
+  String postComments(int count) {
+    return '$count टिप्पणियाँ';
+  }
+
+  @override
+  String get postReport => 'रिपोर्ट करें';
+
+  @override
+  String postBlock(String name) {
+    return '$name को ब्लॉक करें';
+  }
+
+  @override
+  String get postReportTitle => 'आप इसे क्यों रिपोर्ट कर रहे हैं?';
+
+  @override
+  String get reportSpam => 'स्पैम या बिक्री';
+
+  @override
+  String get reportUnsafe => 'असुरक्षित या अवैध मछली पकड़ना';
+
+  @override
+  String get reportAbuse => 'दुर्व्यवहार या उत्पीड़न';
+
+  @override
+  String get reportSent =>
+      'धन्यवाद। पूरे ऐप में मॉडरेटर रिपोर्ट की समीक्षा करते हैं।';
+
+  @override
+  String blockedUser(String name) {
+    return 'अब आपको $name की पोस्ट नहीं दिखेंगी।';
+  }
+
+  @override
+  String get undo => 'पूर्ववत करें';
+
+  @override
+  String get newPost => 'नई पोस्ट';
+
+  @override
+  String get newPostHint => 'कहानी साझा करें या सवाल पूछें';
+
+  @override
+  String get postAction => 'पोस्ट करें';
+
+  @override
+  String get postPrototype => 'प्रोटोटाइप: कुछ भी पोस्ट नहीं हुआ।';
+
+  @override
+  String get feedEmpty => 'यहाँ अभी कोई पोस्ट नहीं।';
+
+  @override
+  String eventEntries(int count) {
+    return '$count प्रविष्टियाँ';
+  }
+
+  @override
+  String get eventRules => 'नियम';
+
+  @override
+  String get eventEnter => 'इस आयोजन में भाग लें';
+
+  @override
+  String get eventEnterPrototype =>
+      'प्रोटोटाइप: क्लब खातों के साथ प्रविष्टियाँ खुलेंगी।';
+
+  @override
+  String eventOrganiser(String club) {
+    return 'आयोजक: $club';
+  }
+
+  @override
+  String get shopsVerified => 'सत्यापित दुकान';
+
+  @override
+  String get shopsPending => 'सत्यापन लंबित';
+
+  @override
+  String get shopsOffers => 'ऑफ़र';
+
+  @override
+  String get shopsList => 'दुकानें';
+
+  @override
+  String shopHours(String hours) {
+    return 'खुला $hours';
+  }
+
+  @override
+  String get offerSponsored => 'प्रायोजित';
+
+  @override
+  String offerValidUntil(String date) {
+    return '$date तक मान्य';
+  }
+
+  @override
+  String get offerExpired => 'समाप्त';
+
+  @override
+  String get offerTerms => 'शर्तें';
+
+  @override
+  String get offerClaim => 'ऑफ़र लें';
+
+  @override
+  String get offerShowAtCounter =>
+      'यह कोड काउंटर पर दिखाएँ। दुकान इसे एक बार पुष्टि करेगी।';
+
+  @override
+  String get offerSampleCode => 'नमूना कोड। यह दुकानों में काम नहीं करेगा।';
+
+  @override
+  String get offerNotFound => 'यह ऑफ़र उपलब्ध नहीं है।';
 }

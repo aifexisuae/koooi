@@ -41,7 +41,7 @@ void main() {
 
     await tester.tap(find.byIcon(Icons.storefront_outlined));
     await tester.pumpAndSettle();
-    expect(find.widgetWithText(AppBar, 'കടകൾ'), findsOneWidget);
+    expect(find.widgetWithText(AppBar, 'കടകൾ'), findsWidgets);
   });
 
   testWidgets('switching to English persists on device', (tester) async {

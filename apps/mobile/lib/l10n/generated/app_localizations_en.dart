@@ -547,4 +547,137 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sharePublishPrototype => 'Prototype: nothing was published.';
+
+  @override
+  String get feedAll => 'All';
+
+  @override
+  String get feedNearMe => 'Near me';
+
+  @override
+  String get feedCatches => 'Catches';
+
+  @override
+  String get feedQuestions => 'Questions';
+
+  @override
+  String get clubsAndEvents => 'Clubs and events';
+
+  @override
+  String get postReact => 'Like';
+
+  @override
+  String postComments(int count) {
+    return '$count comments';
+  }
+
+  @override
+  String get postReport => 'Report';
+
+  @override
+  String postBlock(String name) {
+    return 'Block $name';
+  }
+
+  @override
+  String get postReportTitle => 'Why are you reporting this?';
+
+  @override
+  String get reportSpam => 'Spam or selling';
+
+  @override
+  String get reportUnsafe => 'Unsafe or illegal fishing';
+
+  @override
+  String get reportAbuse => 'Abuse or harassment';
+
+  @override
+  String get reportSent => 'Thanks. Moderators review reports in the full app.';
+
+  @override
+  String blockedUser(String name) {
+    return 'You won\'t see posts from $name.';
+  }
+
+  @override
+  String get undo => 'Undo';
+
+  @override
+  String get newPost => 'New post';
+
+  @override
+  String get newPostHint => 'Share a story or ask a question';
+
+  @override
+  String get postAction => 'Post';
+
+  @override
+  String get postPrototype => 'Prototype: nothing was posted.';
+
+  @override
+  String get feedEmpty => 'No posts here yet.';
+
+  @override
+  String eventEntries(int count) {
+    return '$count entries';
+  }
+
+  @override
+  String get eventRules => 'Rules';
+
+  @override
+  String get eventEnter => 'Enter this event';
+
+  @override
+  String get eventEnterPrototype =>
+      'Prototype: entries open with club accounts.';
+
+  @override
+  String eventOrganiser(String club) {
+    return 'Organised by $club';
+  }
+
+  @override
+  String get shopsVerified => 'Verified shop';
+
+  @override
+  String get shopsPending => 'Verification pending';
+
+  @override
+  String get shopsOffers => 'Offers';
+
+  @override
+  String get shopsList => 'Shops';
+
+  @override
+  String shopHours(String hours) {
+    return 'Open $hours';
+  }
+
+  @override
+  String get offerSponsored => 'Sponsored';
+
+  @override
+  String offerValidUntil(String date) {
+    return 'Valid until $date';
+  }
+
+  @override
+  String get offerExpired => 'Expired';
+
+  @override
+  String get offerTerms => 'Terms';
+
+  @override
+  String get offerClaim => 'Claim offer';
+
+  @override
+  String get offerShowAtCounter =>
+      'Show this code at the counter. The shop confirms it once.';
+
+  @override
+  String get offerSampleCode => 'Sample code. It will not work in shops.';
+
+  @override
+  String get offerNotFound => 'This offer is not available.';
 }

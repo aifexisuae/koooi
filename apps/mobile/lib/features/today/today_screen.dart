@@ -35,6 +35,7 @@ class TodayScreen extends ConsumerWidget {
         ],
       ),
       floatingActionButton: FloatingActionButton.extended(
+        heroTag: null,
         onPressed: () => context.go('/log'),
         icon: const Icon(Icons.add),
         label: Text(l.logCatchCta),

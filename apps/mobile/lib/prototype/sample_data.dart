@@ -392,6 +392,8 @@ abstract final class SampleData {
       title: const LocalText(
         '10% off braided line',
         'ബ്രെയ്ഡഡ് ലൈനിന് 10% കിഴിവ്',
+        hi: 'ब्रेडेड लाइन पर 10% छूट',
+        ar: 'خصم 10% على الخيط المضفّر',
       ),
       terms: const LocalText(
         'One claim per person. Show the code at the counter.',
