@@ -326,3 +326,17 @@ export async function answerTicket(form: FormData): Promise<void> {
   revalidatePath("/");
   redirect(`/?${error ? "error=denied" : "saved=ticket"}#support`);
 }
+
+/** Verify, reject or suspend a shop (admin, MFA, reason, audited). */
+export async function decideShop(form: FormData): Promise<void> {
+  await requireStaff();
+  const id = String(form.get("id") ?? "");
+  const state = String(form.get("state") ?? "");
+  const reason = reasonFrom(form);
+  if (reason.length < 5) redirect("/?error=reason#shops");
+  if (!UUID.test(id) || !["verified", "rejected", "suspended"].includes(state)) redirect("/?error=denied#shops");
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("admin_set_shop_state", { p_shop: id, p_state: state, p_reason: reason });
+  revalidatePath("/");
+  redirect(`/?${error ? "error=denied" : "saved=shop"}#shops`);
+}

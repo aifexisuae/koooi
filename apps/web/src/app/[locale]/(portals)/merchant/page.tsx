@@ -1,148 +1,159 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { Suspense } from "react";
 
-import {
-  PortalShell,
-  Stat,
-  WireButton,
-  WireField,
-  WireSection,
-} from "@/components/wireframe";
 import { getLocale, getMessages } from "@/i18n/messages";
-import { offers, tx } from "@/prototype/data";
-import { fmtDate, fmtNumber } from "@/prototype/format";
+import { requireUser } from "@/lib/auth";
+import { authEnabled } from "@/lib/supabase/config";
+import { createClient } from "@/lib/supabase/server";
+
+import { applyShop, joinShop } from "./actions";
+import { Check, Field, MerchantFrame, card, field, primaryButton } from "./frame";
+import { MerchantWireframe } from "./wireframe-view";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getMessages();
-  return { title: t.portal.merchantTitle };
+  return { title: t.merchantPortal.title };
 }
 
-/** Merchant portal wireframe (doc 04 §5): Phase 4B builds it. */
-export default async function MerchantPortal() {
+/**
+ * Merchant portal home (FR-10): my shops, apply to list a shop, join one
+ * with an invite code. Without sign-in configured, the wireframe shows.
+ */
+export default async function MerchantHome({ searchParams }: PageProps<"/[locale]/merchant">) {
+  if (!authEnabled) return <MerchantWireframe />;
   const locale = await getLocale();
   const t = await getMessages();
-  const m = t.merchant;
-  const n = (v: number) => fmtNumber(locale, v, 0);
   return (
-    <PortalShell
-      locale={locale}
-      t={t}
-      title={t.portal.merchantTitle}
-      sections={[
-        { id: "verification", label: m.verification },
-        { id: "dashboard", label: m.dashboard },
-        { id: "offers", label: m.offers },
-        { id: "redeem", label: m.redeem },
-        { id: "staff", label: m.staff },
-      ]}
-    >
-      <WireSection id="verification" title={m.verification}>
-        <p>
-          <span className="me-2 rounded-full bg-blue-100 px-2 text-sm">
-            ✓ {t.wire.approved}
-          </span>
-          {m.verificationBody}
-        </p>
-      </WireSection>
+    <MerchantFrame locale={locale} t={t}>
+      <Suspense fallback={<h1 className="text-3xl font-extrabold">{t.merchantPortal.title}</h1>}>
+        <Home searchParams={searchParams} />
+      </Suspense>
+    </MerchantFrame>
+  );
+}
 
-      <WireSection id="dashboard" title={m.dashboard}>
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
-          <Stat label={m.views} value={n(1240)} />
-          <Stat label={m.clicks} value={n(312)} />
-          <Stat label={m.claims} value={n(58)} />
-          <Stat label={m.redemptions} value={n(41)} />
-          <Stat label={m.purchases} value={n(37)} />
-        </div>
-        <div className="mt-3">
-          <WireButton t={t}>{m.exportCsv}</WireButton>
-        </div>
-      </WireSection>
+async function Home({ searchParams }: { searchParams: PageProps<"/[locale]/merchant">["searchParams"] }) {
+  const locale = await getLocale();
+  const t = await getMessages();
+  const m = t.merchantPortal;
+  await requireUser(locale);
+  const supabase = await createClient();
+  const [{ data: shops }, { data: regions }] = await Promise.all([
+    supabase.rpc("my_shops"),
+    supabase.rpc("list_regions", { p_locale: locale }),
+  ]);
+  const districts = (regions ?? []).filter((r) => r.level === "district");
+  const { error } = await searchParams;
+  const states = m.states as Record<string, string>;
+  const roles = m.roles as Record<string, string>;
 
-      <WireSection id="offers" title={m.offers}>
-        <ul className="mb-4 flex flex-col gap-2">
-          {offers.map((o, i) => (
-            <li
-              key={o.id}
-              className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-surface p-3"
-            >
-              <span>{tx(locale, o.title)}</span>
-              <span className="text-sm text-muted">
-                {i === 0 ? m.active : m.draft} · {fmtDate(locale, o.validUntil)}
-              </span>
-            </li>
-          ))}
-        </ul>
-        <h3 className="mb-2 font-semibold">{m.newOffer}</h3>
-        <div className="grid gap-4 lg:grid-cols-2">
-          <div className="flex flex-col gap-3">
-            <WireField label={m.titleMl} value="ലീഡർ ലൈനിന് 15% കിഴിവ്" />
-            <WireField label={m.titleEn} value="15% off leader line" />
-            <WireField label={m.terms} value="One per person" />
-            <WireField label={m.validUntil} value="2027-01-31" />
-            <label className="flex min-h-12 items-center gap-2">
-              <input type="checkbox" disabled className="h-5 w-5" />
-              {m.sponsored}
-            </label>
-            <div className="flex flex-wrap gap-2">
-              <WireButton t={t}>{t.wire.save}</WireButton>
-              <WireButton t={t} primary>
-                {t.wire.publish}
-              </WireButton>
+  return (
+    <div className="flex flex-col gap-6">
+      <header>
+        <h1 className="text-3xl font-extrabold">{m.title}</h1>
+        <p className="mt-1 text-muted">{m.intro}</p>
+      </header>
+
+      <section aria-labelledby="shops-t" className="flex flex-col gap-3">
+        <h2 id="shops-t" className="text-xl font-extrabold">
+          {m.myShops}
+        </h2>
+        {(shops ?? []).length === 0 ? (
+          <p className="text-muted">{m.noShops}</p>
+        ) : (
+          <ul className="overflow-hidden rounded-card bg-white shadow-soft">
+            {(shops ?? []).map((s) => (
+              <li key={s.id} className="border-t border-neutral-100 first:border-t-0">
+                <Link
+                  href={`/${locale}/merchant/${s.id}`}
+                  className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 hover:bg-neutral-50"
+                >
+                  <span className="font-semibold">{s.name}</span>
+                  <span className="text-sm text-muted">
+                    {roles[s.role] ?? s.role} · {states[s.state] ?? s.state}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+
+      <section id="join" aria-labelledby="join-t" className="flex flex-col gap-3">
+        <h2 id="join-t" className="text-xl font-extrabold">
+          {m.joinTitle}
+        </h2>
+        {error === "invite" && (
+          <p role="alert" className="font-semibold text-danger">
+            {m.inviteError}
+          </p>
+        )}
+        <form action={joinShop} className={`${card} sm:flex-row sm:items-end`}>
+          <input type="hidden" name="locale" value={locale} />
+          <Field label={m.inviteCode}>
+            <input name="code" required minLength={6} maxLength={20} autoComplete="off" className={`${field} uppercase`} />
+          </Field>
+          <button type="submit" className={primaryButton}>
+            {m.join}
+          </button>
+        </form>
+        <p className="text-sm text-muted">{m.joinIntro}</p>
+      </section>
+
+      <section id="apply" aria-labelledby="apply-t" className="flex flex-col gap-3">
+        <h2 id="apply-t" className="text-xl font-extrabold">
+          {m.applyTitle}
+        </h2>
+        <p className="text-muted">{m.applyIntro}</p>
+        {(error === "form" || error === "limit") && (
+          <p role="alert" className="font-semibold text-danger">
+            {error === "limit" ? m.limit : m.formError}
+          </p>
+        )}
+        <form action={applyShop} className={card}>
+          <input type="hidden" name="locale" value={locale} />
+          <div className="grid gap-3 md:grid-cols-2">
+            <Field label={m.name}>
+              <input name="name" required minLength={2} maxLength={80} className={field} />
+            </Field>
+            <Field label={m.district}>
+              <select name="district" required defaultValue="" className={field}>
+                <option value="" disabled>
+                  —
+                </option>
+                {districts.map((d) => (
+                  <option key={d.code} value={d.code}>
+                    {d.name}
+                  </option>
+                ))}
+              </select>
+            </Field>
+            <Field label={m.address}>
+              <input name="address" required minLength={5} maxLength={300} className={field} />
+            </Field>
+            <Field label={m.phone}>
+              <input name="phone" type="tel" maxLength={20} pattern="\+?[0-9 ]{6,20}" className={field} dir="ltr" />
+            </Field>
+            <Field label={m.hours}>
+              <input name="hours" maxLength={200} className={field} />
+            </Field>
+            <div className="flex flex-wrap gap-4">
+              <Check name="pickup" label={m.pickup} defaultChecked />
+              <Check name="delivery" label={m.delivery} />
             </div>
           </div>
-          <div>
-            <p className="mb-2 text-sm text-muted">{t.wire.preview}</p>
-            <div className="flex flex-col gap-2">
-              <div lang="ml" className="rounded-card bg-surface p-4">
-                <div className="font-semibold">ലീഡർ ലൈനിന് 15% കിഴിവ്</div>
-                <div className="text-sm">കൊച്ചിൻ ടാക്കിൾ ഹൗസ്</div>
-              </div>
-              <div lang="en" dir="ltr" className="rounded-card bg-surface p-4">
-                <div className="font-semibold">15% off leader line</div>
-                <div className="text-sm">Cochin Tackle House</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </WireSection>
-
-      <WireSection id="redeem" title={m.redeem}>
-        <p className="mb-3 text-sm">{m.redeemHelp}</p>
-        <div className="flex flex-wrap items-end gap-2">
-          <WireField label={m.code} value="KOI-7Q4M" />
-          <WireButton t={t}>{m.check}</WireButton>
-        </div>
-        <div className="mt-3 rounded-lg border-s-4 border-success bg-blue-100 p-3">
-          <p className="font-semibold">✓ {m.valid}</p>
-          <div className="mt-2 flex flex-wrap items-end gap-2">
-            <WireField label={m.amount} value="1,450" />
-            <WireButton t={t} primary>
-              {m.confirm}
-            </WireButton>
-          </div>
-        </div>
-      </WireSection>
-
-      <WireSection id="staff" title={m.staff}>
-        <ul className="flex flex-col gap-2">
-          {[
-            ["Joseph T.", m.owner],
-            ["Meera S.", m.counter],
-          ].map(([name, role]) => (
-            <li
-              key={name}
-              className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-surface p-3"
-            >
-              <span>
-                {name} · <span className="text-muted">{role}</span>
-              </span>
-              {role !== m.owner && <WireButton t={t}>{m.revoke}</WireButton>}
-            </li>
-          ))}
-        </ul>
-        <div className="mt-3">
-          <WireButton t={t}>{m.invite}</WireButton>
-        </div>
-      </WireSection>
-    </PortalShell>
+          <Field label={m.about}>
+            <textarea name="about" maxLength={1000} rows={3} className={field} />
+          </Field>
+          <Field label={m.evidence}>
+            <textarea name="evidence" maxLength={1000} rows={3} className={field} />
+          </Field>
+          <button type="submit" className={primaryButton}>
+            {m.apply}
+          </button>
+        </form>
+      </section>
+    </div>
   );
 }
