@@ -258,6 +258,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get windowNow => 'Now';
 
   @override
+  String get nextWindowTitle => 'Next feeding window';
+
+  @override
+  String get windowOnNowTitle => 'Feeding window now';
+
+  @override
+  String windowStartsAt(String time) {
+    return 'Starts at $time';
+  }
+
+  @override
+  String windowUntil(String time) {
+    return 'Until $time';
+  }
+
+  @override
   String get moonApproximate => 'Approximate times, worked out on your phone.';
 
   @override

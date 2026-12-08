@@ -561,6 +561,30 @@ abstract class AppLocalizations {
   /// **'Now'**
   String get windowNow;
 
+  /// No description provided for @nextWindowTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Next feeding window'**
+  String get nextWindowTitle;
+
+  /// No description provided for @windowOnNowTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Feeding window now'**
+  String get windowOnNowTitle;
+
+  /// No description provided for @windowStartsAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Starts at {time}'**
+  String windowStartsAt(String time);
+
+  /// No description provided for @windowUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'Until {time}'**
+  String windowUntil(String time);
+
   /// No description provided for @moonApproximate.
   ///
   /// In en, this message translates to:
