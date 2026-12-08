@@ -9,7 +9,7 @@ import { requireUser } from "@/lib/auth";
 import { authEnabled } from "@/lib/supabase/config";
 import { createClient } from "@/lib/supabase/server";
 
-import { signOut } from "../actions";
+import { deleteAccount, signOut } from "../actions";
 import { ProfileForm } from "../forms";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -72,7 +72,15 @@ async function AccountBody({
     .filter((r) => r.level === "district")
     .map((r) => ({ id: r.id, name: r.name }));
 
-  const { saved } = await searchParams;
+  const { saved, error } = await searchParams;
+  const deleteError =
+    error === "deleteConfirm"
+      ? t.account.deleteConfirm
+      : error === "deleteStaff"
+        ? t.account.deleteStaff
+        : error === "deleteFailed"
+          ? t.account.deleteFailed
+          : null;
   const profileLocale = profile?.locale && isLocale(profile.locale) ? profile.locale : locale;
 
   const name = profile?.display_name?.trim() ?? "";
@@ -201,6 +209,57 @@ async function AccountBody({
             firstRun={firstRun}
             askAdult={configValue("onboarding.require_adult_confirmation") === true}
           />
+          {!firstRun && (
+            <section
+              id="my-data"
+              aria-labelledby="my-data-t"
+              className="mt-8 flex flex-col gap-3 border-t border-neutral-100 pt-6"
+            >
+              <h2 id="my-data-t" className="text-xl font-extrabold">
+                {t.account.myDataTitle}
+              </h2>
+              <p className="text-muted">{t.account.myDataIntro}</p>
+              {deleteError && (
+                <p role="alert" className="inline-flex items-center gap-2 font-semibold text-danger">
+                  <Icon name="alert" className="size-5" />
+                  {deleteError}
+                </p>
+              )}
+              <a
+                href="/api/my-data"
+                download
+                className="min-h-13 w-full rounded-2xl border-[1.5px] border-line bg-white px-4 py-3 text-center font-bold hover:border-primary"
+              >
+                {t.account.download}
+              </a>
+              <form
+                action={deleteAccount}
+                className="flex flex-col gap-3 rounded-2xl border-[1.5px] border-danger/40 bg-coral-100/40 p-4"
+              >
+                <input type="hidden" name="locale" value={locale} />
+                <h3 className="font-bold text-danger">{t.account.deleteTitle}</h3>
+                <p className="text-sm">{t.account.deleteWarning}</p>
+                <label className="flex flex-col gap-2">
+                  <span className="text-sm font-semibold text-muted">
+                    {t.account.deleteConfirmLabel}
+                  </span>
+                  <input
+                    name="confirm"
+                    required
+                    autoComplete="off"
+                    dir="ltr"
+                    className="min-h-13 w-full rounded-2xl border-[1.5px] border-line bg-white px-4 py-3 text-base focus:border-danger"
+                  />
+                </label>
+                <button
+                  type="submit"
+                  className="min-h-13 w-full rounded-2xl bg-danger px-4 py-3 font-bold text-white hover:brightness-110"
+                >
+                  {t.account.deleteButton}
+                </button>
+              </form>
+            </section>
+          )}
         </section>
       </div>
     </>

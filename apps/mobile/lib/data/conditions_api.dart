@@ -11,6 +11,7 @@ class LiveConditions {
     this.sunset,
     this.waveM,
     this.seaTempC,
+    this.tides = const [],
   });
 
   factory LiveConditions.fromJson(Map<String, dynamic> j) {
@@ -33,7 +34,30 @@ class LiveConditions {
       sunset: hm(today['sunset']),
       waveM: n(marine?['wave_m']),
       seaTempC: n(marine?['sea_temp_c']),
+      tides: [
+        for (final t in (j['tides'] as List?) ?? const [])
+          if (t is Map &&
+              DateTime.tryParse('${t['time']}') != null &&
+              t['height_m'] is num)
+            Tide(
+              at: DateTime.parse('${t['time']}'),
+              high: t['kind'] == 'high',
+              heightM: (t['height_m'] as num).toDouble(),
+            ),
+      ],
     );
+  }
+
+  /// First high and low water at or after [now] (wall-clock times).
+  ({Tide? high, Tide? low}) nextTides(DateTime now) {
+    Tide? pick(bool high) {
+      for (final t in tides) {
+        if (t.high == high && !t.at.isBefore(now)) return t;
+      }
+      return null;
+    }
+
+    return (high: pick(true), low: pick(false));
   }
 
   final String attribution;
@@ -44,12 +68,47 @@ class LiveConditions {
   final String? sunset;
   final double? waveM;
   final double? seaTempC;
+  final List<Tide> tides;
+}
+
+/// Modelled high or low water. Not an official tide table.
+class Tide {
+  const Tide({required this.at, required this.high, required this.heightM});
+  final DateTime at;
+  final bool high;
+  final double heightM;
+}
+
+/// A live safety notice posted by a curator for a district or state.
+class Advisory {
+  const Advisory({
+    required this.id,
+    required this.severity,
+    required this.title,
+    required this.regionName,
+    this.body,
+  });
+
+  factory Advisory.fromJson(Map<String, dynamic> j) => Advisory(
+    id: j['id'] as String,
+    severity: j['severity'] as String? ?? 'info',
+    title: j['title'] as String? ?? '',
+    regionName: j['region_name'] as String? ?? '',
+    body: j['body'] as String?,
+  );
+
+  final String id;
+  final String severity;
+  final String title;
+  final String regionName;
+  final String? body;
 }
 
 /// Flags and conditions from the backend. Flags decide; clients only read.
 abstract class ConditionsApi {
   Future<Set<String>> enabledFlags();
   Future<LiveConditions?> conditions(double lat, double lng);
+  Future<List<Advisory>> advisories(String locale);
   Future<void> saveSpot({
     required String clientUuid,
     required String label,
@@ -82,6 +141,15 @@ class SupabaseConditionsApi implements ConditionsApi {
     return data is Map<String, dynamic> && data['current'] != null
         ? LiveConditions.fromJson(data)
         : null;
+  }
+
+  @override
+  Future<List<Advisory>> advisories(String locale) async {
+    final rows = (await _client.rpc(
+      'get_advisories',
+      params: {'p_locale': locale},
+    ) as List).cast<Map<String, dynamic>>();
+    return [for (final r in rows) Advisory.fromJson(r)];
   }
 
   @override
