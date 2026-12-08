@@ -542,11 +542,11 @@ isOneToOne: false
 "delete_trip":
 { Args: { "p_id": string }; Returns: undefined
                            },
+"export_my_data":
+{ Args: Record<PropertyKey, never>; Returns: Json
+                           },
 "finish_identification":
 { Args: { "p_candidates"?: Json,"p_error_code"?: string,"p_latency_ms"?: number,"p_run_id": string,"p_status": string }; Returns: undefined
-                           },
-"export_my_data":
-{ Args: never; Returns: Json
                            },
 "get_advisories":
 { Args: { "p_locale"?: string,"p_region_code"?: string }; Returns: {
