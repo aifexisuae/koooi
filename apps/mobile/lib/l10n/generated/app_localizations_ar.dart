@@ -849,4 +849,17 @@ class AppLocalizationsAr extends AppLocalizations {
   String advisoryFor(String region) {
     return 'تنبيه لـ $region';
   }
+
+  @override
+  String get communityPost => 'انشر في المجتمع';
+
+  @override
+  String get communityPosted => 'تم النشر في موجز المجتمع.';
+
+  @override
+  String get communityOff => 'منشورات المجتمع غير متاحة بعد.';
+
+  @override
+  String get communityNeedsDistrict =>
+      'لا يوجد مكان لهذا الصيد بعد. أضف موقعًا، أو شاركه من الموقع الإلكتروني واختر المنطقة.';
 }

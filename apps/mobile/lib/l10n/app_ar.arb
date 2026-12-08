@@ -258,5 +258,9 @@
   "liveHighTide": "المد",
   "liveLowTide": "الجزر",
   "liveTideNote": "أوقات المد تقديرات من نموذج توقعات، وليست جدول مد رسميًا.",
-  "advisoryFor": "تنبيه لـ {region}"
+  "advisoryFor": "تنبيه لـ {region}",
+  "communityPost": "انشر في المجتمع",
+  "communityPosted": "تم النشر في موجز المجتمع.",
+  "communityOff": "منشورات المجتمع غير متاحة بعد.",
+  "communityNeedsDistrict": "لا يوجد مكان لهذا الصيد بعد. أضف موقعًا، أو شاركه من الموقع الإلكتروني واختر المنطقة."
 }

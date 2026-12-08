@@ -11,6 +11,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'account_test.dart' show FakeAuth;
+import 'conditions_test.dart' show FakeConditionsApi;
 import 'test_app.dart';
 
 /// In-memory server: keeps rows by client uuid like `save_catch` does.
@@ -43,6 +44,16 @@ class FakeDiaryApi implements DiaryApi {
   }
 
   final suggestions = <String>[];
+  bool communityOn = true;
+  final posted = <String>[];
+
+  @override
+  Future<String> publishCatch(String id, String locale) async {
+    _check();
+    if (!communityOn) throw const CommunityOff();
+    posted.add(id);
+    return 'post-$id';
+  }
 
   @override
   Future<void> suggestSpecies(String name, String locale) async {
@@ -393,6 +404,57 @@ void main() {
       }
       expect(shareApi.shared, isEmpty);
       expect(find.byKey(const Key('shareLink')), findsNothing);
+    });
+
+    testWidgets('a synced catch can be posted to the community', (
+      tester,
+    ) async {
+      final api = FakeDiaryApi()..communityOn = false;
+      await pumpKoooi(
+        tester,
+        overrides: [
+          authRepositoryProvider.overrideWithValue(
+            FakeAuth(
+              user: const AuthUser(id: 'u1', email: 'a@example.test'),
+            ),
+          ),
+          diaryApiProvider.overrideWithValue(api),
+          webUrlProvider.overrideWithValue('https://koooi.test'),
+          conditionsApiProvider.overrideWithValue(
+            FakeConditionsApi({'community.posts'}),
+          ),
+        ],
+        seed: (db) async => queue(db),
+      );
+      await tester.pump(const Duration(seconds: 1));
+      GoRouter.of(tester.element(find.byType(Navigator).first)).push('/diary');
+      for (var i = 0; i < 5; i++) {
+        await tester.pump(const Duration(milliseconds: 300));
+      }
+      await tester.tap(find.text('Share'));
+      for (var i = 0; i < 3; i++) {
+        await tester.pump(const Duration(milliseconds: 300));
+      }
+      Future<void> settle() async {
+        for (var i = 0; i < 3; i++) {
+          await tester.runAsync(
+            () => Future<void>.delayed(const Duration(milliseconds: 50)),
+          );
+          await tester.pump(const Duration(milliseconds: 300));
+        }
+      }
+
+      await tester.ensureVisible(find.byKey(const Key('postCommunity')));
+      await tester.tap(find.byKey(const Key('postCommunity')));
+      await settle();
+      expect(find.text('Community posts are not open yet.'), findsOneWidget);
+      expect(api.posted, isEmpty);
+
+      api.communityOn = true;
+      await tester.tap(find.byKey(const Key('postCommunity')));
+      await settle();
+      expect(api.posted, hasLength(1));
+      expect(find.text('Posted to the community feed.'), findsWidgets);
     });
 
     testWidgets('signed-in anglers can suggest a missing fish', (tester) async {

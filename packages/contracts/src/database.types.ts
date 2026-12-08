@@ -560,6 +560,9 @@ isOneToOne: false
               "calls_today": number,"cost_per_call_minor": number,"day_limit_minor": number,"display_name": string,"enabled": boolean,"key": string,"month_limit_minor": number,"spent_month_minor": number,"spent_today_minor": number
             }[]
                            },
+"attach_post_photo":
+{ Args: { "p_height": number,"p_object_path": string,"p_post_id": string,"p_sort"?: number,"p_width": number }; Returns: string
+                           },
 "begin_conditions":
 { Args: { "p_lat": number,"p_lng": number }; Returns: {
               "cell": string,"lat": number,"lng": number,"payload": Json
@@ -574,6 +577,9 @@ isOneToOne: false
 { Args: { "p_media_id": string }; Returns: string
                            },
 "delete_catch":
+{ Args: { "p_id": string }; Returns: undefined
+                           },
+"delete_post":
 { Args: { "p_id": string }; Returns: undefined
                            },
 "delete_private_spot":
@@ -596,6 +602,11 @@ isOneToOne: false
 "get_config":
 { Args: Record<PropertyKey, never>; Returns: {
               "key": string,"value": Json
+            }[]
+                           },
+"get_feed":
+{ Args: { "p_before"?: string,"p_limit"?: number,"p_locale"?: string,"p_region_code"?: string,"p_species_slug"?: string,"p_water_type"?: string }; Returns: {
+              "author_name": string,"body": string,"caught_on": string,"created_at": string,"district_code": string,"district_name": string,"id": string,"is_mine": boolean,"kind": string,"length_mm": number,"photos": (string)[],"released": boolean,"species_name": string,"species_slug": string,"water_type": string,"weight_g": number
             }[]
                            },
 "get_flags":
@@ -654,8 +665,27 @@ isOneToOne: false
               "common_name": string,"confidence": number,"malayalam_name": string,"scientific_name": string,"slug": string,"status": string
             }[]
                            },
+"my_posts":
+{ Args: { "p_locale"?: string }; Returns: {
+              "body": string,"catch_id": string,"created_at": string,"id": string,"kind": string,"moderation_state": string
+            }[]
+                           },
+"post_photo_readable":
+{ Args: { "p_path": string }; Returns: boolean
+                           },
+"post_photo_sources":
+{ Args: { "p_post_id": string }; Returns: {
+              "media_id": string,"mime_type": string,"object_path": string
+            }[]
+                           },
 "prepare_account_deletion":
 { Args: { "p_confirm": string }; Returns: (string)[]
+                           },
+"publish_catch":
+{ Args: { "p_body"?: string,"p_catch_id": string,"p_locale"?: string,"p_region_code"?: string }; Returns: string
+                           },
+"publish_story":
+{ Args: { "p_body": string,"p_locale"?: string,"p_region_code": string,"p_species_slug"?: string,"p_water_type"?: string }; Returns: string
                            },
 "record_consent":
 { Args: { "p_type": string,"p_version": string }; Returns: {

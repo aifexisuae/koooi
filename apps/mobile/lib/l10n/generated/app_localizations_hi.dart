@@ -859,4 +859,17 @@ class AppLocalizationsHi extends AppLocalizations {
   String advisoryFor(String region) {
     return '$region के लिए सूचना';
   }
+
+  @override
+  String get communityPost => 'कम्युनिटी में पोस्ट करें';
+
+  @override
+  String get communityPosted => 'कम्युनिटी फ़ीड में पोस्ट किया गया।';
+
+  @override
+  String get communityOff => 'कम्युनिटी पोस्ट अभी खुली नहीं हैं।';
+
+  @override
+  String get communityNeedsDistrict =>
+      'इस कैच की अभी कोई जगह नहीं है। एक जगह जोड़ें, या वेबसाइट से ज़िला चुनकर साझा करें।';
 }

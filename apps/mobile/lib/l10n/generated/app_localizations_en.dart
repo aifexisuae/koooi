@@ -854,4 +854,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String advisoryFor(String region) {
     return 'Notice for $region';
   }
+
+  @override
+  String get communityPost => 'Post to community';
+
+  @override
+  String get communityPosted => 'Posted to the community feed.';
+
+  @override
+  String get communityOff => 'Community posts are not open yet.';
+
+  @override
+  String get communityNeedsDistrict =>
+      'This catch has no place yet. Add a spot to it, or share it from the website and choose a district.';
 }

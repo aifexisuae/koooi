@@ -186,7 +186,16 @@
     "comments": "{count} टिप्पणियाँ",
     "reactions": "{count} पसंद",
     "events": "क्लब आयोजन",
-    "entries": "{count} प्रविष्टियाँ"
+    "entries": "{count} प्रविष्टियाँ",
+    "filterDistrict": "ज़िला",
+    "filterWater": "जल",
+    "allDistricts": "सभी ज़िले",
+    "allWaters": "सभी जल",
+    "filter": "दिखाएँ",
+    "empty": "यहाँ अभी कोई पोस्ट नहीं है।",
+    "anonymous": "एक मछुआरा",
+    "released": "वापस छोड़ी",
+    "photoAlt": "मछली की फ़ोटो"
   },
   "shopsPage": {
     "title": "मछली पकड़ने की दुकानें और ऑफ़र",
@@ -314,7 +323,14 @@
     "timeDay": "दिन (8–4 बजे)",
     "timeDusk": "शाम (4–8 बजे)",
     "timeNight": "रात (8–4 बजे)",
-    "insightsEmpty": "पैटर्न देखने के लिए कुछ पकड़ दर्ज करें।"
+    "insightsEmpty": "पैटर्न देखने के लिए कुछ पकड़ दर्ज करें।",
+    "publish": "कम्युनिटी में साझा करें",
+    "published": "कम्युनिटी फ़ीड में साझा किया गया।",
+    "publishOff": "कम्युनिटी पोस्ट अभी खुली नहीं हैं।",
+    "publishDistrict": "इस पोस्ट के लिए ज़िला चुनें",
+    "publishCaption": "कैप्शन (वैकल्पिक)",
+    "publishError": "साझा नहीं हुआ। कृपया फिर से कोशिश करें।",
+    "publishNote": "केवल मछली, तारीख़, आकार और ज़िला साझा होता है। आपकी जगह कभी नहीं।"
   },
   "sharePage": {
     "title": "{species}, Koooi पर पकड़ी गई",

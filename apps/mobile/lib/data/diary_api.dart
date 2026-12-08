@@ -153,6 +153,20 @@ abstract class DiaryApi {
 
   /// Sends a fish missing from the catalogue to the curators.
   Future<void> suggestSpecies(String name, String locale);
+
+  /// Posts one of my synced catches to the community feed (public fields
+  /// only), then asks the server to add re-encoded photos. Returns the post id.
+  Future<String> publishCatch(String id, String locale);
+}
+
+/// Community posts are switched off on the server (flag community.posts).
+class CommunityOff implements Exception {
+  const CommunityOff();
+}
+
+/// The catch has no place, so the server cannot pick its district.
+class DistrictNeeded implements Exception {
+  const DistrictNeeded();
 }
 
 /// Sharing is switched off on the server (flag share.public_links).
@@ -244,4 +258,29 @@ class SupabaseDiaryApi implements DiaryApi {
     'suggest_species',
     params: {'p_name': name, 'p_locale': locale},
   );
+
+  @override
+  Future<String> publishCatch(String id, String locale) async {
+    final String postId;
+    try {
+      postId = await _client.rpc(
+        'publish_catch',
+        params: {'p_catch_id': id, 'p_locale': locale},
+      ) as String;
+    } on PostgrestException catch (e) {
+      if (e.code == '55000') throw const CommunityOff();
+      if (e.code == '22023') throw const DistrictNeeded();
+      rethrow;
+    }
+    // Photos are best effort: the post stands without them.
+    try {
+      await _client.functions.invoke(
+        'publish-post-photo',
+        body: {'post_id': postId},
+      );
+    } on Exception {
+      // Ignored; the author can still see the post without photos.
+    }
+    return postId;
+  }
 }

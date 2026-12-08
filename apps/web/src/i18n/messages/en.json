@@ -186,7 +186,16 @@
     "comments": "{count} comments",
     "reactions": "{count} likes",
     "events": "Club events",
-    "entries": "{count} entries"
+    "entries": "{count} entries",
+    "filterDistrict": "District",
+    "filterWater": "Water",
+    "allDistricts": "All districts",
+    "allWaters": "All waters",
+    "filter": "Show",
+    "empty": "No posts here yet.",
+    "anonymous": "An angler",
+    "released": "Released",
+    "photoAlt": "Catch photo"
   },
   "shopsPage": {
     "title": "Tackle shops and offers",
@@ -314,7 +323,14 @@
     "timeDay": "Day (8 am–4 pm)",
     "timeDusk": "Dusk (4–8 pm)",
     "timeNight": "Night (8 pm–4 am)",
-    "insightsEmpty": "Log a few catches to see patterns here."
+    "insightsEmpty": "Log a few catches to see patterns here.",
+    "publish": "Share to community",
+    "published": "Shared to the community feed.",
+    "publishOff": "Community posts are not open yet.",
+    "publishDistrict": "Choose the district for this post",
+    "publishCaption": "Caption (optional)",
+    "publishError": "That did not share. Please try again.",
+    "publishNote": "Only the fish, date, size and district are shared. Never your spot."
   },
   "sharePage": {
     "title": "{species}, caught on Koooi",
