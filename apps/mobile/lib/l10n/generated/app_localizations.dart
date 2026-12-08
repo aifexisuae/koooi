@@ -1737,6 +1737,114 @@ abstract class AppLocalizations {
   /// **'This catch has no place yet. Add a spot to it, or share it from the website and choose a district.'**
   String get communityNeedsDistrict;
 
+  /// No description provided for @communityAnonymous.
+  ///
+  /// In en, this message translates to:
+  /// **'Angler'**
+  String get communityAnonymous;
+
+  /// No description provided for @communityBlockAuthor.
+  ///
+  /// In en, this message translates to:
+  /// **'Block this person'**
+  String get communityBlockAuthor;
+
+  /// No description provided for @communityBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Blocked. You won\'t see their posts.'**
+  String get communityBlocked;
+
+  /// No description provided for @communityCommentHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a comment'**
+  String get communityCommentHint;
+
+  /// No description provided for @communityCommentSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get communityCommentSend;
+
+  /// No description provided for @communityComments.
+  ///
+  /// In en, this message translates to:
+  /// **'Comments'**
+  String get communityComments;
+
+  /// No description provided for @communityDistrict.
+  ///
+  /// In en, this message translates to:
+  /// **'District'**
+  String get communityDistrict;
+
+  /// No description provided for @communityFollow.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow'**
+  String get communityFollow;
+
+  /// No description provided for @communityFollowed.
+  ///
+  /// In en, this message translates to:
+  /// **'Following'**
+  String get communityFollowed;
+
+  /// No description provided for @communityNoComments.
+  ///
+  /// In en, this message translates to:
+  /// **'No comments yet.'**
+  String get communityNoComments;
+
+  /// No description provided for @communityReported.
+  ///
+  /// In en, this message translates to:
+  /// **'Thanks. A moderator will look at it.'**
+  String get communityReported;
+
+  /// No description provided for @communityStoryPosted.
+  ///
+  /// In en, this message translates to:
+  /// **'Your story is posted.'**
+  String get communityStoryPosted;
+
+  /// No description provided for @communityUnfollow.
+  ///
+  /// In en, this message translates to:
+  /// **'Unfollow'**
+  String get communityUnfollow;
+
+  /// No description provided for @communityUnfollowed.
+  ///
+  /// In en, this message translates to:
+  /// **'Unfollowed'**
+  String get communityUnfollowed;
+
+  /// No description provided for @feedFollowing.
+  ///
+  /// In en, this message translates to:
+  /// **'Following'**
+  String get feedFollowing;
+
+  /// No description provided for @feedStories.
+  ///
+  /// In en, this message translates to:
+  /// **'Stories'**
+  String get feedStories;
+
+  /// No description provided for @reportOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Something else'**
+  String get reportOther;
+
+  /// No description provided for @reportPrivateInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Shares private information'**
+  String get reportPrivateInfo;
+
   /// No description provided for @deleteAccount.
   ///
   /// In en, this message translates to:

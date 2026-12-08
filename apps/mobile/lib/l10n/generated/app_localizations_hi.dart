@@ -909,6 +909,61 @@ class AppLocalizationsHi extends AppLocalizations {
       'इस कैच की अभी कोई जगह नहीं है। एक जगह जोड़ें, या वेबसाइट से ज़िला चुनकर साझा करें।';
 
   @override
+  String get communityAnonymous => 'मछुआरा';
+
+  @override
+  String get communityBlockAuthor => 'इस व्यक्ति को ब्लॉक करें';
+
+  @override
+  String get communityBlocked =>
+      'ब्लॉक किया गया। अब आपको उनकी पोस्ट नहीं दिखेंगी।';
+
+  @override
+  String get communityCommentHint => 'टिप्पणी लिखें';
+
+  @override
+  String get communityCommentSend => 'भेजें';
+
+  @override
+  String get communityComments => 'टिप्पणियाँ';
+
+  @override
+  String get communityDistrict => 'ज़िला';
+
+  @override
+  String get communityFollow => 'फ़ॉलो करें';
+
+  @override
+  String get communityFollowed => 'फ़ॉलो कर रहे हैं';
+
+  @override
+  String get communityNoComments => 'अभी कोई टिप्पणी नहीं।';
+
+  @override
+  String get communityReported => 'धन्यवाद। एक मॉडरेटर इसे देखेगा।';
+
+  @override
+  String get communityStoryPosted => 'आपकी कहानी पोस्ट हो गई।';
+
+  @override
+  String get communityUnfollow => 'अनफ़ॉलो करें';
+
+  @override
+  String get communityUnfollowed => 'अनफ़ॉलो किया';
+
+  @override
+  String get feedFollowing => 'फ़ॉलो किए गए';
+
+  @override
+  String get feedStories => 'कहानियाँ';
+
+  @override
+  String get reportOther => 'कुछ और';
+
+  @override
+  String get reportPrivateInfo => 'निजी जानकारी साझा करता है';
+
+  @override
   String get deleteAccount => 'खाता हटाएँ';
 
   @override

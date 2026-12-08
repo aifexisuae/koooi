@@ -918,6 +918,60 @@ class AppLocalizationsMl extends AppLocalizations {
       'ഈ മീനിന് ഇതുവരെ സ്ഥലമില്ല. ഒരു സ്ഥലം ചേർക്കുക, അല്ലെങ്കിൽ വെബ്സൈറ്റിൽ നിന്ന് ജില്ല തിരഞ്ഞെടുത്ത് പങ്കിടുക.';
 
   @override
+  String get communityAnonymous => 'ചൂണ്ടക്കാരൻ';
+
+  @override
+  String get communityBlockAuthor => 'ഈ ആളെ തടയുക';
+
+  @override
+  String get communityBlocked => 'തടഞ്ഞു. ഇനി അവരുടെ പോസ്റ്റുകൾ കാണില്ല.';
+
+  @override
+  String get communityCommentHint => 'ഒരു കമന്റ് എഴുതുക';
+
+  @override
+  String get communityCommentSend => 'അയയ്ക്കുക';
+
+  @override
+  String get communityComments => 'കമന്റുകൾ';
+
+  @override
+  String get communityDistrict => 'ജില്ല';
+
+  @override
+  String get communityFollow => 'പിന്തുടരുക';
+
+  @override
+  String get communityFollowed => 'പിന്തുടരുന്നു';
+
+  @override
+  String get communityNoComments => 'ഇതുവരെ കമന്റുകളില്ല.';
+
+  @override
+  String get communityReported => 'നന്ദി. ഒരു മോഡറേറ്റർ ഇത് പരിശോധിക്കും.';
+
+  @override
+  String get communityStoryPosted => 'നിങ്ങളുടെ കഥ പോസ്റ്റ് ചെയ്തു.';
+
+  @override
+  String get communityUnfollow => 'പിന്തുടരൽ നിർത്തുക';
+
+  @override
+  String get communityUnfollowed => 'പിന്തുടരൽ നിർത്തി';
+
+  @override
+  String get feedFollowing => 'പിന്തുടരുന്നവർ';
+
+  @override
+  String get feedStories => 'കഥകൾ';
+
+  @override
+  String get reportOther => 'മറ്റെന്തെങ്കിലും';
+
+  @override
+  String get reportPrivateInfo => 'സ്വകാര്യ വിവരങ്ങൾ പങ്കിടുന്നു';
+
+  @override
   String get deleteAccount => 'അക്കൗണ്ട് ഇല്ലാതാക്കുക';
 
   @override

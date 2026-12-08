@@ -93,6 +93,20 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
+                },"blocks": {
+                  Row: {
+                    "blocked_id": string,"blocker_id": string,"created_at": string,"id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "blocked_id": string,"blocker_id": string,"created_at"?: string,"id"?: string
+                  }
+                  Update: {
+                    "blocked_id"?: string,"blocker_id"?: string,"created_at"?: string,"id"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"catch_media": {
                   Row: {
                     "byte_size": number | null,"catch_id": string,"checksum": string | null,"client_uuid": string,"created_at": string,"id": string,"mime_type": string,"object_path": string,"owner_id": string,"updated_at": string,"upload_state": string
@@ -213,6 +227,20 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
+                },"follows": {
+                  Row: {
+                    "created_at": string,"followee_id": string,"follower_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"followee_id": string,"follower_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"followee_id"?: string,"follower_id"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"identification_runs": {
                   Row: {
                     "candidates": NonNullable<Json>,"catch_id": string | null,"cost_minor": number,"created_at": string,"error_code": string | null,"finished_at": string | null,"id": string,"latency_ms": number | null,"model_version": string | null,"owner_id": string,"provider_key": string,"status": string
@@ -253,6 +281,26 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
+                },"post_comments": {
+                  Row: {
+                    "author_id": string,"body": string,"created_at": string,"deleted_at": string | null,"id": string,"moderation_state": string,"post_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "author_id": string,"body": string,"created_at"?: string,"deleted_at"?: string | null,"id"?: string,"moderation_state"?: string,"post_id": string
+                  }
+                  Update: {
+                    "author_id"?: string,"body"?: string,"created_at"?: string,"deleted_at"?: string | null,"id"?: string,"moderation_state"?: string,"post_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "post_comments_post_id_fkey"
+      columns: ["post_id"]
+isOneToOne: false
+      referencedRelation: "posts"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"post_photos": {
                   Row: {
                     "created_at": string,"height": number | null,"id": string,"object_path": string,"post_id": string,"sort_order": number,"width": number | null
@@ -267,6 +315,26 @@ isOneToOne: false
                   Relationships: [
                     {
       foreignKeyName: "post_photos_post_id_fkey"
+      columns: ["post_id"]
+isOneToOne: false
+      referencedRelation: "posts"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"post_reactions": {
+                  Row: {
+                    "created_at": string,"post_id": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"post_id": string,"user_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"post_id"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "post_reactions_post_id_fkey"
       columns: ["post_id"]
 isOneToOne: false
       referencedRelation: "posts"
@@ -425,6 +493,20 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"reports": {
+                  Row: {
+                    "created_at": string,"id": string,"note": string | null,"reason": string,"reporter_id": string,"resolved_at": string | null,"state": string,"target_id": string,"target_kind": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"id"?: string,"note"?: string | null,"reason": string,"reporter_id": string,"resolved_at"?: string | null,"state"?: string,"target_id": string,"target_kind": string
+                  }
+                  Update: {
+                    "created_at"?: string,"id"?: string,"note"?: string | null,"reason"?: string,"reporter_id"?: string,"resolved_at"?: string | null,"state"?: string,"target_id"?: string,"target_kind"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"role_grants": {
                   Row: {
                     "created_at": string,"expires_at": string | null,"granted_by": string | null,"id": string,"reason": string,"revoke_reason": string | null,"revoked_at": string | null,"revoked_by": string | null,"role": string,"user_id": string
@@ -571,7 +653,10 @@ isOneToOne: false
             [_ in never]: never
           }
           Functions: {
-            "admin_audit_log":
+            "add_comment":
+{ Args: { "p_body": string,"p_post_id": string }; Returns: string
+                           },
+"admin_audit_log":
 { Args: { "p_limit"?: number,"p_reason"?: string }; Returns: {
               "action": string,"actor_aal": string,"actor_email": string,"entity_id": string,"entity_type": string,"id": number,"occurred_at": string,"reason": string
             }[]
@@ -625,10 +710,16 @@ isOneToOne: false
               "model": string,"provider_key": string,"run_id": string,"timeout_ms": number
             }[]
                            },
+"block_author":
+{ Args: { "p_id": string,"p_kind": string }; Returns: undefined
+                           },
 "confirm_catch_photo":
 { Args: { "p_media_id": string }; Returns: string
                            },
 "delete_catch":
+{ Args: { "p_id": string }; Returns: undefined
+                           },
+"delete_comment":
 { Args: { "p_id": string }; Returns: undefined
                            },
 "delete_post":
@@ -646,9 +737,17 @@ isOneToOne: false
 "finish_identification":
 { Args: { "p_candidates"?: Json,"p_error_code"?: string,"p_latency_ms"?: number,"p_run_id": string,"p_status": string }; Returns: undefined
                            },
+"follow_author":
+{ Args: { "p_on": boolean,"p_post_id": string }; Returns: undefined
+                           },
 "get_advisories":
 { Args: { "p_locale"?: string,"p_region_code"?: string }; Returns: {
               "body": string,"ends_at": string,"id": string,"region_code": string,"region_name": string,"severity": string,"starts_at": string,"title": string
+            }[]
+                           },
+"get_comments":
+{ Args: { "p_post_id": string }; Returns: {
+              "author_name": string,"body": string,"created_at": string,"id": string,"is_mine": boolean
             }[]
                            },
 "get_config":
@@ -657,8 +756,8 @@ isOneToOne: false
             }[]
                            },
 "get_feed":
-{ Args: { "p_before"?: string,"p_limit"?: number,"p_locale"?: string,"p_region_code"?: string,"p_species_slug"?: string,"p_water_type"?: string }; Returns: {
-              "author_name": string,"body": string,"caught_on": string,"created_at": string,"district_code": string,"district_name": string,"id": string,"is_mine": boolean,"kind": string,"length_mm": number,"photos": (string)[],"released": boolean,"species_name": string,"species_slug": string,"water_type": string,"weight_g": number
+{ Args: { "p_before"?: string,"p_following"?: boolean,"p_limit"?: number,"p_locale"?: string,"p_post_id"?: string,"p_region_code"?: string,"p_species_slug"?: string,"p_water_type"?: string }; Returns: {
+              "author_name": string,"body": string,"caught_on": string,"comments": number,"created_at": string,"district_code": string,"district_name": string,"following": boolean,"id": string,"is_mine": boolean,"kind": string,"length_mm": number,"liked": boolean,"likes": number,"photos": (string)[],"released": boolean,"species_name": string,"species_slug": string,"water_type": string,"weight_g": number
             }[]
                            },
 "get_flags":
@@ -707,6 +806,11 @@ isOneToOne: false
 "list_species":
 { Args: { "p_habitat"?: string,"p_locale"?: string,"p_query"?: string,"p_region_code"?: string }; Returns: {
               "common_name": string,"conservation": string,"habitat": string,"id": string,"malayalam_name": string,"origin": string,"release_advised": boolean,"scientific_name": string,"slug": string
+            }[]
+                           },
+"my_blocks":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "created_at": string,"display_name": string,"id": string
             }[]
                            },
 "my_diary_stats":
@@ -759,6 +863,9 @@ isOneToOne: false
               "id": string,"object_path": string,"upload_state": string
             }[]
                            },
+"report_content":
+{ Args: { "p_id": string,"p_kind": string,"p_note"?: string,"p_reason": string }; Returns: undefined
+                           },
 "resolve_species_suggestion":
 { Args: { "p_id": string,"p_reason": string,"p_species_slug"?: string,"p_state": string }; Returns: undefined
                            },
@@ -792,6 +899,9 @@ isOneToOne: false
 "set_place_state":
 { Args: { "p_reason": string,"p_slug": string,"p_state": string }; Returns: undefined
                            },
+"set_reaction":
+{ Args: { "p_on": boolean,"p_post_id": string }; Returns: undefined
+                           },
 "set_species_name":
 { Args: { "p_common_name": string,"p_description"?: string,"p_locale": string,"p_reason": string,"p_slug": string }; Returns: undefined
                            },
@@ -806,6 +916,9 @@ isOneToOne: false
                            },
 "suggest_species":
 { Args: { "p_locale": string,"p_name": string,"p_note"?: string,"p_scientific"?: string }; Returns: string
+                           },
+"unblock":
+{ Args: { "p_block_id": string }; Returns: undefined
                            },
 "unshare_catch":
 { Args: { "p_catch_id": string }; Returns: undefined

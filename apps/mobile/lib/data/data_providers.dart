@@ -10,6 +10,7 @@ import '../features/account/account_providers.dart';
 import '../prototype/models.dart';
 import '../prototype/sample_data.dart';
 import 'catch_sync.dart';
+import 'community_api.dart';
 import 'conditions_api.dart';
 import 'diary_api.dart';
 import 'local_db.dart';
@@ -198,4 +199,16 @@ final advisoriesProvider = FutureProvider<List<Advisory>>((ref) async {
   } on Exception {
     return const [];
   }
+});
+
+/// Community RPCs; overridden in main() when Supabase is configured.
+final communityApiProvider = Provider<CommunityApi?>((ref) => null);
+
+/// The live community (real posts) shows for signed-in members once the
+/// community.posts flag is on; everyone else keeps the sample feed.
+final liveCommunityProvider = Provider<bool>((ref) {
+  if (ref.watch(communityApiProvider) == null) return false;
+  if (!ref.watch(realDataProvider)) return false;
+  return ref.watch(enabledFlagsProvider).value?.contains('community.posts') ??
+      false;
 });

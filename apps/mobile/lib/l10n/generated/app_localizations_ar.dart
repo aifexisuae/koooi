@@ -899,6 +899,60 @@ class AppLocalizationsAr extends AppLocalizations {
       'لا يوجد مكان لهذا الصيد بعد. أضف موقعًا، أو شاركه من الموقع الإلكتروني واختر المنطقة.';
 
   @override
+  String get communityAnonymous => 'صياد';
+
+  @override
+  String get communityBlockAuthor => 'حظر هذا الشخص';
+
+  @override
+  String get communityBlocked => 'تم الحظر. لن ترى منشوراته.';
+
+  @override
+  String get communityCommentHint => 'اكتب تعليقًا';
+
+  @override
+  String get communityCommentSend => 'إرسال';
+
+  @override
+  String get communityComments => 'التعليقات';
+
+  @override
+  String get communityDistrict => 'المنطقة';
+
+  @override
+  String get communityFollow => 'متابعة';
+
+  @override
+  String get communityFollowed => 'تتابعه';
+
+  @override
+  String get communityNoComments => 'لا توجد تعليقات بعد.';
+
+  @override
+  String get communityReported => 'شكرًا. سيراجعه أحد المشرفين.';
+
+  @override
+  String get communityStoryPosted => 'تم نشر قصتك.';
+
+  @override
+  String get communityUnfollow => 'إلغاء المتابعة';
+
+  @override
+  String get communityUnfollowed => 'تم إلغاء المتابعة';
+
+  @override
+  String get feedFollowing => 'المتابَعون';
+
+  @override
+  String get feedStories => 'قصص';
+
+  @override
+  String get reportOther => 'شيء آخر';
+
+  @override
+  String get reportPrivateInfo => 'يشارك معلومات خاصة';
+
+  @override
   String get deleteAccount => 'حذف الحساب';
 
   @override

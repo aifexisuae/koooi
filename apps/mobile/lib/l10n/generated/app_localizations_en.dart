@@ -904,6 +904,60 @@ class AppLocalizationsEn extends AppLocalizations {
       'This catch has no place yet. Add a spot to it, or share it from the website and choose a district.';
 
   @override
+  String get communityAnonymous => 'Angler';
+
+  @override
+  String get communityBlockAuthor => 'Block this person';
+
+  @override
+  String get communityBlocked => 'Blocked. You won\'t see their posts.';
+
+  @override
+  String get communityCommentHint => 'Write a comment';
+
+  @override
+  String get communityCommentSend => 'Send';
+
+  @override
+  String get communityComments => 'Comments';
+
+  @override
+  String get communityDistrict => 'District';
+
+  @override
+  String get communityFollow => 'Follow';
+
+  @override
+  String get communityFollowed => 'Following';
+
+  @override
+  String get communityNoComments => 'No comments yet.';
+
+  @override
+  String get communityReported => 'Thanks. A moderator will look at it.';
+
+  @override
+  String get communityStoryPosted => 'Your story is posted.';
+
+  @override
+  String get communityUnfollow => 'Unfollow';
+
+  @override
+  String get communityUnfollowed => 'Unfollowed';
+
+  @override
+  String get feedFollowing => 'Following';
+
+  @override
+  String get feedStories => 'Stories';
+
+  @override
+  String get reportOther => 'Something else';
+
+  @override
+  String get reportPrivateInfo => 'Shares private information';
+
+  @override
   String get deleteAccount => 'Delete account';
 
   @override
