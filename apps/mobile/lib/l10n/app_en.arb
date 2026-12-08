@@ -495,5 +495,14 @@
   "inboxAppealOverturned": "Your appeal was accepted. Your post is visible again.",
   "inboxSettings": "What to tell me about",
   "inboxPrefSocial": "Comments, likes and follows",
-  "inboxPrefModeration": "Moderation decisions about my posts"
+  "inboxPrefModeration": "Moderation decisions about my posts",
+  "deleteAccount": "Delete account",
+  "deleteAccountSubtitle": "Removes your diary, spots and photos for good",
+  "deleteAccountTitle": "Delete your account?",
+  "deleteAccountBody": "This permanently deletes your account, diary, spots, photos and share links. It cannot be undone. Type DELETE to confirm.",
+  "deleteAccountTypeHint": "Type DELETE",
+  "deleteAccountConfirm": "Delete for good",
+  "deleteAccountDone": "Your account has been deleted.",
+  "deleteAccountFailed": "That did not delete. Please try again.",
+  "deleteAccountStaff": "Staff accounts are closed by an administrator."
 }

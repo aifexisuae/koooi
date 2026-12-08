@@ -45,6 +45,11 @@ abstract class AuthRepository {
   Future<void> sendCode(String email, {required String locale});
   Future<void> verifyCode(String email, String code);
   Future<void> signOut();
+
+  /// Permanently deletes the signed-in account, its diary and photos
+  /// through the delete-account Edge Function, then signs out. Throws
+  /// [DeleteRefused] when the server says no.
+  Future<void> deleteAccount();
   Future<Profile> fetchProfile();
   Future<List<District>> districts(String locale);
   Future<bool> requiresAdultConfirmation();
@@ -73,6 +78,8 @@ class UnavailableAuthRepository implements AuthRepository {
   Future<void> verifyCode(String email, String code) async => _fail();
   @override
   Future<void> signOut() async {}
+  @override
+  Future<void> deleteAccount() async => _fail();
   @override
   Future<Profile> fetchProfile() async => _fail();
   @override
@@ -145,6 +152,22 @@ class SupabaseAuthRepository implements AuthRepository {
 
   @override
   Future<void> signOut() => _client.auth.signOut();
+
+  @override
+  Future<void> deleteAccount() async {
+    try {
+      await _client.functions.invoke(
+        'delete-account',
+        body: {'confirm': 'DELETE'},
+      );
+    } on FunctionException catch (e) {
+      final details = e.details;
+      final reason = details is Map ? '${details['error']}' : 'failed';
+      throw DeleteRefused(reason);
+    }
+    // The server already removed the user; drop the local session.
+    await _client.auth.signOut();
+  }
 
   Future<Map<String, dynamic>> _config() async {
     final rows = await _client.rpc('get_config') as List<dynamic>;
@@ -236,4 +259,11 @@ class SupabaseAuthRepository implements AuthRepository {
       _rethrow(e);
     }
   }
+}
+
+/// The server refused to delete the account, for example for staff
+/// accounts ([reason] is `staff_account`).
+class DeleteRefused implements Exception {
+  const DeleteRefused(this.reason);
+  final String reason;
 }

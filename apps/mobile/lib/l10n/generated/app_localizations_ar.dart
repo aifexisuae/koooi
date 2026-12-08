@@ -1005,4 +1005,32 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get inboxPrefModeration => 'قرارات الإشراف على منشوراتي';
+
+  @override
+  String get deleteAccount => 'حذف الحساب';
+
+  @override
+  String get deleteAccountSubtitle => 'يحذف مذكرتك ومواقعك وصورك نهائيًا';
+
+  @override
+  String get deleteAccountTitle => 'هل تريد حذف حسابك؟';
+
+  @override
+  String get deleteAccountBody =>
+      'سيؤدي هذا إلى حذف حسابك ومذكرتك ومواقعك وصورك وروابط المشاركة نهائيًا. لا يمكن التراجع عن ذلك. اكتب DELETE للتأكيد.';
+
+  @override
+  String get deleteAccountTypeHint => 'اكتب DELETE';
+
+  @override
+  String get deleteAccountConfirm => 'احذف نهائيًا';
+
+  @override
+  String get deleteAccountDone => 'تم حذف حسابك.';
+
+  @override
+  String get deleteAccountFailed => 'لم يتم الحذف. حاول مرة أخرى.';
+
+  @override
+  String get deleteAccountStaff => 'يغلق المسؤول حسابات الموظفين.';
 }
