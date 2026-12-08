@@ -212,3 +212,45 @@ export async function withdrawAdvisory(form: FormData): Promise<void> {
   revalidatePath("/");
   redirect(`/?${error ? "error=denied" : "saved=advisory"}#advisories`);
 }
+
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+/** Remove or restore a reported post or comment (moderator, aal2, reason, audited). */
+export async function moderate(form: FormData): Promise<void> {
+  await requireStaff();
+  const kind = String(form.get("kind") ?? "");
+  const id = String(form.get("id") ?? "");
+  const decision = String(form.get("decision") ?? "");
+  const reason = reasonFrom(form);
+  if (reason.length < 5) redirect("/?error=reason#moderation");
+  if (!["post", "comment"].includes(kind) || !UUID.test(id) || !["remove", "restore"].includes(decision)) {
+    redirect("/?error=denied#moderation");
+  }
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("admin_moderate", {
+    p_kind: kind,
+    p_id: id,
+    p_decision: decision,
+    p_reason: reason,
+  });
+  revalidatePath("/");
+  redirect(`/?${error ? "error=denied" : "saved=moderation"}#moderation`);
+}
+
+/** Decide an appeal; the database refuses the moderator who removed the item. */
+export async function decideAppeal(form: FormData): Promise<void> {
+  await requireStaff();
+  const id = String(form.get("id") ?? "");
+  const decision = String(form.get("decision") ?? "");
+  const reason = reasonFrom(form);
+  if (reason.length < 5) redirect("/?error=reason#appeals");
+  if (!UUID.test(id) || !["uphold", "overturn"].includes(decision)) redirect("/?error=denied#appeals");
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("admin_decide_appeal", {
+    p_appeal_id: id,
+    p_decision: decision,
+    p_reason: reason,
+  });
+  revalidatePath("/");
+  redirect(`/?${error ? "error=denied" : "saved=appeal"}#appeals`);
+}

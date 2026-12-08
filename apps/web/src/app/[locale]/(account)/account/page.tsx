@@ -9,7 +9,7 @@ import { requireUser } from "@/lib/auth";
 import { authEnabled } from "@/lib/supabase/config";
 import { createClient } from "@/lib/supabase/server";
 
-import { deleteAccount, signOut } from "../actions";
+import { appealRemoval, deleteAccount, signOut } from "../actions";
 import { ProfileForm } from "../forms";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -23,14 +23,19 @@ export default async function AccountPage({
   const t = await getMessages();
   if (!authEnabled) {
     return (
-      <AuthFrame headline={t.auth.welcomeHeadline} tagline={t.auth.welcomeTagline}>
+      <AuthFrame
+        headline={t.auth.welcomeHeadline}
+        tagline={t.auth.welcomeTagline}
+      >
         <h1 className="text-2xl font-extrabold">{t.auth.unavailableTitle}</h1>
         <p className="text-muted">{t.auth.unavailableBody}</p>
       </AuthFrame>
     );
   }
   return (
-    <Suspense fallback={<h1 className="text-2xl font-bold">{t.account.title}</h1>}>
+    <Suspense
+      fallback={<h1 className="text-2xl font-bold">{t.account.title}</h1>}
+    >
       <AccountBody searchParams={searchParams} />
     </Suspense>
   );
@@ -46,21 +51,33 @@ async function AccountBody({
   const user = await requireUser(locale);
   const supabase = await createClient();
 
-  const [{ data: profile }, { data: consents }, { data: config }, { data: regions }] =
-    await Promise.all([
-      supabase
-        .from("profiles")
-        .select("display_name, region_id, locale")
-        .eq("id", user.id)
-        .single(),
-      supabase.from("consents").select("consent_type, version").is("withdrawn_at", null),
-      supabase.rpc("get_config"),
-      supabase.rpc("list_regions", { p_locale: locale }),
-    ]);
+  const [
+    { data: profile },
+    { data: consents },
+    { data: config },
+    { data: regions },
+    { data: notices },
+  ] = await Promise.all([
+    supabase
+      .from("profiles")
+      .select("display_name, region_id, locale")
+      .eq("id", user.id)
+      .single(),
+    supabase
+      .from("consents")
+      .select("consent_type, version")
+      .is("withdrawn_at", null),
+    supabase.rpc("get_config"),
+    supabase.rpc("list_regions", { p_locale: locale }),
+    supabase.rpc("my_moderation_notices"),
+  ]);
 
-  const configValue = (key: string) => config?.find((c) => c.key === key)?.value;
+  const configValue = (key: string) =>
+    config?.find((c) => c.key === key)?.value;
   const accepted = (type: string, key: string) =>
-    consents?.some((c) => c.consent_type === type && c.version === configValue(key)) ?? false;
+    consents?.some(
+      (c) => c.consent_type === type && c.version === configValue(key),
+    ) ?? false;
 
   const firstRun =
     !profile?.display_name ||
@@ -81,7 +98,8 @@ async function AccountBody({
         : error === "deleteFailed"
           ? t.account.deleteFailed
           : null;
-  const profileLocale = profile?.locale && isLocale(profile.locale) ? profile.locale : locale;
+  const profileLocale =
+    profile?.locale && isLocale(profile.locale) ? profile.locale : locale;
 
   const name = profile?.display_name?.trim() ?? "";
   const districtName = districts.find((d) => d.id === profile?.region_id)?.name;
@@ -136,7 +154,11 @@ async function AccountBody({
                 >
                   <IconTile name="book" tone="leaf" />
                   <span className="flex-1">{t.diaryPage.link}</span>
-                  <Icon name="chevron" flip className="size-5 text-neutral-300" />
+                  <Icon
+                    name="chevron"
+                    flip
+                    className="size-5 text-neutral-300"
+                  />
                 </Link>
               </li>
             )}
@@ -178,7 +200,9 @@ async function AccountBody({
 
         <section className="order-1 rounded-card bg-white p-6 shadow-soft md:order-2 md:p-8">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="text-xl font-extrabold">{t.account.profileHeading}</h2>
+            <h2 className="text-xl font-extrabold">
+              {t.account.profileHeading}
+            </h2>
             {saved === "1" && !firstRun && (
               <p
                 role="status"
@@ -196,10 +220,11 @@ async function AccountBody({
             locale={locale}
             t={t.account}
             errors={t.auth.errors}
-            languages={Object.fromEntries(locales.map((l) => [l, t.languages[l]])) as Record<
-              (typeof locales)[number],
-              string
-            >}
+            languages={
+              Object.fromEntries(
+                locales.map((l) => [l, t.languages[l]]),
+              ) as Record<(typeof locales)[number], string>
+            }
             regions={districts}
             initial={{
               displayName: profile?.display_name ?? "",
@@ -207,8 +232,82 @@ async function AccountBody({
               locale: profileLocale,
             }}
             firstRun={firstRun}
-            askAdult={configValue("onboarding.require_adult_confirmation") === true}
+            askAdult={
+              configValue("onboarding.require_adult_confirmation") === true
+            }
           />
+          {(notices ?? []).length > 0 && (
+            <section
+              id="notices"
+              aria-labelledby="notices-t"
+              className="mt-8 flex flex-col gap-3 border-t border-neutral-100 pt-6"
+            >
+              <h2 id="notices-t" className="text-xl font-extrabold">
+                {t.account.noticesTitle}
+              </h2>
+              <p className="text-muted">{t.account.noticesIntro}</p>
+              {saved === "appeal" && (
+                <p role="status" className="font-semibold text-success">
+                  {t.account.appealSent}
+                </p>
+              )}
+              {error === "appeal" && (
+                <p role="alert" className="font-semibold text-danger">
+                  {t.account.appealFailed}
+                </p>
+              )}
+              <ul className="flex flex-col gap-3">
+                {(notices ?? []).map((n) => (
+                  <li
+                    key={n.action_id}
+                    className="rounded-2xl border-[1.5px] border-line bg-white p-4"
+                  >
+                    {n.excerpt && <p className="line-clamp-3">{n.excerpt}</p>}
+                    <p className="mt-1 text-sm text-muted">
+                      {t.account.noticeReason.replace("{reason}", n.reason)}
+                    </p>
+                    {n.appeal_state && (
+                      <p className="mt-2 text-sm font-semibold">
+                        {n.appeal_state === "open"
+                          ? t.account.appealOpen
+                          : n.appeal_state === "upheld"
+                            ? t.account.appealUpheld
+                            : t.account.appealOverturned}
+                      </p>
+                    )}
+                    {n.can_appeal && (
+                      <form
+                        action={appealRemoval}
+                        className="mt-3 flex flex-col gap-2"
+                      >
+                        <input type="hidden" name="locale" value={locale} />
+                        <input type="hidden" name="id" value={n.action_id} />
+                        <label className="flex flex-col gap-2">
+                          <span className="text-sm font-semibold text-muted">
+                            {t.account.appealLabel}
+                          </span>
+                          <textarea
+                            name="body"
+                            required
+                            minLength={10}
+                            maxLength={1000}
+                            rows={3}
+                            className="w-full rounded-2xl border-[1.5px] border-line bg-white px-4 py-3 text-base focus:border-primary"
+                          />
+                        </label>
+                        <button
+                          type="submit"
+                          className="min-h-13 rounded-2xl bg-primary px-4 py-3 font-bold text-on-primary hover:brightness-110"
+                        >
+                          {t.account.appealButton}
+                        </button>
+                      </form>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
           {!firstRun && (
             <section
               id="my-data"
@@ -220,7 +319,10 @@ async function AccountBody({
               </h2>
               <p className="text-muted">{t.account.myDataIntro}</p>
               {deleteError && (
-                <p role="alert" className="inline-flex items-center gap-2 font-semibold text-danger">
+                <p
+                  role="alert"
+                  className="inline-flex items-center gap-2 font-semibold text-danger"
+                >
                   <Icon name="alert" className="size-5" />
                   {deleteError}
                 </p>
@@ -237,7 +339,9 @@ async function AccountBody({
                 className="flex flex-col gap-3 rounded-2xl border-[1.5px] border-danger/40 bg-coral-100/40 p-4"
               >
                 <input type="hidden" name="locale" value={locale} />
-                <h3 className="font-bold text-danger">{t.account.deleteTitle}</h3>
+                <h3 className="font-bold text-danger">
+                  {t.account.deleteTitle}
+                </h3>
                 <p className="text-sm">{t.account.deleteWarning}</p>
                 <label className="flex flex-col gap-2">
                   <span className="text-sm font-semibold text-muted">
