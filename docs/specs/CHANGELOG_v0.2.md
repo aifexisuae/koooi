@@ -18,4 +18,6 @@ Draft for owner sign-off. Labels in every document: [C] confirmed, [P] proposed,
 
 **Post sign-off amendment (7 Dec 2026), D-31:** language template is Malayalam, English, Hindi and Arabic (Arabic RTL). Updated 01, 02, 03 (translation tables instead of paired ml/en columns, proposed), 04, 09 (S1-08), 10 (T16) and CLAUDE.md.
 
+**Post sign-off amendment (7 Dec 2026), D-31 scope:** the admin app (apps/admin) is English-only; the four-language rule applies to user-facing mobile, customer web, merchant and organiser surfaces. Updated 01 and CLAUDE.md.
+
 Still awaiting owner decisions: D-13 Android ID/domain, D-17 weekly hours, D-18–D-30 (see Phase 0 Assessment).

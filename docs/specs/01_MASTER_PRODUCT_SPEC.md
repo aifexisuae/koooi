@@ -5,7 +5,7 @@ Version 0.2 draft (7 Dec 2026) — for owner sign-off; not authorization to impl
 Labels used in all v0.2 documents: **[C]** Confirmed (source baseline or owner decision), **[P]** Proposed (recommendation, not yet approved), **[A]** Awaiting owner approval (see decision register D-xx in the Phase 0 Assessment).
 
 ## 1. Product scope
-- [C] Recreational angling ecosystem, starting in Kerala, India. Malayalam-first. Language template covers Malayalam, English, Hindi and Arabic (D-31, owner, 7 Dec 2026): every user-facing string exists in all four, and Arabic renders right-to-left. [P] Malayalam and English are the pilot languages with native-speaker review each phase; Hindi and Arabic get native review before they are offered to users.
+- [C] Recreational angling ecosystem, starting in Kerala, India. Malayalam-first. Language template covers Malayalam, English, Hindi and Arabic (D-31, owner, 7 Dec 2026): every user-facing string exists in all four, and Arabic renders right-to-left. The staff admin app is English-only (owner, 7 Dec 2026). [P] Malayalam and English are the pilot languages with native-speaker review each phase; Hindi and Arabic get native review before they are offered to users.
 - [C] Customer mobile app (Android first, iOS later) and customer web app are both mandatory (D-02).
 - [C] Merchant portal and club organiser portal share the Next.js web app initially; separate admin app approved in principle (D-03, D-04).
 - [C] Founder-led delivery with Claude Code; avoid enterprise complexity and premature spend (D-08).
