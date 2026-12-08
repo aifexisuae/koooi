@@ -7,7 +7,7 @@ import { requireUser } from "@/lib/auth";
 import { authEnabled } from "@/lib/supabase/config";
 import { createClient } from "@/lib/supabase/server";
 
-import { deleteCatch, saveCatch } from "./actions";
+import { deleteCatch, publishCatch, saveCatch } from "./actions";
 import { DiaryInsights, type Insights } from "./insights";
 import { TimezoneField } from "./timezone-field";
 
@@ -62,15 +62,24 @@ async function DiaryBody({
     { data: stats },
     { data: species },
     { data: spots },
+    { data: flags },
+    { data: regions },
+    { data: myPosts },
   ] = await Promise.all([
     supabase.rpc("list_my_catches", { p_locale: locale }),
     supabase.rpc("my_diary_stats", { p_locale: locale }),
     supabase.rpc("list_species", { p_locale: locale }),
     supabase.rpc("list_my_spots", {}),
+    supabase.rpc("get_flags", {}),
+    supabase.rpc("list_regions", { p_locale: locale }),
+    supabase.rpc("my_posts", { p_locale: locale }),
   ]);
+  const communityOn = (flags ?? []).some((f) => f.key === "community.posts" && f.enabled);
+  const districts = (regions ?? []).filter((r) => r.level === "district");
+  const sharedCatches = new Set((myPosts ?? []).map((p) => p.catch_id).filter(Boolean));
   const s = (stats ?? null) as Stats | null;
   const spotNames = new Map((spots ?? []).map((p) => [p.id, p.label]));
-  const { saved, deleted, error } = await searchParams;
+  const { saved, deleted, published, error } = await searchParams;
   const fmtDate = new Intl.DateTimeFormat(locale, {
     dateStyle: "medium",
     timeStyle: "short",
@@ -80,9 +89,17 @@ async function DiaryBody({
     maximumFractionDigits: 2,
     numberingSystem: "latn",
   });
-  const status = saved ? d.saved : deleted ? d.deleted : null;
+  const status = saved ? d.saved : deleted ? d.deleted : published ? d.published : null;
   const problem =
-    error === "invalid" ? d.errorInvalid : error ? d.errorSave : null;
+    error === "invalid"
+      ? d.errorInvalid
+      : error === "publishOff"
+        ? d.publishOff
+        : error === "publish"
+          ? d.publishError
+          : error
+            ? d.errorSave
+            : null;
 
   return (
     <>
@@ -137,6 +154,7 @@ async function DiaryBody({
           {(catches ?? []).map((c) => (
             <li
               key={c.id}
+              id={`catch-${c.id}`}
               className="rounded-card border border-neutral-100 bg-surface p-3"
             >
               <p className="font-semibold">
@@ -154,6 +172,40 @@ async function DiaryBody({
                   .join(" · ")}
               </p>
               {c.story && <p className="mt-1 text-sm">{c.story}</p>}
+              {communityOn && !sharedCatches.has(c.id) && (
+                <details className="mt-2">
+                  <summary className="min-h-11 cursor-pointer text-sm font-semibold underline">
+                    {d.publish}
+                  </summary>
+                  <form action={publishCatch} className="mt-2 flex flex-col gap-2">
+                    <input type="hidden" name="locale" value={locale} />
+                    <input type="hidden" name="id" value={c.id} />
+                    <p className="text-sm opacity-75">{d.publishNote}</p>
+                    {!c.locality_code && (
+                      <label className="flex flex-col gap-1">
+                        <span className="text-sm font-medium">{d.publishDistrict}</span>
+                        <select name="district" required className={input} defaultValue="">
+                          <option value="" disabled>
+                            {d.publishDistrict}
+                          </option>
+                          {districts.map((r) => (
+                            <option key={r.code} value={r.code}>
+                              {r.name}
+                            </option>
+                          ))}
+                        </select>
+                      </label>
+                    )}
+                    <label className="flex flex-col gap-1">
+                      <span className="text-sm font-medium">{d.publishCaption}</span>
+                      <textarea name="caption" maxLength={2000} rows={2} className={input} />
+                    </label>
+                    <button type="submit" className="min-h-11 self-start rounded-control bg-primary px-4 font-semibold text-on-primary">
+                      {d.publish}
+                    </button>
+                  </form>
+                </details>
+              )}
               <form action={deleteCatch} className="mt-2">
                 <input type="hidden" name="locale" value={locale} />
                 <input type="hidden" name="id" value={c.id} />

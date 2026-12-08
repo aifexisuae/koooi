@@ -193,7 +193,16 @@
     "comments": "{count} تعليقات",
     "reactions": "{count} إعجابات",
     "events": "فعاليات الأندية",
-    "entries": "{count} مشاركات"
+    "entries": "{count} مشاركات",
+    "filterDistrict": "المنطقة",
+    "filterWater": "المياه",
+    "allDistricts": "كل المناطق",
+    "allWaters": "كل المياه",
+    "filter": "عرض",
+    "empty": "لا توجد منشورات هنا بعد.",
+    "anonymous": "صياد",
+    "released": "أُطلق سراحها",
+    "photoAlt": "صورة الصيد"
   },
   "shopsPage": {
     "title": "متاجر أدوات الصيد والعروض",
@@ -321,7 +330,14 @@
     "timeDay": "النهار (8 ص–4 م)",
     "timeDusk": "الغروب (4–8 م)",
     "timeNight": "الليل (8 م–4 ص)",
-    "insightsEmpty": "سجّل بعض الصيد لترى الأنماط هنا."
+    "insightsEmpty": "سجّل بعض الصيد لترى الأنماط هنا.",
+    "publish": "شارك في المجتمع",
+    "published": "تمت المشاركة في موجز المجتمع.",
+    "publishOff": "منشورات المجتمع غير متاحة بعد.",
+    "publishDistrict": "اختر المنطقة لهذا المنشور",
+    "publishCaption": "تعليق (اختياري)",
+    "publishError": "لم تتم المشاركة. حاول مرة أخرى.",
+    "publishNote": "تتم مشاركة السمكة والتاريخ والحجم والمنطقة فقط. لا يُشارك مكانك أبدًا."
   },
   "sharePage": {
     "title": "{species}، صيد على Koooi",

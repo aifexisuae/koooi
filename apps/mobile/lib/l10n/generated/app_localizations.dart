@@ -1713,6 +1713,30 @@ abstract class AppLocalizations {
   /// **'Notice for {region}'**
   String advisoryFor(String region);
 
+  /// No description provided for @communityPost.
+  ///
+  /// In en, this message translates to:
+  /// **'Post to community'**
+  String get communityPost;
+
+  /// No description provided for @communityPosted.
+  ///
+  /// In en, this message translates to:
+  /// **'Posted to the community feed.'**
+  String get communityPosted;
+
+  /// No description provided for @communityOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Community posts are not open yet.'**
+  String get communityOff;
+
+  /// No description provided for @communityNeedsDistrict.
+  ///
+  /// In en, this message translates to:
+  /// **'This catch has no place yet. Add a spot to it, or share it from the website and choose a district.'**
+  String get communityNeedsDistrict;
+
   /// No description provided for @deleteAccount.
   ///
   /// In en, this message translates to:

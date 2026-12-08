@@ -130,6 +130,7 @@ class _RealShare extends ConsumerStatefulWidget {
 class _RealShareState extends ConsumerState<_RealShare> {
   String? _link;
   bool _busy = false;
+  bool _posted = false;
 
   Future<String?> _serverId() async {
     final draft = await ref
@@ -174,6 +175,33 @@ class _RealShareState extends ConsumerState<_RealShare> {
     if (mounted) setState(() => _link = link);
     messenger.showSnackBar(SnackBar(content: Text(l.shareLinkCopied)));
   });
+
+  Future<void> _post() async {
+    final l = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    final api = ref.read(diaryApiProvider);
+    final locale = Localizations.localeOf(context).languageCode;
+    void say(String text) => messenger
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text(text)));
+    if (api == null) return say(l.errorGeneric);
+    setState(() => _busy = true);
+    try {
+      final id = await _serverId();
+      if (id == null) return say(l.shareNeedsSync);
+      await api.publishCatch(id, locale);
+      if (mounted) setState(() => _posted = true);
+      say(l.communityPosted);
+    } on CommunityOff {
+      say(l.communityOff);
+    } on DistrictNeeded {
+      say(l.communityNeedsDistrict);
+    } catch (_) {
+      say(l.errorGeneric);
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
 
   Future<void> _stop() => _run((api, id) async {
     final messenger = ScaffoldMessenger.of(context);
@@ -242,6 +270,15 @@ class _RealShareState extends ConsumerState<_RealShare> {
               onPressed: _busy ? null : _stop,
               icon: const Icon(Icons.link_off),
               label: Text(l.shareStopLink),
+            ),
+          ],
+          if (flagOn(ref, 'community.posts')) ...[
+            const SizedBox(height: KoooiTokens.space2),
+            OutlinedButton.icon(
+              key: const Key('postCommunity'),
+              onPressed: _busy || _posted ? null : _post,
+              icon: const Icon(Icons.forum_outlined),
+              label: Text(_posted ? l.communityPosted : l.communityPost),
             ),
           ],
         ],

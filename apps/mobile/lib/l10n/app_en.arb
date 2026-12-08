@@ -452,6 +452,10 @@
       }
     }
   },
+  "communityPost": "Post to community",
+  "communityPosted": "Posted to the community feed.",
+  "communityOff": "Community posts are not open yet.",
+  "communityNeedsDistrict": "This catch has no place yet. Add a spot to it, or share it from the website and choose a district.",
   "deleteAccount": "Delete account",
   "deleteAccountSubtitle": "Removes your diary, spots and photos for good",
   "deleteAccountTitle": "Delete your account?",

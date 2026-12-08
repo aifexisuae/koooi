@@ -886,6 +886,19 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get communityPost => 'انشر في المجتمع';
+
+  @override
+  String get communityPosted => 'تم النشر في موجز المجتمع.';
+
+  @override
+  String get communityOff => 'منشورات المجتمع غير متاحة بعد.';
+
+  @override
+  String get communityNeedsDistrict =>
+      'لا يوجد مكان لهذا الصيد بعد. أضف موقعًا، أو شاركه من الموقع الإلكتروني واختر المنطقة.';
+
+  @override
   String get deleteAccount => 'حذف الحساب';
 
   @override

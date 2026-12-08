@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 
 import { defaultLocale, isLocale, type Locale } from "@/i18n/config";
 import { getCurrentUser } from "@/lib/auth";
-import { authEnabled } from "@/lib/supabase/config";
+import { authEnabled, supabasePublishableKey, supabaseUrl } from "@/lib/supabase/config";
 import { createClient } from "@/lib/supabase/server";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
@@ -86,4 +86,44 @@ export async function deleteCatch(form: FormData): Promise<void> {
   const supabase = await createClient();
   const { error } = await supabase.rpc("delete_catch", { p_id: id });
   redirect(`/${locale}/diary?${error ? "error=save" : "deleted=1"}`);
+}
+
+/**
+ * Shares one of my catches to the community feed (publish_catch copies only
+ * public fields), then asks publish-post-photo to add re-encoded photos.
+ * A photo failure still leaves the post shared.
+ */
+export async function publishCatch(form: FormData): Promise<void> {
+  const locale = localeFrom(form);
+  if (!authEnabled || !(await getCurrentUser())) redirect(`/${locale}/sign-in`);
+  const id = String(form.get("id") ?? "");
+  const district = String(form.get("district") ?? "");
+  const caption = text(form, "caption", 2000);
+  if (!/^[0-9a-f-]{36}$/.test(id)) redirect(`/${locale}/diary?error=invalid`);
+  const supabase = await createClient();
+  const { data: postId, error } = await supabase.rpc("publish_catch", {
+    p_catch_id: id,
+    p_body: caption ?? undefined,
+    p_locale: locale,
+    p_region_code: /^[A-Z]{2}(-[A-Z0-9]{2,4}){2}$/.test(district) ? district : undefined,
+  });
+  if (error || !postId) {
+    const key = error?.code === "55000" ? "publishOff" : "publish";
+    redirect(`/${locale}/diary?error=${key}#catch-${id}`);
+  }
+  const { data } = await supabase.auth.getSession();
+  const token = data.session?.access_token;
+  if (token) {
+    await fetch(`${supabaseUrl}/functions/v1/publish-post-photo`, {
+      method: "POST",
+      headers: {
+        authorization: `Bearer ${token}`,
+        apikey: supabasePublishableKey,
+        "content-type": "application/json",
+      },
+      body: JSON.stringify({ post_id: postId }),
+      cache: "no-store",
+    }).catch(() => null);
+  }
+  redirect(`/${locale}/diary?published=1#catch-${id}`);
 }

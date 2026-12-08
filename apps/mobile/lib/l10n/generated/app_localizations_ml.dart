@@ -905,6 +905,19 @@ class AppLocalizationsMl extends AppLocalizations {
   }
 
   @override
+  String get communityPost => 'കമ്മ്യൂണിറ്റിയിൽ പോസ്റ്റ് ചെയ്യുക';
+
+  @override
+  String get communityPosted => 'കമ്മ്യൂണിറ്റി ഫീഡിൽ പോസ്റ്റ് ചെയ്തു.';
+
+  @override
+  String get communityOff => 'കമ്മ്യൂണിറ്റി പോസ്റ്റുകൾ ഇതുവരെ തുറന്നിട്ടില്ല.';
+
+  @override
+  String get communityNeedsDistrict =>
+      'ഈ മീനിന് ഇതുവരെ സ്ഥലമില്ല. ഒരു സ്ഥലം ചേർക്കുക, അല്ലെങ്കിൽ വെബ്സൈറ്റിൽ നിന്ന് ജില്ല തിരഞ്ഞെടുത്ത് പങ്കിടുക.';
+
+  @override
   String get deleteAccount => 'അക്കൗണ്ട് ഇല്ലാതാക്കുക';
 
   @override
