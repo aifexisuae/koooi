@@ -28,6 +28,7 @@ reset role;
 update public.feature_flags set enabled = true where key = 'share.public_links';
 create temp table refs (catch_id uuid, token text) on commit drop;
 grant select, insert, update on refs to authenticated;
+grant select on refs to anon;
 insert into refs (catch_id) select id from public.catches;
 
 select pg_temp.claims('00000000-0000-4000-a000-00000000000a');
