@@ -36,7 +36,7 @@ export default async function Home() {
 
       <aside
         aria-label={t.today.advisory}
-        className="rounded-lg border-s-4 border-warning bg-[#FFF4E0] p-3"
+        className="rounded-lg border-s-4 border-warning bg-sun-100 p-3"
       >
         <p className="flex flex-wrap items-center gap-2 font-bold text-warning">
           <span aria-hidden="true">⚠️</span>

@@ -136,7 +136,7 @@ class _CommunityScreenState extends State<CommunityScreen> {
         ),
         children: [
           Card(
-            color: KoooiTokens.colorTeal100,
+            color: KoooiTokens.colorBlue100,
             child: ListTile(
               leading: const Icon(Icons.emoji_events_outlined),
               title: Text(l.clubsAndEvents),
@@ -220,7 +220,7 @@ class _PostCard extends StatelessWidget {
         children: [
           ListTile(
             leading: CircleAvatar(
-              backgroundColor: KoooiTokens.colorSea100,
+              backgroundColor: KoooiTokens.colorAqua100,
               child: Text(post.author.characters.first),
             ),
             title: Text(post.author),

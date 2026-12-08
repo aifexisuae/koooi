@@ -59,7 +59,7 @@ async function SignInOptions({
   return (
     <div className="flex flex-col gap-4">
       {errorKey && (
-        <p role="alert" className="text-sm text-[#a4262c]">
+        <p role="alert" className="text-sm text-danger">
           {t.auth.errors[errorKey]}
         </p>
       )}

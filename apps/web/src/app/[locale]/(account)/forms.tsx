@@ -19,7 +19,7 @@ type AccountText = Messages["account"];
 const input =
   "min-h-12 w-full rounded border border-current/40 bg-transparent px-3 py-2";
 const button =
-  "min-h-12 w-full rounded bg-[#0e5e6f] px-4 py-3 font-semibold text-white disabled:opacity-60";
+  "min-h-12 w-full rounded bg-primary px-4 py-3 font-semibold text-white disabled:opacity-60";
 const secondary =
   "min-h-12 w-full rounded border border-current/40 px-4 py-3 font-semibold";
 
@@ -42,7 +42,7 @@ function useFormAction(
 function ErrorText({ state, errors }: { state: FormState; errors: AuthText["errors"] }) {
   if (!state?.error) return null;
   return (
-    <p role="alert" className="text-sm text-[#a4262c]">
+    <p role="alert" className="text-sm text-danger">
       {errors[state.error]}
     </p>
   );

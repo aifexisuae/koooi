@@ -37,7 +37,7 @@ export default async function MerchantPortal() {
     >
       <WireSection id="verification" title={m.verification}>
         <p>
-          <span className="me-2 rounded-full bg-teal-100 px-2 text-sm">
+          <span className="me-2 rounded-full bg-blue-100 px-2 text-sm">
             ✓ {t.wire.approved}
           </span>
           {m.verificationBody}
@@ -111,7 +111,7 @@ export default async function MerchantPortal() {
           <WireField label={m.code} value="KOI-7Q4M" />
           <WireButton t={t}>{m.check}</WireButton>
         </div>
-        <div className="mt-3 rounded-lg border-s-4 border-success bg-teal-100 p-3">
+        <div className="mt-3 rounded-lg border-s-4 border-success bg-blue-100 p-3">
           <p className="font-semibold">✓ {m.valid}</p>
           <div className="mt-2 flex flex-wrap items-end gap-2">
             <WireField label={m.amount} value="1,450" />

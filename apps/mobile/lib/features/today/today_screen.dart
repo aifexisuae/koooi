@@ -89,7 +89,7 @@ class _AdvisoryBanner extends StatelessWidget {
       child: Container(
         padding: const EdgeInsetsDirectional.all(KoooiTokens.space3),
         decoration: BoxDecoration(
-          color: const Color(0xFFFFF4E0),
+          color: KoooiTokens.colorSun100,
           borderRadius: BorderRadius.circular(KoooiTokens.radiusMd),
           border: const BorderDirectional(
             start: BorderSide(color: KoooiTokens.warning, width: 4),
@@ -235,7 +235,9 @@ class _WindowRow extends StatelessWidget {
             ),
             alignment: Alignment.center,
             decoration: BoxDecoration(
-              color: major ? KoooiTokens.colorTeal100 : KoooiTokens.colorSea100,
+              color: major
+                  ? KoooiTokens.colorBlue100
+                  : KoooiTokens.colorAqua100,
               borderRadius: BorderRadius.circular(KoooiTokens.radiusPill),
             ),
             child: Text(
@@ -353,7 +355,7 @@ class _TideCard extends StatelessWidget {
                   padding: const EdgeInsetsDirectional.all(KoooiTokens.space2),
                   decoration: BoxDecoration(
                     color: high
-                        ? KoooiTokens.colorSea100
+                        ? KoooiTokens.colorAqua100
                         : KoooiTokens.colorNeutral100,
                     borderRadius: BorderRadius.circular(KoooiTokens.radiusMd),
                   ),

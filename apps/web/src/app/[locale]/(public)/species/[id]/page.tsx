@@ -74,7 +74,7 @@ export default async function SpeciesDetail({
           </ul>
         </>
       )}
-      <p className="mt-4 rounded-lg bg-teal-100 p-3">{t.speciesPage.idInApp}</p>
+      <p className="mt-4 rounded-lg bg-blue-100 p-3">{t.speciesPage.idInApp}</p>
     </article>
   );
 }

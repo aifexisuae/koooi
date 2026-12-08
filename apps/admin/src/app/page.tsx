@@ -10,13 +10,13 @@ import type { CSSProperties, ReactNode } from "react";
  */
 
 const c = {
-  primary: "#0E5E6F",
-  surface: "#FBF6EC",
-  line: "#B9C3C2",
-  muted: "#3B4A49",
-  warning: "#8A5A00",
-  danger: "#B3261E",
-  teal100: "#D5EEF1",
+  primary: "#0057B8",
+  surface: "#F2F7FD",
+  line: "#C2CBDD",
+  muted: "#3A4763",
+  warning: "#8F5300",
+  danger: "#C42B1C",
+  blue100: "#D6E6FA",
 };
 
 const sections = [
@@ -138,7 +138,7 @@ function Table({ head, rows }: { head: string[]; rows: string[][] }) {
 
 export default function AdminHome() {
   return (
-    <div style={{ color: "#10201F" }}>
+    <div style={{ color: "#0F1B33" }}>
       <header
         style={{
           display: "flex",

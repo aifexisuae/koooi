@@ -39,12 +39,12 @@ export function KeralaMap({
         viewBox={`0 0 ${width} ${height}`}
         role="img"
         aria-label={label}
-        className="h-auto w-full rounded-card bg-sea-100"
+        className="h-auto w-full rounded-card bg-aqua-100"
       >
         <polygon
           points={outline.map(([la, ln]) => `${x(ln)},${y(la)}`).join(" ")}
-          fill="var(--k-color-sand-200)"
-          stroke="var(--k-color-sand-500)"
+          fill="var(--k-color-leaf-100)"
+          stroke="var(--k-color-blue-500)"
           strokeWidth="1.5"
         />
         {spots.map((s) => (

@@ -38,7 +38,7 @@ export default async function CommunityPage() {
                   <div className="flex items-center gap-3">
                     <span
                       aria-hidden="true"
-                      className="flex h-10 w-10 items-center justify-center rounded-full bg-sea-100 font-bold"
+                      className="flex h-10 w-10 items-center justify-center rounded-full bg-aqua-100 font-bold"
                     >
                       {p.author[0]}
                     </span>

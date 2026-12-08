@@ -70,7 +70,7 @@ export function MoonCard({
               <li key={w.start.toISOString()} className="flex items-center gap-3">
                 <span
                   className={`inline-block w-20 rounded-full py-1 text-center text-sm ${
-                    w.kind === "major" ? "bg-teal-100" : "bg-sea-100"
+                    w.kind === "major" ? "bg-blue-100" : "bg-aqua-100"
                   }`}
                 >
                   {w.kind === "major" ? t.today.major : t.today.minor}

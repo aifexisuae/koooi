@@ -26,7 +26,7 @@ abstract final class SampleData {
       malayalam: 'കരിമീൻ',
       scientific: 'Etroplus suratensis',
       habitat: Habitat.brackish,
-      colour: Color(0xFF4F6D5A),
+      colour: Color(0xFF16834F),
     ),
     Species(
       id: 'asian-seabass',
@@ -39,7 +39,7 @@ abstract final class SampleData {
       malayalam: 'കാളാഞ്ചി',
       scientific: 'Lates calcarifer',
       habitat: Habitat.brackish,
-      colour: Color(0xFF7A8A93),
+      colour: Color(0xFF3D5AFE),
     ),
     Species(
       id: 'striped-snakehead',
@@ -52,7 +52,7 @@ abstract final class SampleData {
       malayalam: 'വരാൽ',
       scientific: 'Channa striata',
       habitat: Habitat.freshwater,
-      colour: Color(0xFF5C5240),
+      colour: Color(0xFF7B4AE2),
     ),
     Species(
       id: 'mangrove-red-snapper',
@@ -65,7 +65,7 @@ abstract final class SampleData {
       malayalam: 'ചെമ്പല്ലി',
       scientific: 'Lutjanus argentimaculatus',
       habitat: Habitat.marine,
-      colour: Color(0xFF9A4A3C),
+      colour: Color(0xFFD9381E),
     ),
     Species(
       id: 'giant-trevally',
@@ -78,7 +78,7 @@ abstract final class SampleData {
       malayalam: 'വറ്റ',
       scientific: 'Caranx ignobilis',
       habitat: Habitat.marine,
-      colour: Color(0xFF5B6B7F),
+      colour: Color(0xFF0B7A8F),
     ),
     Species(
       id: 'indian-mackerel',
@@ -91,7 +91,7 @@ abstract final class SampleData {
       malayalam: 'അയല',
       scientific: 'Rastrelliger kanagurta',
       habitat: Habitat.marine,
-      colour: Color(0xFF3E6B8A),
+      colour: Color(0xFF1A5CFF),
     ),
     Species(
       id: 'milkfish',
@@ -99,7 +99,7 @@ abstract final class SampleData {
       malayalam: 'പൂമീൻ',
       scientific: 'Chanos chanos',
       habitat: Habitat.brackish,
-      colour: Color(0xFF8FA3A8),
+      colour: Color(0xFF00796B),
     ),
     Species(
       id: 'flathead-mullet',
@@ -112,7 +112,7 @@ abstract final class SampleData {
       malayalam: 'തിരുത',
       scientific: 'Mugil cephalus',
       habitat: Habitat.brackish,
-      colour: Color(0xFF6E7C70),
+      colour: Color(0xFFB4308C),
     ),
   ];
 

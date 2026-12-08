@@ -125,12 +125,12 @@ class _Note extends StatelessWidget {
   Widget build(BuildContext context) => Container(
     padding: const EdgeInsetsDirectional.all(KoooiTokens.space3),
     decoration: BoxDecoration(
-      color: KoooiTokens.colorTeal100,
+      color: KoooiTokens.colorBlue100,
       borderRadius: BorderRadius.circular(KoooiTokens.radiusMd),
     ),
     child: Row(
       children: [
-        Icon(icon, color: KoooiTokens.colorTeal900),
+        Icon(icon, color: KoooiTokens.colorBlue900),
         const SizedBox(width: KoooiTokens.space2),
         Expanded(child: Text(text)),
       ],
