@@ -5,7 +5,47 @@ export type Database = {
   
   "public": {
           Tables: {
-            "ai_budgets": {
+            "advisories": {
+                  Row: {
+                    "created_at": string,"created_by": string | null,"ends_at": string,"id": string,"region_id": string,"severity": string,"starts_at": string,"withdrawn_at": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"created_by"?: string | null,"ends_at": string,"id"?: string,"region_id": string,"severity": string,"starts_at"?: string,"withdrawn_at"?: string | null
+                  }
+                  Update: {
+                    "created_at"?: string,"created_by"?: string | null,"ends_at"?: string,"id"?: string,"region_id"?: string,"severity"?: string,"starts_at"?: string,"withdrawn_at"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "advisories_region_id_fkey"
+      columns: ["region_id"]
+isOneToOne: false
+      referencedRelation: "regions"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"advisory_translations": {
+                  Row: {
+                    "advisory_id": string,"body": string | null,"locale": string,"title": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "advisory_id": string,"body"?: string | null,"locale": string,"title": string
+                  }
+                  Update: {
+                    "advisory_id"?: string,"body"?: string | null,"locale"?: string,"title"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "advisory_translations_advisory_id_fkey"
+      columns: ["advisory_id"]
+isOneToOne: false
+      referencedRelation: "advisories"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"ai_budgets": {
                   Row: {
                     "limit_minor": number,"period": string,"provider_key": string
                   }
@@ -67,6 +107,26 @@ isOneToOne: false
                   Relationships: [
                     {
       foreignKeyName: "catch_media_catch_id_fkey"
+      columns: ["catch_id"]
+isOneToOne: false
+      referencedRelation: "catches"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"catch_shares": {
+                  Row: {
+                    "catch_id": string,"created_at": string,"id": string,"owner_id": string,"revoked_at": string | null,"token": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "catch_id": string,"created_at"?: string,"id"?: string,"owner_id": string,"revoked_at"?: string | null,"token": string
+                  }
+                  Update: {
+                    "catch_id"?: string,"created_at"?: string,"id"?: string,"owner_id"?: string,"revoked_at"?: string | null,"token"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "catch_shares_catch_id_fkey"
       columns: ["catch_id"]
 isOneToOne: false
       referencedRelation: "catches"
@@ -393,6 +453,26 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"species_suggestions": {
+                  Row: {
+                    "created_at": string,"id": string,"locale": string,"note": string | null,"owner_id": string,"proposed_name": string,"reviewed_at": string | null,"scientific": string | null,"species_id": string | null,"state": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"id"?: string,"locale": string,"note"?: string | null,"owner_id"?: string,"proposed_name": string,"reviewed_at"?: string | null,"scientific"?: string | null,"species_id"?: string | null,"state"?: string
+                  }
+                  Update: {
+                    "created_at"?: string,"id"?: string,"locale"?: string,"note"?: string | null,"owner_id"?: string,"proposed_name"?: string,"reviewed_at"?: string | null,"scientific"?: string | null,"species_id"?: string | null,"state"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "species_suggestions_species_id_fkey"
+      columns: ["species_id"]
+isOneToOne: false
+      referencedRelation: "species"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"species_translations": {
                   Row: {
                     "common_name": string,"description": string | null,"locale": string,"species_id": string
@@ -444,15 +524,36 @@ isOneToOne: false
               "action": string,"actor_aal": string,"actor_email": string,"entity_id": string,"entity_type": string,"id": number,"occurred_at": string,"reason": string
             }[]
                            },
+"admin_list_advisories":
+{ Args: { "p_reason"?: string }; Returns: {
+              "ends_at": string,"id": string,"languages": (string)[],"region_code": string,"severity": string,"starts_at": string,"title": string
+            }[]
+                           },
 "admin_list_flags":
 { Args: { "p_reason"?: string }; Returns: {
               "description": string,"enabled": boolean,"key": string,"updated_at": string
+            }[]
+                           },
+"admin_post_advisory":
+{ Args: { "p_ends_at": string,"p_reason": string,"p_region_code": string,"p_severity": string,"p_starts_at"?: string,"p_texts": Json }; Returns: string
+                           },
+"admin_species_names":
+{ Args: { "p_reason"?: string,"p_slug": string }; Returns: {
+              "common_name": string,"description": string,"locale": string
             }[]
                            },
 "admin_species_queue":
 { Args: { "p_reason"?: string }; Returns: {
               "common_name": string,"habitat": string,"malayalam_name": string,"review_state": string,"scientific_name": string,"slug": string,"source": string
             }[]
+                           },
+"admin_species_suggestions":
+{ Args: { "p_reason"?: string }; Returns: {
+              "created_at": string,"id": string,"locale": string,"note": string,"proposed_name": string,"scientific": string
+            }[]
+                           },
+"admin_withdraw_advisory":
+{ Args: { "p_id": string,"p_reason": string }; Returns: undefined
                            },
 "ai_provider_usage":
 { Args: { "p_reason"?: string }; Returns: {
@@ -481,8 +582,16 @@ isOneToOne: false
 "delete_trip":
 { Args: { "p_id": string }; Returns: undefined
                            },
+"export_my_data":
+{ Args: Record<PropertyKey, never>; Returns: Json
+                           },
 "finish_identification":
 { Args: { "p_candidates"?: Json,"p_error_code"?: string,"p_latency_ms"?: number,"p_run_id": string,"p_status": string }; Returns: undefined
+                           },
+"get_advisories":
+{ Args: { "p_locale"?: string,"p_region_code"?: string }; Returns: {
+              "body": string,"ends_at": string,"id": string,"region_code": string,"region_name": string,"severity": string,"starts_at": string,"title": string
+            }[]
                            },
 "get_config":
 { Args: Record<PropertyKey, never>; Returns: {
@@ -492,6 +601,11 @@ isOneToOne: false
 "get_flags":
 { Args: { "p_app_version"?: string,"p_region_code"?: string }; Returns: {
               "enabled": boolean,"key": string
+            }[]
+                           },
+"get_shared_catch":
+{ Args: { "p_locale"?: string,"p_token": string }; Returns: {
+              "caught_on": string,"common_name": string,"district": string,"length_mm": number,"local_name": string,"released": boolean,"scientific_name": string,"species_slug": string,"weight_g": number
             }[]
                            },
 "get_species":
@@ -540,6 +654,9 @@ isOneToOne: false
               "common_name": string,"confidence": number,"malayalam_name": string,"scientific_name": string,"slug": string,"status": string
             }[]
                            },
+"prepare_account_deletion":
+{ Args: { "p_confirm": string }; Returns: (string)[]
+                           },
 "record_consent":
 { Args: { "p_type": string,"p_version": string }; Returns: {
               "consent_type": string,
@@ -559,6 +676,9 @@ isOneToOne: false
 { Args: { "p_byte_size"?: number,"p_catch_id": string,"p_checksum"?: string,"p_client_uuid": string,"p_mime_type": string }; Returns: {
               "id": string,"object_path": string,"upload_state": string
             }[]
+                           },
+"resolve_species_suggestion":
+{ Args: { "p_id": string,"p_reason": string,"p_species_slug"?: string,"p_state": string }; Returns: undefined
                            },
 "revoke_role":
 { Args: { "p_reason": string,"p_role": string,"p_user": string }; Returns: undefined
@@ -596,8 +716,17 @@ isOneToOne: false
 "set_species_review_state":
 { Args: { "p_reason": string,"p_slug": string,"p_state": string }; Returns: undefined
                            },
+"share_catch":
+{ Args: { "p_catch_id": string }; Returns: string
+                           },
 "store_conditions":
 { Args: { "p_cell": string,"p_payload": Json }; Returns: undefined
+                           },
+"suggest_species":
+{ Args: { "p_locale": string,"p_name": string,"p_note"?: string,"p_scientific"?: string }; Returns: string
+                           },
+"unshare_catch":
+{ Args: { "p_catch_id": string }; Returns: undefined
                            },
 "withdraw_consent":
 { Args: { "p_type": string }; Returns: undefined

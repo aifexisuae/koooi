@@ -428,6 +428,21 @@ class AppLocalizationsHi extends AppLocalizations {
   String get logUnknownSpecies => 'मुझे नहीं पता';
 
   @override
+  String get suggestSpeciesTitle => 'मछली सुझाएँ';
+
+  @override
+  String get suggestSpeciesHint => 'सूची में नहीं है? हमारे क्यूरेटर को बताएँ।';
+
+  @override
+  String get suggestSpeciesName => 'मछली का नाम';
+
+  @override
+  String get suggestSpeciesSend => 'भेजें';
+
+  @override
+  String get suggestSpeciesThanks => 'धन्यवाद। एक क्यूरेटर इसकी समीक्षा करेगा।';
+
+  @override
   String get logDetails => 'पकड़ का विवरण';
 
   @override
@@ -596,6 +611,24 @@ class AppLocalizationsHi extends AppLocalizations {
   String get statPersonalBests => 'व्यक्तिगत सर्वश्रेष्ठ';
 
   @override
+  String get statByTime => 'दिन के समय के अनुसार';
+
+  @override
+  String get statBySpot => 'जगह के अनुसार';
+
+  @override
+  String get timeDawn => 'भोर (4–8 बजे)';
+
+  @override
+  String get timeDay => 'दिन (8–4 बजे)';
+
+  @override
+  String get timeDusk => 'शाम (4–8 बजे)';
+
+  @override
+  String get timeNight => 'रात (8–4 बजे)';
+
+  @override
   String statZeroTrips(int count) {
     return 'बिना पकड़ वाली $count यात्राएँ भी गिनी गई हैं।';
   }
@@ -639,6 +672,35 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get sharePublishPrototype => 'प्रोटोटाइप: कुछ भी प्रकाशित नहीं हुआ।';
+
+  @override
+  String get shareCreateLink => 'साझा करने का लिंक बनाएँ';
+
+  @override
+  String get shareLinkCopied =>
+      'लिंक कॉपी हो गया। लिंक वाला कोई भी यह पकड़ देख सकता है।';
+
+  @override
+  String get shareStopLink => 'साझा करना बंद करें';
+
+  @override
+  String get shareLinkStopped => 'लिंक बंद कर दिया गया।';
+
+  @override
+  String get shareOff => 'साझा करना अभी चालू नहीं है।';
+
+  @override
+  String get shareNeedsSync =>
+      'इस पकड़ के सिंक होने तक रुकें, फिर दोबारा कोशिश करें।';
+
+  @override
+  String get shareNoWebsite => 'इस ऐप बिल्ड में साझा लिंक सेट नहीं हैं।';
+
+  @override
+  String get sharePublicDistrictAuto => 'केवल ज़िला, Koooi द्वारा तय';
+
+  @override
+  String get sharePublicSpecies => 'प्रजाति, दिन और आकार';
 
   @override
   String get feedAll => 'सभी';
@@ -798,4 +860,19 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get themeNavy => 'नेवी नीला और लाइम';
+
+  @override
+  String get liveHighTide => 'ज्वार';
+
+  @override
+  String get liveLowTide => 'भाटा';
+
+  @override
+  String get liveTideNote =>
+      'ज्वार का समय एक पूर्वानुमान मॉडल है, आधिकारिक ज्वार तालिका नहीं।';
+
+  @override
+  String advisoryFor(String region) {
+    return '$region के लिए सूचना';
+  }
 }

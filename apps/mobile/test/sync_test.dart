@@ -23,11 +23,37 @@ class FakeDiaryApi implements DiaryApi {
   final deleted = <String>[];
   bool offline = false;
   bool conflict = false;
+  bool sharingOn = true;
+  final shared = <String, String>{};
   int _n = 0;
   DateTime clock = DateTime.utc(2026, 12, 7, 1);
 
   void _check() {
     if (offline) throw Exception('offline');
+  }
+
+  @override
+  Future<String> shareCatch(String id) async {
+    _check();
+    if (!sharingOn) throw const SharingOff();
+    return shared.putIfAbsent(
+      id,
+      () => 'tok${shared.length}'.padRight(22, 'x'),
+    );
+  }
+
+  final suggestions = <String>[];
+
+  @override
+  Future<void> suggestSpecies(String name, String locale) async {
+    _check();
+    suggestions.add('$locale:$name');
+  }
+
+  @override
+  Future<void> unshareCatch(String id) async {
+    _check();
+    shared.remove(id);
   }
 
   @override
@@ -307,6 +333,98 @@ void main() {
         () => db.select(db.catalogueSpecies).get(),
       );
       expect(cached!.map((r) => r.slug), contains('giant-mudskipper'));
+    });
+
+    testWidgets('a synced catch gets a share link that can be stopped', (
+      tester,
+    ) async {
+      final shareApi = FakeDiaryApi();
+      await pumpKoooi(
+        tester,
+        overrides: [
+          authRepositoryProvider.overrideWithValue(
+            FakeAuth(
+              user: const AuthUser(id: 'u1', email: 'a@example.test'),
+            ),
+          ),
+          diaryApiProvider.overrideWithValue(shareApi),
+          webUrlProvider.overrideWithValue('https://koooi.test'),
+        ],
+        seed: (db) async => queue(db),
+      );
+      await tester.pump(const Duration(seconds: 1));
+      GoRouter.of(tester.element(find.byType(Navigator).first)).push('/diary');
+      for (var i = 0; i < 5; i++) {
+        await tester.pump(const Duration(milliseconds: 300));
+      }
+      await tester.tap(find.text('Share'));
+      for (var i = 0; i < 3; i++) {
+        await tester.pump(const Duration(milliseconds: 300));
+      }
+      expect(find.text('District only, worked out by Koooi'), findsOneWidget);
+
+      shareApi.sharingOn = false;
+      await tester.tap(find.byKey(const Key('createLink')));
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 50)),
+      );
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(find.text("Sharing isn't switched on yet."), findsOneWidget);
+
+      shareApi.sharingOn = true;
+      await tester.ensureVisible(find.byKey(const Key('createLink')));
+      await tester.tap(find.byKey(const Key('createLink')));
+      // Drift reads and the clipboard finish outside the fake clock.
+      for (var i = 0; i < 3; i++) {
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 50)),
+        );
+        await tester.pump(const Duration(milliseconds: 300));
+      }
+      expect(find.textContaining('https://koooi.test/en/c/'), findsOneWidget);
+      expect(shareApi.shared, hasLength(1));
+
+      await tester.tap(find.byKey(const Key('stopLink')));
+      for (var i = 0; i < 3; i++) {
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 50)),
+        );
+        await tester.pump(const Duration(milliseconds: 300));
+      }
+      expect(shareApi.shared, isEmpty);
+      expect(find.byKey(const Key('shareLink')), findsNothing);
+    });
+
+    testWidgets('signed-in anglers can suggest a missing fish', (tester) async {
+      final suggestApi = FakeDiaryApi();
+      await pumpKoooi(
+        tester,
+        overrides: [
+          authRepositoryProvider.overrideWithValue(
+            FakeAuth(
+              user: const AuthUser(id: 'u1', email: 'a@example.test'),
+            ),
+          ),
+          diaryApiProvider.overrideWithValue(suggestApi),
+        ],
+      );
+      await tester.pump(const Duration(seconds: 1));
+      await tester.tap(find.byIcon(Icons.add_a_photo_outlined));
+      await tester.pump(const Duration(milliseconds: 500));
+      await tester.tap(find.text('Log without a photo'));
+      await tester.pump(const Duration(milliseconds: 500));
+      await tester.scrollUntilVisible(
+        find.byKey(const Key('suggestSpecies')),
+        300,
+        scrollable: find.byType(Scrollable).last,
+      );
+      await tester.tap(find.byKey(const Key('suggestSpecies')));
+      await tester.pump(const Duration(milliseconds: 500));
+      await tester.enterText(find.byKey(const Key('suggestName')), 'Kallada');
+      await tester.tap(find.byKey(const Key('suggestSend')));
+      await tester.pump(const Duration(milliseconds: 500));
+      expect(suggestApi.suggestions, ['en:Kallada']);
+      expect(find.text('Thanks. A curator will review it.'), findsOneWidget);
     });
   });
 }
