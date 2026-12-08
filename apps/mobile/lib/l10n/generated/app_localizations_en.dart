@@ -125,6 +125,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String get profilePrivate => 'Your profile is private. Only you can see it.';
 
   @override
+  String get welcomeHeadline => 'Fish smarter, every trip';
+
+  @override
+  String get welcomeTagline =>
+      'Know what you caught, when fish bite, and keep a private diary of every trip.';
+
+  @override
+  String get exploreAsGuest => 'Explore as guest';
+
+  @override
+  String get groupProfile => 'Profile';
+
+  @override
+  String get groupMore => 'More';
+
+  @override
+  String get privateProfileShort => 'Private profile';
+
+  @override
   String get signInToLog => 'Sign in to log your catches';
 
   @override
@@ -777,23 +796,4 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get themeNavy => 'Navy and lime';
-
-  @override
-  String get welcomeHeadline => 'Fish smarter, every trip';
-
-  @override
-  String get welcomeTagline =>
-      'Know what you caught, when fish bite, and keep a private diary of every trip.';
-
-  @override
-  String get exploreAsGuest => 'Explore as guest';
-
-  @override
-  String get groupProfile => 'Profile';
-
-  @override
-  String get groupMore => 'More';
-
-  @override
-  String get privateProfileShort => 'Private profile';
 }

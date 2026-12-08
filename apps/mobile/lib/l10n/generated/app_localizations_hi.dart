@@ -128,6 +128,25 @@ class AppLocalizationsHi extends AppLocalizations {
       'आपकी प्रोफ़ाइल निजी है। केवल आप इसे देख सकते हैं।';
 
   @override
+  String get welcomeHeadline => 'हर यात्रा में बेहतर मछली पकड़ें';
+
+  @override
+  String get welcomeTagline =>
+      'जानें आपने कौन सी मछली पकड़ी और मछली कब काटती है, और हर यात्रा की निजी डायरी रखें।';
+
+  @override
+  String get exploreAsGuest => 'मेहमान के रूप में देखें';
+
+  @override
+  String get groupProfile => 'प्रोफ़ाइल';
+
+  @override
+  String get groupMore => 'और';
+
+  @override
+  String get privateProfileShort => 'निजी प्रोफ़ाइल';
+
+  @override
   String get signInToLog => 'अपनी पकड़ दर्ज करने के लिए साइन इन करें';
 
   @override
@@ -782,23 +801,4 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get themeNavy => 'नेवी नीला और लाइम';
-
-  @override
-  String get welcomeHeadline => 'हर यात्रा में बेहतर मछली पकड़ें';
-
-  @override
-  String get welcomeTagline =>
-      'जानें आपने कौन सी मछली पकड़ी और मछली कब काटती है, और हर यात्रा की निजी डायरी रखें।';
-
-  @override
-  String get exploreAsGuest => 'मेहमान के रूप में देखें';
-
-  @override
-  String get groupProfile => 'प्रोफ़ाइल';
-
-  @override
-  String get groupMore => 'और';
-
-  @override
-  String get privateProfileShort => 'निजी प्रोफ़ाइल';
 }

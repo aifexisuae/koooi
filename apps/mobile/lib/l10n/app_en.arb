@@ -50,6 +50,12 @@
   },
   "signOut": "Sign out",
   "profilePrivate": "Your profile is private. Only you can see it.",
+  "welcomeHeadline": "Fish smarter, every trip",
+  "welcomeTagline": "Know what you caught, when fish bite, and keep a private diary of every trip.",
+  "exploreAsGuest": "Explore as guest",
+  "groupProfile": "Profile",
+  "groupMore": "More",
+  "privateProfileShort": "Private profile",
   "signInToLog": "Sign in to log your catches",
   "signInToLogBody": "Your catch diary is private and saved to your account.",
   "errorInvalidEmail": "Enter a valid email address.",
@@ -396,11 +402,5 @@
   "themeOcean": "Ocean blue and sunshine",
   "themeElectric": "Electric blue and coral",
   "themeIndigo": "Indigo and pink",
-  "themeNavy": "Navy and lime",
-  "welcomeHeadline": "Fish smarter, every trip",
-  "welcomeTagline": "Know what you caught, when fish bite, and keep a private diary of every trip.",
-  "exploreAsGuest": "Explore as guest",
-  "groupProfile": "Profile",
-  "groupMore": "More",
-  "privateProfileShort": "Private profile"
+  "themeNavy": "Navy and lime"
 }
