@@ -21,6 +21,7 @@
   --k-color-neutral-500: #66728C;
   --k-color-neutral-300: #C2CBDD;
   --k-color-neutral-100: #EBF0F8;
+  --k-color-neutral-50: #F4F7FC;
   --k-color-white: #FFFFFF;
   --k-color-success-700: #12803F;
   --k-color-warning-700: #8F5300;
@@ -28,6 +29,7 @@
   --k-color-info-700: #0057B8;
   --k-background: var(--k-color-white);
   --k-surface: var(--k-color-blue-50);
+  --k-canvas: var(--k-color-neutral-50);
   --k-text: var(--k-color-neutral-900);
   --k-text-muted: var(--k-color-neutral-700);
   --k-primary: var(--k-color-blue-700);
@@ -54,6 +56,8 @@
   --k-radius-sm: 4px;
   --k-radius-md: 8px;
   --k-radius-lg: 16px;
+  --k-radius-xl: 20px;
+  --k-radius-2xl: 28px;
   --k-radius-pill: 999px;
   --k-font-size-xs: 0.75rem;
   --k-font-size-sm: 0.875rem;

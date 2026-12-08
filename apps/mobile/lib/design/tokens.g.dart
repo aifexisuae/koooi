@@ -25,6 +25,7 @@ abstract final class KoooiTokens {
   static const colorNeutral500 = Color(0xFF66728C);
   static const colorNeutral300 = Color(0xFFC2CBDD);
   static const colorNeutral100 = Color(0xFFEBF0F8);
+  static const colorNeutral50 = Color(0xFFF4F7FC);
   static const colorWhite = Color(0xFFFFFFFF);
   static const colorSuccess700 = Color(0xFF12803F);
   static const colorWarning700 = Color(0xFF8F5300);
@@ -32,6 +33,7 @@ abstract final class KoooiTokens {
   static const colorInfo700 = Color(0xFF0057B8);
   static const background = colorWhite;
   static const surface = colorBlue50;
+  static const canvas = colorNeutral50;
   static const text = colorNeutral900;
   static const textMuted = colorNeutral700;
   static const primary = colorBlue700;
@@ -58,6 +60,8 @@ abstract final class KoooiTokens {
   static const double radiusSm = 4;
   static const double radiusMd = 8;
   static const double radiusLg = 16;
+  static const double radiusXl = 20;
+  static const double radiusX2xl = 28;
   static const double radiusPill = 999;
   static const double fontSizeXs = 12;
   static const double fontSizeSm = 14;

@@ -4,10 +4,12 @@ import '../design/tokens.g.dart';
 import 'palette.dart';
 
 /// Theme built from design tokens v1 (design/tokens/tokens.json, S1-12).
-/// Latin text uses the platform font; Malayalam, Devanagari (Hindi) and
-/// Arabic fall back to bundled Noto fonts so shaping is consistent.
+/// Latin text uses bundled Noto Sans (doc 04); Malayalam, Devanagari (Hindi)
+/// and Arabic fall back to bundled Noto fonts so shaping is consistent.
 /// Paddings use EdgeInsetsDirectional so Arabic mirrors correctly.
 /// Bundled fonts for scripts the platform font may lack.
+const latinFont = 'NotoSans';
+
 const scriptFallbacks = [
   'NotoSansMalayalam',
   'NotoSansDevanagari',
@@ -36,6 +38,7 @@ ThemeData buildTheme([String themeId = koooiDefaultThemeId]) {
         onSurface: KoooiTokens.text,
         onSurfaceVariant: KoooiTokens.textMuted,
         outline: KoooiTokens.border,
+        outlineVariant: KoooiTokens.colorNeutral100,
         surfaceContainerLowest: KoooiTokens.colorWhite,
         surfaceContainerLow: p.surface,
         surfaceContainer: p.blue50,
@@ -44,31 +47,57 @@ ThemeData buildTheme([String themeId = koooiDefaultThemeId]) {
 
   final base = ThemeData(
     colorScheme: scheme,
-    scaffoldBackgroundColor: KoooiTokens.background,
+    fontFamily: latinFont,
+    fontFamilyFallback: scriptFallbacks,
+    scaffoldBackgroundColor: KoooiTokens.canvas,
     materialTapTargetSize: MaterialTapTargetSize.padded,
     visualDensity: VisualDensity.standard,
   );
 
-  const radiusMd = BorderRadius.all(Radius.circular(KoooiTokens.radiusMd));
   const radiusLg = BorderRadius.all(Radius.circular(KoooiTokens.radiusLg));
-  const minButton = Size(
-    KoooiTokens.touchTargetMin,
-    KoooiTokens.touchTargetMin,
+  const radiusXl = BorderRadius.all(Radius.circular(KoooiTokens.radiusXl));
+  const minButton = Size(KoooiTokens.touchTargetMin, 52);
+  const buttonText = TextStyle(
+    fontFamily: latinFont,
+    fontFamilyFallback: scriptFallbacks,
+    fontSize: KoooiTokens.fontSizeMd,
+    fontWeight: FontWeight.w700,
+  );
+  OutlineInputBorder field(Color c, [double w = 1.5]) => OutlineInputBorder(
+    borderRadius: radiusLg,
+    borderSide: BorderSide(color: c, width: w),
   );
 
   return base.copyWith(
     extensions: [p],
-    // Sizes first, then colours and script fallbacks so every style keeps
-    // the Malayalam, Devanagari and Arabic fallbacks.
+    // Display and title styles are heavier and tighter; body text keeps the
+    // normal line height so Malayalam and Hindi do not clip.
     textTheme: base.textTheme
         .copyWith(
+          headlineMedium: base.textTheme.headlineMedium?.copyWith(
+            fontSize: KoooiTokens.fontSizeX2xl,
+            fontWeight: FontWeight.w800,
+            height: KoooiTokens.lineHeightTight,
+            letterSpacing: -0.5,
+          ),
+          headlineSmall: base.textTheme.headlineSmall?.copyWith(
+            fontSize: 24,
+            fontWeight: FontWeight.w800,
+            height: KoooiTokens.lineHeightTight,
+            letterSpacing: -0.3,
+          ),
           titleLarge: base.textTheme.titleLarge?.copyWith(
-            fontSize: KoooiTokens.fontSizeXl,
-            fontWeight: FontWeight.w700,
+            fontSize: 20,
+            fontWeight: FontWeight.w800,
+            letterSpacing: -0.2,
           ),
           titleMedium: base.textTheme.titleMedium?.copyWith(
-            fontSize: KoooiTokens.fontSizeLg,
+            fontSize: 17,
             fontWeight: FontWeight.w700,
+          ),
+          titleSmall: base.textTheme.titleSmall?.copyWith(
+            fontSize: 15,
+            fontWeight: FontWeight.w600,
           ),
           bodyLarge: base.textTheme.bodyLarge?.copyWith(
             fontSize: KoooiTokens.fontSizeMd,
@@ -78,13 +107,25 @@ ThemeData buildTheme([String themeId = koooiDefaultThemeId]) {
             fontSize: KoooiTokens.fontSizeSm,
             height: KoooiTokens.lineHeightNormal,
           ),
+          bodySmall: base.textTheme.bodySmall?.copyWith(
+            fontSize: 13,
+            height: KoooiTokens.lineHeightNormal,
+          ),
+          labelLarge: base.textTheme.labelLarge?.copyWith(
+            fontWeight: FontWeight.w700,
+          ),
+          labelSmall: base.textTheme.labelSmall?.copyWith(
+            fontWeight: FontWeight.w700,
+          ),
         )
         .apply(
           bodyColor: KoooiTokens.text,
           displayColor: KoooiTokens.text,
+          fontFamily: latinFont,
           fontFamilyFallback: scriptFallbacks,
         ),
-    // Vibrant blue app bar (owner feedback, 7 Dec 2026).
+    // Vibrant blue app bar (owner feedback, 7 Dec 2026). Screens with a
+    // hero header (KoooiHeroScaffold) draw their own gradient instead.
     appBarTheme: AppBarTheme(
       backgroundColor: p.primary,
       foregroundColor: KoooiTokens.onPrimary,
@@ -92,54 +133,138 @@ ThemeData buildTheme([String themeId = koooiDefaultThemeId]) {
       centerTitle: false,
       elevation: 0,
       scrolledUnderElevation: 1,
-    ),
-    cardTheme: CardThemeData(
-      color: p.surface,
-      elevation: 0,
-      margin: EdgeInsets.zero,
-      shape: RoundedRectangleBorder(
-        borderRadius: radiusLg,
-        side: BorderSide(color: KoooiTokens.colorNeutral100),
+      titleTextStyle: const TextStyle(
+        fontFamily: latinFont,
+        fontFamilyFallback: scriptFallbacks,
+        fontSize: 20,
+        fontWeight: FontWeight.w800,
+        color: KoooiTokens.onPrimary,
       ),
+    ),
+    // White cards with a soft shadow on the canvas, instead of outlined
+    // tinted boxes.
+    cardTheme: const CardThemeData(
+      color: KoooiTokens.colorWhite,
+      surfaceTintColor: Colors.transparent,
+      shadowColor: Color(0x330F1B33),
+      elevation: 1.5,
+      margin: EdgeInsets.zero,
+      shape: RoundedRectangleBorder(borderRadius: radiusXl),
     ),
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(
         minimumSize: minButton,
-        shape: const RoundedRectangleBorder(borderRadius: radiusMd),
+        textStyle: buttonText,
+        padding: const EdgeInsetsDirectional.symmetric(horizontal: 24),
+        shape: const RoundedRectangleBorder(borderRadius: radiusLg),
       ),
     ),
     outlinedButtonTheme: OutlinedButtonThemeData(
       style: OutlinedButton.styleFrom(
         minimumSize: minButton,
-        shape: const RoundedRectangleBorder(borderRadius: radiusMd),
+        textStyle: buttonText,
+        padding: const EdgeInsetsDirectional.symmetric(horizontal: 24),
+        side: const BorderSide(color: KoooiTokens.border, width: 1.5),
+        shape: const RoundedRectangleBorder(borderRadius: radiusLg),
       ),
     ),
     textButtonTheme: TextButtonThemeData(
-      style: TextButton.styleFrom(minimumSize: minButton),
+      style: TextButton.styleFrom(
+        minimumSize: const Size(
+          KoooiTokens.touchTargetMin,
+          KoooiTokens.touchTargetMin,
+        ),
+        textStyle: buttonText,
+      ),
     ),
     tabBarTheme: TabBarThemeData(
       labelColor: KoooiTokens.onPrimary,
       unselectedLabelColor: p.blue100,
       indicatorColor: KoooiTokens.colorSun400,
       dividerColor: Colors.transparent,
+      labelStyle: const TextStyle(
+        fontFamily: latinFont,
+        fontFamilyFallback: scriptFallbacks,
+        fontWeight: FontWeight.w700,
+      ),
     ),
     chipTheme: base.chipTheme.copyWith(
       shape: const StadiumBorder(),
-      side: const BorderSide(color: KoooiTokens.border),
+      side: const BorderSide(color: KoooiTokens.colorNeutral100),
+      backgroundColor: KoooiTokens.colorWhite,
+      labelStyle: const TextStyle(
+        fontFamily: latinFont,
+        fontFamilyFallback: scriptFallbacks,
+        color: KoooiTokens.text,
+        fontWeight: FontWeight.w600,
+      ),
     ),
-    inputDecorationTheme: const InputDecorationTheme(
-      border: OutlineInputBorder(borderRadius: radiusMd),
+    inputDecorationTheme: InputDecorationTheme(
       filled: true,
       fillColor: KoooiTokens.colorWhite,
+      contentPadding: const EdgeInsetsDirectional.symmetric(
+        horizontal: KoooiTokens.space4,
+        vertical: KoooiTokens.space4,
+      ),
+      border: field(KoooiTokens.border),
+      enabledBorder: field(KoooiTokens.border),
+      focusedBorder: field(p.primary, 2),
+      errorBorder: field(KoooiTokens.danger),
+      focusedErrorBorder: field(KoooiTokens.danger, 2),
+      floatingLabelStyle: TextStyle(
+        fontFamily: latinFont,
+        fontFamilyFallback: scriptFallbacks,
+        color: p.primary,
+        fontWeight: FontWeight.w600,
+      ),
+    ),
+    listTileTheme: const ListTileThemeData(
+      contentPadding: EdgeInsetsDirectional.symmetric(
+        horizontal: KoooiTokens.space4,
+      ),
+      titleTextStyle: TextStyle(
+        fontFamily: latinFont,
+        fontFamilyFallback: scriptFallbacks,
+        fontSize: 15,
+        fontWeight: FontWeight.w600,
+        color: KoooiTokens.text,
+      ),
     ),
     navigationBarTheme: NavigationBarThemeData(
       backgroundColor: KoooiTokens.colorWhite,
+      surfaceTintColor: Colors.transparent,
+      shadowColor: const Color(0x330F1B33),
+      elevation: 3,
       indicatorColor: p.blue100,
       height: 72,
+      labelTextStyle: WidgetStateProperty.resolveWith(
+        (states) => TextStyle(
+          fontFamily: latinFont,
+          fontFamilyFallback: scriptFallbacks,
+          fontSize: 12,
+          fontWeight: FontWeight.w600,
+          color: states.contains(WidgetState.selected)
+              ? p.primary
+              : KoooiTokens.textMuted,
+        ),
+      ),
+      iconTheme: WidgetStateProperty.resolveWith(
+        (states) => IconThemeData(
+          color: states.contains(WidgetState.selected)
+              ? p.primary
+              : KoooiTokens.textMuted,
+        ),
+      ),
     ),
     floatingActionButtonTheme: FloatingActionButtonThemeData(
       backgroundColor: p.accent,
       foregroundColor: KoooiTokens.colorNeutral900,
+      elevation: 3,
+      shape: const RoundedRectangleBorder(borderRadius: radiusXl),
+    ),
+    snackBarTheme: const SnackBarThemeData(
+      behavior: SnackBarBehavior.floating,
+      shape: RoundedRectangleBorder(borderRadius: radiusLg),
     ),
     dividerTheme: const DividerThemeData(color: KoooiTokens.colorNeutral100),
   );

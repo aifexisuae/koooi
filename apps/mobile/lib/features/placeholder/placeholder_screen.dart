@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../app/providers.dart';
 import '../../l10n/generated/app_localizations.dart';
+import '../../ui/brand.dart';
 
 class PlaceholderScreen extends StatelessWidget {
   const PlaceholderScreen({super.key, required this.title});
@@ -15,6 +16,7 @@ class PlaceholderScreen extends StatelessWidget {
     final l = AppLocalizations.of(context);
     return Scaffold(
       appBar: AppBar(
+        flexibleSpace: const HeroGradient(),
         title: Text(title),
         actions: [
           const LanguageMenu(),

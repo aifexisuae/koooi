@@ -13,6 +13,7 @@ import '../../prototype/sample_data.dart';
 import '../../ui/labels.dart';
 import '../../ui/widgets.dart';
 import '../common/app_bar_actions.dart';
+import '../../ui/brand.dart';
 
 enum _Step { photo, identifying, suggestions, pick, details }
 
@@ -143,6 +144,7 @@ class _LogCatchScreenState extends ConsumerState<LogCatchScreen> {
     final l = AppLocalizations.of(context);
     return Scaffold(
       appBar: AppBar(
+        flexibleSpace: const HeroGradient(),
         title: Text(l.tabLogCatch),
         actions: [
           if (_step != _Step.photo)

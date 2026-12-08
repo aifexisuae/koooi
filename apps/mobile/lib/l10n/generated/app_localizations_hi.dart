@@ -128,6 +128,25 @@ class AppLocalizationsHi extends AppLocalizations {
       'आपकी प्रोफ़ाइल निजी है। केवल आप इसे देख सकते हैं।';
 
   @override
+  String get welcomeHeadline => 'हर यात्रा में बेहतर मछली पकड़ें';
+
+  @override
+  String get welcomeTagline =>
+      'जानें आपने कौन सी मछली पकड़ी और मछली कब काटती है, और हर यात्रा की निजी डायरी रखें।';
+
+  @override
+  String get exploreAsGuest => 'मेहमान के रूप में देखें';
+
+  @override
+  String get groupProfile => 'प्रोफ़ाइल';
+
+  @override
+  String get groupMore => 'और';
+
+  @override
+  String get privateProfileShort => 'निजी प्रोफ़ाइल';
+
+  @override
   String get signInToLog => 'अपनी पकड़ दर्ज करने के लिए साइन इन करें';
 
   @override
@@ -240,6 +259,22 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get windowNow => 'अभी';
+
+  @override
+  String get nextWindowTitle => 'अगला भोजन समय';
+
+  @override
+  String get windowOnNowTitle => 'अभी भोजन समय';
+
+  @override
+  String windowStartsAt(String time) {
+    return '$time बजे शुरू';
+  }
+
+  @override
+  String windowUntil(String time) {
+    return '$time तक';
+  }
 
   @override
   String get moonApproximate => 'अनुमानित समय, आपके फ़ोन पर गणना किया गया।';

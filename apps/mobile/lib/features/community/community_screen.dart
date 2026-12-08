@@ -10,6 +10,7 @@ import '../../prototype/sample_data.dart';
 import '../../ui/labels.dart';
 import '../../ui/widgets.dart';
 import '../common/app_bar_actions.dart';
+import '../../ui/brand.dart';
 
 enum _Feed { all, nearMe, catches, questions }
 
@@ -120,6 +121,7 @@ class _CommunityScreenState extends State<CommunityScreen> {
     final posts = _posts;
     return Scaffold(
       appBar: AppBar(
+        flexibleSpace: const HeroGradient(),
         title: Text(l.tabCommunity),
         actions: commonAppBarActions(context),
       ),
@@ -164,11 +166,7 @@ class _CommunityScreenState extends State<CommunityScreen> {
             ],
           ),
           const SizedBox(height: KoooiTokens.space3),
-          if (posts.isEmpty)
-            Padding(
-              padding: const EdgeInsetsDirectional.all(KoooiTokens.space6),
-              child: Text(l.feedEmpty, textAlign: TextAlign.center),
-            ),
+          if (posts.isEmpty) EmptyState(title: l.feedEmpty),
           for (final p in posts)
             Padding(
               padding: const EdgeInsetsDirectional.only(

@@ -9,6 +9,7 @@ import '../../design/tokens.g.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../../prototype/moon.dart';
 import '../../prototype/sample_data.dart';
+import '../../ui/brand.dart';
 import '../../ui/labels.dart';
 import '../../ui/widgets.dart';
 import '../common/app_bar_actions.dart';
@@ -25,9 +26,10 @@ class TodayScreen extends ConsumerWidget {
     final now = ref.watch(nowProvider);
     final locale = Localizations.localeOf(context);
     final fmt = Fmt(context);
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(l.tabToday),
+    final theme = Theme.of(context).textTheme;
+    return KoooiHeroScaffold(
+      hero: KoooiHero(
+        leading: const KoooiLogo(),
         actions: [
           IconButton(
             icon: const Icon(Icons.menu_book_outlined),
@@ -36,43 +38,180 @@ class TodayScreen extends ConsumerWidget {
           ),
           ...commonAppBarActions(context),
         ],
-      ),
-      floatingActionButton: FloatingActionButton.extended(
-        heroTag: null,
-        onPressed: () => context.go('/log'),
-        icon: const Icon(Icons.add),
-        label: Text(l.logCatchCta),
-      ),
-      body: ListView(
-        padding: const EdgeInsetsDirectional.fromSTEB(
-          KoooiTokens.space4,
-          KoooiTokens.space2,
-          KoooiTokens.space4,
-          96,
+        child: Column(
+          key: const Key('todayHero'),
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              l.tabToday,
+              style: theme.titleSmall?.copyWith(
+                color: Colors.white.withValues(alpha: 0.85),
+              ),
+            ),
+            Text(
+              fmt.dateLong(now),
+              style: theme.headlineMedium?.copyWith(color: Colors.white),
+            ),
+            const SizedBox(height: KoooiTokens.space3),
+            _LocationPill(
+              l.nearDistrict(SampleConditions.homeDistrict.of(locale)),
+            ),
+          ],
         ),
-        children: [
-          Text(
-            fmt.dateLong(now),
-            style: Theme.of(context).textTheme.headlineSmall,
+      ),
+      children: [
+        _NextWindowCard(now: now),
+        const LiveConditionsCard(),
+        const PrototypeBanner(),
+        _AdvisoryBanner(now: now),
+        _MoonCard(now: now),
+        const _WeatherCard(),
+        _TideCard(now: now),
+        GroupLabel(l.savedSpots),
+        GroupedList(
+          children: [
+            for (final id in SampleConditions.savedSpotIds)
+              _SpotTile(spotId: id),
+          ],
+        ),
+      ],
+    );
+  }
+}
+
+class _LocationPill extends StatelessWidget {
+  const _LocationPill(this.text);
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    padding: const EdgeInsetsDirectional.fromSTEB(
+      KoooiTokens.space2,
+      KoooiTokens.space1,
+      KoooiTokens.space3,
+      KoooiTokens.space1,
+    ),
+    decoration: BoxDecoration(
+      color: Colors.white.withValues(alpha: 0.16),
+      borderRadius: BorderRadius.circular(KoooiTokens.radiusPill),
+    ),
+    child: Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        const Icon(Icons.location_on, size: 16, color: Colors.white),
+        const SizedBox(width: KoooiTokens.space1),
+        Flexible(
+          child: Text(
+            text,
+            style: const TextStyle(
+              color: Colors.white,
+              fontWeight: FontWeight.w600,
+            ),
           ),
-          Text(
-            l.nearDistrict(SampleConditions.homeDistrict.of(locale)),
-            style: const TextStyle(color: KoooiTokens.textMuted),
-          ),
-          const SizedBox(height: KoooiTokens.space3),
-          const LiveConditionsCard(),
-          const PrototypeBanner(),
-          const SizedBox(height: KoooiTokens.space3),
-          _AdvisoryBanner(now: now),
-          const SizedBox(height: KoooiTokens.space3),
-          _MoonCard(now: now),
-          const SizedBox(height: KoooiTokens.space3),
-          const _WeatherCard(),
-          const SizedBox(height: KoooiTokens.space3),
-          _TideCard(now: now),
-          SectionTitle(l.savedSpots),
-          for (final id in SampleConditions.savedSpotIds) _SpotTile(spotId: id),
-        ],
+        ),
+      ],
+    ),
+  );
+}
+
+/// The feeding window on now, or the next one today, as the first thing
+/// on the screen. Worked out on the phone from the moon (no data sent).
+class _NextWindowCard extends StatelessWidget {
+  const _NextWindowCard({required this.now});
+  final DateTime now;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final fmt = Fmt(context);
+    final theme = Theme.of(context).textTheme;
+    final p = context.palette;
+    final windows = [...feedingWindows(now)]
+      ..sort((a, b) => a.start.compareTo(b.start));
+    final current = windows
+        .where((w) => !now.isBefore(w.start) && now.isBefore(w.end))
+        .firstOrNull;
+    final next =
+        current ?? windows.where((w) => w.start.isAfter(now)).firstOrNull;
+    if (next == null) return const SizedBox.shrink();
+    final major = next.kind == WindowKind.major;
+    return Card(
+      key: const Key('nextWindow'),
+      child: Padding(
+        padding: const EdgeInsetsDirectional.all(KoooiTokens.space4),
+        child: Row(
+          children: [
+            IconTile(
+              icon: current != null
+                  ? Icons.phishing_rounded
+                  : Icons.schedule_rounded,
+              color: KoooiTokens.colorNeutral900,
+              background: p.accent,
+              size: 60,
+            ),
+            const SizedBox(width: KoooiTokens.space4),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    current != null ? l.windowOnNowTitle : l.nextWindowTitle,
+                    style: theme.bodyMedium?.copyWith(
+                      color: KoooiTokens.textMuted,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  Text(
+                    current != null
+                        ? l.windowUntil(fmt.time(next.end))
+                        : l.windowStartsAt(fmt.time(next.start)),
+                    style: theme.titleLarge,
+                  ),
+                  const SizedBox(height: KoooiTokens.space1),
+                  Wrap(
+                    spacing: KoooiTokens.space2,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: [
+                      _KindTag(major: major),
+                      Text(
+                        '${fmt.time(next.start)} – ${fmt.time(next.end)}',
+                        style: const TextStyle(fontWeight: FontWeight.w600),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _KindTag extends StatelessWidget {
+  const _KindTag({required this.major});
+  final bool major;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final p = context.palette;
+    return Container(
+      padding: const EdgeInsetsDirectional.symmetric(
+        horizontal: KoooiTokens.space2 + 2,
+        vertical: 2,
+      ),
+      decoration: BoxDecoration(
+        color: major ? p.blue100 : p.aqua100,
+        borderRadius: BorderRadius.circular(KoooiTokens.radiusMd),
+      ),
+      child: Text(
+        major ? l.windowMajor : l.windowMinor,
+        style: TextStyle(
+          fontWeight: FontWeight.w700,
+          color: major ? p.blue900 : p.aqua700,
+        ),
       ),
     );
   }
@@ -91,19 +230,17 @@ class _AdvisoryBanner extends StatelessWidget {
       container: true,
       label: l.advisoryLabel,
       child: Container(
-        padding: const EdgeInsetsDirectional.all(KoooiTokens.space3),
+        padding: const EdgeInsetsDirectional.all(KoooiTokens.space4),
         decoration: BoxDecoration(
           color: KoooiTokens.colorSun100,
-          borderRadius: BorderRadius.circular(KoooiTokens.radiusMd),
-          border: const BorderDirectional(
-            start: BorderSide(color: KoooiTokens.warning, width: 4),
-          ),
+          borderRadius: BorderRadius.circular(KoooiTokens.radiusXl),
+          border: Border.all(color: KoooiTokens.colorSun200, width: 1.5),
         ),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Icon(Icons.warning_amber_rounded, color: KoooiTokens.warning),
-            const SizedBox(width: KoooiTokens.space2),
+            const Icon(Icons.warning_rounded, color: KoooiTokens.warning),
+            const SizedBox(width: KoooiTokens.space3),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -143,40 +280,24 @@ class _AdvisoryBanner extends StatelessWidget {
 class _CardShell extends StatelessWidget {
   const _CardShell({
     required this.icon,
+    required this.tone,
     required this.title,
     required this.child,
     this.sample = false,
   });
   final IconData icon;
+  final TileTone tone;
   final String title;
   final Widget child;
   final bool sample;
 
   @override
-  Widget build(BuildContext context) => Card(
-    child: Padding(
-      padding: const EdgeInsetsDirectional.all(KoooiTokens.space4),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Icon(icon, color: context.palette.primary),
-              const SizedBox(width: KoooiTokens.space2),
-              Expanded(
-                child: Text(
-                  title,
-                  style: Theme.of(context).textTheme.titleMedium,
-                ),
-              ),
-              if (sample) const SampleBadge(),
-            ],
-          ),
-          const SizedBox(height: KoooiTokens.space3),
-          child,
-        ],
-      ),
-    ),
+  Widget build(BuildContext context) => SectionCard(
+    icon: icon,
+    tone: tone,
+    title: title,
+    trailing: sample ? const SampleBadge() : null,
+    child: child,
   );
 }
 
@@ -191,12 +312,14 @@ class _MoonCard extends StatelessWidget {
     final windows = feedingWindows(now);
     return _CardShell(
       icon: Icons.nightlight_round,
+      tone: TileTone.blue,
       title: l.moonCardTitle,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
             '${l.moon(moonPhase(now))} · ${l.moonLit(fmt.percent(moonIllumination(now)))}',
+            style: const TextStyle(color: KoooiTokens.textMuted),
           ),
           const SizedBox(height: KoooiTokens.space2),
           for (final w in windows)
@@ -226,30 +349,30 @@ class _WindowRow extends StatelessWidget {
     final l = AppLocalizations.of(context);
     final fmt = Fmt(context);
     final major = window.kind == WindowKind.major;
-    return Padding(
+    return Container(
       padding: const EdgeInsetsDirectional.symmetric(
-        vertical: KoooiTokens.space1,
+        vertical: KoooiTokens.space2,
+      ),
+      decoration: const BoxDecoration(
+        border: Border(top: BorderSide(color: KoooiTokens.colorNeutral100)),
       ),
       child: Row(
         children: [
-          Container(
-            width: 72,
-            padding: const EdgeInsetsDirectional.symmetric(
-              vertical: KoooiTokens.space1,
-            ),
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              color: major ? context.palette.blue100 : context.palette.aqua100,
-              borderRadius: BorderRadius.circular(KoooiTokens.radiusPill),
-            ),
-            child: Text(
-              major ? l.windowMajor : l.windowMinor,
-              style: Theme.of(context).textTheme.labelMedium,
+          SizedBox(
+            width: 100,
+            child: Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: _KindTag(major: major),
             ),
           ),
-          const SizedBox(width: KoooiTokens.space3),
           Expanded(
-            child: Text('${fmt.time(window.start)} – ${fmt.time(window.end)}'),
+            child: Text(
+              '${fmt.time(window.start)} – ${fmt.time(window.end)}',
+              style: const TextStyle(
+                fontWeight: FontWeight.w600,
+                fontFeatures: [FontFeature.tabularFigures()],
+              ),
+            ),
           ),
           if (active)
             Text(
@@ -275,6 +398,7 @@ class _WeatherCard extends StatelessWidget {
     const stale = SampleConditions.weatherAgeMinutes > 60;
     return _CardShell(
       icon: Icons.wb_cloudy_outlined,
+      tone: TileTone.sun,
       title: l.weatherCardTitle,
       sample: true,
       child: Column(
@@ -284,7 +408,8 @@ class _WeatherCard extends StatelessWidget {
             children: [
               Text(
                 '${fmt.number(SampleConditions.tempC, decimals: 0)}°C',
-                style: Theme.of(context).textTheme.headlineMedium,
+                style: Theme.of(context).textTheme.headlineMedium
+                    ?.copyWith(fontSize: 36, letterSpacing: -1),
               ),
               const SizedBox(width: KoooiTokens.space3),
               Expanded(child: Text(l.weatherPartlyCloudy)),
@@ -338,6 +463,7 @@ class _TideCard extends StatelessWidget {
     final fmt = Fmt(context);
     return _CardShell(
       icon: Icons.waves,
+      tone: TileTone.aqua,
       title: l.tideCardTitle,
       sample: true,
       child: Column(
@@ -354,12 +480,15 @@ class _TideCard extends StatelessWidget {
             children: [
               for (final (high, h, m, metres) in SampleConditions.tides)
                 Container(
-                  padding: const EdgeInsetsDirectional.all(KoooiTokens.space2),
+                  width: 72,
+                  padding: const EdgeInsetsDirectional.symmetric(
+                    vertical: KoooiTokens.space3,
+                  ),
                   decoration: BoxDecoration(
                     color: high
                         ? context.palette.aqua100
                         : KoooiTokens.colorNeutral100,
-                    borderRadius: BorderRadius.circular(KoooiTokens.radiusMd),
+                    borderRadius: BorderRadius.circular(KoooiTokens.radiusLg),
                   ),
                   child: Column(
                     children: [
@@ -367,7 +496,10 @@ class _TideCard extends StatelessWidget {
                         high ? Icons.arrow_upward : Icons.arrow_downward,
                         size: 18,
                       ),
-                      Text(high ? l.tideHigh : l.tideLow),
+                      Text(
+                        high ? l.tideHigh : l.tideLow,
+                        style: const TextStyle(fontWeight: FontWeight.w700),
+                      ),
                       Text(
                         fmt.time(DateTime(now.year, now.month, now.day, h, m)),
                       ),
@@ -392,24 +524,16 @@ class _SpotTile extends StatelessWidget {
     final l = AppLocalizations.of(context);
     final locale = Localizations.localeOf(context);
     final spot = SampleData.spotById(spotId);
-    return Card(
-      margin: const EdgeInsetsDirectional.only(bottom: KoooiTokens.space2),
-      child: ListTile(
-        leading: Icon(
-          spot.private ? Icons.lock_outline : Icons.place_outlined,
-          color: context.palette.primary,
-        ),
-        title: Text(spot.name.of(locale)),
-        subtitle: Text(
-          [
-            spot.district.of(locale),
-            l.water(spot.water),
-            if (spot.private) l.privateSpot,
-          ].join(' · '),
-        ),
-        trailing: const Icon(Icons.chevron_right),
-        onTap: () => context.push('/spot/${spot.id}'),
-      ),
+    return GroupedTile(
+      icon: spot.private ? Icons.lock_outline : Icons.place_outlined,
+      tone: spot.private ? TileTone.slate : TileTone.blue,
+      title: spot.name.of(locale),
+      subtitle: [
+        spot.district.of(locale),
+        l.water(spot.water),
+        if (spot.private) l.privateSpot,
+      ].join(' · '),
+      onTap: () => context.push('/spot/${spot.id}'),
     );
   }
 }

@@ -8,6 +8,7 @@ import '../../l10n/generated/app_localizations.dart';
 import '../../prototype/sample_data.dart';
 import '../../ui/labels.dart';
 import '../../ui/widgets.dart';
+import '../../ui/brand.dart';
 
 /// Clubs and events list (FR-09).
 class EventsScreen extends StatelessWidget {
@@ -19,7 +20,10 @@ class EventsScreen extends StatelessWidget {
     final locale = Localizations.localeOf(context);
     final fmt = Fmt(context);
     return Scaffold(
-      appBar: AppBar(title: Text(l.clubsAndEvents)),
+      appBar: AppBar(
+        flexibleSpace: const HeroGradient(),
+        title: Text(l.clubsAndEvents),
+      ),
       body: ListView(
         padding: const EdgeInsetsDirectional.all(KoooiTokens.space4),
         children: [
@@ -72,12 +76,15 @@ class EventScreen extends StatelessWidget {
     final e = SampleData.events.where((x) => x.id == eventId).firstOrNull;
     if (e == null) {
       return Scaffold(
-        appBar: AppBar(),
+        appBar: AppBar(flexibleSpace: const HeroGradient()),
         body: Center(child: Text(l.spotNotFound)),
       );
     }
     return Scaffold(
-      appBar: AppBar(title: Text(e.title.of(locale))),
+      appBar: AppBar(
+        flexibleSpace: const HeroGradient(),
+        title: Text(e.title.of(locale)),
+      ),
       body: ListView(
         padding: const EdgeInsetsDirectional.all(KoooiTokens.space4),
         children: [
