@@ -224,9 +224,19 @@ void main() {
       'firstRun': true,
     });
     expect(await db.readSetting('locale'), 'ar');
-    expect(find.text('حسابك'), findsWidgets);
-    final context = tester.element(find.byKey(const Key('save')));
+    // Saving moves on: the account screen closes and the app is in Arabic.
+    expect(find.byKey(const Key('save')), findsNothing);
+    expect(find.byIcon(Icons.account_circle_outlined), findsWidgets);
+    final context = tester.element(find.byType(Scaffold).first);
     expect(Directionality.of(context), TextDirection.rtl);
+
+    // Editing later also returns to the app after saving.
+    await openAccount(tester);
+    expect(find.text('حسابك'), findsWidgets);
+    await tester.tap(find.byKey(const Key('save')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('save')), findsNothing);
+    expect(auth.saved?['firstRun'], false);
   });
 
   testWidgets('18+ confirmation is required when the server asks for it', (
