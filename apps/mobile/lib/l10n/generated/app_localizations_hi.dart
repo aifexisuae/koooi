@@ -302,4 +302,72 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get diary => 'डायरी';
+
+  @override
+  String get mapSearchHint => 'जगहें मलयालम या अंग्रेज़ी में खोजें';
+
+  @override
+  String get filterAll => 'सभी';
+
+  @override
+  String get layerShops => 'पास की दुकानें';
+
+  @override
+  String get mapNoResults => 'कोई जगह नहीं मिली। दूसरा नाम या फ़िल्टर आज़माएँ।';
+
+  @override
+  String get mapShowList => 'सूची दिखाएँ';
+
+  @override
+  String get mapShowMap => 'नक्शा दिखाएँ';
+
+  @override
+  String get mapSampleNote => 'नमूना रूपरेखा नक्शा। असली नक्शा अगले चरण में।';
+
+  @override
+  String get openSpot => 'जगह खोलें';
+
+  @override
+  String get spotAccess => 'पहुँच';
+
+  @override
+  String spotSource(String source, String date) {
+    return 'स्रोत: $source · $date को जाँचा';
+  }
+
+  @override
+  String get spotRecentCatches => 'यहाँ हाल की सार्वजनिक पकड़';
+
+  @override
+  String get spotNoCatches => 'अभी तक कोई सार्वजनिक पकड़ नहीं।';
+
+  @override
+  String get spotSave => 'निजी रूप से सेव करें';
+
+  @override
+  String get spotSaved => 'आपकी निजी जगहों में सेव किया';
+
+  @override
+  String get spotSuggestCorrection => 'सुधार सुझाएँ';
+
+  @override
+  String get correctionSent =>
+      'धन्यवाद। पूरे ऐप में यह हमारी टीम के पास समीक्षा के लिए जाएगा।';
+
+  @override
+  String get spotPrivateNote =>
+      'यह जगह केवल आप देख सकते हैं। इसका सटीक स्थान कभी साझा नहीं होता।';
+
+  @override
+  String get spotLocalityNote =>
+      'सार्वजनिक जगहें इलाके के स्तर पर दिखाई जाती हैं।';
+
+  @override
+  String get spotShopNearby => 'पास में मछली पकड़ने की दुकान';
+
+  @override
+  String get spotNotFound => 'यह जगह उपलब्ध नहीं है।';
+
+  @override
+  String get released => 'छोड़ दी';
 }

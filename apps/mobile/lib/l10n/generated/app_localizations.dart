@@ -626,6 +626,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Diary'**
   String get diary;
+
+  /// No description provided for @mapSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search places in Malayalam or English'**
+  String get mapSearchHint;
+
+  /// No description provided for @filterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get filterAll;
+
+  /// No description provided for @layerShops.
+  ///
+  /// In en, this message translates to:
+  /// **'Shops nearby'**
+  String get layerShops;
+
+  /// No description provided for @mapNoResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No places match. Try another name or filter.'**
+  String get mapNoResults;
+
+  /// No description provided for @mapShowList.
+  ///
+  /// In en, this message translates to:
+  /// **'Show list'**
+  String get mapShowList;
+
+  /// No description provided for @mapShowMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Show map'**
+  String get mapShowMap;
+
+  /// No description provided for @mapSampleNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample outline map. Real map tiles come in the next phase.'**
+  String get mapSampleNote;
+
+  /// No description provided for @openSpot.
+  ///
+  /// In en, this message translates to:
+  /// **'Open place'**
+  String get openSpot;
+
+  /// No description provided for @spotAccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Access'**
+  String get spotAccess;
+
+  /// No description provided for @spotSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Source: {source} · checked {date}'**
+  String spotSource(String source, String date);
+
+  /// No description provided for @spotRecentCatches.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent public catches here'**
+  String get spotRecentCatches;
+
+  /// No description provided for @spotNoCatches.
+  ///
+  /// In en, this message translates to:
+  /// **'No public catches yet.'**
+  String get spotNoCatches;
+
+  /// No description provided for @spotSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save privately'**
+  String get spotSave;
+
+  /// No description provided for @spotSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved to your private spots'**
+  String get spotSaved;
+
+  /// No description provided for @spotSuggestCorrection.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggest a correction'**
+  String get spotSuggestCorrection;
+
+  /// No description provided for @correctionSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Thanks. In the full app this goes to our team for review.'**
+  String get correctionSent;
+
+  /// No description provided for @spotPrivateNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Only you can see this spot. Its exact location is never shared.'**
+  String get spotPrivateNote;
+
+  /// No description provided for @spotLocalityNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Public places are shown at locality level.'**
+  String get spotLocalityNote;
+
+  /// No description provided for @spotShopNearby.
+  ///
+  /// In en, this message translates to:
+  /// **'Tackle shop nearby'**
+  String get spotShopNearby;
+
+  /// No description provided for @spotNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This place is not available.'**
+  String get spotNotFound;
+
+  /// No description provided for @released.
+  ///
+  /// In en, this message translates to:
+  /// **'Released'**
+  String get released;
 }
 
 class _AppLocalizationsDelegate

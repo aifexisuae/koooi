@@ -1,0 +1,38 @@
+import 'package:drift/native.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
+import 'package:koooi/app/app.dart';
+import 'package:koooi/app/providers.dart';
+import 'package:koooi/data/local_db.dart';
+import 'package:material_ui/material_ui.dart';
+
+/// Pumps the app with an in-memory database, a fixed clock and [locale],
+/// then opens [route] if given. Returns the database.
+Future<LocalDb> pumpKoooi(
+  WidgetTester tester, {
+  String locale = 'en',
+  String? route,
+}) async {
+  tester.view.physicalSize = const Size(1080, 2400);
+  tester.view.devicePixelRatio = 2.625;
+  addTearDown(tester.view.reset);
+  final db = LocalDb(NativeDatabase.memory());
+  addTearDown(db.close);
+  await db.writeSetting('locale', locale);
+  await tester.pumpWidget(
+    ProviderScope(
+      overrides: [
+        localDbProvider.overrideWithValue(db),
+        nowProvider.overrideWithValue(DateTime(2026, 12, 7, 6, 30)),
+      ],
+      child: const KoooiApp(),
+    ),
+  );
+  await tester.pumpAndSettle();
+  if (route != null) {
+    GoRouter.of(tester.element(find.byType(Navigator).first)).push(route);
+    await tester.pumpAndSettle();
+  }
+  return db;
+}

@@ -156,5 +156,36 @@
       }
     }
   },
-  "diary": "Diary"
+  "diary": "Diary",
+  "mapSearchHint": "Search places in Malayalam or English",
+  "filterAll": "All",
+  "layerShops": "Shops nearby",
+  "mapNoResults": "No places match. Try another name or filter.",
+  "mapShowList": "Show list",
+  "mapShowMap": "Show map",
+  "mapSampleNote": "Sample outline map. Real map tiles come in the next phase.",
+  "openSpot": "Open place",
+  "spotAccess": "Access",
+  "spotSource": "Source: {source} · checked {date}",
+  "@spotSource": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "spotRecentCatches": "Recent public catches here",
+  "spotNoCatches": "No public catches yet.",
+  "spotSave": "Save privately",
+  "spotSaved": "Saved to your private spots",
+  "spotSuggestCorrection": "Suggest a correction",
+  "correctionSent": "Thanks. In the full app this goes to our team for review.",
+  "spotPrivateNote": "Only you can see this spot. Its exact location is never shared.",
+  "spotLocalityNote": "Public places are shown at locality level.",
+  "spotShopNearby": "Tackle shop nearby",
+  "spotNotFound": "This place is not available.",
+  "released": "Released"
 }

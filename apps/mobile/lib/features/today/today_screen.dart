@@ -103,7 +103,10 @@ class _AdvisoryBanner extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Row(
+                  Wrap(
+                    spacing: KoooiTokens.space2,
+                    runSpacing: KoooiTokens.space1,
+                    crossAxisAlignment: WrapCrossAlignment.center,
                     children: [
                       Text(
                         l.advisoryLabel,
@@ -112,7 +115,6 @@ class _AdvisoryBanner extends StatelessWidget {
                           color: KoooiTokens.warning,
                         ),
                       ),
-                      const SizedBox(width: KoooiTokens.space2),
                       const SampleBadge(),
                     ],
                   ),

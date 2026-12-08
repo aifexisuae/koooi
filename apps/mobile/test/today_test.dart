@@ -1,26 +1,10 @@
-import 'package:drift/native.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:koooi/app/app.dart';
-import 'package:koooi/app/providers.dart';
-import 'package:koooi/data/local_db.dart';
 import 'package:material_ui/material_ui.dart';
 
-Future<void> pumpAt(WidgetTester tester, String locale) async {
-  final db = LocalDb(NativeDatabase.memory());
-  addTearDown(db.close);
-  await db.writeSetting('locale', locale);
-  await tester.pumpWidget(
-    ProviderScope(
-      overrides: [
-        localDbProvider.overrideWithValue(db),
-        nowProvider.overrideWithValue(DateTime(2026, 12, 7, 6, 30)),
-      ],
-      child: const KoooiApp(),
-    ),
-  );
-  await tester.pumpAndSettle();
-}
+import 'test_app.dart';
+
+Future<void> pumpAt(WidgetTester tester, String locale) =>
+    pumpKoooi(tester, locale: locale);
 
 void main() {
   testWidgets('Today shows advisory, moon, weather, tides and spots', (

@@ -298,4 +298,72 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get diary => 'Diary';
+
+  @override
+  String get mapSearchHint => 'Search places in Malayalam or English';
+
+  @override
+  String get filterAll => 'All';
+
+  @override
+  String get layerShops => 'Shops nearby';
+
+  @override
+  String get mapNoResults => 'No places match. Try another name or filter.';
+
+  @override
+  String get mapShowList => 'Show list';
+
+  @override
+  String get mapShowMap => 'Show map';
+
+  @override
+  String get mapSampleNote =>
+      'Sample outline map. Real map tiles come in the next phase.';
+
+  @override
+  String get openSpot => 'Open place';
+
+  @override
+  String get spotAccess => 'Access';
+
+  @override
+  String spotSource(String source, String date) {
+    return 'Source: $source · checked $date';
+  }
+
+  @override
+  String get spotRecentCatches => 'Recent public catches here';
+
+  @override
+  String get spotNoCatches => 'No public catches yet.';
+
+  @override
+  String get spotSave => 'Save privately';
+
+  @override
+  String get spotSaved => 'Saved to your private spots';
+
+  @override
+  String get spotSuggestCorrection => 'Suggest a correction';
+
+  @override
+  String get correctionSent =>
+      'Thanks. In the full app this goes to our team for review.';
+
+  @override
+  String get spotPrivateNote =>
+      'Only you can see this spot. Its exact location is never shared.';
+
+  @override
+  String get spotLocalityNote => 'Public places are shown at locality level.';
+
+  @override
+  String get spotShopNearby => 'Tackle shop nearby';
+
+  @override
+  String get spotNotFound => 'This place is not available.';
+
+  @override
+  String get released => 'Released';
 }
