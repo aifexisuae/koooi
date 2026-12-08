@@ -177,6 +177,18 @@ async function AccountBody({
             {!firstRun && (
               <li className="border-t border-neutral-100 first:border-t-0">
                 <Link
+                  href={`/${locale}/my-offers`}
+                  className="flex min-h-16 items-center gap-4 px-4 py-3 font-semibold hover:bg-neutral-50"
+                >
+                  <IconTile name="check" tone="sun" />
+                  <span className="flex-1">{t.shopsPage.myClaims}</span>
+                  <Icon name="chevron" flip className="size-5 text-neutral-300" />
+                </Link>
+              </li>
+            )}
+            {!firstRun && (
+              <li className="border-t border-neutral-100 first:border-t-0">
+                <Link
                   href={`/${locale}/support`}
                   className="flex min-h-16 items-center gap-4 px-4 py-3 font-semibold hover:bg-neutral-50"
                 >

@@ -13,6 +13,7 @@ import 'catch_sync.dart';
 import 'articles_api.dart';
 import 'community_api.dart';
 import 'notifications_api.dart';
+import 'shops_api.dart';
 import 'conditions_api.dart';
 import 'diary_api.dart';
 import 'local_db.dart';
@@ -220,3 +221,14 @@ final articlesApiProvider = Provider<ArticlesApi?>((ref) => null);
 
 /// Notification inbox. Null when the backend is not configured.
 final notificationsApiProvider = Provider<NotificationsApi?>((ref) => null);
+
+/// Shops and offers. Null when the backend is not configured.
+final shopsApiProvider = Provider<ShopsApi?>((ref) => null);
+
+/// Live shops and offers show once the shops.offers flag is on (anyone can
+/// browse; claiming needs sign-in). Until then, samples.
+final liveShopsProvider = Provider<bool>((ref) {
+  if (ref.watch(shopsApiProvider) == null) return false;
+  return ref.watch(enabledFlagsProvider).value?.contains('shops.offers') ??
+      false;
+});

@@ -1,16 +1,24 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 
 import { Card, PrototypeNotice, SampleBadge, SectionTitle } from "@/components/ui";
-import { getLocale, getMessages } from "@/i18n/messages";
+import type { Locale } from "@/i18n/config";
+import { getLocale, getMessages, type Messages } from "@/i18n/messages";
+import { loadDirectory, shopsLive } from "@/lib/shops";
 import { offers, shopById, shops, tx } from "@/prototype/data";
 import { fill, fmtDate } from "@/prototype/format";
+
+import { LiveDirectory } from "./live";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getMessages();
   return { title: t.shopsPage.title, description: t.shopsPage.intro };
 }
 
-/** Verified shops and offers (FR-10). Commerce stays off (D-30). */
+/**
+ * Verified shops and offers (FR-10). Live data when the shops.offers flag
+ * is on; samples until then. Commerce stays off (D-30).
+ */
 export default async function ShopsPage() {
   const locale = await getLocale();
   const t = await getMessages();
@@ -20,6 +28,22 @@ export default async function ShopsPage() {
         <h1 className="text-3xl font-bold">{t.shopsPage.title}</h1>
         <p className="mt-1 text-muted">{t.shopsPage.intro}</p>
       </header>
+      <Suspense fallback={<Samples locale={locale} t={t} />}>
+        <Live locale={locale} t={t} />
+      </Suspense>
+    </div>
+  );
+}
+
+async function Live({ locale, t }: { locale: Locale; t: Messages }) {
+  if (!(await shopsLive())) return <Samples locale={locale} t={t} />;
+  const { shops, offers } = await loadDirectory(locale);
+  return <LiveDirectory locale={locale} t={t} shops={shops} offers={offers} />;
+}
+
+function Samples({ locale, t }: { locale: Locale; t: Messages }) {
+  return (
+    <>
       <PrototypeNotice t={t} />
       <SectionTitle>{t.shopsPage.offers}</SectionTitle>
       <ul className="grid gap-3 sm:grid-cols-2">
@@ -67,6 +91,6 @@ export default async function ShopsPage() {
           </li>
         ))}
       </ul>
-    </div>
+    </>
   );
 }

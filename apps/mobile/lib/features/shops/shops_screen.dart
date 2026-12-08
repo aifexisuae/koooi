@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/providers.dart';
+import '../../data/data_providers.dart';
 import '../../design/tokens.g.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../../prototype/models.dart';
@@ -13,10 +14,22 @@ import '../../ui/labels.dart';
 import '../../ui/widgets.dart';
 import '../common/app_bar_actions.dart';
 import '../../ui/brand.dart';
+import 'live_shops.dart';
 
 /// Shops (FR-10): verified shop profiles and offers. Commerce stays off.
+/// Live data once the shops.offers flag is on; samples until then.
 class ShopsScreen extends ConsumerWidget {
   const ShopsScreen({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) =>
+      ref.watch(liveShopsProvider)
+      ? const LiveShopsScreen()
+      : const _SampleShops();
+}
+
+class _SampleShops extends ConsumerWidget {
+  const _SampleShops();
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {

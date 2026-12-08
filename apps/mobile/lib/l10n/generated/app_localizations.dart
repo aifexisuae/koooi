@@ -1994,6 +1994,126 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Staff accounts are closed by an administrator.'**
   String get deleteAccountStaff;
+
+  /// No description provided for @liveNoOffers.
+  ///
+  /// In en, this message translates to:
+  /// **'No live offers right now.'**
+  String get liveNoOffers;
+
+  /// No description provided for @liveNoShops.
+  ///
+  /// In en, this message translates to:
+  /// **'No verified shops yet.'**
+  String get liveNoShops;
+
+  /// No description provided for @myOffersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My offers'**
+  String get myOffersTitle;
+
+  /// No description provided for @myOffersEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'You haven\'t claimed any offers yet.'**
+  String get myOffersEmpty;
+
+  /// No description provided for @claimSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to claim offers.'**
+  String get claimSignIn;
+
+  /// No description provided for @claimAlready.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ve already claimed this offer. Find it in My offers.'**
+  String get claimAlready;
+
+  /// No description provided for @claimUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'This offer can\'t be claimed right now.'**
+  String get claimUnavailable;
+
+  /// No description provided for @claimCodeOnce.
+  ///
+  /// In en, this message translates to:
+  /// **'Save this now. For safety we can\'t show it again, but you can get a new code from My offers.'**
+  String get claimCodeOnce;
+
+  /// No description provided for @claimNewCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Get a new code'**
+  String get claimNewCode;
+
+  /// No description provided for @claimCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel claim'**
+  String get claimCancel;
+
+  /// No description provided for @claimStateClaimed.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready to use'**
+  String get claimStateClaimed;
+
+  /// No description provided for @claimStateRedeemed.
+  ///
+  /// In en, this message translates to:
+  /// **'Used'**
+  String get claimStateRedeemed;
+
+  /// No description provided for @claimStateExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Expired'**
+  String get claimStateExpired;
+
+  /// No description provided for @claimStateCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get claimStateCancelled;
+
+  /// No description provided for @offerSoldOut.
+  ///
+  /// In en, this message translates to:
+  /// **'All claimed'**
+  String get offerSoldOut;
+
+  /// No description provided for @offerTranslationMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'The shop hasn\'t translated this offer yet.'**
+  String get offerTranslationMissing;
+
+  /// No description provided for @claimUseBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Use by {date}'**
+  String claimUseBy(String date);
+
+  /// No description provided for @claimCodeEnds.
+  ///
+  /// In en, this message translates to:
+  /// **'Code ends …{hint}'**
+  String claimCodeEnds(String hint);
+
+  /// No description provided for @offerPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'₹{price}'**
+  String offerPrice(String price);
+
+  /// No description provided for @offerWasPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'was ₹{price}'**
+  String offerWasPrice(String price);
 }
 
 class _AppLocalizationsDelegate
