@@ -1,7 +1,9 @@
 import { connection } from "next/server";
 
 import type { Locale } from "@/i18n/config";
+import { authEnabled } from "@/lib/supabase/config";
 import { createPublicClient, publicDataAvailable } from "@/lib/supabase/public";
+import { createClient } from "@/lib/supabase/server";
 
 export type FeedPost = {
   id: string;
@@ -18,6 +20,11 @@ export type FeedPost = {
   length_mm: number | null;
   released: boolean | null;
   created_at: string;
+  likes: number;
+  comments: number;
+  liked: boolean;
+  following: boolean;
+  is_mine: boolean;
   photoUrls: string[];
 };
 
@@ -25,6 +32,8 @@ export type FeedFilters = {
   district?: string;
   water?: string;
   species?: string;
+  following?: boolean;
+  postId?: string;
 };
 
 const DISTRICT = /^[A-Z]{2}(-[A-Z0-9]{2,4}){2}$/;
@@ -44,6 +53,7 @@ export function cleanFilters(
     district: district && DISTRICT.test(district) ? district : undefined,
     water: water && WATER.test(water) ? water : undefined,
     species: species && SLUG.test(species) ? species : undefined,
+    following: one("following") === "1" || undefined,
   };
 }
 
@@ -59,7 +69,8 @@ export async function loadFeed(
 ): Promise<{ on: boolean; posts: FeedPost[] }> {
   if (!publicDataAvailable) return { on: false, posts: [] };
   await connection();
-  const supabase = createPublicClient();
+  // Signed-in members get their likes, follows and blocks applied.
+  const supabase = authEnabled ? await createClient() : createPublicClient();
   const { data: flags } = await supabase.rpc("get_flags", {});
   const on = (flags ?? []).some(
     (f) => f.key === "community.posts" && f.enabled,
@@ -70,6 +81,8 @@ export async function loadFeed(
     p_region_code: filters.district,
     p_water_type: filters.water,
     p_species_slug: filters.species,
+    p_following: filters.following,
+    p_post_id: filters.postId,
     p_limit: 30,
   });
   if (error || !data) return { on: true, posts: [] };

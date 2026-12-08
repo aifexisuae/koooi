@@ -524,6 +524,9 @@ isOneToOne: false
               "action": string,"actor_aal": string,"actor_email": string,"entity_id": string,"entity_type": string,"id": number,"occurred_at": string,"reason": string
             }[]
                            },
+"add_comment":
+{ Args: { "p_body": string,"p_post_id": string }; Returns: string
+                           },
 "admin_list_advisories":
 { Args: { "p_reason"?: string }; Returns: {
               "ends_at": string,"id": string,"languages": (string)[],"region_code": string,"severity": string,"starts_at": string,"title": string
@@ -573,10 +576,16 @@ isOneToOne: false
               "model": string,"provider_key": string,"run_id": string,"timeout_ms": number
             }[]
                            },
+"block_author":
+{ Args: { "p_id": string,"p_kind": string }; Returns: undefined
+                           },
 "confirm_catch_photo":
 { Args: { "p_media_id": string }; Returns: string
                            },
 "delete_catch":
+{ Args: { "p_id": string }; Returns: undefined
+                           },
+"delete_comment":
 { Args: { "p_id": string }; Returns: undefined
                            },
 "delete_post":
@@ -594,9 +603,17 @@ isOneToOne: false
 "finish_identification":
 { Args: { "p_candidates"?: Json,"p_error_code"?: string,"p_latency_ms"?: number,"p_run_id": string,"p_status": string }; Returns: undefined
                            },
+"follow_author":
+{ Args: { "p_on": boolean,"p_post_id": string }; Returns: undefined
+                           },
 "get_advisories":
 { Args: { "p_locale"?: string,"p_region_code"?: string }; Returns: {
               "body": string,"ends_at": string,"id": string,"region_code": string,"region_name": string,"severity": string,"starts_at": string,"title": string
+            }[]
+                           },
+"get_comments":
+{ Args: { "p_post_id": string }; Returns: {
+              "author_name": string,"body": string,"created_at": string,"id": string,"is_mine": boolean
             }[]
                            },
 "get_config":
@@ -605,8 +622,8 @@ isOneToOne: false
             }[]
                            },
 "get_feed":
-{ Args: { "p_before"?: string,"p_limit"?: number,"p_locale"?: string,"p_region_code"?: string,"p_species_slug"?: string,"p_water_type"?: string }; Returns: {
-              "author_name": string,"body": string,"caught_on": string,"created_at": string,"district_code": string,"district_name": string,"id": string,"is_mine": boolean,"kind": string,"length_mm": number,"photos": (string)[],"released": boolean,"species_name": string,"species_slug": string,"water_type": string,"weight_g": number
+{ Args: { "p_before"?: string,"p_following"?: boolean,"p_limit"?: number,"p_locale"?: string,"p_post_id"?: string,"p_region_code"?: string,"p_species_slug"?: string,"p_water_type"?: string }; Returns: {
+              "author_name": string,"body": string,"caught_on": string,"comments": number,"created_at": string,"district_code": string,"district_name": string,"following": boolean,"id": string,"is_mine": boolean,"kind": string,"length_mm": number,"liked": boolean,"likes": number,"photos": (string)[],"released": boolean,"species_name": string,"species_slug": string,"water_type": string,"weight_g": number
             }[]
                            },
 "get_flags":
@@ -655,6 +672,11 @@ isOneToOne: false
 "list_species":
 { Args: { "p_habitat"?: string,"p_locale"?: string,"p_query"?: string,"p_region_code"?: string }; Returns: {
               "common_name": string,"conservation": string,"habitat": string,"id": string,"malayalam_name": string,"origin": string,"release_advised": boolean,"scientific_name": string,"slug": string
+            }[]
+                           },
+"my_blocks":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "created_at": string,"display_name": string,"id": string
             }[]
                            },
 "my_diary_stats":
@@ -707,6 +729,9 @@ isOneToOne: false
               "id": string,"object_path": string,"upload_state": string
             }[]
                            },
+"report_content":
+{ Args: { "p_id": string,"p_kind": string,"p_note"?: string,"p_reason": string }; Returns: undefined
+                           },
 "resolve_species_suggestion":
 { Args: { "p_id": string,"p_reason": string,"p_species_slug"?: string,"p_state": string }; Returns: undefined
                            },
@@ -740,6 +765,9 @@ isOneToOne: false
 "set_place_state":
 { Args: { "p_reason": string,"p_slug": string,"p_state": string }; Returns: undefined
                            },
+"set_reaction":
+{ Args: { "p_on": boolean,"p_post_id": string }; Returns: undefined
+                           },
 "set_species_name":
 { Args: { "p_common_name": string,"p_description"?: string,"p_locale": string,"p_reason": string,"p_slug": string }; Returns: undefined
                            },
@@ -754,6 +782,9 @@ isOneToOne: false
                            },
 "suggest_species":
 { Args: { "p_locale": string,"p_name": string,"p_note"?: string,"p_scientific"?: string }; Returns: string
+                           },
+"unblock":
+{ Args: { "p_block_id": string }; Returns: undefined
                            },
 "unshare_catch":
 { Args: { "p_catch_id": string }; Returns: undefined
