@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/providers.dart';
+import '../../data/catch_photos.dart';
 import '../../data/catch_sync.dart';
 import '../../data/data_providers.dart';
 import '../../data/local_db.dart';
@@ -37,6 +38,7 @@ class LogCatchScreen extends ConsumerStatefulWidget {
 class _LogCatchScreenState extends ConsumerState<LogCatchScreen> {
   _Step _step = _Step.photo;
   bool _hasPhoto = false;
+  String? _photoPath;
   String? _speciesId;
   String? _spotId;
   bool _spotChosen = false;
@@ -60,6 +62,7 @@ class _LogCatchScreenState extends ConsumerState<LogCatchScreen> {
   void _reset() => setState(() {
     _step = _Step.photo;
     _hasPhoto = false;
+    _photoPath = null;
     _speciesId = null;
     _caughtAt = null;
     _released = false;
@@ -71,9 +74,22 @@ class _LogCatchScreenState extends ConsumerState<LogCatchScreen> {
     }
   });
 
-  Future<void> _withPhoto() async {
+  Future<void> _withPhoto(PhotoSource source) async {
+    final String? path;
+    try {
+      path = await ref.read(catchPhotoPickerProvider)(source);
+    } on Exception {
+      // Camera or gallery refused (permission, no camera).
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(AppLocalizations.of(context).logPhotoFailed)),
+      );
+      return;
+    }
+    if (path == null || !mounted) return;
     setState(() {
       _hasPhoto = true;
+      _photoPath = path;
       _step = _Step.identifying;
     });
     await Future<void>.delayed(const Duration(milliseconds: 900));
@@ -124,6 +140,10 @@ class _LogCatchScreenState extends ConsumerState<LogCatchScreen> {
             released: Value(_released),
             isPrivate: Value(_private),
             hasPhoto: Value(_hasPhoto),
+            photoPath: Value(_photoPath),
+            photoClientUuid: Value(
+              real && _photoPath != null ? newClientUuid() : null,
+            ),
             createdAt: now,
             ownerId: Value(real ? uid : null),
             clientUuid: Value(real ? newClientUuid() : null),
@@ -179,7 +199,7 @@ class _LogCatchScreenState extends ConsumerState<LogCatchScreen> {
       SizedBox(
         height: 72,
         child: FilledButton.icon(
-          onPressed: _withPhoto,
+          onPressed: () => _withPhoto(PhotoSource.camera),
           icon: const Icon(Icons.photo_camera_outlined),
           label: Text(l.logTakePhoto),
         ),
@@ -188,7 +208,7 @@ class _LogCatchScreenState extends ConsumerState<LogCatchScreen> {
       SizedBox(
         height: 56,
         child: OutlinedButton.icon(
-          onPressed: _withPhoto,
+          onPressed: () => _withPhoto(PhotoSource.gallery),
           icon: const Icon(Icons.photo_library_outlined),
           label: Text(l.logChooseGallery),
         ),
@@ -224,7 +244,9 @@ class _LogCatchScreenState extends ConsumerState<LogCatchScreen> {
     return ListView(
       padding: const EdgeInsetsDirectional.all(KoooiTokens.space4),
       children: [
-        SamplePhoto(species: SampleData.speciesById('pearl-spot')),
+        _photoPath != null
+            ? LocalPhoto(path: _photoPath!)
+            : SamplePhoto(species: SampleData.speciesById('pearl-spot')),
         const SizedBox(height: KoooiTokens.space4),
         Row(
           children: [

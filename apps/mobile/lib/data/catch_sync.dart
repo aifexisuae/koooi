@@ -1,7 +1,11 @@
+import 'dart:io';
 import 'dart:math';
+
+import 'package:crypto/crypto.dart';
 
 import 'package:drift/drift.dart' show Value;
 
+import 'catch_photos.dart' show deleteCatchPhoto;
 import 'diary_api.dart';
 import 'local_db.dart';
 
@@ -22,6 +26,22 @@ int? mmFromCm(double? cm) => cm == null ? null : (cm * 10).round();
 
 enum SyncOutcome { synced, offline }
 
+/// Reads a photo kept on the phone; null when it was removed.
+typedef PhotoReader = Future<List<int>?> Function(String path);
+
+Future<List<int>?> readPhotoFile(String path) async {
+  final f = File(path);
+  return await f.exists() ? f.readAsBytes() : null;
+}
+
+String photoMimeType(String path) {
+  final p = path.toLowerCase();
+  if (p.endsWith('.png')) return 'image/png';
+  if (p.endsWith('.webp')) return 'image/webp';
+  if (p.endsWith('.heic')) return 'image/heic';
+  return 'image/jpeg';
+}
+
 /// Offline-first sync of one angler's diary.
 ///
 /// 1. Push rows queued on the phone (`save_catch` with the row's client
@@ -36,9 +56,11 @@ class CatchSync {
     required this.api,
     required this.ownerId,
     required this.locale,
+    this.readPhoto = readPhotoFile,
   });
 
   final LocalDb db;
+  final PhotoReader readPhoto;
   final DiaryApi api;
   final String ownerId;
   final String locale;
@@ -52,6 +74,7 @@ class CatchSync {
       for (final row in await db.unsyncedFor(ownerId)) {
         fullPull = await _push(row) || fullPull;
       }
+      await _pushPhotos();
       await _pullCatches(full: fullPull);
       await _pullSpots();
       return SyncOutcome.synced;
@@ -106,6 +129,37 @@ class CatchSync {
     }
   }
 
+  /// Uploads photos of catches already on the server. One photo failing
+  /// (file gone, upload refused) never blocks the rest of the sync; it is
+  /// tried again next time.
+  Future<void> _pushPhotos() async {
+    for (final row in await db.photosToUpload(ownerId)) {
+      try {
+        final bytes = await readPhoto(row.photoPath!);
+        if (bytes == null) {
+          await db.updateDraft(
+            row.id,
+            const CatchDraftsCompanion(photoPath: Value(null)),
+          );
+          continue;
+        }
+        await api.uploadCatchPhoto(
+          catchId: row.serverId!,
+          clientUuid: row.photoClientUuid ?? row.clientUuid!,
+          bytes: bytes,
+          mimeType: photoMimeType(row.photoPath!),
+          checksum: sha256.convert(bytes).toString(),
+        );
+        await db.updateDraft(
+          row.id,
+          const CatchDraftsCompanion(photoUploaded: Value(true)),
+        );
+      } on Exception {
+        // Retried on the next sync.
+      }
+    }
+  }
+
   Future<DateTime?> _since(String key) async {
     final v = await db.readSetting(key);
     return v == null ? null : DateTime.tryParse(v);
@@ -119,7 +173,10 @@ class CatchSync {
       if (latest == null || r.updatedAt.isAfter(latest)) latest = r.updatedAt;
       final local = await db.draftByClientUuid(ownerId, r.clientUuid);
       if (r.deleted) {
-        if (local != null) await db.deleteDraft(local.id);
+        if (local != null) {
+          await db.deleteDraft(local.id);
+          await deleteCatchPhoto(local.photoPath);
+        }
         continue;
       }
       // A newer edit is still queued on the phone; it is pushed next time.

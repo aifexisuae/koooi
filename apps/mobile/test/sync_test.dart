@@ -128,6 +128,22 @@ class FakeDiaryApi implements DiaryApi {
     ];
   }
 
+  final photos = <String, ({String catchId, String checksum, String mime})>{};
+  bool photosFail = false;
+
+  @override
+  Future<void> uploadCatchPhoto({
+    required String catchId,
+    required String clientUuid,
+    required List<int> bytes,
+    required String mimeType,
+    required String checksum,
+  }) async {
+    _check();
+    if (photosFail) throw const PhotoNotStored();
+    photos[clientUuid] = (catchId: catchId, checksum: checksum, mime: mimeType);
+  }
+
   @override
   Future<List<RemoteSpot>> listMySpots(DateTime? since) async {
     _check();
@@ -206,6 +222,60 @@ void main() {
         expect((await db.draftById(id))!.syncState, 'synced');
       },
     );
+
+    test('uploads the photo once the catch is on the server', () async {
+      final id = await queue(db);
+      await db.updateDraft(
+        id,
+        const CatchDraftsCompanion(
+          hasPhoto: Value(true),
+          photoPath: Value('/photos/fish.jpg'),
+          photoClientUuid: Value('p-1'),
+        ),
+      );
+      final files = <String, List<int>>{'/photos/fish.jpg': 'abc'.codeUnits};
+      sync = CatchSync(
+        db: db,
+        api: api,
+        ownerId: 'u1',
+        locale: 'en',
+        readPhoto: (p) async => files[p],
+      );
+      api.photosFail = true;
+      expect(await sync.run(), SyncOutcome.synced, reason: 'photo is retried');
+      expect((await db.draftById(id))!.photoUploaded, isFalse);
+      api.photosFail = false;
+      await sync.run();
+      expect(api.photos['p-1']!.catchId, 'srv-1');
+      expect(api.photos['p-1']!.mime, 'image/jpeg');
+      // sha256("abc")
+      expect(
+        api.photos['p-1']!.checksum,
+        'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad',
+      );
+      expect((await db.draftById(id))!.photoUploaded, isTrue);
+      api.photos.clear();
+      await sync.run();
+      expect(api.photos, isEmpty, reason: 'uploaded only once');
+    });
+
+    test('a photo removed from the phone is dropped', () async {
+      final id = await queue(db);
+      await db.updateDraft(
+        id,
+        const CatchDraftsCompanion(photoPath: Value('/gone.jpg')),
+      );
+      sync = CatchSync(
+        db: db,
+        api: api,
+        ownerId: 'u1',
+        locale: 'en',
+        readPhoto: (p) async => null,
+      );
+      await sync.run();
+      expect((await db.draftById(id))!.photoPath, isNull);
+      expect(api.photos, isEmpty);
+    });
 
     test('an edit sends the last known version', () async {
       final id = await queue(db);

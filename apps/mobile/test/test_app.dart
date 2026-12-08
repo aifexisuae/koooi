@@ -6,8 +6,12 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:koooi/app/app.dart';
 import 'package:koooi/app/providers.dart';
+import 'package:koooi/data/catch_photos.dart';
 import 'package:koooi/data/local_db.dart';
 import 'package:material_ui/material_ui.dart';
+
+/// Where the fake camera "saves" its photo (no file exists).
+const testPhotoPath = '/test/koooi-fish.jpg';
 
 /// Pumps the app with an in-memory database, a fixed clock and [locale],
 /// then opens [route] if given. Returns the database.
@@ -37,6 +41,7 @@ Future<LocalDb> pumpKoooi(
       overrides: [
         localDbProvider.overrideWithValue(db),
         nowProvider.overrideWithValue(DateTime(2026, 12, 7, 6, 30)),
+        catchPhotoPickerProvider.overrideWithValue((_) async => testPhotoPath),
         ...overrides,
       ],
       child: const KoooiApp(),

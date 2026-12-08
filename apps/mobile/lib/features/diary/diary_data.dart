@@ -1,7 +1,10 @@
+import 'dart:async';
+
 import 'package:drift/drift.dart' show Value;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/providers.dart';
+import '../../data/catch_photos.dart';
 import '../../data/data_providers.dart';
 import '../../data/local_db.dart';
 import '../../prototype/sample_data.dart';
@@ -23,6 +26,7 @@ class DiaryEntry {
     this.lengthCm,
     this.released = false,
     this.draftId,
+    this.photoPath,
   });
   final String key;
   final String? speciesId;
@@ -43,6 +47,9 @@ class DiaryEntry {
 
   /// Set for rows stored on the device.
   final int? draftId;
+
+  /// The angler's own photo, kept on this phone.
+  final String? photoPath;
   bool get onPhone => draftId != null;
 }
 
@@ -74,6 +81,7 @@ final diaryProvider = Provider<List<DiaryEntry>>((ref) {
             lengthCm: d.lengthCm,
             released: d.released,
             draftId: d.id,
+            photoPath: d.photoPath,
             source: d.syncState == 'synced'
                 ? EntrySource.synced
                 : EntrySource.waiting,
@@ -92,6 +100,7 @@ final diaryProvider = Provider<List<DiaryEntry>>((ref) {
           lengthCm: d.lengthCm,
           released: d.released,
           draftId: d.id,
+          photoPath: d.photoPath,
           source: EntrySource.phone,
         ),
     for (final c in SampleData.catches)
@@ -117,6 +126,7 @@ Future<void> deleteEntry(WidgetRef ref, DiaryEntry entry) async {
   final db = ref.read(localDbProvider);
   final draft = await db.draftById(entry.draftId!);
   if (draft == null) return;
+  unawaited(deleteCatchPhoto(draft.photoPath));
   if (draft.ownerId == null || draft.serverId == null) {
     await db.deleteDraft(draft.id);
     return;
