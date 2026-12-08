@@ -408,6 +408,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get logUnknownSpecies => 'I don\'t know';
 
   @override
+  String get suggestSpeciesTitle => 'Suggest a fish';
+
+  @override
+  String get suggestSpeciesHint => 'Not in the list? Tell our curators.';
+
+  @override
+  String get suggestSpeciesName => 'Fish name';
+
+  @override
+  String get suggestSpeciesSend => 'Send';
+
+  @override
+  String get suggestSpeciesThanks => 'Thanks. A curator will review it.';
+
+  @override
   String get logDetails => 'Catch details';
 
   @override

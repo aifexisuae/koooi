@@ -404,6 +404,21 @@ class AppLocalizationsAr extends AppLocalizations {
   String get logUnknownSpecies => 'لا أعرف';
 
   @override
+  String get suggestSpeciesTitle => 'اقترح سمكة';
+
+  @override
+  String get suggestSpeciesHint => 'ليست في القائمة؟ أخبر فريق المراجعة.';
+
+  @override
+  String get suggestSpeciesName => 'اسم السمكة';
+
+  @override
+  String get suggestSpeciesSend => 'إرسال';
+
+  @override
+  String get suggestSpeciesThanks => 'شكرًا. سيراجعها أحد المختصين.';
+
+  @override
   String get logDetails => 'تفاصيل الصيد';
 
   @override

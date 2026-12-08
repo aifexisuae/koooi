@@ -825,6 +825,36 @@ abstract class AppLocalizations {
   /// **'I don\'t know'**
   String get logUnknownSpecies;
 
+  /// No description provided for @suggestSpeciesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggest a fish'**
+  String get suggestSpeciesTitle;
+
+  /// No description provided for @suggestSpeciesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Not in the list? Tell our curators.'**
+  String get suggestSpeciesHint;
+
+  /// No description provided for @suggestSpeciesName.
+  ///
+  /// In en, this message translates to:
+  /// **'Fish name'**
+  String get suggestSpeciesName;
+
+  /// No description provided for @suggestSpeciesSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get suggestSpeciesSend;
+
+  /// No description provided for @suggestSpeciesThanks.
+  ///
+  /// In en, this message translates to:
+  /// **'Thanks. A curator will review it.'**
+  String get suggestSpeciesThanks;
+
   /// No description provided for @logDetails.
   ///
   /// In en, this message translates to:

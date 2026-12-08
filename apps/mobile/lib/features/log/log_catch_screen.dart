@@ -291,8 +291,57 @@ class _LogCatchScreenState extends ConsumerState<LogCatchScreen> {
         title: Text(l.logUnknownSpecies),
         onTap: () => _choose(null),
       ),
+      if (ref.watch(realDataProvider))
+        ListTile(
+          key: const Key('suggestSpecies'),
+          leading: const Icon(Icons.add_comment_outlined),
+          title: Text(l.suggestSpeciesTitle),
+          subtitle: Text(l.suggestSpeciesHint),
+          onTap: _suggest,
+        ),
     ],
   );
+
+  /// Sends a fish that is missing from the catalogue to the curators.
+  Future<void> _suggest() async {
+    final l = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    final locale = Localizations.localeOf(context).languageCode;
+    final name = TextEditingController();
+    final sent = await showDialog<String>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(l.suggestSpeciesTitle),
+        content: TextField(
+          key: const Key('suggestName'),
+          controller: name,
+          autofocus: true,
+          maxLength: 80,
+          decoration: InputDecoration(labelText: l.suggestSpeciesName),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(),
+            child: Text(l.cancel),
+          ),
+          FilledButton(
+            key: const Key('suggestSend'),
+            onPressed: () => Navigator.of(context).pop(name.text.trim()),
+            child: Text(l.suggestSpeciesSend),
+          ),
+        ],
+      ),
+    );
+    name.dispose();
+    final api = ref.read(diaryApiProvider);
+    if (sent == null || sent.length < 2 || api == null) return;
+    try {
+      await api.suggestSpecies(sent, locale);
+      messenger.showSnackBar(SnackBar(content: Text(l.suggestSpeciesThanks)));
+    } catch (_) {
+      messenger.showSnackBar(SnackBar(content: Text(l.errorGeneric)));
+    }
+  }
 
   Widget _details(AppLocalizations l) {
     final locale = Localizations.localeOf(context);

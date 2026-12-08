@@ -150,6 +150,9 @@ abstract class DiaryApi {
   /// Public link token for one of my synced catches (FR-07).
   Future<String> shareCatch(String id);
   Future<void> unshareCatch(String id);
+
+  /// Sends a fish missing from the catalogue to the curators.
+  Future<void> suggestSpecies(String name, String locale);
 }
 
 /// Sharing is switched off on the server (flag share.public_links).
@@ -235,4 +238,10 @@ class SupabaseDiaryApi implements DiaryApi {
   @override
   Future<void> unshareCatch(String id) =>
       _client.rpc('unshare_catch', params: {'p_catch_id': id});
+
+  @override
+  Future<void> suggestSpecies(String name, String locale) => _client.rpc(
+    'suggest_species',
+    params: {'p_name': name, 'p_locale': locale},
+  );
 }

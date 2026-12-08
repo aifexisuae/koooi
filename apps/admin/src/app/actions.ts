@@ -114,3 +114,51 @@ export async function setSpeciesState(form: FormData): Promise<void> {
   revalidatePath("/");
   redirect(`/?${error ? "error=denied" : "saved=species"}#species`);
 }
+
+const LOCALES = ["ml", "en", "hi", "ar"] as const;
+
+/** Save one language's species name (curator, aal2, reason, audited). */
+export async function saveSpeciesName(form: FormData): Promise<void> {
+  await requireStaff();
+  const slug = String(form.get("slug") ?? "");
+  const locale = String(form.get("locale") ?? "");
+  const name = String(form.get("common_name") ?? "").trim();
+  const description = String(form.get("description") ?? "").trim();
+  const reason = reasonFrom(form);
+  const back = `/species/${encodeURIComponent(slug)}`;
+  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) redirect("/?error=denied#species");
+  if (!(LOCALES as readonly string[]).includes(locale) || name.length < 1 || name.length > 80) {
+    redirect(`${back}?error=invalid`);
+  }
+  if (reason.length < 5) redirect(`${back}?error=reason`);
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("set_species_name", {
+    p_slug: slug,
+    p_locale: locale,
+    p_common_name: name,
+    p_reason: reason,
+    p_description: description || undefined,
+  });
+  revalidatePath(back);
+  redirect(`${back}?${error ? "error=denied" : `saved=${locale}`}`);
+}
+
+/** Accept or reject an angler's species suggestion (curator, aal2, reason). */
+export async function resolveSuggestion(form: FormData): Promise<void> {
+  await requireStaff();
+  const id = String(form.get("id") ?? "");
+  const state = String(form.get("state") ?? "");
+  const slug = String(form.get("species") ?? "");
+  const reason = reasonFrom(form);
+  if (reason.length < 5) redirect("/?error=reason#suggestions");
+  if (!["accepted", "rejected"].includes(state)) redirect("/?error=denied#suggestions");
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("resolve_species_suggestion", {
+    p_id: id,
+    p_state: state,
+    p_reason: reason,
+    p_species_slug: slug || undefined,
+  });
+  revalidatePath("/");
+  redirect(`/?${error ? "error=denied" : "saved=suggestion"}#suggestions`);
+}

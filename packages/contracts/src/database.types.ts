@@ -413,6 +413,26 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"species_suggestions": {
+                  Row: {
+                    "created_at": string,"id": string,"locale": string,"note": string | null,"owner_id": string,"proposed_name": string,"reviewed_at": string | null,"scientific": string | null,"species_id": string | null,"state": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"id"?: string,"locale": string,"note"?: string | null,"owner_id"?: string,"proposed_name": string,"reviewed_at"?: string | null,"scientific"?: string | null,"species_id"?: string | null,"state"?: string
+                  }
+                  Update: {
+                    "created_at"?: string,"id"?: string,"locale"?: string,"note"?: string | null,"owner_id"?: string,"proposed_name"?: string,"reviewed_at"?: string | null,"scientific"?: string | null,"species_id"?: string | null,"state"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "species_suggestions_species_id_fkey"
+      columns: ["species_id"]
+isOneToOne: false
+      referencedRelation: "species"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"species_translations": {
                   Row: {
                     "common_name": string,"description": string | null,"locale": string,"species_id": string
@@ -469,9 +489,19 @@ isOneToOne: false
               "description": string,"enabled": boolean,"key": string,"updated_at": string
             }[]
                            },
+"admin_species_names":
+{ Args: { "p_reason"?: string,"p_slug": string }; Returns: {
+              "common_name": string,"description": string,"locale": string
+            }[]
+                           },
 "admin_species_queue":
 { Args: { "p_reason"?: string }; Returns: {
               "common_name": string,"habitat": string,"malayalam_name": string,"review_state": string,"scientific_name": string,"slug": string,"source": string
+            }[]
+                           },
+"admin_species_suggestions":
+{ Args: { "p_reason"?: string }; Returns: {
+              "created_at": string,"id": string,"locale": string,"note": string,"proposed_name": string,"scientific": string
             }[]
                            },
 "ai_provider_usage":
@@ -585,6 +615,9 @@ isOneToOne: false
               "id": string,"object_path": string,"upload_state": string
             }[]
                            },
+"resolve_species_suggestion":
+{ Args: { "p_id": string,"p_reason": string,"p_species_slug"?: string,"p_state": string }; Returns: undefined
+                           },
 "revoke_role":
 { Args: { "p_reason": string,"p_role": string,"p_user": string }; Returns: undefined
                            },
@@ -626,6 +659,9 @@ isOneToOne: false
                            },
 "store_conditions":
 { Args: { "p_cell": string,"p_payload": Json }; Returns: undefined
+                           },
+"suggest_species":
+{ Args: { "p_locale": string,"p_name": string,"p_note"?: string,"p_scientific"?: string }; Returns: string
                            },
 "unshare_catch":
 { Args: { "p_catch_id": string }; Returns: undefined
