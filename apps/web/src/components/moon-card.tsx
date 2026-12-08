@@ -19,6 +19,8 @@ import {
   type MoonPhase,
 } from "@/prototype/moon";
 
+import { IconTile } from "./brand";
+
 type State = { phase: MoonPhase; lit: number; windows: FeedingWindow[] };
 
 /**
@@ -49,10 +51,10 @@ export function MoonCard({
   return (
     <section
       aria-labelledby="moon-title"
-      className="rounded-card border border-neutral-100 bg-surface p-4"
+      className="rounded-card bg-white p-5 shadow-soft"
     >
-      <h2 id="moon-title" className="text-lg font-bold">
-        <span aria-hidden="true">🌙 </span>
+      <h2 id="moon-title" className="flex items-center gap-3 text-lg font-bold">
+        <IconTile name="moon" tone="blue" />
         {t.today.moonTitle}
       </h2>
       {state === null ? (

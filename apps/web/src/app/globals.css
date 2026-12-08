@@ -35,14 +35,21 @@
   --color-sun-100: var(--k-color-sun-100);
   --color-sun-400: var(--k-color-sun-400);
   --color-leaf-100: var(--k-color-leaf-100);
-  --radius-card: var(--k-radius-lg);
+  --color-canvas: var(--k-canvas);
+  --color-neutral-50: var(--k-color-neutral-50);
+  --color-neutral-300: var(--k-color-neutral-300);
+  --radius-card: var(--k-radius-xl);
+  --radius-hero: var(--k-radius-2xl);
+  /* Soft card shadow (polish pass, 8 Dec 2026). */
+  --shadow-soft:
+    0 1px 2px rgb(15 27 51 / 0.06), 0 8px 24px rgb(15 27 51 / 0.06);
   --font-sans:
     var(--font-latin), var(--font-malayalam), var(--font-devanagari),
     var(--font-arabic), system-ui, sans-serif;
 }
 
 body {
-  background: var(--background);
+  background: var(--k-canvas);
   color: var(--foreground);
   font-family: var(--font-sans);
 }
@@ -55,4 +62,23 @@ body {
 /* Focus ring stays visible on blue surfaces. */
 .on-primary :focus-visible {
   outline-color: var(--k-color-sun-400);
+}
+
+/* Hero gradient: the theme's blue into its aqua (matches the app). */
+.hero-gradient {
+  background: linear-gradient(
+    150deg,
+    var(--k-color-blue-700) 0%,
+    color-mix(in srgb, var(--k-color-blue-700) 55%, var(--k-color-blue-500)) 55%,
+    var(--k-color-aqua-700) 100%
+  );
+}
+
+[dir="rtl"] .hero-gradient {
+  background: linear-gradient(
+    210deg,
+    var(--k-color-blue-700) 0%,
+    color-mix(in srgb, var(--k-color-blue-700) 55%, var(--k-color-blue-500)) 55%,
+    var(--k-color-aqua-700) 100%
+  );
 }

@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { HeroWave, Icon, IconTile } from "@/components/brand";
 import { MoonCard } from "@/components/moon-card";
 import {
   Card,
@@ -28,29 +29,34 @@ export default async function Home() {
   const t = await getMessages();
   return (
     <div className="flex flex-col gap-4">
-      <header>
-        <h1 className="text-3xl font-bold">{t.today.title}</h1>
-        <p className="mt-1 text-muted">{t.today.intro}</p>
+      <header className="on-primary hero-gradient relative overflow-hidden rounded-hero px-6 pt-8 pb-14 text-on-primary md:px-10">
+        <h1 className="text-3xl font-extrabold tracking-tight md:text-4xl">
+          {t.today.title}
+        </h1>
+        <p className="mt-2 max-w-2xl text-white/85">{t.today.intro}</p>
+        <HeroWave />
       </header>
       <PrototypeNotice t={t} />
 
       <aside
         aria-label={t.today.advisory}
-        className="rounded-lg border-s-4 border-warning bg-sun-100 p-3"
+        className="flex gap-3 rounded-card border-[1.5px] border-sun-200 bg-sun-100 p-4"
       >
-        <p className="flex flex-wrap items-center gap-2 font-bold text-warning">
-          <span aria-hidden="true">⚠️</span>
-          {t.today.advisory} <SampleBadge t={t} />
-        </p>
-        <p className="mt-1">{tx(locale, advisory)}</p>
+        <Icon name="alert" className="size-6 shrink-0 text-warning" />
+        <div>
+          <p className="flex flex-wrap items-center gap-2 font-bold text-warning">
+            {t.today.advisory} <SampleBadge t={t} />
+          </p>
+          <p className="mt-1">{tx(locale, advisory)}</p>
+        </div>
       </aside>
 
       <div className="grid gap-4 md:grid-cols-3">
         <MoonCard locale={locale} t={{ today: t.today, moon: t.moon }} />
         <Card>
           <h2 className="flex flex-wrap items-center justify-between gap-2 text-lg font-bold">
-            <span>
-              <span aria-hidden="true">⛅ </span>
+            <span className="flex items-center gap-3">
+              <IconTile name="cloud" tone="sun" />
               {t.today.weather}
             </span>
             <SampleBadge t={t} />
@@ -59,8 +65,8 @@ export default async function Home() {
         </Card>
         <Card>
           <h2 className="flex flex-wrap items-center justify-between gap-2 text-lg font-bold">
-            <span>
-              <span aria-hidden="true">🌊 </span>
+            <span className="flex items-center gap-3">
+              <IconTile name="waves" tone="aqua" />
               {t.today.tides}
             </span>
             <SampleBadge t={t} />
@@ -77,12 +83,15 @@ export default async function Home() {
           <li key={s.id}>
             <Link
               href={`/${locale}/spots/${s.id}`}
-              className="block rounded-card border border-neutral-100 bg-surface p-4 hover:border-primary"
+              className="flex items-center gap-3 rounded-card bg-white p-4 shadow-soft hover:ring-2 hover:ring-primary"
             >
-              <div className="font-semibold">{tx(locale, s.name)}</div>
-              <div className="text-sm text-muted">
-                {tx(locale, s.district)} · {t.water[s.water]}
-              </div>
+              <IconTile name="pin" tone="blue" />
+              <span className="min-w-0">
+                <span className="block font-semibold">{tx(locale, s.name)}</span>
+                <span className="block text-sm text-muted">
+                  {tx(locale, s.district)} · {t.water[s.water]}
+                </span>
+              </span>
             </Link>
           </li>
         ))}

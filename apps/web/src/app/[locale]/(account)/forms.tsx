@@ -17,11 +17,11 @@ type AuthText = Messages["auth"];
 type AccountText = Messages["account"];
 
 const input =
-  "min-h-12 w-full rounded border border-current/40 bg-transparent px-3 py-2";
+  "min-h-13 w-full rounded-2xl border-[1.5px] border-line bg-white px-4 py-3 text-base focus:border-primary";
 const button =
-  "min-h-12 w-full rounded bg-primary px-4 py-3 font-semibold text-white disabled:opacity-60";
+  "min-h-13 w-full rounded-2xl bg-primary px-4 py-3 font-bold text-on-primary shadow-[0_6px_16px_rgb(0_87_184/0.25)] hover:brightness-110 disabled:opacity-60";
 const secondary =
-  "min-h-12 w-full rounded border border-current/40 px-4 py-3 font-semibold";
+  "min-h-13 w-full rounded-2xl border-[1.5px] border-line bg-white px-4 py-3 font-bold hover:border-primary";
 
 /**
  * Submits through the action without React's automatic form reset, so a
@@ -54,7 +54,7 @@ export function EmailForm({ locale, t }: { locale: Locale; t: AuthText }) {
   return (
     <form method="post" onSubmit={onSubmit} className="flex flex-col gap-3">
       <input type="hidden" name="locale" value={locale} />
-      <label htmlFor="email" className="font-medium">
+      <label htmlFor="email" className="text-sm font-semibold text-muted">
         {t.email}
       </label>
       <input
@@ -102,7 +102,7 @@ export function CodeForm({
     <form method="post" onSubmit={onSubmit} className="flex flex-col gap-3">
       <input type="hidden" name="locale" value={locale} />
       <input type="hidden" name="email" value={email} />
-      <label htmlFor="code" className="font-medium">
+      <label htmlFor="code" className="text-sm font-semibold text-muted">
         {t.code}
       </label>
       <input
@@ -161,7 +161,7 @@ export function ProfileForm({
       <input type="hidden" name="firstRun" value={firstRun ? "1" : "0"} />
 
       <div className="flex flex-col gap-2">
-        <label htmlFor="displayName" className="font-medium">
+        <label htmlFor="displayName" className="text-sm font-semibold text-muted">
           {t.displayName}
         </label>
         <input
@@ -177,7 +177,7 @@ export function ProfileForm({
       </div>
 
       <div className="flex flex-col gap-2">
-        <label htmlFor="regionId" className="font-medium">
+        <label htmlFor="regionId" className="text-sm font-semibold text-muted">
           {t.district}
         </label>
         <select
@@ -198,7 +198,7 @@ export function ProfileForm({
       </div>
 
       <div className="flex flex-col gap-2">
-        <label htmlFor="preferredLocale" className="font-medium">
+        <label htmlFor="preferredLocale" className="text-sm font-semibold text-muted">
           {t.language}
         </label>
         <select

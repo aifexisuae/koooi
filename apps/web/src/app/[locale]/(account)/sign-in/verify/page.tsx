@@ -3,6 +3,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 
+import { AuthFrame } from "@/components/brand";
 import { getLocale, getMessages } from "@/i18n/messages";
 import { authEnabled } from "@/lib/supabase/config";
 
@@ -18,12 +19,12 @@ export default async function VerifyPage({
 }: PageProps<"/[locale]/sign-in/verify">) {
   const t = await getMessages();
   return (
-    <>
-      <h1 className="text-2xl font-bold">{t.auth.verifyTitle}</h1>
+    <AuthFrame headline={t.auth.welcomeHeadline} tagline={t.auth.welcomeTagline}>
+      <h1 className="text-2xl font-extrabold">{t.auth.verifyTitle}</h1>
       <Suspense fallback={null}>
         <VerifyBody searchParams={searchParams} />
       </Suspense>
-    </>
+    </AuthFrame>
   );
 }
 
@@ -49,7 +50,10 @@ async function VerifyBody({
         {after}
       </p>
       <CodeForm locale={locale} email={email} t={t.auth} />
-      <Link href={`/${locale}/sign-in`} className="underline underline-offset-4">
+      <Link
+        href={`/${locale}/sign-in`}
+        className="inline-flex min-h-12 items-center justify-center font-semibold text-primary underline-offset-4 hover:underline"
+      >
         {t.auth.differentEmail}
       </Link>
     </div>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 
+import { AuthFrame, HeroWave, Icon, IconTile } from "@/components/brand";
 import { isLocale, locales } from "@/i18n/config";
 import { getLocale, getMessages } from "@/i18n/messages";
 import { requireUser } from "@/lib/auth";
@@ -22,10 +23,10 @@ export default async function AccountPage({
   const t = await getMessages();
   if (!authEnabled) {
     return (
-      <>
-        <h1 className="text-2xl font-bold">{t.auth.unavailableTitle}</h1>
-        <p>{t.auth.unavailableBody}</p>
-      </>
+      <AuthFrame headline={t.auth.welcomeHeadline} tagline={t.auth.welcomeTagline}>
+        <h1 className="text-2xl font-extrabold">{t.auth.unavailableTitle}</h1>
+        <p className="text-muted">{t.auth.unavailableBody}</p>
+      </AuthFrame>
     );
   }
   return (
@@ -74,62 +75,134 @@ async function AccountBody({
   const { saved } = await searchParams;
   const profileLocale = profile?.locale && isLocale(profile.locale) ? profile.locale : locale;
 
+  const name = profile?.display_name?.trim() ?? "";
+  const districtName = districts.find((d) => d.id === profile?.region_id)?.name;
+  const [signedBefore, signedAfter] = t.account.signedInAs.split("{email}");
+
   return (
     <>
-      <h1 className="text-2xl font-bold">
-        {firstRun ? t.account.setupTitle : t.account.title}
-      </h1>
-      {firstRun ? (
-        <p>{t.account.setupIntro}</p>
-      ) : (
-        <p className="text-sm opacity-75">{t.account.privateNote}</p>
-      )}
-      {saved === "1" && !firstRun && (
-        <p role="status" className="text-sm">
-          {t.account.saved}
-        </p>
-      )}
-      <ProfileForm
-        locale={locale}
-        t={t.account}
-        errors={t.auth.errors}
-        languages={Object.fromEntries(locales.map((l) => [l, t.languages[l]])) as Record<
-          (typeof locales)[number],
-          string
-        >}
-        regions={districts}
-        initial={{
-          displayName: profile?.display_name ?? "",
-          regionId: profile?.region_id ?? "",
-          locale: profileLocale,
-        }}
-        firstRun={firstRun}
-        askAdult={configValue("onboarding.require_adult_confirmation") === true}
-      />
-      {!firstRun && (
-        <Link
-          href={`/${locale}/diary`}
-          className="min-h-12 rounded border border-current/40 px-4 py-3 text-center font-semibold"
-        >
-          {t.diaryPage.link}
-        </Link>
-      )}
-      {user.email && (
-        <p className="text-sm">
-          {t.account.signedInAs.split("{email}")[0]}
-          <bdi dir="ltr">{user.email}</bdi>
-          {t.account.signedInAs.split("{email}")[1]}
-        </p>
-      )}
-      <form action={signOut}>
-        <input type="hidden" name="locale" value={locale} />
-        <button
-          type="submit"
-          className="min-h-12 w-full rounded border border-current/40 px-4 py-3 font-semibold"
-        >
-          {t.account.signOut}
-        </button>
-      </form>
+      <section className="on-primary hero-gradient relative overflow-hidden rounded-hero px-6 pt-8 pb-14 text-on-primary md:px-10">
+        <div className="flex items-center gap-4">
+          <span
+            aria-hidden="true"
+            className="grid size-18 shrink-0 place-items-center rounded-3xl border-4 border-white/30 bg-accent text-3xl font-extrabold text-foreground"
+          >
+            {name ? (
+              name.charAt(0).toUpperCase()
+            ) : (
+              <Icon name="user" className="size-8" />
+            )}
+          </span>
+          <div className="min-w-0">
+            <h1 className="truncate text-3xl font-extrabold tracking-tight">
+              {firstRun ? t.account.setupTitle : name || t.account.title}
+            </h1>
+            <p className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-white/85">
+              {districtName && (
+                <span className="inline-flex items-center gap-1">
+                  <Icon name="pin" className="size-4" />
+                  {districtName}
+                </span>
+              )}
+              <span className="inline-flex items-center gap-1">
+                <Icon name="lock" className="size-4" />
+                {t.account.privateBadge}
+              </span>
+            </p>
+          </div>
+        </div>
+        <HeroWave />
+      </section>
+
+      <div className="-mt-12 grid gap-6 px-2 md:grid-cols-[300px_1fr] md:px-6">
+        <section className="order-2 flex flex-col gap-3 md:order-1">
+          <h2 className="px-2 text-sm font-bold text-muted">
+            {t.account.moreHeading}
+          </h2>
+          <ul className="overflow-hidden rounded-card bg-white shadow-soft">
+            {!firstRun && (
+              <li>
+                <Link
+                  href={`/${locale}/diary`}
+                  className="flex min-h-16 items-center gap-4 px-4 py-3 font-semibold hover:bg-neutral-50"
+                >
+                  <IconTile name="book" tone="leaf" />
+                  <span className="flex-1">{t.diaryPage.link}</span>
+                  <Icon name="chevron" flip className="size-5 text-neutral-300" />
+                </Link>
+              </li>
+            )}
+            <li className="border-t border-neutral-100 first:border-t-0">
+              <Link
+                href={`/${locale}/settings`}
+                className="flex min-h-16 items-center gap-4 px-4 py-3 font-semibold hover:bg-neutral-50"
+              >
+                <IconTile name="palette" tone="slate" />
+                <span className="flex-1">{t.account.colourTheme}</span>
+                <Icon name="chevron" flip className="size-5 text-neutral-300" />
+              </Link>
+            </li>
+            <li className="border-t border-neutral-100">
+              <form action={signOut}>
+                <input type="hidden" name="locale" value={locale} />
+                <button
+                  type="submit"
+                  className="flex min-h-16 w-full items-center gap-4 px-4 py-3 text-start hover:bg-neutral-50"
+                >
+                  <IconTile name="logout" tone="coral" />
+                  <span className="flex-1">
+                    <span className="block font-semibold text-danger">
+                      {t.account.signOut}
+                    </span>
+                    {user.email && (
+                      <span className="block text-sm text-muted">
+                        {signedBefore}
+                        <bdi dir="ltr">{user.email}</bdi>
+                        {signedAfter}
+                      </span>
+                    )}
+                  </span>
+                </button>
+              </form>
+            </li>
+          </ul>
+        </section>
+
+        <section className="order-1 rounded-card bg-white p-6 shadow-soft md:order-2 md:p-8">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="text-xl font-extrabold">{t.account.profileHeading}</h2>
+            {saved === "1" && !firstRun && (
+              <p
+                role="status"
+                className="inline-flex items-center gap-1 rounded-full bg-leaf-100 px-3 py-1 text-sm font-semibold text-success"
+              >
+                <Icon name="check" className="size-4" />
+                {t.account.saved}
+              </p>
+            )}
+          </div>
+          <p className="mt-1 mb-6 text-muted">
+            {firstRun ? t.account.setupIntro : t.account.privateNote}
+          </p>
+          <ProfileForm
+            locale={locale}
+            t={t.account}
+            errors={t.auth.errors}
+            languages={Object.fromEntries(locales.map((l) => [l, t.languages[l]])) as Record<
+              (typeof locales)[number],
+              string
+            >}
+            regions={districts}
+            initial={{
+              displayName: profile?.display_name ?? "",
+              regionId: profile?.region_id ?? "",
+              locale: profileLocale,
+            }}
+            firstRun={firstRun}
+            askAdult={configValue("onboarding.require_adult_confirmation") === true}
+          />
+        </section>
+      </div>
     </>
   );
 }
