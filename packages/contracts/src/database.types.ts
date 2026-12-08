@@ -1037,6 +1037,9 @@ isOneToOne: false
               "category": string,"count": number,"created_at": string,"id": string,"kind": string,"post_id": string,"read": boolean,"ticket_id": string
             }[]
                            },
+"my_post_photo_paths":
+{ Args: Record<PropertyKey, never>; Returns: (string)[]
+                           },
 "my_posts":
 { Args: { "p_locale"?: string }; Returns: {
               "body": string,"catch_id": string,"created_at": string,"id": string,"kind": string,"moderation_state": string
