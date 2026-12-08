@@ -26,6 +26,7 @@ Put the local URL and publishable key from `status` into `apps/web/.env.local` a
 | `…_flags_config_audit.sql` | feature flags, typed app config, append-only audit log, admin functions for flags, config and roles |
 | `…_auth_token_hook.sql` | active staff roles added to the sign-in token (`app_roles`) |
 | `…_species.sql` | species catalogue (about 40 Kerala species, names in ml, en, hi, ar, aliases), search, curator functions with MFA and audit |
+| `…_places.sql` | private spots (owner-only, offline-safe saves with versions, server-derived district), curated public places with names in four languages |
 
 Sign-in email templates live in `templates/` and are referenced from `config.jsonc`.
 
