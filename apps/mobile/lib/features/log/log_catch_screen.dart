@@ -1,0 +1,419 @@
+import 'package:drift/drift.dart' show Value;
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../app/providers.dart';
+import '../../data/local_db.dart';
+import '../../design/tokens.g.dart';
+import '../../l10n/generated/app_localizations.dart';
+import '../../prototype/sample_data.dart';
+import '../../ui/labels.dart';
+import '../../ui/widgets.dart';
+import '../common/app_bar_actions.dart';
+
+enum _Step { photo, identifying, suggestions, pick, details }
+
+/// Sample AI candidates (FR-06): up to three catalogue species with scores.
+/// Phase 3 calls the provider registry behind quotas and budgets instead.
+const _sampleCandidates = <(String, double)>[
+  ('pearl-spot', 0.82),
+  ('milkfish', 0.09),
+  ('flathead-mullet', 0.05),
+];
+
+/// Log catch (doc 04 §4): photo, AI suggestions the angler confirms,
+/// editable details, private by default, saved as a draft on the phone.
+class LogCatchScreen extends ConsumerStatefulWidget {
+  const LogCatchScreen({super.key});
+
+  @override
+  ConsumerState<LogCatchScreen> createState() => _LogCatchScreenState();
+}
+
+class _LogCatchScreenState extends ConsumerState<LogCatchScreen> {
+  _Step _step = _Step.photo;
+  bool _hasPhoto = false;
+  String? _speciesId;
+  String _spotId = SampleConditions.savedSpotIds.first;
+  DateTime? _caughtAt;
+  bool _released = false;
+  bool _private = true;
+  final _weight = TextEditingController();
+  final _length = TextEditingController();
+  final _bait = TextEditingController();
+  final _note = TextEditingController();
+  final _form = GlobalKey<FormState>();
+
+  @override
+  void dispose() {
+    for (final c in [_weight, _length, _bait, _note]) {
+      c.dispose();
+    }
+    super.dispose();
+  }
+
+  void _reset() => setState(() {
+    _step = _Step.photo;
+    _hasPhoto = false;
+    _speciesId = null;
+    _caughtAt = null;
+    _released = false;
+    _private = true;
+    for (final c in [_weight, _length, _bait, _note]) {
+      c.clear();
+    }
+  });
+
+  Future<void> _withPhoto() async {
+    setState(() {
+      _hasPhoto = true;
+      _step = _Step.identifying;
+    });
+    await Future<void>.delayed(const Duration(milliseconds: 900));
+    if (mounted) setState(() => _step = _Step.suggestions);
+  }
+
+  void _choose(String? speciesId) => setState(() {
+    _speciesId = speciesId;
+    _step = _Step.details;
+  });
+
+  double? _parse(String v) => double.tryParse(v.trim().replaceAll(',', '.'));
+
+  String? _validateNumber(String? v) {
+    if (v == null || v.trim().isEmpty) return null;
+    final n = _parse(v);
+    return n == null || n <= 0 || n > 1000
+        ? AppLocalizations.of(context).logInvalidNumber
+        : null;
+  }
+
+  Future<void> _save() async {
+    if (!_form.currentState!.validate()) return;
+    final l = AppLocalizations.of(context);
+    final now = ref.read(nowProvider);
+    String? text(TextEditingController c) =>
+        c.text.trim().isEmpty ? null : c.text.trim();
+    await ref
+        .read(localDbProvider)
+        .addDraft(
+          CatchDraftsCompanion.insert(
+            speciesId: Value(_speciesId),
+            spotId: _spotId,
+            caughtAt: _caughtAt ?? now,
+            weightKg: Value(_parse(_weight.text)),
+            lengthCm: Value(_parse(_length.text)),
+            bait: Value(text(_bait)),
+            note: Value(text(_note)),
+            released: Value(_released),
+            isPrivate: Value(_private),
+            hasPhoto: Value(_hasPhoto),
+            createdAt: now,
+          ),
+        );
+    if (!mounted) return;
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(l.logSavedOnPhone)));
+    _reset();
+    context.push('/diary');
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(l.tabLogCatch),
+        actions: [
+          if (_step != _Step.photo)
+            IconButton(
+              tooltip: l.logStartOver,
+              icon: const Icon(Icons.restart_alt),
+              onPressed: _reset,
+            ),
+          ...commonAppBarActions(context),
+        ],
+      ),
+      body: SafeArea(
+        child: switch (_step) {
+          _Step.photo => _photoStep(l),
+          _Step.identifying => _identifying(l),
+          _Step.suggestions => _suggestions(l),
+          _Step.pick => _picker(l),
+          _Step.details => _details(l),
+        },
+      ),
+    );
+  }
+
+  Widget _photoStep(AppLocalizations l) => ListView(
+    padding: const EdgeInsetsDirectional.all(KoooiTokens.space4),
+    children: [
+      const PrototypeBanner(),
+      const SizedBox(height: KoooiTokens.space6),
+      Text(l.logStepPhoto, style: Theme.of(context).textTheme.headlineSmall),
+      const SizedBox(height: KoooiTokens.space4),
+      // Large primary actions for one-handed use outdoors (doc 04 §2).
+      SizedBox(
+        height: 72,
+        child: FilledButton.icon(
+          onPressed: _withPhoto,
+          icon: const Icon(Icons.photo_camera_outlined),
+          label: Text(l.logTakePhoto),
+        ),
+      ),
+      const SizedBox(height: KoooiTokens.space3),
+      SizedBox(
+        height: 56,
+        child: OutlinedButton.icon(
+          onPressed: _withPhoto,
+          icon: const Icon(Icons.photo_library_outlined),
+          label: Text(l.logChooseGallery),
+        ),
+      ),
+      const SizedBox(height: KoooiTokens.space3),
+      TextButton(
+        onPressed: () => setState(() => _step = _Step.pick),
+        child: Text(l.logNoPhoto),
+      ),
+      const SizedBox(height: KoooiTokens.space2),
+      Text(
+        l.logPhotoSampleNote,
+        textAlign: TextAlign.center,
+        style: Theme.of(context).textTheme.bodySmall,
+      ),
+    ],
+  );
+
+  Widget _identifying(AppLocalizations l) => Center(
+    child: Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        const CircularProgressIndicator(),
+        const SizedBox(height: KoooiTokens.space4),
+        Text(l.logIdentifying),
+      ],
+    ),
+  );
+
+  Widget _suggestions(AppLocalizations l) {
+    final fmt = Fmt(context);
+    return ListView(
+      padding: const EdgeInsetsDirectional.all(KoooiTokens.space4),
+      children: [
+        SamplePhoto(species: SampleData.speciesById('pearl-spot')),
+        const SizedBox(height: KoooiTokens.space4),
+        Row(
+          children: [
+            Expanded(
+              child: Text(
+                l.logSuggestions,
+                style: Theme.of(context).textTheme.titleLarge,
+              ),
+            ),
+            const SampleBadge(),
+          ],
+        ),
+        const SizedBox(height: KoooiTokens.space1),
+        Text(l.logAiDisclaimer),
+        const SizedBox(height: KoooiTokens.space3),
+        for (final (id, score) in _sampleCandidates)
+          Padding(
+            padding: const EdgeInsetsDirectional.only(
+              bottom: KoooiTokens.space2,
+            ),
+            child: Card(
+              child: InkWell(
+                key: Key('candidate-$id'),
+                borderRadius: BorderRadius.circular(KoooiTokens.radiusLg),
+                onTap: () => _choose(id),
+                child: Padding(
+                  padding: const EdgeInsetsDirectional.all(KoooiTokens.space3),
+                  child: Row(
+                    children: [
+                      SpeciesAvatar(species: SampleData.speciesById(id)),
+                      const SizedBox(width: KoooiTokens.space3),
+                      Expanded(
+                        child: SpeciesNames(
+                          species: SampleData.speciesById(id),
+                          dense: true,
+                        ),
+                      ),
+                      Text(l.logConfidence(fmt.percent(score))),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+        TextButton(
+          onPressed: () => setState(() => _step = _Step.pick),
+          child: Text(l.logNoneOfThese),
+        ),
+      ],
+    );
+  }
+
+  Widget _picker(AppLocalizations l) => ListView(
+    padding: const EdgeInsetsDirectional.all(KoooiTokens.space4),
+    children: [
+      Text(l.logPickSpecies, style: Theme.of(context).textTheme.titleLarge),
+      const SizedBox(height: KoooiTokens.space3),
+      for (final s in SampleData.species)
+        ListTile(
+          leading: SpeciesAvatar(species: s, size: 40),
+          title: SpeciesNames(species: s, dense: true),
+          onTap: () => _choose(s.id),
+        ),
+      ListTile(
+        leading: const Icon(Icons.help_outline),
+        title: Text(l.logUnknownSpecies),
+        onTap: () => _choose(null),
+      ),
+    ],
+  );
+
+  Widget _details(AppLocalizations l) {
+    final locale = Localizations.localeOf(context);
+    final fmt = Fmt(context);
+    final species = _speciesId == null
+        ? null
+        : SampleData.speciesById(_speciesId!);
+    final DateTime caught = _caughtAt ?? ref.watch(nowProvider);
+    return Form(
+      key: _form,
+      child: ListView(
+        padding: const EdgeInsetsDirectional.all(KoooiTokens.space4),
+        children: [
+          Text(l.logDetails, style: Theme.of(context).textTheme.titleLarge),
+          const SizedBox(height: KoooiTokens.space3),
+          Card(
+            child: ListTile(
+              leading: species == null
+                  ? const Icon(Icons.help_outline)
+                  : SpeciesAvatar(species: species, size: 40),
+              title: species == null
+                  ? Text(l.unknownSpecies)
+                  : SpeciesNames(species: species, dense: true),
+              trailing: TextButton(
+                onPressed: () => setState(() => _step = _Step.pick),
+                child: Text(l.logChange),
+              ),
+            ),
+          ),
+          const SizedBox(height: KoooiTokens.space3),
+          ListTile(
+            contentPadding: EdgeInsets.zero,
+            leading: const Icon(Icons.schedule),
+            title: Text(l.logWhen),
+            subtitle: Text(fmt.dateTime(caught)),
+            trailing: TextButton(
+              onPressed: () async {
+                final picked = await showDatePicker(
+                  context: context,
+                  initialDate: caught,
+                  firstDate: DateTime(2020),
+                  lastDate: caught,
+                );
+                if (picked != null) {
+                  setState(
+                    () => _caughtAt = DateTime(
+                      picked.year,
+                      picked.month,
+                      picked.day,
+                      caught.hour,
+                      caught.minute,
+                    ),
+                  );
+                }
+              },
+              child: Text(l.logChange),
+            ),
+          ),
+          DropdownButtonFormField<String>(
+            initialValue: _spotId,
+            decoration: InputDecoration(
+              labelText: l.logWhere,
+              prefixIcon: const Icon(Icons.place_outlined),
+            ),
+            isExpanded: true,
+            items: [
+              for (final s in SampleData.spots)
+                DropdownMenuItem(
+                  value: s.id,
+                  child: Text(
+                    s.name.of(locale),
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+            ],
+            onChanged: (v) => setState(() => _spotId = v ?? _spotId),
+          ),
+          const SizedBox(height: KoooiTokens.space3),
+          Row(
+            children: [
+              Expanded(
+                child: TextFormField(
+                  key: const Key('weight'),
+                  controller: _weight,
+                  keyboardType: const TextInputType.numberWithOptions(
+                    decimal: true,
+                  ),
+                  decoration: InputDecoration(labelText: l.logWeightKg),
+                  validator: _validateNumber,
+                ),
+              ),
+              const SizedBox(width: KoooiTokens.space3),
+              Expanded(
+                child: TextFormField(
+                  key: const Key('length'),
+                  controller: _length,
+                  keyboardType: const TextInputType.numberWithOptions(
+                    decimal: true,
+                  ),
+                  decoration: InputDecoration(labelText: l.logLengthCm),
+                  validator: _validateNumber,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: KoooiTokens.space3),
+          TextFormField(
+            controller: _bait,
+            decoration: InputDecoration(labelText: l.logBait),
+          ),
+          const SizedBox(height: KoooiTokens.space3),
+          TextFormField(
+            controller: _note,
+            maxLines: 3,
+            decoration: InputDecoration(labelText: l.logNote),
+          ),
+          SwitchListTile(
+            contentPadding: EdgeInsets.zero,
+            title: Text(l.logReleased),
+            value: _released,
+            onChanged: (v) => setState(() => _released = v),
+          ),
+          SwitchListTile(
+            contentPadding: EdgeInsets.zero,
+            title: Text(l.logKeepPrivate),
+            subtitle: Text(l.logKeepPrivateHelp),
+            value: _private,
+            onChanged: (v) => setState(() => _private = v),
+          ),
+          const SizedBox(height: KoooiTokens.space4),
+          SizedBox(
+            height: 56,
+            child: FilledButton.icon(
+              key: const Key('saveCatch'),
+              onPressed: _save,
+              icon: const Icon(Icons.save_outlined),
+              label: Text(l.logSaveDraft),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

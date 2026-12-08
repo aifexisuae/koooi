@@ -3,6 +3,9 @@ import 'package:material_ui/material_ui.dart';
 
 import '../features/account/account_screen.dart';
 import '../features/account/sign_in_gate.dart';
+import '../features/diary/diary_screen.dart';
+import '../features/diary/share_screen.dart';
+import '../features/log/log_catch_screen.dart';
 import '../features/map/map_screen.dart';
 import '../features/map/spot_screen.dart';
 import '../features/placeholder/placeholder_screen.dart';
@@ -22,11 +25,8 @@ GoRouter buildRouter() => GoRouter(
         _branch('/map', (context) => const MapScreen()),
         _branch(
           '/log',
-          (context) => _signedIn(
-            context,
-            (l) => l.tabLogCatch,
-            _placeholder(context, (l) => l.tabLogCatch),
-          ),
+          (context) =>
+              _signedIn(context, (l) => l.tabLogCatch, const LogCatchScreen()),
         ),
         _branch(
           '/community',
@@ -42,9 +42,11 @@ GoRouter buildRouter() => GoRouter(
       path: '/account',
       builder: (context, state) => const AccountScreen(),
     ),
+    GoRoute(path: '/diary', builder: (context, state) => const DiaryScreen()),
     GoRoute(
-      path: '/diary',
-      builder: (context, state) => _placeholder(context, (l) => l.diary),
+      path: '/share/:key',
+      builder: (context, state) =>
+          ShareScreen(entryKey: state.pathParameters['key']!),
     ),
     GoRoute(
       path: '/spot/:id',

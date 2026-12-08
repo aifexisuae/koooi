@@ -366,4 +366,185 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get released => 'Released';
+
+  @override
+  String get logStepPhoto => 'Add a photo';
+
+  @override
+  String get logTakePhoto => 'Take photo';
+
+  @override
+  String get logChooseGallery => 'Choose from gallery';
+
+  @override
+  String get logNoPhoto => 'Log without a photo';
+
+  @override
+  String get logPhotoSampleNote =>
+      'The prototype uses a sample photo instead of your camera.';
+
+  @override
+  String get logIdentifying => 'Looking at your photo…';
+
+  @override
+  String get logSuggestions => 'Which fish is it?';
+
+  @override
+  String get logAiDisclaimer =>
+      'These are suggestions, not a verdict. You choose the species.';
+
+  @override
+  String logConfidence(String percent) {
+    return '$percent match';
+  }
+
+  @override
+  String get logNoneOfThese => 'None of these, choose myself';
+
+  @override
+  String get logPickSpecies => 'Choose the species';
+
+  @override
+  String get logUnknownSpecies => 'I don\'t know';
+
+  @override
+  String get logDetails => 'Catch details';
+
+  @override
+  String get logChange => 'Change';
+
+  @override
+  String get logWhen => 'When';
+
+  @override
+  String get logWhere => 'Where';
+
+  @override
+  String get logWeightKg => 'Weight (kg)';
+
+  @override
+  String get logLengthCm => 'Length (cm)';
+
+  @override
+  String get logBait => 'Bait or lure';
+
+  @override
+  String get logNote => 'Story or notes';
+
+  @override
+  String get logReleased => 'I released this fish';
+
+  @override
+  String get logKeepPrivate => 'Keep private';
+
+  @override
+  String get logKeepPrivateHelp =>
+      'Only you see it. You can share a safe card later.';
+
+  @override
+  String get logSaveDraft => 'Save to diary';
+
+  @override
+  String get logSavedOnPhone =>
+      'Saved on this phone. It will sync when accounts are live.';
+
+  @override
+  String get logInvalidNumber => 'Enter a number, for example 1.5';
+
+  @override
+  String get logStartOver => 'Start over';
+
+  @override
+  String get unknownSpecies => 'Unidentified fish';
+
+  @override
+  String get diaryCatches => 'Catches';
+
+  @override
+  String get diaryAnalytics => 'Analytics';
+
+  @override
+  String get diaryOnThisPhone => 'On this phone';
+
+  @override
+  String get diaryEmpty => 'No catches yet. Log your first one!';
+
+  @override
+  String get diaryDeleteDraft => 'Delete this draft?';
+
+  @override
+  String get diaryDeleteBody =>
+      'It is only on this phone, so it cannot be recovered.';
+
+  @override
+  String get delete => 'Delete';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get share => 'Share';
+
+  @override
+  String get statCatches => 'Catches';
+
+  @override
+  String get statSpecies => 'Species';
+
+  @override
+  String get statReleased => 'Released';
+
+  @override
+  String get statBySpecies => 'Catches by species';
+
+  @override
+  String get statByMoon => 'Catches by moon phase';
+
+  @override
+  String get statPersonalBests => 'Personal bests';
+
+  @override
+  String statZeroTrips(int count) {
+    return '$count trips with no catch are counted too.';
+  }
+
+  @override
+  String get shareTitle => 'Share preview';
+
+  @override
+  String get shareWhatPublic => 'What becomes public';
+
+  @override
+  String get sharePublicPhoto => 'Photo, species and date';
+
+  @override
+  String sharePublicDistrict(String district) {
+    return 'District only: $district';
+  }
+
+  @override
+  String get sharePrivateSpot => 'Exact spot and GPS stay private';
+
+  @override
+  String get sharePrivateNotes => 'Your notes stay private';
+
+  @override
+  String get shareMapBlurred => 'Map blurred to district';
+
+  @override
+  String get shareCopyCaption => 'Copy caption';
+
+  @override
+  String get shareCaptionCopied => 'Caption copied';
+
+  @override
+  String shareCaption(String species, String district, String date) {
+    return '$species caught in $district on $date. Logged with Koooi.';
+  }
+
+  @override
+  String get sharePublish => 'Publish to community';
+
+  @override
+  String get sharePublishPrototype => 'Prototype: nothing was published.';
 }

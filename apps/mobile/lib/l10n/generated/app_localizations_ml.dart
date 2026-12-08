@@ -374,4 +374,186 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get released => 'തിരികെ വിട്ടു';
+
+  @override
+  String get logStepPhoto => 'ഫോട്ടോ ചേർക്കുക';
+
+  @override
+  String get logTakePhoto => 'ഫോട്ടോ എടുക്കുക';
+
+  @override
+  String get logChooseGallery => 'ഗാലറിയിൽ നിന്ന് തിരഞ്ഞെടുക്കുക';
+
+  @override
+  String get logNoPhoto => 'ഫോട്ടോ ഇല്ലാതെ രേഖപ്പെടുത്തുക';
+
+  @override
+  String get logPhotoSampleNote =>
+      'പ്രോട്ടോടൈപ്പ് ക്യാമറയ്ക്ക് പകരം ഒരു സാമ്പിൾ ഫോട്ടോ ഉപയോഗിക്കുന്നു.';
+
+  @override
+  String get logIdentifying => 'നിങ്ങളുടെ ഫോട്ടോ പരിശോധിക്കുന്നു…';
+
+  @override
+  String get logSuggestions => 'ഇത് ഏത് മീനാണ്?';
+
+  @override
+  String get logAiDisclaimer =>
+      'ഇവ നിർദ്ദേശങ്ങൾ മാത്രമാണ്. മീൻ ഏതെന്ന് നിങ്ങൾ തീരുമാനിക്കുക.';
+
+  @override
+  String logConfidence(String percent) {
+    return '$percent സാമ്യം';
+  }
+
+  @override
+  String get logNoneOfThese => 'ഇവയൊന്നുമല്ല, ഞാൻ തിരഞ്ഞെടുക്കാം';
+
+  @override
+  String get logPickSpecies => 'മീൻ ഇനം തിരഞ്ഞെടുക്കുക';
+
+  @override
+  String get logUnknownSpecies => 'എനിക്കറിയില്ല';
+
+  @override
+  String get logDetails => 'മീനിന്റെ വിവരങ്ങൾ';
+
+  @override
+  String get logChange => 'മാറ്റുക';
+
+  @override
+  String get logWhen => 'എപ്പോൾ';
+
+  @override
+  String get logWhere => 'എവിടെ';
+
+  @override
+  String get logWeightKg => 'ഭാരം (കി.ഗ്രാം)';
+
+  @override
+  String get logLengthCm => 'നീളം (സെ.മീ)';
+
+  @override
+  String get logBait => 'ഇര അല്ലെങ്കിൽ ലൂർ';
+
+  @override
+  String get logNote => 'കഥ അല്ലെങ്കിൽ കുറിപ്പ്';
+
+  @override
+  String get logReleased => 'ഈ മീനിനെ തിരികെ വിട്ടു';
+
+  @override
+  String get logKeepPrivate => 'സ്വകാര്യമായി സൂക്ഷിക്കുക';
+
+  @override
+  String get logKeepPrivateHelp =>
+      'നിങ്ങൾക്ക് മാത്രം കാണാം. പിന്നീട് സുരക്ഷിതമായ കാർഡ് പങ്കുവയ്ക്കാം.';
+
+  @override
+  String get logSaveDraft => 'ഡയറിയിൽ സേവ് ചെയ്യുക';
+
+  @override
+  String get logSavedOnPhone =>
+      'ഈ ഫോണിൽ സേവ് ചെയ്തു. അക്കൗണ്ടുകൾ സജീവമാകുമ്പോൾ സിങ്ക് ചെയ്യും.';
+
+  @override
+  String get logInvalidNumber => 'ഒരു സംഖ്യ നൽകുക, ഉദാ. 1.5';
+
+  @override
+  String get logStartOver => 'വീണ്ടും തുടങ്ങുക';
+
+  @override
+  String get unknownSpecies => 'തിരിച്ചറിയാത്ത മീൻ';
+
+  @override
+  String get diaryCatches => 'മീനുകൾ';
+
+  @override
+  String get diaryAnalytics => 'വിശകലനം';
+
+  @override
+  String get diaryOnThisPhone => 'ഈ ഫോണിൽ';
+
+  @override
+  String get diaryEmpty => 'ഇതുവരെ മീനുകളില്ല. ആദ്യത്തേത് രേഖപ്പെടുത്തൂ!';
+
+  @override
+  String get diaryDeleteDraft => 'ഈ ഡ്രാഫ്റ്റ് ഇല്ലാതാക്കണോ?';
+
+  @override
+  String get diaryDeleteBody =>
+      'ഇത് ഈ ഫോണിൽ മാത്രമാണ്, അതിനാൽ തിരികെ ലഭിക്കില്ല.';
+
+  @override
+  String get delete => 'ഇല്ലാതാക്കുക';
+
+  @override
+  String get cancel => 'റദ്ദാക്കുക';
+
+  @override
+  String get share => 'പങ്കുവയ്ക്കുക';
+
+  @override
+  String get statCatches => 'മീനുകൾ';
+
+  @override
+  String get statSpecies => 'ഇനങ്ങൾ';
+
+  @override
+  String get statReleased => 'തിരികെ വിട്ടവ';
+
+  @override
+  String get statBySpecies => 'ഇനം തിരിച്ച്';
+
+  @override
+  String get statByMoon => 'ചന്ദ്രന്റെ ഘട്ടം തിരിച്ച്';
+
+  @override
+  String get statPersonalBests => 'വ്യക്തിഗത മികച്ചവ';
+
+  @override
+  String statZeroTrips(int count) {
+    return 'മീൻ കിട്ടാത്ത $count യാത്രകളും കണക്കിലുണ്ട്.';
+  }
+
+  @override
+  String get shareTitle => 'പങ്കുവയ്ക്കൽ പ്രിവ്യൂ';
+
+  @override
+  String get shareWhatPublic => 'പൊതുവായി കാണുന്നത്';
+
+  @override
+  String get sharePublicPhoto => 'ഫോട്ടോ, ഇനം, തീയതി';
+
+  @override
+  String sharePublicDistrict(String district) {
+    return 'ജില്ല മാത്രം: $district';
+  }
+
+  @override
+  String get sharePrivateSpot => 'കൃത്യമായ സ്ഥലവും GPS-ഉം സ്വകാര്യം';
+
+  @override
+  String get sharePrivateNotes => 'നിങ്ങളുടെ കുറിപ്പുകൾ സ്വകാര്യം';
+
+  @override
+  String get shareMapBlurred => 'മാപ്പ് ജില്ലാ തലത്തിൽ മങ്ങിച്ചു';
+
+  @override
+  String get shareCopyCaption => 'അടിക്കുറിപ്പ് പകർത്തുക';
+
+  @override
+  String get shareCaptionCopied => 'അടിക്കുറിപ്പ് പകർത്തി';
+
+  @override
+  String shareCaption(String species, String district, String date) {
+    return '$date-ന് $district-ൽ പിടിച്ച $species. Koooi-യിൽ രേഖപ്പെടുത്തിയത്.';
+  }
+
+  @override
+  String get sharePublish => 'കൂട്ടായ്മയിൽ പ്രസിദ്ധീകരിക്കുക';
+
+  @override
+  String get sharePublishPrototype =>
+      'പ്രോട്ടോടൈപ്പ്: ഒന്നും പ്രസിദ്ധീകരിച്ചിട്ടില്ല.';
 }
