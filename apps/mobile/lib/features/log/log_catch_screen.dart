@@ -191,7 +191,8 @@ class _LogCatchScreenState extends ConsumerState<LogCatchScreen> {
   Widget _photoStep(AppLocalizations l) => ListView(
     padding: const EdgeInsetsDirectional.all(KoooiTokens.space4),
     children: [
-      const PrototypeBanner(),
+      // Signed in, catches and photos save to the private diary.
+      if (!ref.watch(realDataProvider)) const PrototypeBanner(),
       const SizedBox(height: KoooiTokens.space6),
       Text(l.logStepPhoto, style: Theme.of(context).textTheme.headlineSmall),
       const SizedBox(height: KoooiTokens.space4),
