@@ -1,3 +1,5 @@
+import '../../app/palette.dart';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -215,7 +217,7 @@ class _Analytics extends StatelessWidget {
               label: l.moon(phase),
               value: byMoon[phase]!,
               max: byMoon.values.reduce((a, b) => a > b ? a : b),
-              colour: KoooiTokens.secondary,
+              colour: context.palette.secondary,
             ),
         SectionTitle(l.statPersonalBests),
         for (final b in best.entries)
@@ -263,12 +265,12 @@ class _Bar extends StatelessWidget {
     required this.label,
     required this.value,
     required this.max,
-    this.colour = KoooiTokens.primary,
+    this.colour,
   });
   final String label;
   final int value;
   final int max;
-  final Color colour;
+  final Color? colour;
 
   @override
   Widget build(BuildContext context) => Padding(
@@ -288,7 +290,7 @@ class _Bar extends StatelessWidget {
           child: LinearProgressIndicator(
             value: value / max,
             minHeight: 10,
-            color: colour,
+            color: colour ?? context.palette.primary,
             backgroundColor: KoooiTokens.colorNeutral100,
           ),
         ),

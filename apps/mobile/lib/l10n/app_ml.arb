@@ -203,5 +203,13 @@
   "offerClaim": "ഓഫർ നേടുക",
   "offerShowAtCounter": "ഈ കോഡ് കൗണ്ടറിൽ കാണിക്കുക. കട ഒരിക്കൽ മാത്രം സ്ഥിരീകരിക്കും.",
   "offerSampleCode": "സാമ്പിൾ കോഡ്. കടകളിൽ ഇത് പ്രവർത്തിക്കില്ല.",
-  "offerNotFound": "ഈ ഓഫർ ലഭ്യമല്ല."
+  "offerNotFound": "ഈ ഓഫർ ലഭ്യമല്ല.",
+  "settings": "ക്രമീകരണങ്ങൾ",
+  "settingsColourTheme": "നിറ തീം",
+  "settingsColourThemeHint": "നിങ്ങൾക്ക് ഇഷ്ടമുള്ള നിറങ്ങൾ തിരഞ്ഞെടുക്കുക. ഈ ഉപകരണത്തിൽ സേവ് ചെയ്യും.",
+  "settingsDefaultTag": "ഡിഫോൾട്ട്",
+  "themeOcean": "കടൽ നീലയും സൂര്യപ്രകാശവും",
+  "themeElectric": "ഇലക്ട്രിക് നീലയും പവിഴവും",
+  "themeIndigo": "ഇൻഡിഗോയും പിങ്കും",
+  "themeNavy": "നേവി നീലയും നാരങ്ങപ്പച്ചയും"
 }

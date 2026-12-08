@@ -1,3 +1,5 @@
+import '../../app/palette.dart';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -157,7 +159,7 @@ class _CardShell extends StatelessWidget {
         children: [
           Row(
             children: [
-              Icon(icon, color: KoooiTokens.primary),
+              Icon(icon, color: context.palette.primary),
               const SizedBox(width: KoooiTokens.space2),
               Expanded(
                 child: Text(
@@ -235,9 +237,7 @@ class _WindowRow extends StatelessWidget {
             ),
             alignment: Alignment.center,
             decoration: BoxDecoration(
-              color: major
-                  ? KoooiTokens.colorBlue100
-                  : KoooiTokens.colorAqua100,
+              color: major ? context.palette.blue100 : context.palette.aqua100,
               borderRadius: BorderRadius.circular(KoooiTokens.radiusPill),
             ),
             child: Text(
@@ -355,7 +355,7 @@ class _TideCard extends StatelessWidget {
                   padding: const EdgeInsetsDirectional.all(KoooiTokens.space2),
                   decoration: BoxDecoration(
                     color: high
-                        ? KoooiTokens.colorAqua100
+                        ? context.palette.aqua100
                         : KoooiTokens.colorNeutral100,
                     borderRadius: BorderRadius.circular(KoooiTokens.radiusMd),
                   ),
@@ -395,7 +395,7 @@ class _SpotTile extends StatelessWidget {
       child: ListTile(
         leading: Icon(
           spot.private ? Icons.lock_outline : Icons.place_outlined,
-          color: KoooiTokens.primary,
+          color: context.palette.primary,
         ),
         title: Text(spot.name.of(locale)),
         subtitle: Text(

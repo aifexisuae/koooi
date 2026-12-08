@@ -74,3 +74,57 @@ abstract final class KoooiTokens {
   static const motionNormal = Duration(milliseconds: 200);
   static const motionSlow = Duration(milliseconds: 320);
 }
+
+/// Colour themes users can pick in Settings; the first is the default.
+const koooiDefaultThemeId = 'ocean';
+
+const koooiThemeColors = <String, Map<String, Color>>{
+  'ocean': {
+    'blue-900': Color(0xFF002E66),
+    'blue-700': Color(0xFF0057B8),
+    'blue-500': Color(0xFF2F80ED),
+    'blue-100': Color(0xFFD6E6FA),
+    'blue-50': Color(0xFFF2F7FD),
+    'aqua-700': Color(0xFF007C7C),
+    'aqua-500': Color(0xFF1FC7C7),
+    'aqua-100': Color(0xFFD2F4F4),
+    'accent': Color(0xFFFFC233),
+    'accent-100': Color(0xFFFFF1C7),
+  },
+  'electric': {
+    'blue-900': Color(0xFF0B2A6F),
+    'blue-700': Color(0xFF1A5CFF),
+    'blue-500': Color(0xFF4D8BFF),
+    'blue-100': Color(0xFFDCE8FF),
+    'blue-50': Color(0xFFF3F7FF),
+    'aqua-700': Color(0xFF00718A),
+    'aqua-500': Color(0xFF12C2E9),
+    'aqua-100': Color(0xFFD3F5FC),
+    'accent': Color(0xFFFF6A3D),
+    'accent-100': Color(0xFFFFE4DA),
+  },
+  'indigo': {
+    'blue-900': Color(0xFF1B1F6B),
+    'blue-700': Color(0xFF3A3FD8),
+    'blue-500': Color(0xFF6A6FF0),
+    'blue-100': Color(0xFFE0E1FC),
+    'blue-50': Color(0xFFF5F5FF),
+    'aqua-700': Color(0xFF006E9E),
+    'aqua-500': Color(0xFF2EC5F0),
+    'aqua-100': Color(0xFFD5F2FC),
+    'accent': Color(0xFFFF4FA3),
+    'accent-100': Color(0xFFFFE0EF),
+  },
+  'navy': {
+    'blue-900': Color(0xFF061F4D),
+    'blue-700': Color(0xFF0B3D91),
+    'blue-500': Color(0xFF2F6FDB),
+    'blue-100': Color(0xFFDCE6F7),
+    'blue-50': Color(0xFFF4F7FC),
+    'aqua-700': Color(0xFF006E9E),
+    'aqua-500': Color(0xFF3FC1F2),
+    'aqua-100': Color(0xFFDAF3FD),
+    'accent': Color(0xFF7ED321),
+    'accent-100': Color(0xFFECF8DC),
+  },
+};

@@ -1,3 +1,5 @@
+import '../../app/palette.dart';
+
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -167,7 +169,12 @@ class _MapView extends StatelessWidget {
                         Positioned.fill(
                           child: GestureDetector(
                             onTap: () => onSelect(null),
-                            child: const CustomPaint(painter: KeralaPainter()),
+                            child: CustomPaint(
+                              painter: KeralaPainter(
+                                water: context.palette.aqua100,
+                                coast: context.palette.blue500,
+                              ),
+                            ),
                           ),
                         ),
                         for (final s in spots)
@@ -223,7 +230,9 @@ class _Pin extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     const box = KoooiTokens.touchTargetMin;
-    final colour = spot.private ? KoooiTokens.secondary : KoooiTokens.primary;
+    final colour = spot.private
+        ? context.palette.secondary
+        : context.palette.primary;
     return Positioned(
       left: at.dx - box / 2,
       top: at.dy - box,
@@ -307,7 +316,7 @@ class _SpotList extends StatelessWidget {
           child: ListTile(
             leading: Icon(
               s.private ? Icons.lock_outline : Icons.place_outlined,
-              color: KoooiTokens.primary,
+              color: context.palette.primary,
             ),
             title: Text(s.name.of(locale)),
             subtitle: Text(

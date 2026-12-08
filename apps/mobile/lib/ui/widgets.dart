@@ -1,3 +1,5 @@
+import '../app/palette.dart';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../core/env.dart';
@@ -43,7 +45,7 @@ class PrototypeBanner extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsetsDirectional.all(KoooiTokens.space3),
       decoration: BoxDecoration(
-        color: KoooiTokens.colorBlue50,
+        color: context.palette.blue50,
         borderRadius: BorderRadius.circular(KoooiTokens.radiusMd),
         border: Border.all(color: KoooiTokens.colorSun200),
       ),
@@ -144,7 +146,7 @@ class SamplePhoto extends StatelessWidget {
       child: Container(
         decoration: BoxDecoration(
           gradient: LinearGradient(
-            colors: [species.colour, KoooiTokens.colorAqua700],
+            colors: [species.colour, context.palette.aqua700],
           ),
           borderRadius: BorderRadius.circular(KoooiTokens.radiusLg),
         ),

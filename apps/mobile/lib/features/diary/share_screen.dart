@@ -1,3 +1,5 @@
+import '../../app/palette.dart';
+
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -67,7 +69,7 @@ class ShareScreen extends ConsumerWidget {
                         child: Text(
                           'Koooi',
                           style: Theme.of(context).textTheme.titleMedium
-                              ?.copyWith(color: KoooiTokens.primary),
+                              ?.copyWith(color: context.palette.primary),
                         ),
                       ),
                     ],
@@ -115,8 +117,8 @@ class _BlurredMap extends StatelessWidget {
     height: 72,
     alignment: Alignment.center,
     decoration: BoxDecoration(
-      gradient: const RadialGradient(
-        colors: [KoooiTokens.colorSun200, KoooiTokens.colorAqua100],
+      gradient: RadialGradient(
+        colors: [KoooiTokens.colorSun200, context.palette.aqua100],
       ),
       borderRadius: BorderRadius.circular(KoooiTokens.radiusMd),
     ),
@@ -143,7 +145,7 @@ class _Line extends StatelessWidget {
       children: [
         Icon(
           ok ? Icons.check_circle_outline : Icons.lock_outline,
-          color: ok ? KoooiTokens.success : KoooiTokens.secondary,
+          color: ok ? KoooiTokens.success : context.palette.secondary,
         ),
         const SizedBox(width: KoooiTokens.space2),
         Expanded(child: Text(text)),

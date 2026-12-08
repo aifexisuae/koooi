@@ -51,14 +51,14 @@ Offset project(double lat, double lng, Size size) => Offset(
 const mapAspect = (mapEast - mapWest) * 0.985 / (mapNorth - mapSouth);
 
 class KeralaPainter extends CustomPainter {
-  const KeralaPainter();
+  const KeralaPainter({required this.water, required this.coast});
+
+  final Color water;
+  final Color coast;
 
   @override
   void paint(Canvas canvas, Size size) {
-    canvas.drawRect(
-      Offset.zero & size,
-      Paint()..color = KoooiTokens.colorAqua100,
-    );
+    canvas.drawRect(Offset.zero & size, Paint()..color = water);
     final land = Path();
     for (var i = 0; i < keralaOutline.length; i++) {
       final (lat, lng) = keralaOutline[i];
@@ -70,12 +70,12 @@ class KeralaPainter extends CustomPainter {
     canvas.drawPath(
       land,
       Paint()
-        ..color = KoooiTokens.colorBlue500
+        ..color = coast
         ..style = PaintingStyle.stroke
         ..strokeWidth = 1.5,
     );
     // Vembanad and Ashtamudi backwaters, roughly.
-    final water = Paint()..color = KoooiTokens.colorAqua100;
+    final lakes = Paint()..color = water;
     for (final (lat, lng, w, h) in const [
       (9.62, 76.38, 0.07, 0.45),
       (8.97, 76.58, 0.08, 0.10),
@@ -84,11 +84,12 @@ class KeralaPainter extends CustomPainter {
       final r = project(lat - h / 2, lng + w / 2, size) - c;
       canvas.drawOval(
         Rect.fromCenter(center: c, width: r.dx * 2, height: r.dy * 2),
-        water,
+        lakes,
       );
     }
   }
 
   @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+  bool shouldRepaint(covariant KeralaPainter oldDelegate) =>
+      oldDelegate.water != water || oldDelegate.coast != coast;
 }

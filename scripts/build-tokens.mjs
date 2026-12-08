@@ -34,6 +34,29 @@ for (const [fg, bg] of pairs) {
   if (r < 4.5) { failed = true; console.error(`Contrast ${fg} on ${bg} is ${r.toFixed(2)} (< 4.5)`); }
 }
 
+// Colour themes (user-selectable in Settings). Each overrides the blue and
+// aqua scales plus the accent; text pairs are checked for every theme.
+const themes = tokens.themes ?? {};
+const defaultTheme = tokens["default-theme"];
+if (!themes[defaultTheme]) { failed = true; console.error(`default-theme ${defaultTheme} is not in themes`); }
+const themePairs = [
+  ["#FFFFFF", "blue-700", "on-primary on primary"],
+  ["blue-700", "#FFFFFF", "primary on background"],
+  ["blue-700", "blue-50", "primary on surface"],
+  ["#FFFFFF", "aqua-700", "white on secondary"],
+  ["aqua-700", "#FFFFFF", "secondary on background"],
+  ["blue-900", "blue-100", "blue-900 on blue-100"],
+  [tokens.color["neutral-900"], "accent", "text on accent"],
+  [tokens.color["neutral-900"], "blue-50", "text on surface"],
+];
+for (const [id, t] of Object.entries(themes)) {
+  const v = (x) => (x.startsWith("#") ? x : t[x]);
+  for (const [fg, bg, label] of themePairs) {
+    const r = ratio(v(fg), v(bg));
+    if (r < 4.5) { failed = true; console.error(`Theme ${id}: ${label} is ${r.toFixed(2)} (< 4.5)`); }
+  }
+}
+
 const css = [`/* ${header} */`, ":root {"];
 for (const [k, v] of Object.entries(tokens.color)) css.push(`  --k-color-${k}: ${v};`);
 for (const [k, v] of Object.entries(tokens.semantic)) css.push(`  --k-${k}: var(--k-color-${v});`);
@@ -41,9 +64,20 @@ for (const [k, v] of Object.entries(tokens.space)) css.push(`  --k-space-${k}: $
 for (const [k, v] of Object.entries(tokens.radius)) css.push(`  --k-radius-${k}: ${v}px;`);
 for (const [k, v] of Object.entries(tokens["font-size"])) css.push(`  --k-font-size-${k}: ${v / 16}rem;`);
 for (const [k, v] of Object.entries(tokens["line-height"])) css.push(`  --k-line-height-${k}: ${v};`);
+if (themes[defaultTheme]) css.push(`  --k-accent-100: ${themes[defaultTheme]["accent-100"]};`);
 css.push(`  --k-touch-target-min: ${tokens["touch-target"].min}px;`);
 for (const [k, v] of Object.entries(tokens.motion)) css.push(`  --k-motion-${k}: ${v}ms;`);
 css.push("}", "");
+for (const [id, t] of Object.entries(themes)) {
+  if (id === defaultTheme) continue;
+  css.push(`:root[data-theme="${id}"] {`);
+  for (const [k, v] of Object.entries(t)) {
+    if (k === "accent") css.push(`  --k-accent: ${v};`);
+    else if (k === "accent-100") css.push(`  --k-accent-100: ${v};`);
+    else css.push(`  --k-color-${k}: ${v};`);
+  }
+  css.push("}", "");
+}
 
 const dart = [`// ${header}`, "// ignore_for_file: constant_identifier_names", "",
   "import 'dart:ui' show Color;", "", "abstract final class KoooiTokens {"];
@@ -56,9 +90,31 @@ for (const [k, v] of Object.entries(tokens["line-height"])) dart.push(`  static 
 dart.push(`  static const double touchTargetMin = ${tokens["touch-target"].min};`);
 for (const [k, v] of Object.entries(tokens.motion)) dart.push(`  static const ${dartId("motion", k)} = Duration(milliseconds: ${v});`);
 dart.push("}", "");
+dart.push("/// Colour themes users can pick in Settings; the first is the default.",
+  `const koooiDefaultThemeId = '${defaultTheme}';`, "",
+  "const koooiThemeColors = <String, Map<String, Color>>{");
+const ordered = [defaultTheme, ...Object.keys(themes).filter((k) => k !== defaultTheme)].filter((k) => themes[k]);
+for (const id of ordered) {
+  dart.push(`  '${id}': {`);
+  for (const [k, v] of Object.entries(themes[id])) dart.push(`    '${k}': Color(0xFF${v.slice(1).toUpperCase()}),`);
+  dart.push("  },");
+}
+dart.push("};", "");
+
+const ts = [`// ${header}`, "",
+  "/** Colour themes users can pick in Settings; the first is the default. */",
+  `export const themeIds = ${JSON.stringify(ordered).replace(/,/g, ", ")} as const;`,
+  "export type ThemeId = (typeof themeIds)[number];",
+  `export const defaultThemeId: ThemeId = "${defaultTheme}";`,
+  "export const themeStorageKey = \"koooi-theme\";", "",
+  "/** Primary, secondary and accent, for swatches. */",
+  "export const themeSwatches: Record<ThemeId, [string, string, string]> = {"];
+for (const id of ordered) ts.push(`  ${id}: ["${themes[id]["blue-700"]}", "${themes[id]["aqua-700"]}", "${themes[id].accent}"],`);
+ts.push("};", "");
 
 const outputs = {
   "apps/web/src/styles/tokens.css": css.join("\n"),
+  "apps/web/src/styles/themes.ts": ts.join("\n"),
   "apps/mobile/lib/design/tokens.g.dart": dart.join("\n"),
 };
 for (const [path, content] of Object.entries(outputs)) {

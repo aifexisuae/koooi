@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../design/tokens.g.dart';
+import 'palette.dart';
 
 /// Theme built from design tokens v1 (design/tokens/tokens.json, S1-12).
 /// Latin text uses the platform font; Malayalam, Devanagari (Hindi) and
@@ -13,21 +14,22 @@ const scriptFallbacks = [
   'NotoSansArabic',
 ];
 
-ThemeData buildTheme() {
+ThemeData buildTheme([String themeId = koooiDefaultThemeId]) {
+  final p = KoooiPalette.of(themeId);
   final scheme =
       ColorScheme.fromSeed(
-        seedColor: KoooiTokens.primary,
+        seedColor: p.primary,
         surface: KoooiTokens.background,
       ).copyWith(
-        primary: KoooiTokens.primary,
+        primary: p.primary,
         onPrimary: KoooiTokens.onPrimary,
-        primaryContainer: KoooiTokens.colorBlue100,
-        onPrimaryContainer: KoooiTokens.colorBlue900,
-        secondary: KoooiTokens.secondary,
+        primaryContainer: p.blue100,
+        onPrimaryContainer: p.blue900,
+        secondary: p.secondary,
         onSecondary: KoooiTokens.colorWhite,
-        secondaryContainer: KoooiTokens.colorAqua100,
-        onSecondaryContainer: KoooiTokens.colorAqua700,
-        tertiary: KoooiTokens.accent,
+        secondaryContainer: p.aqua100,
+        onSecondaryContainer: p.aqua700,
+        tertiary: p.accent,
         tertiaryContainer: KoooiTokens.colorSun200,
         onTertiaryContainer: KoooiTokens.colorNeutral900,
         error: KoooiTokens.danger,
@@ -35,8 +37,8 @@ ThemeData buildTheme() {
         onSurfaceVariant: KoooiTokens.textMuted,
         outline: KoooiTokens.border,
         surfaceContainerLowest: KoooiTokens.colorWhite,
-        surfaceContainerLow: KoooiTokens.surface,
-        surfaceContainer: KoooiTokens.colorBlue50,
+        surfaceContainerLow: p.surface,
+        surfaceContainer: p.blue50,
         surfaceContainerHigh: KoooiTokens.colorNeutral100,
       );
 
@@ -55,6 +57,7 @@ ThemeData buildTheme() {
   );
 
   return base.copyWith(
+    extensions: [p],
     // Sizes first, then colours and script fallbacks so every style keeps
     // the Malayalam, Devanagari and Arabic fallbacks.
     textTheme: base.textTheme
@@ -82,16 +85,16 @@ ThemeData buildTheme() {
           fontFamilyFallback: scriptFallbacks,
         ),
     // Vibrant blue app bar (owner feedback, 7 Dec 2026).
-    appBarTheme: const AppBarTheme(
-      backgroundColor: KoooiTokens.primary,
+    appBarTheme: AppBarTheme(
+      backgroundColor: p.primary,
       foregroundColor: KoooiTokens.onPrimary,
       surfaceTintColor: Colors.transparent,
       centerTitle: false,
       elevation: 0,
       scrolledUnderElevation: 1,
     ),
-    cardTheme: const CardThemeData(
-      color: KoooiTokens.surface,
+    cardTheme: CardThemeData(
+      color: p.surface,
       elevation: 0,
       margin: EdgeInsets.zero,
       shape: RoundedRectangleBorder(
@@ -114,9 +117,9 @@ ThemeData buildTheme() {
     textButtonTheme: TextButtonThemeData(
       style: TextButton.styleFrom(minimumSize: minButton),
     ),
-    tabBarTheme: const TabBarThemeData(
+    tabBarTheme: TabBarThemeData(
       labelColor: KoooiTokens.onPrimary,
-      unselectedLabelColor: KoooiTokens.colorBlue100,
+      unselectedLabelColor: p.blue100,
       indicatorColor: KoooiTokens.colorSun400,
       dividerColor: Colors.transparent,
     ),
@@ -129,13 +132,13 @@ ThemeData buildTheme() {
       filled: true,
       fillColor: KoooiTokens.colorWhite,
     ),
-    navigationBarTheme: const NavigationBarThemeData(
+    navigationBarTheme: NavigationBarThemeData(
       backgroundColor: KoooiTokens.colorWhite,
-      indicatorColor: KoooiTokens.colorBlue100,
+      indicatorColor: p.blue100,
       height: 72,
     ),
-    floatingActionButtonTheme: const FloatingActionButtonThemeData(
-      backgroundColor: KoooiTokens.accent,
+    floatingActionButtonTheme: FloatingActionButtonThemeData(
+      backgroundColor: p.accent,
       foregroundColor: KoooiTokens.colorNeutral900,
     ),
     dividerTheme: const DividerThemeData(color: KoooiTokens.colorNeutral100),

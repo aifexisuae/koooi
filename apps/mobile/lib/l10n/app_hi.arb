@@ -203,5 +203,13 @@
   "offerClaim": "ऑफ़र लें",
   "offerShowAtCounter": "यह कोड काउंटर पर दिखाएँ। दुकान इसे एक बार पुष्टि करेगी।",
   "offerSampleCode": "नमूना कोड। यह दुकानों में काम नहीं करेगा।",
-  "offerNotFound": "यह ऑफ़र उपलब्ध नहीं है।"
+  "offerNotFound": "यह ऑफ़र उपलब्ध नहीं है।",
+  "settings": "सेटिंग्स",
+  "settingsColourTheme": "रंग थीम",
+  "settingsColourThemeHint": "अपने पसंदीदा रंग चुनें। इस डिवाइस पर सेव होंगे।",
+  "settingsDefaultTag": "डिफ़ॉल्ट",
+  "themeOcean": "समुद्री नीला और धूप",
+  "themeElectric": "इलेक्ट्रिक नीला और मूंगा",
+  "themeIndigo": "नील और गुलाबी",
+  "themeNavy": "नेवी नीला और लाइम"
 }

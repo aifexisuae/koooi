@@ -1,3 +1,5 @@
+import '../../app/palette.dart';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -57,9 +59,9 @@ class ShopsScreen extends ConsumerWidget {
                     ),
                     child: Card(
                       child: ListTile(
-                        leading: const Icon(
+                        leading: Icon(
                           Icons.storefront,
-                          color: KoooiTokens.primary,
+                          color: context.palette.primary,
                           size: 36,
                         ),
                         title: Text(s.name.of(locale)),
@@ -148,25 +150,28 @@ class OfferCard extends StatelessWidget {
 }
 
 class _Tag extends StatelessWidget {
-  const _Tag({required this.text, this.colour = KoooiTokens.secondary});
+  const _Tag({required this.text, this.colour});
   final String text;
-  final Color colour;
+  final Color? colour;
 
   @override
-  Widget build(BuildContext context) => Container(
-    padding: const EdgeInsetsDirectional.symmetric(
-      horizontal: KoooiTokens.space2,
-      vertical: KoooiTokens.space1 / 2,
-    ),
-    decoration: BoxDecoration(
-      border: Border.all(color: colour),
-      borderRadius: BorderRadius.circular(KoooiTokens.radiusPill),
-    ),
-    child: Text(
-      text,
-      style: Theme.of(context).textTheme.labelSmall?.copyWith(color: colour),
-    ),
-  );
+  Widget build(BuildContext context) {
+    final c = colour ?? context.palette.secondary;
+    return Container(
+      padding: const EdgeInsetsDirectional.symmetric(
+        horizontal: KoooiTokens.space2,
+        vertical: KoooiTokens.space1 / 2,
+      ),
+      decoration: BoxDecoration(
+        border: Border.all(color: c),
+        borderRadius: BorderRadius.circular(KoooiTokens.radiusPill),
+      ),
+      child: Text(
+        text,
+        style: Theme.of(context).textTheme.labelSmall?.copyWith(color: c),
+      ),
+    );
+  }
 }
 
 /// Offer details with claim code (FR-10/FR-11). Real codes are single-use

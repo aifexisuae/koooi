@@ -1322,6 +1322,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This offer is not available.'**
   String get offerNotFound;
+
+  /// No description provided for @settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settings;
+
+  /// No description provided for @settingsColourTheme.
+  ///
+  /// In en, this message translates to:
+  /// **'Colour theme'**
+  String get settingsColourTheme;
+
+  /// No description provided for @settingsColourThemeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick your favourite colours. Saved on this device.'**
+  String get settingsColourThemeHint;
+
+  /// No description provided for @settingsDefaultTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Default'**
+  String get settingsDefaultTag;
+
+  /// No description provided for @themeOcean.
+  ///
+  /// In en, this message translates to:
+  /// **'Ocean blue and sunshine'**
+  String get themeOcean;
+
+  /// No description provided for @themeElectric.
+  ///
+  /// In en, this message translates to:
+  /// **'Electric blue and coral'**
+  String get themeElectric;
+
+  /// No description provided for @themeIndigo.
+  ///
+  /// In en, this message translates to:
+  /// **'Indigo and pink'**
+  String get themeIndigo;
+
+  /// No description provided for @themeNavy.
+  ///
+  /// In en, this message translates to:
+  /// **'Navy and lime'**
+  String get themeNavy;
 }
 
 class _AppLocalizationsDelegate
