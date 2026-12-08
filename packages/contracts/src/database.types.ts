@@ -111,6 +111,20 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"conditions_cache": {
+                  Row: {
+                    "cell": string,"fetched_at": string,"payload": NonNullable<Json>
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "cell": string,"fetched_at"?: string,"payload": NonNullable<Json>
+                  }
+                  Update: {
+                    "cell"?: string,"fetched_at"?: string,"payload"?: NonNullable<Json>
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"consents": {
                   Row: {
                     "consent_type": string,"granted_at": string,"id": string,"user_id": string,"version": string,"withdrawn_at": string | null
@@ -430,6 +444,11 @@ isOneToOne: false
               "calls_today": number,"cost_per_call_minor": number,"day_limit_minor": number,"display_name": string,"enabled": boolean,"key": string,"month_limit_minor": number,"spent_month_minor": number,"spent_today_minor": number
             }[]
                            },
+"begin_conditions":
+{ Args: { "p_lat": number,"p_lng": number }; Returns: {
+              "cell": string,"lat": number,"lng": number,"payload": Json
+            }[]
+                           },
 "begin_identification":
 { Args: { "p_catch_id"?: string,"p_region_code"?: string,"p_user": string }; Returns: {
               "model": string,"provider_key": string,"run_id": string,"timeout_ms": number
@@ -561,6 +580,9 @@ isOneToOne: false
                            },
 "set_species_review_state":
 { Args: { "p_reason": string,"p_slug": string,"p_state": string }; Returns: undefined
+                           },
+"store_conditions":
+{ Args: { "p_cell": string,"p_payload": Json }; Returns: undefined
                            },
 "withdraw_consent":
 { Args: { "p_type": string }; Returns: undefined

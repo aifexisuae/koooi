@@ -475,6 +475,53 @@ class AppLocalizationsMl extends AppLocalizations {
   String get diaryOnThisPhone => 'ഈ ഫോണിൽ';
 
   @override
+  String get liveConditionsTitle => 'ഇപ്പോഴത്തെ സാഹചര്യം';
+
+  @override
+  String get liveAir => 'വായു';
+
+  @override
+  String get liveWind => 'കാറ്റ്';
+
+  @override
+  String get liveRain => 'മഴ സാധ്യത';
+
+  @override
+  String get liveWaves => 'തിരമാല';
+
+  @override
+  String get liveSea => 'കടൽ';
+
+  @override
+  String get liveSunrise => 'സൂര്യോദയം';
+
+  @override
+  String get liveSunset => 'സൂര്യാസ്തമയം';
+
+  @override
+  String get mapSaveSpotTitle => 'ഈ സ്ഥലം സേവ് ചെയ്യുക';
+
+  @override
+  String get mapSpotName => 'സ്ഥലത്തിന്റെ പേര്';
+
+  @override
+  String get mapSpotPrivateNote =>
+      'സ്വകാര്യം. കൃത്യമായ സ്ഥലം നിങ്ങൾക്ക് മാത്രമേ കാണാനാകൂ.';
+
+  @override
+  String get mapSaveSpot => 'സ്ഥലം സേവ് ചെയ്യുക';
+
+  @override
+  String get mapSpotSaved => 'സ്ഥലം സേവ് ചെയ്തു.';
+
+  @override
+  String get mapSpotNotSaved =>
+      'സ്ഥലം സേവ് ചെയ്യാനായില്ല. ഓൺലൈനാകുമ്പോൾ വീണ്ടും ശ്രമിക്കുക.';
+
+  @override
+  String get mapSignInToSave => 'സ്വന്തം സ്ഥലങ്ങൾ സേവ് ചെയ്യാൻ സൈൻ ഇൻ ചെയ്യുക.';
+
+  @override
   String get logSavedSyncing =>
       'സേവ് ചെയ്തു. ഓൺലൈനാകുമ്പോൾ നിങ്ങളുടെ അക്കൗണ്ടിലേക്ക് സിങ്ക് ചെയ്യും.';
 

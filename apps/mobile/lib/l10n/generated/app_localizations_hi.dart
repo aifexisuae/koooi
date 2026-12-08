@@ -471,6 +471,52 @@ class AppLocalizationsHi extends AppLocalizations {
   String get diaryOnThisPhone => 'इस फ़ोन पर';
 
   @override
+  String get liveConditionsTitle => 'अभी की स्थिति';
+
+  @override
+  String get liveAir => 'हवा का तापमान';
+
+  @override
+  String get liveWind => 'हवा';
+
+  @override
+  String get liveRain => 'बारिश की संभावना';
+
+  @override
+  String get liveWaves => 'लहरें';
+
+  @override
+  String get liveSea => 'समुद्र';
+
+  @override
+  String get liveSunrise => 'सूर्योदय';
+
+  @override
+  String get liveSunset => 'सूर्यास्त';
+
+  @override
+  String get mapSaveSpotTitle => 'यह जगह सेव करें';
+
+  @override
+  String get mapSpotName => 'जगह का नाम';
+
+  @override
+  String get mapSpotPrivateNote => 'निजी। सटीक जगह केवल आप देख सकते हैं।';
+
+  @override
+  String get mapSaveSpot => 'जगह सेव करें';
+
+  @override
+  String get mapSpotSaved => 'जगह सेव हुई।';
+
+  @override
+  String get mapSpotNotSaved =>
+      'जगह सेव नहीं हुई। ऑनलाइन होने पर दोबारा कोशिश करें।';
+
+  @override
+  String get mapSignInToSave => 'अपनी जगहें सेव करने के लिए साइन इन करें।';
+
+  @override
   String get logSavedSyncing =>
       'सेव हुआ। ऑनलाइन होने पर आपकी पकड़ आपके खाते में सिंक होगी।';
 

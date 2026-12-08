@@ -939,6 +939,96 @@ abstract class AppLocalizations {
   /// **'On this phone'**
   String get diaryOnThisPhone;
 
+  /// No description provided for @liveConditionsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Conditions now'**
+  String get liveConditionsTitle;
+
+  /// No description provided for @liveAir.
+  ///
+  /// In en, this message translates to:
+  /// **'Air'**
+  String get liveAir;
+
+  /// No description provided for @liveWind.
+  ///
+  /// In en, this message translates to:
+  /// **'Wind'**
+  String get liveWind;
+
+  /// No description provided for @liveRain.
+  ///
+  /// In en, this message translates to:
+  /// **'Rain chance'**
+  String get liveRain;
+
+  /// No description provided for @liveWaves.
+  ///
+  /// In en, this message translates to:
+  /// **'Waves'**
+  String get liveWaves;
+
+  /// No description provided for @liveSea.
+  ///
+  /// In en, this message translates to:
+  /// **'Sea'**
+  String get liveSea;
+
+  /// No description provided for @liveSunrise.
+  ///
+  /// In en, this message translates to:
+  /// **'Sunrise'**
+  String get liveSunrise;
+
+  /// No description provided for @liveSunset.
+  ///
+  /// In en, this message translates to:
+  /// **'Sunset'**
+  String get liveSunset;
+
+  /// No description provided for @mapSaveSpotTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Save this spot'**
+  String get mapSaveSpotTitle;
+
+  /// No description provided for @mapSpotName.
+  ///
+  /// In en, this message translates to:
+  /// **'Spot name'**
+  String get mapSpotName;
+
+  /// No description provided for @mapSpotPrivateNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Private. Only you can see the exact place.'**
+  String get mapSpotPrivateNote;
+
+  /// No description provided for @mapSaveSpot.
+  ///
+  /// In en, this message translates to:
+  /// **'Save spot'**
+  String get mapSaveSpot;
+
+  /// No description provided for @mapSpotSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Spot saved.'**
+  String get mapSpotSaved;
+
+  /// No description provided for @mapSpotNotSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save the spot. Try again when online.'**
+  String get mapSpotNotSaved;
+
+  /// No description provided for @mapSignInToSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to save your own spots.'**
+  String get mapSignInToSave;
+
   /// No description provided for @logSavedSyncing.
   ///
   /// In en, this message translates to:

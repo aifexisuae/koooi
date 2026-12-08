@@ -29,8 +29,9 @@ Put the local URL and publishable key from `status` into `apps/web/.env.local` a
 | `…_places.sql` | private spots (owner-only, offline-safe saves with versions, server-derived district), curated public places with names in four languages |
 | `…_diary.sql` | trips, catches and catch photos (owner-only, offline-safe saves, server-derived district, diary stats), private photo bucket with per-owner folders |
 | `…_ai_registry.sql` | fish ID provider registry, budgets, per-user quota, kill switch (`ai.fish_id`), identification runs (owner-only results), admin provider switch and usage |
+| `…_conditions.sql` | flags `map.osm_tiles` and `conditions.open_meteo` (off by default), forecast cache per 0.1° grid cell (no client access), service-role begin/store functions |
 
-Edge Functions live in `functions/`: `identify-fish` runs the checks in the database, calls the chosen provider (only the free built-in stand-in is installed) and stores candidates.
+Edge Functions live in `functions/`: `identify-fish` runs the checks in the database, calls the chosen provider (only the free built-in stand-in is installed) and stores candidates. `get-conditions` rounds the position to a 0.1° cell, reuses a cached forecast or fetches Open-Meteo (free tier is non-commercial: paid plan or another provider before launch).
 
 Sign-in email templates live in `templates/` and are referenced from `config.jsonc`.
 

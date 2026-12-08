@@ -5,6 +5,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'app/app.dart';
 import 'app/providers.dart';
 import 'core/env.dart';
+import 'data/conditions_api.dart';
 import 'data/data_providers.dart';
 import 'data/diary_api.dart';
 import 'data/local_db.dart';
@@ -18,6 +19,7 @@ Future<void> main() async {
   // in guest mode and the account screen says sign-in is not available yet.
   AuthRepository auth = const UnavailableAuthRepository();
   DiaryApi? diary;
+  ConditionsApi? conditions;
   if (Env.authConfigured) {
     await Supabase.initialize(
       url: Env.supabaseUrl,
@@ -25,6 +27,7 @@ Future<void> main() async {
     );
     auth = SupabaseAuthRepository(Supabase.instance.client);
     diary = SupabaseDiaryApi(Supabase.instance.client);
+    conditions = SupabaseConditionsApi(Supabase.instance.client);
   }
 
   runApp(
@@ -33,6 +36,7 @@ Future<void> main() async {
         localDbProvider.overrideWithValue(LocalDb()),
         authRepositoryProvider.overrideWithValue(auth),
         diaryApiProvider.overrideWithValue(diary),
+        conditionsApiProvider.overrideWithValue(conditions),
       ],
       child: const KoooiApp(),
     ),

@@ -467,6 +467,52 @@ class AppLocalizationsEn extends AppLocalizations {
   String get diaryOnThisPhone => 'On this phone';
 
   @override
+  String get liveConditionsTitle => 'Conditions now';
+
+  @override
+  String get liveAir => 'Air';
+
+  @override
+  String get liveWind => 'Wind';
+
+  @override
+  String get liveRain => 'Rain chance';
+
+  @override
+  String get liveWaves => 'Waves';
+
+  @override
+  String get liveSea => 'Sea';
+
+  @override
+  String get liveSunrise => 'Sunrise';
+
+  @override
+  String get liveSunset => 'Sunset';
+
+  @override
+  String get mapSaveSpotTitle => 'Save this spot';
+
+  @override
+  String get mapSpotName => 'Spot name';
+
+  @override
+  String get mapSpotPrivateNote => 'Private. Only you can see the exact place.';
+
+  @override
+  String get mapSaveSpot => 'Save spot';
+
+  @override
+  String get mapSpotSaved => 'Spot saved.';
+
+  @override
+  String get mapSpotNotSaved =>
+      'Could not save the spot. Try again when online.';
+
+  @override
+  String get mapSignInToSave => 'Sign in to save your own spots.';
+
+  @override
   String get logSavedSyncing =>
       'Saved. Your catch syncs to your account when you are online.';
 
