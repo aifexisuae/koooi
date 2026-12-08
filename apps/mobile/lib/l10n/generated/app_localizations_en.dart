@@ -1122,4 +1122,134 @@ class AppLocalizationsEn extends AppLocalizations {
   String offerWasPrice(String price) {
     return 'was ₹$price';
   }
+
+  @override
+  String get eventsNone => 'No open events right now.';
+
+  @override
+  String get eventsLoadFailed => 'Couldn\'t load events. Pull to try again.';
+
+  @override
+  String get eventRegister => 'Register';
+
+  @override
+  String get eventRegistered => 'You\'re registered.';
+
+  @override
+  String get eventJoinClub => 'Join the club';
+
+  @override
+  String get eventMembersOnly => 'Club members only';
+
+  @override
+  String get eventSignIn => 'Sign in to take part';
+
+  @override
+  String get eventNotOpenYet => 'You can enter catches once the event starts.';
+
+  @override
+  String get eventClosed => 'Entries are closed.';
+
+  @override
+  String get eventSubmitTitle => 'Enter a catch';
+
+  @override
+  String get eventSubmitHelp =>
+      'Choose a synced catch from your diary. Organisers see the species, size, time and photos, never your spot or bait.';
+
+  @override
+  String get eventNoCatches =>
+      'Log the catch in your diary first. It shows here once synced.';
+
+  @override
+  String get eventEntryOk => 'Entry submitted. The organisers will review it.';
+
+  @override
+  String get eventErrRegister => 'Register for the event first.';
+
+  @override
+  String get eventErrEligible =>
+      'This catch doesn\'t meet the event rules (species, water, weight or length).';
+
+  @override
+  String get eventErrLimit => 'You\'ve used all your entries.';
+
+  @override
+  String get eventErrAlready => 'That catch is already entered.';
+
+  @override
+  String get eventErrMembers => 'This event is for club members only.';
+
+  @override
+  String get eventErrFailed => 'Something went wrong. Please try again.';
+
+  @override
+  String get eventMyEntries => 'Your entries';
+
+  @override
+  String get eventWithdraw => 'Withdraw';
+
+  @override
+  String get eventStatePending => 'Waiting for review';
+
+  @override
+  String get eventStateAccepted => 'Accepted';
+
+  @override
+  String get eventStateRejected => 'Rejected';
+
+  @override
+  String get eventStateWithdrawn => 'Withdrawn';
+
+  @override
+  String get eventResults => 'Results';
+
+  @override
+  String get eventYou => 'You';
+
+  @override
+  String get eventAngler => 'Angler';
+
+  @override
+  String get eventScoringHeaviest => 'Heaviest fish wins';
+
+  @override
+  String get eventScoringLongest => 'Longest fish wins';
+
+  @override
+  String get eventScoringCount => 'Most fish wins';
+
+  @override
+  String get eventAnySpecies => 'Any species';
+
+  @override
+  String get eventAnyWater => 'Any water';
+
+  @override
+  String get waterLake => 'Lake';
+
+  @override
+  String eventSponsored(String name) {
+    return 'Sponsored by $name';
+  }
+
+  @override
+  String eventSubmitUntil(String time) {
+    return 'Entries close $time';
+  }
+
+  @override
+  String eventMaxEntries(int count) {
+    return 'Up to $count entries per angler';
+  }
+
+  @override
+  String eventGrams(int value) {
+    return '$value g';
+  }
+
+  @override
+  String eventMm(int value) {
+    return '$value mm';
+  }
 }

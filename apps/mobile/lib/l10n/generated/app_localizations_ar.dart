@@ -1110,4 +1110,135 @@ class AppLocalizationsAr extends AppLocalizations {
   String offerWasPrice(String price) {
     return 'كان ₹$price';
   }
+
+  @override
+  String get eventsNone => 'لا توجد مسابقات مفتوحة الآن.';
+
+  @override
+  String get eventsLoadFailed =>
+      'تعذّر تحميل المسابقات. اسحب للأسفل للمحاولة مجددًا.';
+
+  @override
+  String get eventRegister => 'سجّل';
+
+  @override
+  String get eventRegistered => 'أنت مسجَّل.';
+
+  @override
+  String get eventJoinClub => 'انضم إلى النادي';
+
+  @override
+  String get eventMembersOnly => 'لأعضاء النادي فقط';
+
+  @override
+  String get eventSignIn => 'سجّل الدخول للمشاركة';
+
+  @override
+  String get eventNotOpenYet => 'يمكنك إدخال صيدك عند بدء المسابقة.';
+
+  @override
+  String get eventClosed => 'المشاركات مغلقة.';
+
+  @override
+  String get eventSubmitTitle => 'أدخل صيدًا';
+
+  @override
+  String get eventSubmitHelp =>
+      'اختر صيدًا متزامنًا من مذكرتك. يرى المنظمون النوع والحجم والوقت والصور، ولا يرون مكانك أو طُعمك أبدًا.';
+
+  @override
+  String get eventNoCatches =>
+      'سجّل الصيد في مذكرتك أولًا. يظهر هنا بعد المزامنة.';
+
+  @override
+  String get eventEntryOk => 'أُرسلت المشاركة. سيراجعها المنظمون.';
+
+  @override
+  String get eventErrRegister => 'سجّل في المسابقة أولًا.';
+
+  @override
+  String get eventErrEligible =>
+      'هذا الصيد لا يطابق قواعد المسابقة (النوع أو المياه أو الوزن أو الطول).';
+
+  @override
+  String get eventErrLimit => 'استخدمت كل مشاركاتك.';
+
+  @override
+  String get eventErrAlready => 'هذا الصيد مُدخل بالفعل.';
+
+  @override
+  String get eventErrMembers => 'هذه المسابقة لأعضاء النادي فقط.';
+
+  @override
+  String get eventErrFailed => 'حدث خطأ ما. حاول مرة أخرى.';
+
+  @override
+  String get eventMyEntries => 'مشاركاتك';
+
+  @override
+  String get eventWithdraw => 'سحب';
+
+  @override
+  String get eventStatePending => 'بانتظار المراجعة';
+
+  @override
+  String get eventStateAccepted => 'مقبولة';
+
+  @override
+  String get eventStateRejected => 'مرفوضة';
+
+  @override
+  String get eventStateWithdrawn => 'مسحوبة';
+
+  @override
+  String get eventResults => 'النتائج';
+
+  @override
+  String get eventYou => 'أنت';
+
+  @override
+  String get eventAngler => 'صياد';
+
+  @override
+  String get eventScoringHeaviest => 'تفوز أثقل سمكة';
+
+  @override
+  String get eventScoringLongest => 'تفوز أطول سمكة';
+
+  @override
+  String get eventScoringCount => 'يفوز صاحب أكثر عدد من الأسماك';
+
+  @override
+  String get eventAnySpecies => 'أي نوع';
+
+  @override
+  String get eventAnyWater => 'أي مياه';
+
+  @override
+  String get waterLake => 'بحيرة';
+
+  @override
+  String eventSponsored(String name) {
+    return 'برعاية $name';
+  }
+
+  @override
+  String eventSubmitUntil(String time) {
+    return 'تُغلق المشاركات $time';
+  }
+
+  @override
+  String eventMaxEntries(int count) {
+    return 'حتى $count مشاركات لكل صياد';
+  }
+
+  @override
+  String eventGrams(int value) {
+    return '$value غ';
+  }
+
+  @override
+  String eventMm(int value) {
+    return '$value مم';
+  }
 }

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Suspense } from "react";
 
 import {
@@ -11,6 +12,7 @@ import {
 } from "@/components/ui";
 import type { Locale } from "@/i18n/config";
 import { getLocale, getMessages, type Messages } from "@/i18n/messages";
+import { clubsLive, loadEvents } from "@/lib/clubs";
 import { cleanFilters, loadFeed } from "@/lib/community";
 import { createPublicClient } from "@/lib/supabase/public";
 
@@ -42,7 +44,9 @@ export default async function CommunityPage({
         <Suspense fallback={<SampleFeed locale={locale} t={t} />}>
           <Feed locale={locale} t={t} searchParams={searchParams} />
         </Suspense>
-        <Events locale={locale} t={t} />
+        <Suspense fallback={<Events locale={locale} t={t} />}>
+          <LiveEvents locale={locale} t={t} />
+        </Suspense>
       </div>
     </div>
   );
@@ -178,6 +182,49 @@ function SampleFeed({ locale, t }: { locale: Locale; t: Messages }) {
         })}
       </ul>
     </div>
+  );
+}
+
+/** Real club events once the clubs.events flag is on; samples until then. */
+async function LiveEvents({ locale, t }: { locale: Locale; t: Messages }) {
+  if (!(await clubsLive())) return <Events locale={locale} t={t} />;
+  const events = await loadEvents(locale);
+  const e = t.eventsPage;
+  const states = e.states as Record<string, string>;
+  const when = new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Kolkata" });
+  return (
+    <section aria-labelledby="events-title">
+      <SectionTitle>
+        <span id="events-title">{e.title}</span>
+      </SectionTitle>
+      {events.length === 0 ? (
+        <p className="text-muted">{e.none}</p>
+      ) : (
+        <ul className="flex flex-col gap-3">
+          {events.map((ev) => (
+            <li key={ev.id}>
+              <Card>
+                <Link href={`/${locale}/events/${ev.id}`} className="font-semibold text-primary underline">
+                  {ev.title}
+                </Link>
+                <div className="text-sm">{ev.club_name}</div>
+                <div className="text-sm text-muted">
+                  {when.format(new Date(ev.starts_at))} · {ev.district_name}
+                </div>
+                <div className="text-sm text-muted">
+                  {states[ev.state] ?? ev.state} · {fill(e.registeredCount, { count: ev.registrations })}
+                </div>
+                {ev.sponsor_name && (
+                  <span className="mt-1 inline-block rounded-full border border-secondary px-2 text-xs text-secondary">
+                    {fill(e.sponsored, { name: ev.sponsor_name })}
+                  </span>
+                )}
+              </Card>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
   );
 }
 

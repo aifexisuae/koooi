@@ -13,6 +13,7 @@ import 'catch_sync.dart';
 import 'articles_api.dart';
 import 'community_api.dart';
 import 'notifications_api.dart';
+import 'events_api.dart';
 import 'shops_api.dart';
 import 'conditions_api.dart';
 import 'diary_api.dart';
@@ -230,5 +231,16 @@ final shopsApiProvider = Provider<ShopsApi?>((ref) => null);
 final liveShopsProvider = Provider<bool>((ref) {
   if (ref.watch(shopsApiProvider) == null) return false;
   return ref.watch(enabledFlagsProvider).value?.contains('shops.offers') ??
+      false;
+});
+
+/// Club events. Null when the backend is not configured.
+final eventsApiProvider = Provider<EventsApi?>((ref) => null);
+
+/// Live club events show once the clubs.events flag is on (anyone can
+/// browse; taking part needs sign-in). Until then, samples.
+final liveEventsProvider = Provider<bool>((ref) {
+  if (ref.watch(eventsApiProvider) == null) return false;
+  return ref.watch(enabledFlagsProvider).value?.contains('clubs.events') ??
       false;
 });

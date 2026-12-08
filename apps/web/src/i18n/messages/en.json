@@ -732,5 +732,62 @@
     "catches": "Catches",
     "grams": "{value} g",
     "mm": "{value} mm"
+  },
+  "eventsPage": {
+    "title": "Club events",
+    "none": "No open events right now.",
+    "back": "Community",
+    "states": {
+      "published": "Open",
+      "results": "Results"
+    },
+    "registeredCount": "{count} registered",
+    "dates": "{start} – {end}",
+    "submitUntil": "Entries close {time}",
+    "rules": "Rules",
+    "species": "Eligible species",
+    "anySpecies": "Any species",
+    "waters": "Eligible waters",
+    "anyWater": "Any water",
+    "scoring": "Scoring",
+    "maxEntries": "Up to {count} entries per angler",
+    "sponsored": "Sponsored by {name}",
+    "membersOnly": "Club members only",
+    "joinClub": "Join the club",
+    "joined": "You're a club member.",
+    "register": "Register",
+    "registered": "You're registered.",
+    "signIn": "Sign in to take part",
+    "notOpenYet": "You can enter catches once the event starts.",
+    "closed": "Entries are closed.",
+    "submitTitle": "Enter a catch",
+    "submitHelp": "Choose a catch from your diary. Organisers see the species, size, time and photos, never your spot or bait.",
+    "chooseCatch": "Your catch",
+    "noCatches": "Log the catch in your diary first, then come back.",
+    "submit": "Submit entry",
+    "entryOk": "Entry submitted. The organisers will review it.",
+    "errors": {
+      "register": "Register for the event first.",
+      "eligible": "This catch doesn't meet the event rules (species, water, weight or length).",
+      "limit": "You've used all your entries.",
+      "already": "That catch is already entered.",
+      "closed": "Entries are closed.",
+      "members": "This event is for club members only.",
+      "failed": "Something went wrong. Please try again."
+    },
+    "myEntries": "Your entries",
+    "withdraw": "Withdraw",
+    "reviewStates": {
+      "pending": "Waiting for review",
+      "accepted": "Accepted",
+      "rejected": "Rejected",
+      "withdrawn": "Withdrawn"
+    },
+    "results": "Results",
+    "rank": "Rank",
+    "angler": "Angler",
+    "score": "Score",
+    "catches": "Catches",
+    "you": "You"
   }
 }

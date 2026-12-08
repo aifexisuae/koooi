@@ -2120,6 +2120,240 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'was ₹{price}'**
   String offerWasPrice(String price);
+
+  /// No description provided for @eventsNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No open events right now.'**
+  String get eventsNone;
+
+  /// No description provided for @eventsLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load events. Pull to try again.'**
+  String get eventsLoadFailed;
+
+  /// No description provided for @eventRegister.
+  ///
+  /// In en, this message translates to:
+  /// **'Register'**
+  String get eventRegister;
+
+  /// No description provided for @eventRegistered.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re registered.'**
+  String get eventRegistered;
+
+  /// No description provided for @eventJoinClub.
+  ///
+  /// In en, this message translates to:
+  /// **'Join the club'**
+  String get eventJoinClub;
+
+  /// No description provided for @eventMembersOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Club members only'**
+  String get eventMembersOnly;
+
+  /// No description provided for @eventSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to take part'**
+  String get eventSignIn;
+
+  /// No description provided for @eventNotOpenYet.
+  ///
+  /// In en, this message translates to:
+  /// **'You can enter catches once the event starts.'**
+  String get eventNotOpenYet;
+
+  /// No description provided for @eventClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Entries are closed.'**
+  String get eventClosed;
+
+  /// No description provided for @eventSubmitTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a catch'**
+  String get eventSubmitTitle;
+
+  /// No description provided for @eventSubmitHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a synced catch from your diary. Organisers see the species, size, time and photos, never your spot or bait.'**
+  String get eventSubmitHelp;
+
+  /// No description provided for @eventNoCatches.
+  ///
+  /// In en, this message translates to:
+  /// **'Log the catch in your diary first. It shows here once synced.'**
+  String get eventNoCatches;
+
+  /// No description provided for @eventEntryOk.
+  ///
+  /// In en, this message translates to:
+  /// **'Entry submitted. The organisers will review it.'**
+  String get eventEntryOk;
+
+  /// No description provided for @eventErrRegister.
+  ///
+  /// In en, this message translates to:
+  /// **'Register for the event first.'**
+  String get eventErrRegister;
+
+  /// No description provided for @eventErrEligible.
+  ///
+  /// In en, this message translates to:
+  /// **'This catch doesn\'t meet the event rules (species, water, weight or length).'**
+  String get eventErrEligible;
+
+  /// No description provided for @eventErrLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ve used all your entries.'**
+  String get eventErrLimit;
+
+  /// No description provided for @eventErrAlready.
+  ///
+  /// In en, this message translates to:
+  /// **'That catch is already entered.'**
+  String get eventErrAlready;
+
+  /// No description provided for @eventErrMembers.
+  ///
+  /// In en, this message translates to:
+  /// **'This event is for club members only.'**
+  String get eventErrMembers;
+
+  /// No description provided for @eventErrFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Please try again.'**
+  String get eventErrFailed;
+
+  /// No description provided for @eventMyEntries.
+  ///
+  /// In en, this message translates to:
+  /// **'Your entries'**
+  String get eventMyEntries;
+
+  /// No description provided for @eventWithdraw.
+  ///
+  /// In en, this message translates to:
+  /// **'Withdraw'**
+  String get eventWithdraw;
+
+  /// No description provided for @eventStatePending.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for review'**
+  String get eventStatePending;
+
+  /// No description provided for @eventStateAccepted.
+  ///
+  /// In en, this message translates to:
+  /// **'Accepted'**
+  String get eventStateAccepted;
+
+  /// No description provided for @eventStateRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Rejected'**
+  String get eventStateRejected;
+
+  /// No description provided for @eventStateWithdrawn.
+  ///
+  /// In en, this message translates to:
+  /// **'Withdrawn'**
+  String get eventStateWithdrawn;
+
+  /// No description provided for @eventResults.
+  ///
+  /// In en, this message translates to:
+  /// **'Results'**
+  String get eventResults;
+
+  /// No description provided for @eventYou.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get eventYou;
+
+  /// No description provided for @eventAngler.
+  ///
+  /// In en, this message translates to:
+  /// **'Angler'**
+  String get eventAngler;
+
+  /// No description provided for @eventScoringHeaviest.
+  ///
+  /// In en, this message translates to:
+  /// **'Heaviest fish wins'**
+  String get eventScoringHeaviest;
+
+  /// No description provided for @eventScoringLongest.
+  ///
+  /// In en, this message translates to:
+  /// **'Longest fish wins'**
+  String get eventScoringLongest;
+
+  /// No description provided for @eventScoringCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Most fish wins'**
+  String get eventScoringCount;
+
+  /// No description provided for @eventAnySpecies.
+  ///
+  /// In en, this message translates to:
+  /// **'Any species'**
+  String get eventAnySpecies;
+
+  /// No description provided for @eventAnyWater.
+  ///
+  /// In en, this message translates to:
+  /// **'Any water'**
+  String get eventAnyWater;
+
+  /// No description provided for @waterLake.
+  ///
+  /// In en, this message translates to:
+  /// **'Lake'**
+  String get waterLake;
+
+  /// No description provided for @eventSponsored.
+  ///
+  /// In en, this message translates to:
+  /// **'Sponsored by {name}'**
+  String eventSponsored(String name);
+
+  /// No description provided for @eventSubmitUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'Entries close {time}'**
+  String eventSubmitUntil(String time);
+
+  /// No description provided for @eventMaxEntries.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to {count} entries per angler'**
+  String eventMaxEntries(int count);
+
+  /// No description provided for @eventGrams.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} g'**
+  String eventGrams(int value);
+
+  /// No description provided for @eventMm.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} mm'**
+  String eventMm(int value);
 }
 
 class _AppLocalizationsDelegate

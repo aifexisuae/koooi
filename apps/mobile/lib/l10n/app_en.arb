@@ -554,5 +554,79 @@
         "type": "String"
       }
     }
+  },
+  "eventsNone": "No open events right now.",
+  "eventsLoadFailed": "Couldn't load events. Pull to try again.",
+  "eventRegister": "Register",
+  "eventRegistered": "You're registered.",
+  "eventJoinClub": "Join the club",
+  "eventMembersOnly": "Club members only",
+  "eventSignIn": "Sign in to take part",
+  "eventNotOpenYet": "You can enter catches once the event starts.",
+  "eventClosed": "Entries are closed.",
+  "eventSubmitTitle": "Enter a catch",
+  "eventSubmitHelp": "Choose a synced catch from your diary. Organisers see the species, size, time and photos, never your spot or bait.",
+  "eventNoCatches": "Log the catch in your diary first. It shows here once synced.",
+  "eventEntryOk": "Entry submitted. The organisers will review it.",
+  "eventErrRegister": "Register for the event first.",
+  "eventErrEligible": "This catch doesn't meet the event rules (species, water, weight or length).",
+  "eventErrLimit": "You've used all your entries.",
+  "eventErrAlready": "That catch is already entered.",
+  "eventErrMembers": "This event is for club members only.",
+  "eventErrFailed": "Something went wrong. Please try again.",
+  "eventMyEntries": "Your entries",
+  "eventWithdraw": "Withdraw",
+  "eventStatePending": "Waiting for review",
+  "eventStateAccepted": "Accepted",
+  "eventStateRejected": "Rejected",
+  "eventStateWithdrawn": "Withdrawn",
+  "eventResults": "Results",
+  "eventYou": "You",
+  "eventAngler": "Angler",
+  "eventScoringHeaviest": "Heaviest fish wins",
+  "eventScoringLongest": "Longest fish wins",
+  "eventScoringCount": "Most fish wins",
+  "eventAnySpecies": "Any species",
+  "eventAnyWater": "Any water",
+  "waterLake": "Lake",
+  "eventSponsored": "Sponsored by {name}",
+  "@eventSponsored": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "eventSubmitUntil": "Entries close {time}",
+  "@eventSubmitUntil": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "eventMaxEntries": "Up to {count} entries per angler",
+  "@eventMaxEntries": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "eventGrams": "{value} g",
+  "@eventGrams": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "eventMm": "{value} mm",
+  "@eventMm": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
   }
 }
