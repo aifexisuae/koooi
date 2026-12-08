@@ -1,15 +1,19 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../data/data_providers.dart';
 import '../../l10n/generated/app_localizations.dart';
 
-class HomeShell extends StatelessWidget {
+class HomeShell extends ConsumerWidget {
   const HomeShell({super.key, required this.shell});
 
   final StatefulNavigationShell shell;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    // Keeps diary sync alive: it runs on sign-in and after each save.
+    ref.listen(syncControllerProvider, (_, _) {});
     final l = AppLocalizations.of(context);
     return Scaffold(
       body: shell,

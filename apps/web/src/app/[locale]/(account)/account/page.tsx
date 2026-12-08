@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Suspense } from "react";
 
 import { isLocale, locales } from "@/i18n/config";
@@ -105,6 +106,14 @@ async function AccountBody({
         firstRun={firstRun}
         askAdult={configValue("onboarding.require_adult_confirmation") === true}
       />
+      {!firstRun && (
+        <Link
+          href={`/${locale}/diary`}
+          className="min-h-12 rounded border border-current/40 px-4 py-3 text-center font-semibold"
+        >
+          {t.diaryPage.link}
+        </Link>
+      )}
       {user.email && (
         <p className="text-sm">
           {t.account.signedInAs.split("{email}")[0]}

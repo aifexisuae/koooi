@@ -1,6 +1,7 @@
 import 'package:drift/drift.dart' show DatabaseConnection;
 import 'package:drift/native.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:koooi/app/app.dart';
@@ -14,6 +15,8 @@ Future<LocalDb> pumpKoooi(
   WidgetTester tester, {
   String locale = 'en',
   String? route,
+  List<Override> overrides = const [],
+  Future<void> Function(LocalDb db)? seed,
 }) async {
   tester.view.physicalSize = const Size(1080, 2400);
   tester.view.devicePixelRatio = 2.625;
@@ -28,11 +31,13 @@ Future<LocalDb> pumpKoooi(
   );
   addTearDown(db.close);
   await db.writeSetting('locale', locale);
+  if (seed != null) await seed(db);
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
         localDbProvider.overrideWithValue(db),
         nowProvider.overrideWithValue(DateTime(2026, 12, 7, 6, 30)),
+        ...overrides,
       ],
       child: const KoooiApp(),
     ),

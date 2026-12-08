@@ -4,6 +4,8 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/providers.dart';
+import '../../data/catch_sync.dart';
+import '../../data/data_providers.dart';
 import '../../data/local_db.dart';
 import '../../design/tokens.g.dart';
 import '../../l10n/generated/app_localizations.dart';
@@ -35,7 +37,8 @@ class _LogCatchScreenState extends ConsumerState<LogCatchScreen> {
   _Step _step = _Step.photo;
   bool _hasPhoto = false;
   String? _speciesId;
-  String _spotId = SampleConditions.savedSpotIds.first;
+  String? _spotId;
+  bool _spotChosen = false;
   DateTime? _caughtAt;
   bool _released = false;
   bool _private = true;
@@ -60,6 +63,8 @@ class _LogCatchScreenState extends ConsumerState<LogCatchScreen> {
     _caughtAt = null;
     _released = false;
     _private = true;
+    _spotId = null;
+    _spotChosen = false;
     for (final c in [_weight, _length, _bait, _note]) {
       c.clear();
     }
@@ -89,10 +94,19 @@ class _LogCatchScreenState extends ConsumerState<LogCatchScreen> {
         : null;
   }
 
+  /// Guests start on a sample spot; signed-in anglers start with no spot.
+  String? get _effectiveSpot => _spotChosen
+      ? _spotId
+      : (ref.read(realDataProvider)
+            ? null
+            : SampleConditions.savedSpotIds.first);
+
   Future<void> _save() async {
     if (!_form.currentState!.validate()) return;
     final l = AppLocalizations.of(context);
     final now = ref.read(nowProvider);
+    final real = ref.read(realDataProvider);
+    final uid = ref.read(signedInUidProvider);
     String? text(TextEditingController c) =>
         c.text.trim().isEmpty ? null : c.text.trim();
     await ref
@@ -100,7 +114,7 @@ class _LogCatchScreenState extends ConsumerState<LogCatchScreen> {
         .addDraft(
           CatchDraftsCompanion.insert(
             speciesId: Value(_speciesId),
-            spotId: _spotId,
+            spotId: Value(_effectiveSpot),
             caughtAt: _caughtAt ?? now,
             weightKg: Value(_parse(_weight.text)),
             lengthCm: Value(_parse(_length.text)),
@@ -110,13 +124,18 @@ class _LogCatchScreenState extends ConsumerState<LogCatchScreen> {
             isPrivate: Value(_private),
             hasPhoto: Value(_hasPhoto),
             createdAt: now,
+            ownerId: Value(real ? uid : null),
+            clientUuid: Value(real ? newClientUuid() : null),
+            syncState: Value(real ? 'pending' : 'local'),
           ),
         );
     if (!mounted) return;
-    ScaffoldMessenger.of(context)
-        .showSnackBar(SnackBar(content: Text(l.logSavedOnPhone)));
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(real ? l.logSavedSyncing : l.logSavedOnPhone)),
+    );
     _reset();
     context.push('/diary');
+    if (real) await ref.read(syncControllerProvider.notifier).sync();
   }
 
   @override
@@ -199,6 +218,7 @@ class _LogCatchScreenState extends ConsumerState<LogCatchScreen> {
 
   Widget _suggestions(AppLocalizations l) {
     final fmt = Fmt(context);
+    final catalogue = ref.watch(speciesCatalogueProvider);
     return ListView(
       padding: const EdgeInsetsDirectional.all(KoooiTokens.space4),
       children: [
@@ -232,11 +252,11 @@ class _LogCatchScreenState extends ConsumerState<LogCatchScreen> {
                   padding: const EdgeInsetsDirectional.all(KoooiTokens.space3),
                   child: Row(
                     children: [
-                      SpeciesAvatar(species: SampleData.speciesById(id)),
+                      SpeciesAvatar(species: catalogue[id]!),
                       const SizedBox(width: KoooiTokens.space3),
                       Expanded(
                         child: SpeciesNames(
-                          species: SampleData.speciesById(id),
+                          species: catalogue[id]!,
                           dense: true,
                         ),
                       ),
@@ -260,7 +280,7 @@ class _LogCatchScreenState extends ConsumerState<LogCatchScreen> {
     children: [
       Text(l.logPickSpecies, style: Theme.of(context).textTheme.titleLarge),
       const SizedBox(height: KoooiTokens.space3),
-      for (final s in SampleData.species)
+      for (final s in ref.watch(speciesListProvider))
         ListTile(
           leading: SpeciesAvatar(species: s, size: 40),
           title: SpeciesNames(species: s, dense: true),
@@ -279,7 +299,9 @@ class _LogCatchScreenState extends ConsumerState<LogCatchScreen> {
     final fmt = Fmt(context);
     final species = _speciesId == null
         ? null
-        : SampleData.speciesById(_speciesId!);
+        : ref.watch(speciesCatalogueProvider)[_speciesId!];
+    final real = ref.watch(realDataProvider);
+    final mySpots = ref.watch(mySpotsProvider).value ?? const [];
     final DateTime caught = _caughtAt ?? ref.watch(nowProvider);
     return Form(
       key: _form,
@@ -331,24 +353,37 @@ class _LogCatchScreenState extends ConsumerState<LogCatchScreen> {
               child: Text(l.logChange),
             ),
           ),
-          DropdownButtonFormField<String>(
-            initialValue: _spotId,
+          DropdownButtonFormField<String?>(
+            key: const Key('spot'),
+            initialValue: _effectiveSpot,
             decoration: InputDecoration(
               labelText: l.logWhere,
               prefixIcon: const Icon(Icons.place_outlined),
             ),
             isExpanded: true,
-            items: [
-              for (final s in SampleData.spots)
-                DropdownMenuItem(
-                  value: s.id,
-                  child: Text(
-                    s.name.of(locale),
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                ),
-            ],
-            onChanged: (v) => setState(() => _spotId = v ?? _spotId),
+            items: real
+                ? [
+                    DropdownMenuItem(value: null, child: Text(l.logNoSpot)),
+                    for (final s in mySpots)
+                      DropdownMenuItem(
+                        value: s.id,
+                        child: Text(s.label, overflow: TextOverflow.ellipsis),
+                      ),
+                  ]
+                : [
+                    for (final s in SampleData.spots)
+                      DropdownMenuItem(
+                        value: s.id,
+                        child: Text(
+                          s.name.of(locale),
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                  ],
+            onChanged: (v) => setState(() {
+              _spotId = v;
+              _spotChosen = true;
+            }),
           ),
           const SizedBox(height: KoooiTokens.space3),
           Row(
@@ -409,7 +444,7 @@ class _LogCatchScreenState extends ConsumerState<LogCatchScreen> {
               key: const Key('saveCatch'),
               onPressed: _save,
               icon: const Icon(Icons.save_outlined),
-              label: Text(l.logSaveDraft),
+              label: Text(real ? l.logSaveCatch : l.logSaveDraft),
             ),
           ),
         ],

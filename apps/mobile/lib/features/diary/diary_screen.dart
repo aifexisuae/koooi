@@ -4,7 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../app/providers.dart';
+import '../../data/data_providers.dart';
 import '../../design/tokens.g.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../../prototype/moon.dart';
@@ -21,11 +21,13 @@ class DiaryScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
     final entries = ref.watch(diaryProvider);
+    final real = ref.watch(realDataProvider);
     return DefaultTabController(
       length: 2,
       child: Scaffold(
         appBar: AppBar(
           title: Text(l.diary),
+          actions: [if (real) const _SyncButton()],
           bottom: TabBar(
             tabs: [
               Tab(text: l.diaryCatches),
@@ -51,13 +53,32 @@ class _CatchList extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
-    if (entries.isEmpty) return Center(child: Text(l.diaryEmpty));
-    return ListView.separated(
+    final real = ref.watch(realDataProvider);
+    if (entries.isEmpty) {
+      return Center(
+        child: Padding(
+          padding: const EdgeInsetsDirectional.all(KoooiTokens.space6),
+          child: Text(
+            real ? l.diaryEmptySignedIn : l.diaryEmpty,
+            textAlign: TextAlign.center,
+          ),
+        ),
+      );
+    }
+    // Guests see the sample banner; signed-in anglers see only their data.
+    final offset = real ? 0 : 1;
+    final list = ListView.separated(
       padding: const EdgeInsetsDirectional.all(KoooiTokens.space4),
-      itemCount: entries.length + 1,
+      itemCount: entries.length + offset,
       separatorBuilder: (_, _) => const SizedBox(height: KoooiTokens.space2),
-      itemBuilder: (context, i) =>
-          i == 0 ? const PrototypeBanner() : _EntryCard(entry: entries[i - 1]),
+      itemBuilder: (context, i) => i < offset
+          ? const PrototypeBanner()
+          : _EntryCard(entry: entries[i - offset]),
+    );
+    if (!real) return list;
+    return RefreshIndicator(
+      onRefresh: () => ref.read(syncControllerProvider.notifier).sync(),
+      child: list,
     );
   }
 }
@@ -86,9 +107,7 @@ class _EntryCard extends ConsumerWidget {
         ],
       ),
     );
-    if (ok ?? false) {
-      await ref.read(localDbProvider).deleteDraft(entry.draftId!);
-    }
+    if (ok ?? false) await deleteEntry(ref, entry);
   }
 
   @override
@@ -98,8 +117,13 @@ class _EntryCard extends ConsumerWidget {
     final fmt = Fmt(context);
     final species = entry.speciesId == null
         ? null
-        : SampleData.speciesById(entry.speciesId!);
-    final spot = SampleData.spotById(entry.spotId);
+        : ref.watch(speciesCatalogueProvider)[entry.speciesId!];
+    final speciesText = entry.speciesName ?? entry.speciesId;
+    final spotText = switch (entry.source) {
+      EntrySource.sample || EntrySource.phone when entry.spotId != null =>
+        SampleData.spotById(entry.spotId!).name.of(locale),
+      _ => entry.spotLabel,
+    };
     final facts = [
       if (entry.weightKg != null) '${fmt.number(entry.weightKg!)} kg',
       if (entry.lengthCm != null)
@@ -119,23 +143,30 @@ class _EntryCard extends ConsumerWidget {
                     : SpeciesAvatar(species: species),
                 const SizedBox(width: KoooiTokens.space3),
                 Expanded(
-                  child: species == null
-                      ? Text(l.unknownSpecies)
-                      : SpeciesNames(species: species, dense: true),
+                  child: species != null
+                      ? SpeciesNames(species: species, dense: true)
+                      : Text(speciesText ?? l.unknownSpecies),
                 ),
               ],
             ),
             const SizedBox(height: KoooiTokens.space2),
-            if (entry.onPhone)
-              Chip(
-                avatar: const Icon(Icons.phone_android, size: 16),
-                label: Text(l.diaryOnThisPhone),
-                visualDensity: VisualDensity.compact,
-              )
-            else
-              const SampleBadge(),
+            switch (entry.source) {
+              EntrySource.sample => const SampleBadge(),
+              EntrySource.phone => _SourceChip(
+                icon: Icons.phone_android,
+                label: l.diaryOnThisPhone,
+              ),
+              EntrySource.synced => _SourceChip(
+                icon: Icons.cloud_done_outlined,
+                label: l.diarySynced,
+              ),
+              EntrySource.waiting => _SourceChip(
+                icon: Icons.cloud_upload_outlined,
+                label: l.diaryWaitingToSync,
+              ),
+            },
             const SizedBox(height: KoooiTokens.space1),
-            Text('${fmt.dateTime(entry.caughtAt)} · ${spot.name.of(locale)}'),
+            Text([fmt.dateTime(entry.caughtAt), ?spotText].join(' · ')),
             if (facts.isNotEmpty) Text(facts.join(' · ')),
             Wrap(
               alignment: WrapAlignment.end,
@@ -146,7 +177,9 @@ class _EntryCard extends ConsumerWidget {
                     icon: const Icon(Icons.delete_outline),
                     label: Text(l.delete),
                   ),
-                if (species != null)
+                if (species != null &&
+                    entry.source != EntrySource.synced &&
+                    entry.source != EntrySource.waiting)
                   TextButton.icon(
                     onPressed: () => context.push('/share/${entry.key}'),
                     icon: const Icon(Icons.ios_share),
@@ -161,22 +194,25 @@ class _EntryCard extends ConsumerWidget {
   }
 }
 
-class _Analytics extends StatelessWidget {
+class _Analytics extends ConsumerWidget {
   const _Analytics({required this.entries});
   final List<DiaryEntry> entries;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final catalogue = ref.watch(speciesCatalogueProvider);
+    final real = ref.watch(realDataProvider);
     final l = AppLocalizations.of(context);
     final locale = Localizations.localeOf(context);
     final fmt = Fmt(context);
+    String name(String id) => catalogue[id]?.common.of(locale) ?? id;
     final bySpecies = <String, int>{};
     final best = <String, double>{};
     final byMoon = <MoonPhase, int>{};
     for (final e in entries) {
       byMoon.update(moonPhase(e.caughtAt), (n) => n + 1, ifAbsent: () => 1);
       final id = e.speciesId;
-      if (id == null) continue;
+      if (id == null || !catalogue.containsKey(id)) continue;
       bySpecies.update(id, (n) => n + 1, ifAbsent: () => 1);
       final w = e.weightKg;
       if (w != null && w > (best[id] ?? 0)) best[id] = w;
@@ -198,15 +234,17 @@ class _Analytics extends StatelessWidget {
             ),
           ],
         ),
-        const SizedBox(height: KoooiTokens.space2),
-        Text(
-          l.statZeroTrips(sampleZeroCatchTrips),
-          style: Theme.of(context).textTheme.bodySmall,
-        ),
+        if (!real) ...[
+          const SizedBox(height: KoooiTokens.space2),
+          Text(
+            l.statZeroTrips(sampleZeroCatchTrips),
+            style: Theme.of(context).textTheme.bodySmall,
+          ),
+        ],
         SectionTitle(l.statBySpecies),
         for (final row in speciesRows)
           _Bar(
-            label: SampleData.speciesById(row.key).common.of(locale),
+            label: name(row.key),
             value: row.value,
             max: speciesRows.first.value,
           ),
@@ -223,11 +261,8 @@ class _Analytics extends StatelessWidget {
         for (final b in best.entries)
           ListTile(
             contentPadding: EdgeInsets.zero,
-            leading: SpeciesAvatar(
-              species: SampleData.speciesById(b.key),
-              size: 40,
-            ),
-            title: Text(SampleData.speciesById(b.key).common.of(locale)),
+            leading: SpeciesAvatar(species: catalogue[b.key]!, size: 40),
+            title: Text(name(b.key)),
             trailing: Text(
               '${fmt.number(b.value)} kg',
               style: Theme.of(context).textTheme.titleMedium,
@@ -297,4 +332,50 @@ class _Bar extends StatelessWidget {
       ],
     ),
   );
+}
+
+class _SourceChip extends StatelessWidget {
+  const _SourceChip({required this.icon, required this.label});
+  final IconData icon;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) => Chip(
+    avatar: Icon(icon, size: 16),
+    label: Text(label),
+    visualDensity: VisualDensity.compact,
+  );
+}
+
+/// Sync now, with the last result as the tooltip.
+class _SyncButton extends ConsumerWidget {
+  const _SyncButton();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    final status = ref.watch(syncControllerProvider);
+    if (status == SyncStatus.syncing) {
+      return Padding(
+        padding: const EdgeInsetsDirectional.all(KoooiTokens.space3),
+        child: SizedBox.square(
+          dimension: 24,
+          child: CircularProgressIndicator(
+            strokeWidth: 2,
+            color: Theme.of(context).appBarTheme.foregroundColor,
+          ),
+        ),
+      );
+    }
+    return IconButton(
+      key: const Key('syncNow'),
+      tooltip: status == SyncStatus.offline
+          ? l.diarySyncOffline
+          : l.diarySyncNow,
+      icon: Icon(
+        status == SyncStatus.offline ? Icons.cloud_off_outlined : Icons.sync,
+      ),
+      onPressed: () => ref.read(syncControllerProvider.notifier).sync(),
+    );
+  }
 }

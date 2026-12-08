@@ -247,5 +247,32 @@
     "electric": "Electric blue and coral",
     "indigo": "Indigo and pink",
     "navy": "Navy and lime"
+  },
+  "diaryPage": {
+    "title": "My diary",
+    "privateNote": "Your catches are private. Only you can see them.",
+    "statCatches": "Catches",
+    "statReleased": "Released",
+    "statHeaviest": "Heaviest",
+    "catches": "Catches",
+    "empty": "No catches yet. Log your first one below.",
+    "unknownSpecies": "Species not known",
+    "released": "Released",
+    "delete": "Delete",
+    "logTitle": "Log a catch",
+    "species": "Species",
+    "when": "When",
+    "spot": "Spot",
+    "noSpot": "No saved spot",
+    "weightKg": "Weight (kg)",
+    "lengthCm": "Length (cm)",
+    "bait": "Bait or lure",
+    "story": "Note",
+    "save": "Save catch",
+    "saved": "Catch saved.",
+    "deleted": "Catch deleted.",
+    "errorInvalid": "Check the date, weight and length, then try again.",
+    "errorSave": "That did not save. Please try again.",
+    "link": "My diary"
   }
 }

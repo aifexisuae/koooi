@@ -471,6 +471,32 @@ class AppLocalizationsHi extends AppLocalizations {
   String get diaryOnThisPhone => 'इस फ़ोन पर';
 
   @override
+  String get logSavedSyncing =>
+      'सेव हुआ। ऑनलाइन होने पर आपकी पकड़ आपके खाते में सिंक होगी।';
+
+  @override
+  String get logNoSpot => 'कोई सेव जगह नहीं';
+
+  @override
+  String get logSaveCatch => 'पकड़ सेव करें';
+
+  @override
+  String get diarySynced => 'सिंक हुआ';
+
+  @override
+  String get diaryWaitingToSync => 'सिंक की प्रतीक्षा';
+
+  @override
+  String get diarySyncNow => 'अभी सिंक करें';
+
+  @override
+  String get diarySyncOffline => 'ऑफ़लाइन। बाद में सिंक होगा';
+
+  @override
+  String get diaryEmptySignedIn =>
+      'अभी कोई पकड़ नहीं। अपनी पहली पकड़ दर्ज करें, वह यहाँ दिखेगी।';
+
+  @override
   String get diaryEmpty => 'अभी कोई पकड़ नहीं। पहली दर्ज करें!';
 
   @override

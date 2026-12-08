@@ -246,9 +246,9 @@ class $CatchDraftsTable extends CatchDrafts
   late final GeneratedColumn<String> spotId = GeneratedColumn<String>(
     'spot_id',
     aliasedName,
-    false,
+    true,
     type: DriftSqlType.string,
-    requiredDuringInsert: true,
+    requiredDuringInsert: false,
   );
   static const VerificationMeta _caughtAtMeta = const VerificationMeta(
     'caughtAt',
@@ -357,6 +357,88 @@ class $CatchDraftsTable extends CatchDrafts
     type: DriftSqlType.dateTime,
     requiredDuringInsert: true,
   );
+  static const VerificationMeta _clientUuidMeta = const VerificationMeta(
+    'clientUuid',
+  );
+  @override
+  late final GeneratedColumn<String> clientUuid = GeneratedColumn<String>(
+    'client_uuid',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _ownerIdMeta = const VerificationMeta(
+    'ownerId',
+  );
+  @override
+  late final GeneratedColumn<String> ownerId = GeneratedColumn<String>(
+    'owner_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _serverIdMeta = const VerificationMeta(
+    'serverId',
+  );
+  @override
+  late final GeneratedColumn<String> serverId = GeneratedColumn<String>(
+    'server_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _serverVersionMeta = const VerificationMeta(
+    'serverVersion',
+  );
+  @override
+  late final GeneratedColumn<int> serverVersion = GeneratedColumn<int>(
+    'server_version',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _syncStateMeta = const VerificationMeta(
+    'syncState',
+  );
+  @override
+  late final GeneratedColumn<String> syncState = GeneratedColumn<String>(
+    'sync_state',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('local'),
+  );
+  static const VerificationMeta _pendingDeleteMeta = const VerificationMeta(
+    'pendingDelete',
+  );
+  @override
+  late final GeneratedColumn<bool> pendingDelete = GeneratedColumn<bool>(
+    'pending_delete',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("pending_delete" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _speciesNameMeta = const VerificationMeta(
+    'speciesName',
+  );
+  @override
+  late final GeneratedColumn<String> speciesName = GeneratedColumn<String>(
+    'species_name',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -371,6 +453,13 @@ class $CatchDraftsTable extends CatchDrafts
     isPrivate,
     hasPhoto,
     createdAt,
+    clientUuid,
+    ownerId,
+    serverId,
+    serverVersion,
+    syncState,
+    pendingDelete,
+    speciesName,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -398,8 +487,6 @@ class $CatchDraftsTable extends CatchDrafts
         _spotIdMeta,
         spotId.isAcceptableOrUnknown(data['spot_id']!, _spotIdMeta),
       );
-    } else if (isInserting) {
-      context.missing(_spotIdMeta);
     }
     if (data.containsKey('caught_at')) {
       context.handle(
@@ -459,6 +546,57 @@ class $CatchDraftsTable extends CatchDrafts
     } else if (isInserting) {
       context.missing(_createdAtMeta);
     }
+    if (data.containsKey('client_uuid')) {
+      context.handle(
+        _clientUuidMeta,
+        clientUuid.isAcceptableOrUnknown(data['client_uuid']!, _clientUuidMeta),
+      );
+    }
+    if (data.containsKey('owner_id')) {
+      context.handle(
+        _ownerIdMeta,
+        ownerId.isAcceptableOrUnknown(data['owner_id']!, _ownerIdMeta),
+      );
+    }
+    if (data.containsKey('server_id')) {
+      context.handle(
+        _serverIdMeta,
+        serverId.isAcceptableOrUnknown(data['server_id']!, _serverIdMeta),
+      );
+    }
+    if (data.containsKey('server_version')) {
+      context.handle(
+        _serverVersionMeta,
+        serverVersion.isAcceptableOrUnknown(
+          data['server_version']!,
+          _serverVersionMeta,
+        ),
+      );
+    }
+    if (data.containsKey('sync_state')) {
+      context.handle(
+        _syncStateMeta,
+        syncState.isAcceptableOrUnknown(data['sync_state']!, _syncStateMeta),
+      );
+    }
+    if (data.containsKey('pending_delete')) {
+      context.handle(
+        _pendingDeleteMeta,
+        pendingDelete.isAcceptableOrUnknown(
+          data['pending_delete']!,
+          _pendingDeleteMeta,
+        ),
+      );
+    }
+    if (data.containsKey('species_name')) {
+      context.handle(
+        _speciesNameMeta,
+        speciesName.isAcceptableOrUnknown(
+          data['species_name']!,
+          _speciesNameMeta,
+        ),
+      );
+    }
     return context;
   }
 
@@ -479,7 +617,7 @@ class $CatchDraftsTable extends CatchDrafts
       spotId: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}spot_id'],
-      )!,
+      ),
       caughtAt: attachedDatabase.typeMapping.read(
         DriftSqlType.dateTime,
         data['${effectivePrefix}caught_at'],
@@ -516,6 +654,34 @@ class $CatchDraftsTable extends CatchDrafts
         DriftSqlType.dateTime,
         data['${effectivePrefix}created_at'],
       )!,
+      clientUuid: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}client_uuid'],
+      ),
+      ownerId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}owner_id'],
+      ),
+      serverId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}server_id'],
+      ),
+      serverVersion: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}server_version'],
+      ),
+      syncState: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}sync_state'],
+      )!,
+      pendingDelete: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}pending_delete'],
+      )!,
+      speciesName: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}species_name'],
+      ),
     );
   }
 
@@ -530,7 +696,10 @@ class CatchDraft extends DataClass implements Insertable<CatchDraft> {
 
   /// Null when the angler does not know the species.
   final String? speciesId;
-  final String spotId;
+
+  /// Sample spot id for guests; the server id of a private spot when signed
+  /// in; null when no spot was chosen.
+  final String? spotId;
   final DateTime caughtAt;
   final double? weightKg;
   final double? lengthCm;
@@ -540,10 +709,21 @@ class CatchDraft extends DataClass implements Insertable<CatchDraft> {
   final bool isPrivate;
   final bool hasPhoto;
   final DateTime createdAt;
+  final String? clientUuid;
+  final String? ownerId;
+  final String? serverId;
+  final int? serverVersion;
+
+  /// local (guest), pending, synced or failed.
+  final String syncState;
+  final bool pendingDelete;
+
+  /// Localised name from the server, for species outside the bundled set.
+  final String? speciesName;
   const CatchDraft({
     required this.id,
     this.speciesId,
-    required this.spotId,
+    this.spotId,
     required this.caughtAt,
     this.weightKg,
     this.lengthCm,
@@ -553,6 +733,13 @@ class CatchDraft extends DataClass implements Insertable<CatchDraft> {
     required this.isPrivate,
     required this.hasPhoto,
     required this.createdAt,
+    this.clientUuid,
+    this.ownerId,
+    this.serverId,
+    this.serverVersion,
+    required this.syncState,
+    required this.pendingDelete,
+    this.speciesName,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -561,7 +748,9 @@ class CatchDraft extends DataClass implements Insertable<CatchDraft> {
     if (!nullToAbsent || speciesId != null) {
       map['species_id'] = Variable<String>(speciesId);
     }
-    map['spot_id'] = Variable<String>(spotId);
+    if (!nullToAbsent || spotId != null) {
+      map['spot_id'] = Variable<String>(spotId);
+    }
     map['caught_at'] = Variable<DateTime>(caughtAt);
     if (!nullToAbsent || weightKg != null) {
       map['weight_kg'] = Variable<double>(weightKg);
@@ -579,6 +768,23 @@ class CatchDraft extends DataClass implements Insertable<CatchDraft> {
     map['is_private'] = Variable<bool>(isPrivate);
     map['has_photo'] = Variable<bool>(hasPhoto);
     map['created_at'] = Variable<DateTime>(createdAt);
+    if (!nullToAbsent || clientUuid != null) {
+      map['client_uuid'] = Variable<String>(clientUuid);
+    }
+    if (!nullToAbsent || ownerId != null) {
+      map['owner_id'] = Variable<String>(ownerId);
+    }
+    if (!nullToAbsent || serverId != null) {
+      map['server_id'] = Variable<String>(serverId);
+    }
+    if (!nullToAbsent || serverVersion != null) {
+      map['server_version'] = Variable<int>(serverVersion);
+    }
+    map['sync_state'] = Variable<String>(syncState);
+    map['pending_delete'] = Variable<bool>(pendingDelete);
+    if (!nullToAbsent || speciesName != null) {
+      map['species_name'] = Variable<String>(speciesName);
+    }
     return map;
   }
 
@@ -588,7 +794,9 @@ class CatchDraft extends DataClass implements Insertable<CatchDraft> {
       speciesId: speciesId == null && nullToAbsent
           ? const Value.absent()
           : Value(speciesId),
-      spotId: Value(spotId),
+      spotId: spotId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(spotId),
       caughtAt: Value(caughtAt),
       weightKg: weightKg == null && nullToAbsent
           ? const Value.absent()
@@ -602,6 +810,23 @@ class CatchDraft extends DataClass implements Insertable<CatchDraft> {
       isPrivate: Value(isPrivate),
       hasPhoto: Value(hasPhoto),
       createdAt: Value(createdAt),
+      clientUuid: clientUuid == null && nullToAbsent
+          ? const Value.absent()
+          : Value(clientUuid),
+      ownerId: ownerId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(ownerId),
+      serverId: serverId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(serverId),
+      serverVersion: serverVersion == null && nullToAbsent
+          ? const Value.absent()
+          : Value(serverVersion),
+      syncState: Value(syncState),
+      pendingDelete: Value(pendingDelete),
+      speciesName: speciesName == null && nullToAbsent
+          ? const Value.absent()
+          : Value(speciesName),
     );
   }
 
@@ -613,7 +838,7 @@ class CatchDraft extends DataClass implements Insertable<CatchDraft> {
     return CatchDraft(
       id: serializer.fromJson<int>(json['id']),
       speciesId: serializer.fromJson<String?>(json['speciesId']),
-      spotId: serializer.fromJson<String>(json['spotId']),
+      spotId: serializer.fromJson<String?>(json['spotId']),
       caughtAt: serializer.fromJson<DateTime>(json['caughtAt']),
       weightKg: serializer.fromJson<double?>(json['weightKg']),
       lengthCm: serializer.fromJson<double?>(json['lengthCm']),
@@ -623,6 +848,13 @@ class CatchDraft extends DataClass implements Insertable<CatchDraft> {
       isPrivate: serializer.fromJson<bool>(json['isPrivate']),
       hasPhoto: serializer.fromJson<bool>(json['hasPhoto']),
       createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      clientUuid: serializer.fromJson<String?>(json['clientUuid']),
+      ownerId: serializer.fromJson<String?>(json['ownerId']),
+      serverId: serializer.fromJson<String?>(json['serverId']),
+      serverVersion: serializer.fromJson<int?>(json['serverVersion']),
+      syncState: serializer.fromJson<String>(json['syncState']),
+      pendingDelete: serializer.fromJson<bool>(json['pendingDelete']),
+      speciesName: serializer.fromJson<String?>(json['speciesName']),
     );
   }
   @override
@@ -631,7 +863,7 @@ class CatchDraft extends DataClass implements Insertable<CatchDraft> {
     return <String, dynamic>{
       'id': serializer.toJson<int>(id),
       'speciesId': serializer.toJson<String?>(speciesId),
-      'spotId': serializer.toJson<String>(spotId),
+      'spotId': serializer.toJson<String?>(spotId),
       'caughtAt': serializer.toJson<DateTime>(caughtAt),
       'weightKg': serializer.toJson<double?>(weightKg),
       'lengthCm': serializer.toJson<double?>(lengthCm),
@@ -641,13 +873,20 @@ class CatchDraft extends DataClass implements Insertable<CatchDraft> {
       'isPrivate': serializer.toJson<bool>(isPrivate),
       'hasPhoto': serializer.toJson<bool>(hasPhoto),
       'createdAt': serializer.toJson<DateTime>(createdAt),
+      'clientUuid': serializer.toJson<String?>(clientUuid),
+      'ownerId': serializer.toJson<String?>(ownerId),
+      'serverId': serializer.toJson<String?>(serverId),
+      'serverVersion': serializer.toJson<int?>(serverVersion),
+      'syncState': serializer.toJson<String>(syncState),
+      'pendingDelete': serializer.toJson<bool>(pendingDelete),
+      'speciesName': serializer.toJson<String?>(speciesName),
     };
   }
 
   CatchDraft copyWith({
     int? id,
     Value<String?> speciesId = const Value.absent(),
-    String? spotId,
+    Value<String?> spotId = const Value.absent(),
     DateTime? caughtAt,
     Value<double?> weightKg = const Value.absent(),
     Value<double?> lengthCm = const Value.absent(),
@@ -657,10 +896,17 @@ class CatchDraft extends DataClass implements Insertable<CatchDraft> {
     bool? isPrivate,
     bool? hasPhoto,
     DateTime? createdAt,
+    Value<String?> clientUuid = const Value.absent(),
+    Value<String?> ownerId = const Value.absent(),
+    Value<String?> serverId = const Value.absent(),
+    Value<int?> serverVersion = const Value.absent(),
+    String? syncState,
+    bool? pendingDelete,
+    Value<String?> speciesName = const Value.absent(),
   }) => CatchDraft(
     id: id ?? this.id,
     speciesId: speciesId.present ? speciesId.value : this.speciesId,
-    spotId: spotId ?? this.spotId,
+    spotId: spotId.present ? spotId.value : this.spotId,
     caughtAt: caughtAt ?? this.caughtAt,
     weightKg: weightKg.present ? weightKg.value : this.weightKg,
     lengthCm: lengthCm.present ? lengthCm.value : this.lengthCm,
@@ -670,6 +916,15 @@ class CatchDraft extends DataClass implements Insertable<CatchDraft> {
     isPrivate: isPrivate ?? this.isPrivate,
     hasPhoto: hasPhoto ?? this.hasPhoto,
     createdAt: createdAt ?? this.createdAt,
+    clientUuid: clientUuid.present ? clientUuid.value : this.clientUuid,
+    ownerId: ownerId.present ? ownerId.value : this.ownerId,
+    serverId: serverId.present ? serverId.value : this.serverId,
+    serverVersion: serverVersion.present
+        ? serverVersion.value
+        : this.serverVersion,
+    syncState: syncState ?? this.syncState,
+    pendingDelete: pendingDelete ?? this.pendingDelete,
+    speciesName: speciesName.present ? speciesName.value : this.speciesName,
   );
   CatchDraft copyWithCompanion(CatchDraftsCompanion data) {
     return CatchDraft(
@@ -685,6 +940,21 @@ class CatchDraft extends DataClass implements Insertable<CatchDraft> {
       isPrivate: data.isPrivate.present ? data.isPrivate.value : this.isPrivate,
       hasPhoto: data.hasPhoto.present ? data.hasPhoto.value : this.hasPhoto,
       createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      clientUuid: data.clientUuid.present
+          ? data.clientUuid.value
+          : this.clientUuid,
+      ownerId: data.ownerId.present ? data.ownerId.value : this.ownerId,
+      serverId: data.serverId.present ? data.serverId.value : this.serverId,
+      serverVersion: data.serverVersion.present
+          ? data.serverVersion.value
+          : this.serverVersion,
+      syncState: data.syncState.present ? data.syncState.value : this.syncState,
+      pendingDelete: data.pendingDelete.present
+          ? data.pendingDelete.value
+          : this.pendingDelete,
+      speciesName: data.speciesName.present
+          ? data.speciesName.value
+          : this.speciesName,
     );
   }
 
@@ -702,7 +972,14 @@ class CatchDraft extends DataClass implements Insertable<CatchDraft> {
           ..write('released: $released, ')
           ..write('isPrivate: $isPrivate, ')
           ..write('hasPhoto: $hasPhoto, ')
-          ..write('createdAt: $createdAt')
+          ..write('createdAt: $createdAt, ')
+          ..write('clientUuid: $clientUuid, ')
+          ..write('ownerId: $ownerId, ')
+          ..write('serverId: $serverId, ')
+          ..write('serverVersion: $serverVersion, ')
+          ..write('syncState: $syncState, ')
+          ..write('pendingDelete: $pendingDelete, ')
+          ..write('speciesName: $speciesName')
           ..write(')'))
         .toString();
   }
@@ -721,6 +998,13 @@ class CatchDraft extends DataClass implements Insertable<CatchDraft> {
     isPrivate,
     hasPhoto,
     createdAt,
+    clientUuid,
+    ownerId,
+    serverId,
+    serverVersion,
+    syncState,
+    pendingDelete,
+    speciesName,
   );
   @override
   bool operator ==(Object other) =>
@@ -737,13 +1021,20 @@ class CatchDraft extends DataClass implements Insertable<CatchDraft> {
           other.released == this.released &&
           other.isPrivate == this.isPrivate &&
           other.hasPhoto == this.hasPhoto &&
-          other.createdAt == this.createdAt);
+          other.createdAt == this.createdAt &&
+          other.clientUuid == this.clientUuid &&
+          other.ownerId == this.ownerId &&
+          other.serverId == this.serverId &&
+          other.serverVersion == this.serverVersion &&
+          other.syncState == this.syncState &&
+          other.pendingDelete == this.pendingDelete &&
+          other.speciesName == this.speciesName);
 }
 
 class CatchDraftsCompanion extends UpdateCompanion<CatchDraft> {
   final Value<int> id;
   final Value<String?> speciesId;
-  final Value<String> spotId;
+  final Value<String?> spotId;
   final Value<DateTime> caughtAt;
   final Value<double?> weightKg;
   final Value<double?> lengthCm;
@@ -753,6 +1044,13 @@ class CatchDraftsCompanion extends UpdateCompanion<CatchDraft> {
   final Value<bool> isPrivate;
   final Value<bool> hasPhoto;
   final Value<DateTime> createdAt;
+  final Value<String?> clientUuid;
+  final Value<String?> ownerId;
+  final Value<String?> serverId;
+  final Value<int?> serverVersion;
+  final Value<String> syncState;
+  final Value<bool> pendingDelete;
+  final Value<String?> speciesName;
   const CatchDraftsCompanion({
     this.id = const Value.absent(),
     this.speciesId = const Value.absent(),
@@ -766,11 +1064,18 @@ class CatchDraftsCompanion extends UpdateCompanion<CatchDraft> {
     this.isPrivate = const Value.absent(),
     this.hasPhoto = const Value.absent(),
     this.createdAt = const Value.absent(),
+    this.clientUuid = const Value.absent(),
+    this.ownerId = const Value.absent(),
+    this.serverId = const Value.absent(),
+    this.serverVersion = const Value.absent(),
+    this.syncState = const Value.absent(),
+    this.pendingDelete = const Value.absent(),
+    this.speciesName = const Value.absent(),
   });
   CatchDraftsCompanion.insert({
     this.id = const Value.absent(),
     this.speciesId = const Value.absent(),
-    required String spotId,
+    this.spotId = const Value.absent(),
     required DateTime caughtAt,
     this.weightKg = const Value.absent(),
     this.lengthCm = const Value.absent(),
@@ -780,8 +1085,14 @@ class CatchDraftsCompanion extends UpdateCompanion<CatchDraft> {
     this.isPrivate = const Value.absent(),
     this.hasPhoto = const Value.absent(),
     required DateTime createdAt,
-  }) : spotId = Value(spotId),
-       caughtAt = Value(caughtAt),
+    this.clientUuid = const Value.absent(),
+    this.ownerId = const Value.absent(),
+    this.serverId = const Value.absent(),
+    this.serverVersion = const Value.absent(),
+    this.syncState = const Value.absent(),
+    this.pendingDelete = const Value.absent(),
+    this.speciesName = const Value.absent(),
+  }) : caughtAt = Value(caughtAt),
        createdAt = Value(createdAt);
   static Insertable<CatchDraft> custom({
     Expression<int>? id,
@@ -796,6 +1107,13 @@ class CatchDraftsCompanion extends UpdateCompanion<CatchDraft> {
     Expression<bool>? isPrivate,
     Expression<bool>? hasPhoto,
     Expression<DateTime>? createdAt,
+    Expression<String>? clientUuid,
+    Expression<String>? ownerId,
+    Expression<String>? serverId,
+    Expression<int>? serverVersion,
+    Expression<String>? syncState,
+    Expression<bool>? pendingDelete,
+    Expression<String>? speciesName,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
@@ -810,13 +1128,20 @@ class CatchDraftsCompanion extends UpdateCompanion<CatchDraft> {
       if (isPrivate != null) 'is_private': isPrivate,
       if (hasPhoto != null) 'has_photo': hasPhoto,
       if (createdAt != null) 'created_at': createdAt,
+      if (clientUuid != null) 'client_uuid': clientUuid,
+      if (ownerId != null) 'owner_id': ownerId,
+      if (serverId != null) 'server_id': serverId,
+      if (serverVersion != null) 'server_version': serverVersion,
+      if (syncState != null) 'sync_state': syncState,
+      if (pendingDelete != null) 'pending_delete': pendingDelete,
+      if (speciesName != null) 'species_name': speciesName,
     });
   }
 
   CatchDraftsCompanion copyWith({
     Value<int>? id,
     Value<String?>? speciesId,
-    Value<String>? spotId,
+    Value<String?>? spotId,
     Value<DateTime>? caughtAt,
     Value<double?>? weightKg,
     Value<double?>? lengthCm,
@@ -826,6 +1151,13 @@ class CatchDraftsCompanion extends UpdateCompanion<CatchDraft> {
     Value<bool>? isPrivate,
     Value<bool>? hasPhoto,
     Value<DateTime>? createdAt,
+    Value<String?>? clientUuid,
+    Value<String?>? ownerId,
+    Value<String?>? serverId,
+    Value<int?>? serverVersion,
+    Value<String>? syncState,
+    Value<bool>? pendingDelete,
+    Value<String?>? speciesName,
   }) {
     return CatchDraftsCompanion(
       id: id ?? this.id,
@@ -840,6 +1172,13 @@ class CatchDraftsCompanion extends UpdateCompanion<CatchDraft> {
       isPrivate: isPrivate ?? this.isPrivate,
       hasPhoto: hasPhoto ?? this.hasPhoto,
       createdAt: createdAt ?? this.createdAt,
+      clientUuid: clientUuid ?? this.clientUuid,
+      ownerId: ownerId ?? this.ownerId,
+      serverId: serverId ?? this.serverId,
+      serverVersion: serverVersion ?? this.serverVersion,
+      syncState: syncState ?? this.syncState,
+      pendingDelete: pendingDelete ?? this.pendingDelete,
+      speciesName: speciesName ?? this.speciesName,
     );
   }
 
@@ -882,6 +1221,27 @@ class CatchDraftsCompanion extends UpdateCompanion<CatchDraft> {
     if (createdAt.present) {
       map['created_at'] = Variable<DateTime>(createdAt.value);
     }
+    if (clientUuid.present) {
+      map['client_uuid'] = Variable<String>(clientUuid.value);
+    }
+    if (ownerId.present) {
+      map['owner_id'] = Variable<String>(ownerId.value);
+    }
+    if (serverId.present) {
+      map['server_id'] = Variable<String>(serverId.value);
+    }
+    if (serverVersion.present) {
+      map['server_version'] = Variable<int>(serverVersion.value);
+    }
+    if (syncState.present) {
+      map['sync_state'] = Variable<String>(syncState.value);
+    }
+    if (pendingDelete.present) {
+      map['pending_delete'] = Variable<bool>(pendingDelete.value);
+    }
+    if (speciesName.present) {
+      map['species_name'] = Variable<String>(speciesName.value);
+    }
     return map;
   }
 
@@ -899,7 +1259,897 @@ class CatchDraftsCompanion extends UpdateCompanion<CatchDraft> {
           ..write('released: $released, ')
           ..write('isPrivate: $isPrivate, ')
           ..write('hasPhoto: $hasPhoto, ')
-          ..write('createdAt: $createdAt')
+          ..write('createdAt: $createdAt, ')
+          ..write('clientUuid: $clientUuid, ')
+          ..write('ownerId: $ownerId, ')
+          ..write('serverId: $serverId, ')
+          ..write('serverVersion: $serverVersion, ')
+          ..write('syncState: $syncState, ')
+          ..write('pendingDelete: $pendingDelete, ')
+          ..write('speciesName: $speciesName')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $MySpotsTable extends MySpots with TableInfo<$MySpotsTable, MySpot> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $MySpotsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _ownerIdMeta = const VerificationMeta(
+    'ownerId',
+  );
+  @override
+  late final GeneratedColumn<String> ownerId = GeneratedColumn<String>(
+    'owner_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _labelMeta = const VerificationMeta('label');
+  @override
+  late final GeneratedColumn<String> label = GeneratedColumn<String>(
+    'label',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _waterTypeMeta = const VerificationMeta(
+    'waterType',
+  );
+  @override
+  late final GeneratedColumn<String> waterType = GeneratedColumn<String>(
+    'water_type',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _latMeta = const VerificationMeta('lat');
+  @override
+  late final GeneratedColumn<double> lat = GeneratedColumn<double>(
+    'lat',
+    aliasedName,
+    false,
+    type: DriftSqlType.double,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _lngMeta = const VerificationMeta('lng');
+  @override
+  late final GeneratedColumn<double> lng = GeneratedColumn<double>(
+    'lng',
+    aliasedName,
+    false,
+    type: DriftSqlType.double,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    ownerId,
+    label,
+    waterType,
+    lat,
+    lng,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'my_spots';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<MySpot> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('owner_id')) {
+      context.handle(
+        _ownerIdMeta,
+        ownerId.isAcceptableOrUnknown(data['owner_id']!, _ownerIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_ownerIdMeta);
+    }
+    if (data.containsKey('label')) {
+      context.handle(
+        _labelMeta,
+        label.isAcceptableOrUnknown(data['label']!, _labelMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_labelMeta);
+    }
+    if (data.containsKey('water_type')) {
+      context.handle(
+        _waterTypeMeta,
+        waterType.isAcceptableOrUnknown(data['water_type']!, _waterTypeMeta),
+      );
+    }
+    if (data.containsKey('lat')) {
+      context.handle(
+        _latMeta,
+        lat.isAcceptableOrUnknown(data['lat']!, _latMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_latMeta);
+    }
+    if (data.containsKey('lng')) {
+      context.handle(
+        _lngMeta,
+        lng.isAcceptableOrUnknown(data['lng']!, _lngMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_lngMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  MySpot map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return MySpot(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      ownerId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}owner_id'],
+      )!,
+      label: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}label'],
+      )!,
+      waterType: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}water_type'],
+      ),
+      lat: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}lat'],
+      )!,
+      lng: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}lng'],
+      )!,
+    );
+  }
+
+  @override
+  $MySpotsTable createAlias(String alias) {
+    return $MySpotsTable(attachedDatabase, alias);
+  }
+}
+
+class MySpot extends DataClass implements Insertable<MySpot> {
+  final String id;
+  final String ownerId;
+  final String label;
+  final String? waterType;
+  final double lat;
+  final double lng;
+  const MySpot({
+    required this.id,
+    required this.ownerId,
+    required this.label,
+    this.waterType,
+    required this.lat,
+    required this.lng,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['owner_id'] = Variable<String>(ownerId);
+    map['label'] = Variable<String>(label);
+    if (!nullToAbsent || waterType != null) {
+      map['water_type'] = Variable<String>(waterType);
+    }
+    map['lat'] = Variable<double>(lat);
+    map['lng'] = Variable<double>(lng);
+    return map;
+  }
+
+  MySpotsCompanion toCompanion(bool nullToAbsent) {
+    return MySpotsCompanion(
+      id: Value(id),
+      ownerId: Value(ownerId),
+      label: Value(label),
+      waterType: waterType == null && nullToAbsent
+          ? const Value.absent()
+          : Value(waterType),
+      lat: Value(lat),
+      lng: Value(lng),
+    );
+  }
+
+  factory MySpot.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return MySpot(
+      id: serializer.fromJson<String>(json['id']),
+      ownerId: serializer.fromJson<String>(json['ownerId']),
+      label: serializer.fromJson<String>(json['label']),
+      waterType: serializer.fromJson<String?>(json['waterType']),
+      lat: serializer.fromJson<double>(json['lat']),
+      lng: serializer.fromJson<double>(json['lng']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'ownerId': serializer.toJson<String>(ownerId),
+      'label': serializer.toJson<String>(label),
+      'waterType': serializer.toJson<String?>(waterType),
+      'lat': serializer.toJson<double>(lat),
+      'lng': serializer.toJson<double>(lng),
+    };
+  }
+
+  MySpot copyWith({
+    String? id,
+    String? ownerId,
+    String? label,
+    Value<String?> waterType = const Value.absent(),
+    double? lat,
+    double? lng,
+  }) => MySpot(
+    id: id ?? this.id,
+    ownerId: ownerId ?? this.ownerId,
+    label: label ?? this.label,
+    waterType: waterType.present ? waterType.value : this.waterType,
+    lat: lat ?? this.lat,
+    lng: lng ?? this.lng,
+  );
+  MySpot copyWithCompanion(MySpotsCompanion data) {
+    return MySpot(
+      id: data.id.present ? data.id.value : this.id,
+      ownerId: data.ownerId.present ? data.ownerId.value : this.ownerId,
+      label: data.label.present ? data.label.value : this.label,
+      waterType: data.waterType.present ? data.waterType.value : this.waterType,
+      lat: data.lat.present ? data.lat.value : this.lat,
+      lng: data.lng.present ? data.lng.value : this.lng,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('MySpot(')
+          ..write('id: $id, ')
+          ..write('ownerId: $ownerId, ')
+          ..write('label: $label, ')
+          ..write('waterType: $waterType, ')
+          ..write('lat: $lat, ')
+          ..write('lng: $lng')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, ownerId, label, waterType, lat, lng);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is MySpot &&
+          other.id == this.id &&
+          other.ownerId == this.ownerId &&
+          other.label == this.label &&
+          other.waterType == this.waterType &&
+          other.lat == this.lat &&
+          other.lng == this.lng);
+}
+
+class MySpotsCompanion extends UpdateCompanion<MySpot> {
+  final Value<String> id;
+  final Value<String> ownerId;
+  final Value<String> label;
+  final Value<String?> waterType;
+  final Value<double> lat;
+  final Value<double> lng;
+  final Value<int> rowid;
+  const MySpotsCompanion({
+    this.id = const Value.absent(),
+    this.ownerId = const Value.absent(),
+    this.label = const Value.absent(),
+    this.waterType = const Value.absent(),
+    this.lat = const Value.absent(),
+    this.lng = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  MySpotsCompanion.insert({
+    required String id,
+    required String ownerId,
+    required String label,
+    this.waterType = const Value.absent(),
+    required double lat,
+    required double lng,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       ownerId = Value(ownerId),
+       label = Value(label),
+       lat = Value(lat),
+       lng = Value(lng);
+  static Insertable<MySpot> custom({
+    Expression<String>? id,
+    Expression<String>? ownerId,
+    Expression<String>? label,
+    Expression<String>? waterType,
+    Expression<double>? lat,
+    Expression<double>? lng,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (ownerId != null) 'owner_id': ownerId,
+      if (label != null) 'label': label,
+      if (waterType != null) 'water_type': waterType,
+      if (lat != null) 'lat': lat,
+      if (lng != null) 'lng': lng,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  MySpotsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? ownerId,
+    Value<String>? label,
+    Value<String?>? waterType,
+    Value<double>? lat,
+    Value<double>? lng,
+    Value<int>? rowid,
+  }) {
+    return MySpotsCompanion(
+      id: id ?? this.id,
+      ownerId: ownerId ?? this.ownerId,
+      label: label ?? this.label,
+      waterType: waterType ?? this.waterType,
+      lat: lat ?? this.lat,
+      lng: lng ?? this.lng,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (ownerId.present) {
+      map['owner_id'] = Variable<String>(ownerId.value);
+    }
+    if (label.present) {
+      map['label'] = Variable<String>(label.value);
+    }
+    if (waterType.present) {
+      map['water_type'] = Variable<String>(waterType.value);
+    }
+    if (lat.present) {
+      map['lat'] = Variable<double>(lat.value);
+    }
+    if (lng.present) {
+      map['lng'] = Variable<double>(lng.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('MySpotsCompanion(')
+          ..write('id: $id, ')
+          ..write('ownerId: $ownerId, ')
+          ..write('label: $label, ')
+          ..write('waterType: $waterType, ')
+          ..write('lat: $lat, ')
+          ..write('lng: $lng, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $CatalogueSpeciesTable extends CatalogueSpecies
+    with TableInfo<$CatalogueSpeciesTable, CatalogueEntry> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $CatalogueSpeciesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _slugMeta = const VerificationMeta('slug');
+  @override
+  late final GeneratedColumn<String> slug = GeneratedColumn<String>(
+    'slug',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _localeMeta = const VerificationMeta('locale');
+  @override
+  late final GeneratedColumn<String> locale = GeneratedColumn<String>(
+    'locale',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _commonNameMeta = const VerificationMeta(
+    'commonName',
+  );
+  @override
+  late final GeneratedColumn<String> commonName = GeneratedColumn<String>(
+    'common_name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _malayalamNameMeta = const VerificationMeta(
+    'malayalamName',
+  );
+  @override
+  late final GeneratedColumn<String> malayalamName = GeneratedColumn<String>(
+    'malayalam_name',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _scientificNameMeta = const VerificationMeta(
+    'scientificName',
+  );
+  @override
+  late final GeneratedColumn<String> scientificName = GeneratedColumn<String>(
+    'scientific_name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _habitatMeta = const VerificationMeta(
+    'habitat',
+  );
+  @override
+  late final GeneratedColumn<String> habitat = GeneratedColumn<String>(
+    'habitat',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _sortOrderMeta = const VerificationMeta(
+    'sortOrder',
+  );
+  @override
+  late final GeneratedColumn<int> sortOrder = GeneratedColumn<int>(
+    'sort_order',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    slug,
+    locale,
+    commonName,
+    malayalamName,
+    scientificName,
+    habitat,
+    sortOrder,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'catalogue_species';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<CatalogueEntry> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('slug')) {
+      context.handle(
+        _slugMeta,
+        slug.isAcceptableOrUnknown(data['slug']!, _slugMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_slugMeta);
+    }
+    if (data.containsKey('locale')) {
+      context.handle(
+        _localeMeta,
+        locale.isAcceptableOrUnknown(data['locale']!, _localeMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_localeMeta);
+    }
+    if (data.containsKey('common_name')) {
+      context.handle(
+        _commonNameMeta,
+        commonName.isAcceptableOrUnknown(data['common_name']!, _commonNameMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_commonNameMeta);
+    }
+    if (data.containsKey('malayalam_name')) {
+      context.handle(
+        _malayalamNameMeta,
+        malayalamName.isAcceptableOrUnknown(
+          data['malayalam_name']!,
+          _malayalamNameMeta,
+        ),
+      );
+    }
+    if (data.containsKey('scientific_name')) {
+      context.handle(
+        _scientificNameMeta,
+        scientificName.isAcceptableOrUnknown(
+          data['scientific_name']!,
+          _scientificNameMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_scientificNameMeta);
+    }
+    if (data.containsKey('habitat')) {
+      context.handle(
+        _habitatMeta,
+        habitat.isAcceptableOrUnknown(data['habitat']!, _habitatMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_habitatMeta);
+    }
+    if (data.containsKey('sort_order')) {
+      context.handle(
+        _sortOrderMeta,
+        sortOrder.isAcceptableOrUnknown(data['sort_order']!, _sortOrderMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_sortOrderMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {slug, locale};
+  @override
+  CatalogueEntry map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return CatalogueEntry(
+      slug: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}slug'],
+      )!,
+      locale: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}locale'],
+      )!,
+      commonName: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}common_name'],
+      )!,
+      malayalamName: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}malayalam_name'],
+      ),
+      scientificName: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}scientific_name'],
+      )!,
+      habitat: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}habitat'],
+      )!,
+      sortOrder: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}sort_order'],
+      )!,
+    );
+  }
+
+  @override
+  $CatalogueSpeciesTable createAlias(String alias) {
+    return $CatalogueSpeciesTable(attachedDatabase, alias);
+  }
+}
+
+class CatalogueEntry extends DataClass implements Insertable<CatalogueEntry> {
+  final String slug;
+  final String locale;
+  final String commonName;
+  final String? malayalamName;
+  final String scientificName;
+  final String habitat;
+  final int sortOrder;
+  const CatalogueEntry({
+    required this.slug,
+    required this.locale,
+    required this.commonName,
+    this.malayalamName,
+    required this.scientificName,
+    required this.habitat,
+    required this.sortOrder,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['slug'] = Variable<String>(slug);
+    map['locale'] = Variable<String>(locale);
+    map['common_name'] = Variable<String>(commonName);
+    if (!nullToAbsent || malayalamName != null) {
+      map['malayalam_name'] = Variable<String>(malayalamName);
+    }
+    map['scientific_name'] = Variable<String>(scientificName);
+    map['habitat'] = Variable<String>(habitat);
+    map['sort_order'] = Variable<int>(sortOrder);
+    return map;
+  }
+
+  CatalogueSpeciesCompanion toCompanion(bool nullToAbsent) {
+    return CatalogueSpeciesCompanion(
+      slug: Value(slug),
+      locale: Value(locale),
+      commonName: Value(commonName),
+      malayalamName: malayalamName == null && nullToAbsent
+          ? const Value.absent()
+          : Value(malayalamName),
+      scientificName: Value(scientificName),
+      habitat: Value(habitat),
+      sortOrder: Value(sortOrder),
+    );
+  }
+
+  factory CatalogueEntry.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return CatalogueEntry(
+      slug: serializer.fromJson<String>(json['slug']),
+      locale: serializer.fromJson<String>(json['locale']),
+      commonName: serializer.fromJson<String>(json['commonName']),
+      malayalamName: serializer.fromJson<String?>(json['malayalamName']),
+      scientificName: serializer.fromJson<String>(json['scientificName']),
+      habitat: serializer.fromJson<String>(json['habitat']),
+      sortOrder: serializer.fromJson<int>(json['sortOrder']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'slug': serializer.toJson<String>(slug),
+      'locale': serializer.toJson<String>(locale),
+      'commonName': serializer.toJson<String>(commonName),
+      'malayalamName': serializer.toJson<String?>(malayalamName),
+      'scientificName': serializer.toJson<String>(scientificName),
+      'habitat': serializer.toJson<String>(habitat),
+      'sortOrder': serializer.toJson<int>(sortOrder),
+    };
+  }
+
+  CatalogueEntry copyWith({
+    String? slug,
+    String? locale,
+    String? commonName,
+    Value<String?> malayalamName = const Value.absent(),
+    String? scientificName,
+    String? habitat,
+    int? sortOrder,
+  }) => CatalogueEntry(
+    slug: slug ?? this.slug,
+    locale: locale ?? this.locale,
+    commonName: commonName ?? this.commonName,
+    malayalamName: malayalamName.present
+        ? malayalamName.value
+        : this.malayalamName,
+    scientificName: scientificName ?? this.scientificName,
+    habitat: habitat ?? this.habitat,
+    sortOrder: sortOrder ?? this.sortOrder,
+  );
+  CatalogueEntry copyWithCompanion(CatalogueSpeciesCompanion data) {
+    return CatalogueEntry(
+      slug: data.slug.present ? data.slug.value : this.slug,
+      locale: data.locale.present ? data.locale.value : this.locale,
+      commonName: data.commonName.present
+          ? data.commonName.value
+          : this.commonName,
+      malayalamName: data.malayalamName.present
+          ? data.malayalamName.value
+          : this.malayalamName,
+      scientificName: data.scientificName.present
+          ? data.scientificName.value
+          : this.scientificName,
+      habitat: data.habitat.present ? data.habitat.value : this.habitat,
+      sortOrder: data.sortOrder.present ? data.sortOrder.value : this.sortOrder,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CatalogueEntry(')
+          ..write('slug: $slug, ')
+          ..write('locale: $locale, ')
+          ..write('commonName: $commonName, ')
+          ..write('malayalamName: $malayalamName, ')
+          ..write('scientificName: $scientificName, ')
+          ..write('habitat: $habitat, ')
+          ..write('sortOrder: $sortOrder')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    slug,
+    locale,
+    commonName,
+    malayalamName,
+    scientificName,
+    habitat,
+    sortOrder,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is CatalogueEntry &&
+          other.slug == this.slug &&
+          other.locale == this.locale &&
+          other.commonName == this.commonName &&
+          other.malayalamName == this.malayalamName &&
+          other.scientificName == this.scientificName &&
+          other.habitat == this.habitat &&
+          other.sortOrder == this.sortOrder);
+}
+
+class CatalogueSpeciesCompanion extends UpdateCompanion<CatalogueEntry> {
+  final Value<String> slug;
+  final Value<String> locale;
+  final Value<String> commonName;
+  final Value<String?> malayalamName;
+  final Value<String> scientificName;
+  final Value<String> habitat;
+  final Value<int> sortOrder;
+  final Value<int> rowid;
+  const CatalogueSpeciesCompanion({
+    this.slug = const Value.absent(),
+    this.locale = const Value.absent(),
+    this.commonName = const Value.absent(),
+    this.malayalamName = const Value.absent(),
+    this.scientificName = const Value.absent(),
+    this.habitat = const Value.absent(),
+    this.sortOrder = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  CatalogueSpeciesCompanion.insert({
+    required String slug,
+    required String locale,
+    required String commonName,
+    this.malayalamName = const Value.absent(),
+    required String scientificName,
+    required String habitat,
+    required int sortOrder,
+    this.rowid = const Value.absent(),
+  }) : slug = Value(slug),
+       locale = Value(locale),
+       commonName = Value(commonName),
+       scientificName = Value(scientificName),
+       habitat = Value(habitat),
+       sortOrder = Value(sortOrder);
+  static Insertable<CatalogueEntry> custom({
+    Expression<String>? slug,
+    Expression<String>? locale,
+    Expression<String>? commonName,
+    Expression<String>? malayalamName,
+    Expression<String>? scientificName,
+    Expression<String>? habitat,
+    Expression<int>? sortOrder,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (slug != null) 'slug': slug,
+      if (locale != null) 'locale': locale,
+      if (commonName != null) 'common_name': commonName,
+      if (malayalamName != null) 'malayalam_name': malayalamName,
+      if (scientificName != null) 'scientific_name': scientificName,
+      if (habitat != null) 'habitat': habitat,
+      if (sortOrder != null) 'sort_order': sortOrder,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  CatalogueSpeciesCompanion copyWith({
+    Value<String>? slug,
+    Value<String>? locale,
+    Value<String>? commonName,
+    Value<String?>? malayalamName,
+    Value<String>? scientificName,
+    Value<String>? habitat,
+    Value<int>? sortOrder,
+    Value<int>? rowid,
+  }) {
+    return CatalogueSpeciesCompanion(
+      slug: slug ?? this.slug,
+      locale: locale ?? this.locale,
+      commonName: commonName ?? this.commonName,
+      malayalamName: malayalamName ?? this.malayalamName,
+      scientificName: scientificName ?? this.scientificName,
+      habitat: habitat ?? this.habitat,
+      sortOrder: sortOrder ?? this.sortOrder,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (slug.present) {
+      map['slug'] = Variable<String>(slug.value);
+    }
+    if (locale.present) {
+      map['locale'] = Variable<String>(locale.value);
+    }
+    if (commonName.present) {
+      map['common_name'] = Variable<String>(commonName.value);
+    }
+    if (malayalamName.present) {
+      map['malayalam_name'] = Variable<String>(malayalamName.value);
+    }
+    if (scientificName.present) {
+      map['scientific_name'] = Variable<String>(scientificName.value);
+    }
+    if (habitat.present) {
+      map['habitat'] = Variable<String>(habitat.value);
+    }
+    if (sortOrder.present) {
+      map['sort_order'] = Variable<int>(sortOrder.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CatalogueSpeciesCompanion(')
+          ..write('slug: $slug, ')
+          ..write('locale: $locale, ')
+          ..write('commonName: $commonName, ')
+          ..write('malayalamName: $malayalamName, ')
+          ..write('scientificName: $scientificName, ')
+          ..write('habitat: $habitat, ')
+          ..write('sortOrder: $sortOrder, ')
+          ..write('rowid: $rowid')
           ..write(')'))
         .toString();
   }
@@ -910,6 +2160,10 @@ abstract class _$LocalDb extends GeneratedDatabase {
   $LocalDbManager get managers => $LocalDbManager(this);
   late final $LocalSettingsTable localSettings = $LocalSettingsTable(this);
   late final $CatchDraftsTable catchDrafts = $CatchDraftsTable(this);
+  late final $MySpotsTable mySpots = $MySpotsTable(this);
+  late final $CatalogueSpeciesTable catalogueSpecies = $CatalogueSpeciesTable(
+    this,
+  );
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -917,6 +2171,8 @@ abstract class _$LocalDb extends GeneratedDatabase {
   List<DatabaseSchemaEntity> get allSchemaEntities => [
     localSettings,
     catchDrafts,
+    mySpots,
+    catalogueSpecies,
   ];
 }
 
@@ -1071,7 +2327,7 @@ typedef $$CatchDraftsTableCreateCompanionBuilder =
     CatchDraftsCompanion Function({
       Value<int> id,
       Value<String?> speciesId,
-      required String spotId,
+      Value<String?> spotId,
       required DateTime caughtAt,
       Value<double?> weightKg,
       Value<double?> lengthCm,
@@ -1081,12 +2337,19 @@ typedef $$CatchDraftsTableCreateCompanionBuilder =
       Value<bool> isPrivate,
       Value<bool> hasPhoto,
       required DateTime createdAt,
+      Value<String?> clientUuid,
+      Value<String?> ownerId,
+      Value<String?> serverId,
+      Value<int?> serverVersion,
+      Value<String> syncState,
+      Value<bool> pendingDelete,
+      Value<String?> speciesName,
     });
 typedef $$CatchDraftsTableUpdateCompanionBuilder =
     CatchDraftsCompanion Function({
       Value<int> id,
       Value<String?> speciesId,
-      Value<String> spotId,
+      Value<String?> spotId,
       Value<DateTime> caughtAt,
       Value<double?> weightKg,
       Value<double?> lengthCm,
@@ -1096,6 +2359,13 @@ typedef $$CatchDraftsTableUpdateCompanionBuilder =
       Value<bool> isPrivate,
       Value<bool> hasPhoto,
       Value<DateTime> createdAt,
+      Value<String?> clientUuid,
+      Value<String?> ownerId,
+      Value<String?> serverId,
+      Value<int?> serverVersion,
+      Value<String> syncState,
+      Value<bool> pendingDelete,
+      Value<String?> speciesName,
     });
 
 class $$CatchDraftsTableFilterComposer
@@ -1164,6 +2434,41 @@ class $$CatchDraftsTableFilterComposer
 
   ColumnFilters<DateTime> get createdAt => $composableBuilder(
     column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get clientUuid => $composableBuilder(
+    column: $table.clientUuid,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get ownerId => $composableBuilder(
+    column: $table.ownerId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get serverId => $composableBuilder(
+    column: $table.serverId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get serverVersion => $composableBuilder(
+    column: $table.serverVersion,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get syncState => $composableBuilder(
+    column: $table.syncState,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get pendingDelete => $composableBuilder(
+    column: $table.pendingDelete,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get speciesName => $composableBuilder(
+    column: $table.speciesName,
     builder: (column) => ColumnFilters(column),
   );
 }
@@ -1236,6 +2541,41 @@ class $$CatchDraftsTableOrderingComposer
     column: $table.createdAt,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<String> get clientUuid => $composableBuilder(
+    column: $table.clientUuid,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get ownerId => $composableBuilder(
+    column: $table.ownerId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get serverId => $composableBuilder(
+    column: $table.serverId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get serverVersion => $composableBuilder(
+    column: $table.serverVersion,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get syncState => $composableBuilder(
+    column: $table.syncState,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get pendingDelete => $composableBuilder(
+    column: $table.pendingDelete,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get speciesName => $composableBuilder(
+    column: $table.speciesName,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$CatchDraftsTableAnnotationComposer
@@ -1282,6 +2622,35 @@ class $$CatchDraftsTableAnnotationComposer
 
   GeneratedColumn<DateTime> get createdAt =>
       $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<String> get clientUuid => $composableBuilder(
+    column: $table.clientUuid,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get ownerId =>
+      $composableBuilder(column: $table.ownerId, builder: (column) => column);
+
+  GeneratedColumn<String> get serverId =>
+      $composableBuilder(column: $table.serverId, builder: (column) => column);
+
+  GeneratedColumn<int> get serverVersion => $composableBuilder(
+    column: $table.serverVersion,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get syncState =>
+      $composableBuilder(column: $table.syncState, builder: (column) => column);
+
+  GeneratedColumn<bool> get pendingDelete => $composableBuilder(
+    column: $table.pendingDelete,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get speciesName => $composableBuilder(
+    column: $table.speciesName,
+    builder: (column) => column,
+  );
 }
 
 class $$CatchDraftsTableTableManager
@@ -1317,7 +2686,7 @@ class $$CatchDraftsTableTableManager
               ({
                 Value<int> id = const Value.absent(),
                 Value<String?> speciesId = const Value.absent(),
-                Value<String> spotId = const Value.absent(),
+                Value<String?> spotId = const Value.absent(),
                 Value<DateTime> caughtAt = const Value.absent(),
                 Value<double?> weightKg = const Value.absent(),
                 Value<double?> lengthCm = const Value.absent(),
@@ -1327,6 +2696,13 @@ class $$CatchDraftsTableTableManager
                 Value<bool> isPrivate = const Value.absent(),
                 Value<bool> hasPhoto = const Value.absent(),
                 Value<DateTime> createdAt = const Value.absent(),
+                Value<String?> clientUuid = const Value.absent(),
+                Value<String?> ownerId = const Value.absent(),
+                Value<String?> serverId = const Value.absent(),
+                Value<int?> serverVersion = const Value.absent(),
+                Value<String> syncState = const Value.absent(),
+                Value<bool> pendingDelete = const Value.absent(),
+                Value<String?> speciesName = const Value.absent(),
               }) => CatchDraftsCompanion(
                 id: id,
                 speciesId: speciesId,
@@ -1340,12 +2716,19 @@ class $$CatchDraftsTableTableManager
                 isPrivate: isPrivate,
                 hasPhoto: hasPhoto,
                 createdAt: createdAt,
+                clientUuid: clientUuid,
+                ownerId: ownerId,
+                serverId: serverId,
+                serverVersion: serverVersion,
+                syncState: syncState,
+                pendingDelete: pendingDelete,
+                speciesName: speciesName,
               ),
           createCompanionCallback:
               ({
                 Value<int> id = const Value.absent(),
                 Value<String?> speciesId = const Value.absent(),
-                required String spotId,
+                Value<String?> spotId = const Value.absent(),
                 required DateTime caughtAt,
                 Value<double?> weightKg = const Value.absent(),
                 Value<double?> lengthCm = const Value.absent(),
@@ -1355,6 +2738,13 @@ class $$CatchDraftsTableTableManager
                 Value<bool> isPrivate = const Value.absent(),
                 Value<bool> hasPhoto = const Value.absent(),
                 required DateTime createdAt,
+                Value<String?> clientUuid = const Value.absent(),
+                Value<String?> ownerId = const Value.absent(),
+                Value<String?> serverId = const Value.absent(),
+                Value<int?> serverVersion = const Value.absent(),
+                Value<String> syncState = const Value.absent(),
+                Value<bool> pendingDelete = const Value.absent(),
+                Value<String?> speciesName = const Value.absent(),
               }) => CatchDraftsCompanion.insert(
                 id: id,
                 speciesId: speciesId,
@@ -1368,6 +2758,13 @@ class $$CatchDraftsTableTableManager
                 isPrivate: isPrivate,
                 hasPhoto: hasPhoto,
                 createdAt: createdAt,
+                clientUuid: clientUuid,
+                ownerId: ownerId,
+                serverId: serverId,
+                serverVersion: serverVersion,
+                syncState: syncState,
+                pendingDelete: pendingDelete,
+                speciesName: speciesName,
               ),
           withReferenceMapper: (p0) => p0
               .map(
@@ -1400,6 +2797,480 @@ typedef $$CatchDraftsTableProcessedTableManager =
       CatchDraft,
       PrefetchHooks Function()
     >;
+typedef $$MySpotsTableCreateCompanionBuilder = MySpotsCompanion Function({
+  required String id,
+  required String ownerId,
+  required String label,
+  Value<String?> waterType,
+  required double lat,
+  required double lng,
+  Value<int> rowid,
+});
+typedef $$MySpotsTableUpdateCompanionBuilder = MySpotsCompanion Function({
+  Value<String> id,
+  Value<String> ownerId,
+  Value<String> label,
+  Value<String?> waterType,
+  Value<double> lat,
+  Value<double> lng,
+  Value<int> rowid,
+});
+
+class $$MySpotsTableFilterComposer extends Composer<_$LocalDb, $MySpotsTable> {
+  $$MySpotsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get ownerId => $composableBuilder(
+    column: $table.ownerId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get label => $composableBuilder(
+    column: $table.label,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get waterType => $composableBuilder(
+    column: $table.waterType,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get lat => $composableBuilder(
+    column: $table.lat,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get lng => $composableBuilder(
+    column: $table.lng,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$MySpotsTableOrderingComposer
+    extends Composer<_$LocalDb, $MySpotsTable> {
+  $$MySpotsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get ownerId => $composableBuilder(
+    column: $table.ownerId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get label => $composableBuilder(
+    column: $table.label,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get waterType => $composableBuilder(
+    column: $table.waterType,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get lat => $composableBuilder(
+    column: $table.lat,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get lng => $composableBuilder(
+    column: $table.lng,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$MySpotsTableAnnotationComposer
+    extends Composer<_$LocalDb, $MySpotsTable> {
+  $$MySpotsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get ownerId =>
+      $composableBuilder(column: $table.ownerId, builder: (column) => column);
+
+  GeneratedColumn<String> get label =>
+      $composableBuilder(column: $table.label, builder: (column) => column);
+
+  GeneratedColumn<String> get waterType =>
+      $composableBuilder(column: $table.waterType, builder: (column) => column);
+
+  GeneratedColumn<double> get lat =>
+      $composableBuilder(column: $table.lat, builder: (column) => column);
+
+  GeneratedColumn<double> get lng =>
+      $composableBuilder(column: $table.lng, builder: (column) => column);
+}
+
+class $$MySpotsTableTableManager
+    extends
+        RootTableManager<
+          _$LocalDb,
+          $MySpotsTable,
+          MySpot,
+          $$MySpotsTableFilterComposer,
+          $$MySpotsTableOrderingComposer,
+          $$MySpotsTableAnnotationComposer,
+          $$MySpotsTableCreateCompanionBuilder,
+          $$MySpotsTableUpdateCompanionBuilder,
+          (MySpot, BaseReferences<_$LocalDb, $MySpotsTable, MySpot>),
+          MySpot,
+          PrefetchHooks Function()
+        > {
+  $$MySpotsTableTableManager(_$LocalDb db, $MySpotsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$MySpotsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$MySpotsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$MySpotsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> ownerId = const Value.absent(),
+                Value<String> label = const Value.absent(),
+                Value<String?> waterType = const Value.absent(),
+                Value<double> lat = const Value.absent(),
+                Value<double> lng = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => MySpotsCompanion(
+                id: id,
+                ownerId: ownerId,
+                label: label,
+                waterType: waterType,
+                lat: lat,
+                lng: lng,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String ownerId,
+                required String label,
+                Value<String?> waterType = const Value.absent(),
+                required double lat,
+                required double lng,
+                Value<int> rowid = const Value.absent(),
+              }) => MySpotsCompanion.insert(
+                id: id,
+                ownerId: ownerId,
+                label: label,
+                waterType: waterType,
+                lat: lat,
+                lng: lng,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$MySpotsTable, MySpot>(table),
+                  BaseReferences<_$LocalDb, $MySpotsTable, MySpot>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$MySpotsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$LocalDb,
+      $MySpotsTable,
+      MySpot,
+      $$MySpotsTableFilterComposer,
+      $$MySpotsTableOrderingComposer,
+      $$MySpotsTableAnnotationComposer,
+      $$MySpotsTableCreateCompanionBuilder,
+      $$MySpotsTableUpdateCompanionBuilder,
+      (MySpot, BaseReferences<_$LocalDb, $MySpotsTable, MySpot>),
+      MySpot,
+      PrefetchHooks Function()
+    >;
+typedef $$CatalogueSpeciesTableCreateCompanionBuilder =
+    CatalogueSpeciesCompanion Function({
+      required String slug,
+      required String locale,
+      required String commonName,
+      Value<String?> malayalamName,
+      required String scientificName,
+      required String habitat,
+      required int sortOrder,
+      Value<int> rowid,
+    });
+typedef $$CatalogueSpeciesTableUpdateCompanionBuilder =
+    CatalogueSpeciesCompanion Function({
+      Value<String> slug,
+      Value<String> locale,
+      Value<String> commonName,
+      Value<String?> malayalamName,
+      Value<String> scientificName,
+      Value<String> habitat,
+      Value<int> sortOrder,
+      Value<int> rowid,
+    });
+
+class $$CatalogueSpeciesTableFilterComposer
+    extends Composer<_$LocalDb, $CatalogueSpeciesTable> {
+  $$CatalogueSpeciesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get slug => $composableBuilder(
+    column: $table.slug,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get locale => $composableBuilder(
+    column: $table.locale,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get commonName => $composableBuilder(
+    column: $table.commonName,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get malayalamName => $composableBuilder(
+    column: $table.malayalamName,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get scientificName => $composableBuilder(
+    column: $table.scientificName,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get habitat => $composableBuilder(
+    column: $table.habitat,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get sortOrder => $composableBuilder(
+    column: $table.sortOrder,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$CatalogueSpeciesTableOrderingComposer
+    extends Composer<_$LocalDb, $CatalogueSpeciesTable> {
+  $$CatalogueSpeciesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get slug => $composableBuilder(
+    column: $table.slug,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get locale => $composableBuilder(
+    column: $table.locale,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get commonName => $composableBuilder(
+    column: $table.commonName,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get malayalamName => $composableBuilder(
+    column: $table.malayalamName,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get scientificName => $composableBuilder(
+    column: $table.scientificName,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get habitat => $composableBuilder(
+    column: $table.habitat,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get sortOrder => $composableBuilder(
+    column: $table.sortOrder,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$CatalogueSpeciesTableAnnotationComposer
+    extends Composer<_$LocalDb, $CatalogueSpeciesTable> {
+  $$CatalogueSpeciesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get slug =>
+      $composableBuilder(column: $table.slug, builder: (column) => column);
+
+  GeneratedColumn<String> get locale =>
+      $composableBuilder(column: $table.locale, builder: (column) => column);
+
+  GeneratedColumn<String> get commonName => $composableBuilder(
+    column: $table.commonName,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get malayalamName => $composableBuilder(
+    column: $table.malayalamName,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get scientificName => $composableBuilder(
+    column: $table.scientificName,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get habitat =>
+      $composableBuilder(column: $table.habitat, builder: (column) => column);
+
+  GeneratedColumn<int> get sortOrder =>
+      $composableBuilder(column: $table.sortOrder, builder: (column) => column);
+}
+
+class $$CatalogueSpeciesTableTableManager
+    extends
+        RootTableManager<
+          _$LocalDb,
+          $CatalogueSpeciesTable,
+          CatalogueEntry,
+          $$CatalogueSpeciesTableFilterComposer,
+          $$CatalogueSpeciesTableOrderingComposer,
+          $$CatalogueSpeciesTableAnnotationComposer,
+          $$CatalogueSpeciesTableCreateCompanionBuilder,
+          $$CatalogueSpeciesTableUpdateCompanionBuilder,
+          (
+            CatalogueEntry,
+            BaseReferences<_$LocalDb, $CatalogueSpeciesTable, CatalogueEntry>,
+          ),
+          CatalogueEntry,
+          PrefetchHooks Function()
+        > {
+  $$CatalogueSpeciesTableTableManager(
+    _$LocalDb db,
+    $CatalogueSpeciesTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$CatalogueSpeciesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$CatalogueSpeciesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$CatalogueSpeciesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> slug = const Value.absent(),
+                Value<String> locale = const Value.absent(),
+                Value<String> commonName = const Value.absent(),
+                Value<String?> malayalamName = const Value.absent(),
+                Value<String> scientificName = const Value.absent(),
+                Value<String> habitat = const Value.absent(),
+                Value<int> sortOrder = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => CatalogueSpeciesCompanion(
+                slug: slug,
+                locale: locale,
+                commonName: commonName,
+                malayalamName: malayalamName,
+                scientificName: scientificName,
+                habitat: habitat,
+                sortOrder: sortOrder,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String slug,
+                required String locale,
+                required String commonName,
+                Value<String?> malayalamName = const Value.absent(),
+                required String scientificName,
+                required String habitat,
+                required int sortOrder,
+                Value<int> rowid = const Value.absent(),
+              }) => CatalogueSpeciesCompanion.insert(
+                slug: slug,
+                locale: locale,
+                commonName: commonName,
+                malayalamName: malayalamName,
+                scientificName: scientificName,
+                habitat: habitat,
+                sortOrder: sortOrder,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$CatalogueSpeciesTable, CatalogueEntry>(table),
+                  BaseReferences<
+                    _$LocalDb,
+                    $CatalogueSpeciesTable,
+                    CatalogueEntry
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$CatalogueSpeciesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$LocalDb,
+      $CatalogueSpeciesTable,
+      CatalogueEntry,
+      $$CatalogueSpeciesTableFilterComposer,
+      $$CatalogueSpeciesTableOrderingComposer,
+      $$CatalogueSpeciesTableAnnotationComposer,
+      $$CatalogueSpeciesTableCreateCompanionBuilder,
+      $$CatalogueSpeciesTableUpdateCompanionBuilder,
+      (
+        CatalogueEntry,
+        BaseReferences<_$LocalDb, $CatalogueSpeciesTable, CatalogueEntry>,
+      ),
+      CatalogueEntry,
+      PrefetchHooks Function()
+    >;
 
 class $LocalDbManager {
   final _$LocalDb _db;
@@ -1408,4 +3279,8 @@ class $LocalDbManager {
       $$LocalSettingsTableTableManager(_db, _db.localSettings);
   $$CatchDraftsTableTableManager get catchDrafts =>
       $$CatchDraftsTableTableManager(_db, _db.catchDrafts);
+  $$MySpotsTableTableManager get mySpots =>
+      $$MySpotsTableTableManager(_db, _db.mySpots);
+  $$CatalogueSpeciesTableTableManager get catalogueSpecies =>
+      $$CatalogueSpeciesTableTableManager(_db, _db.catalogueSpecies);
 }

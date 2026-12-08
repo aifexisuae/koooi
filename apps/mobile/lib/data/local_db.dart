@@ -13,14 +13,20 @@ class LocalSettings extends Table {
   Set<Column<Object>> get primaryKey => {key};
 }
 
-/// Catch drafts logged on the device (Phase 1 prototype, FR-05). Private
-/// by default (FR-03). Phase 2/3 sync adds a server id and sync status.
+/// Catches logged on the device (FR-05). Private by default (FR-03).
+///
+/// Guest rows (no [ownerId]) stay on the phone. Rows of a signed-in angler
+/// are queued here first and synced with `save_catch` (offline first): the
+/// server keeps the rules; the phone keeps a copy for offline use.
 class CatchDrafts extends Table {
   IntColumn get id => integer().autoIncrement()();
 
   /// Null when the angler does not know the species.
   TextColumn get speciesId => text().nullable()();
-  TextColumn get spotId => text()();
+
+  /// Sample spot id for guests; the server id of a private spot when signed
+  /// in; null when no spot was chosen.
+  TextColumn get spotId => text().nullable()();
   DateTimeColumn get caughtAt => dateTime()();
   RealColumn get weightKg => real().nullable()();
   RealColumn get lengthCm => real().nullable()();
@@ -30,20 +36,83 @@ class CatchDrafts extends Table {
   BoolColumn get isPrivate => boolean().withDefault(const Constant(true))();
   BoolColumn get hasPhoto => boolean().withDefault(const Constant(false))();
   DateTimeColumn get createdAt => dateTime()();
+
+  // Sync (schema 3). Idempotency key sent with every retry.
+  TextColumn get clientUuid => text().nullable()();
+  TextColumn get ownerId => text().nullable()();
+  TextColumn get serverId => text().nullable()();
+  IntColumn get serverVersion => integer().nullable()();
+
+  /// local (guest), pending, synced or failed.
+  TextColumn get syncState => text().withDefault(const Constant('local'))();
+  BoolColumn get pendingDelete =>
+      boolean().withDefault(const Constant(false))();
+
+  /// Localised name from the server, for species outside the bundled set.
+  TextColumn get speciesName => text().nullable()();
 }
 
-@DriftDatabase(tables: [LocalSettings, CatchDrafts])
+/// The signed-in angler's private spots, cached from `list_my_spots`.
+class MySpots extends Table {
+  TextColumn get id => text()();
+  TextColumn get ownerId => text()();
+  TextColumn get label => text()();
+  TextColumn get waterType => text().nullable()();
+  RealColumn get lat => real()();
+  RealColumn get lng => real()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+}
+
+/// Approved species from `list_species`, one row per slug and language.
+@DataClassName('CatalogueEntry')
+class CatalogueSpecies extends Table {
+  TextColumn get slug => text()();
+  TextColumn get locale => text()();
+  TextColumn get commonName => text()();
+  TextColumn get malayalamName => text().nullable()();
+  TextColumn get scientificName => text()();
+  TextColumn get habitat => text()();
+  IntColumn get sortOrder => integer()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {slug, locale};
+}
+
+@DriftDatabase(tables: [LocalSettings, CatchDrafts, MySpots, CatalogueSpecies])
 class LocalDb extends _$LocalDb {
   LocalDb([QueryExecutor? executor])
     : super(executor ?? driftDatabase(name: 'koooi_local'));
 
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
     onUpgrade: (m, from, to) async {
-      if (from < 2) await m.createTable(catchDrafts);
+      if (from < 2) {
+        await m.createTable(catchDrafts);
+      } else if (from < 3) {
+        await m.alterTable(
+          TableMigration(
+            catchDrafts,
+            newColumns: [
+              catchDrafts.clientUuid,
+              catchDrafts.ownerId,
+              catchDrafts.serverId,
+              catchDrafts.serverVersion,
+              catchDrafts.syncState,
+              catchDrafts.pendingDelete,
+              catchDrafts.speciesName,
+            ],
+          ),
+        );
+      }
+      if (from < 3) {
+        await m.createTable(mySpots);
+        await m.createTable(catalogueSpecies);
+      }
     },
   );
 
@@ -56,6 +125,53 @@ class LocalDb extends _$LocalDb {
 
   Future<void> deleteDraft(int id) =>
       (delete(catchDrafts)..where((t) => t.id.equals(id))).go();
+
+  Future<CatchDraft?> draftById(int id) =>
+      (select(catchDrafts)..where((t) => t.id.equals(id))).getSingleOrNull();
+
+  Future<void> updateDraft(int id, CatchDraftsCompanion changes) =>
+      (update(catchDrafts)..where((t) => t.id.equals(id))).write(changes);
+
+  /// Rows of [ownerId] that still need to reach the server.
+  Future<List<CatchDraft>> unsyncedFor(String ownerId) =>
+      (select(catchDrafts)..where(
+            (t) =>
+                t.ownerId.equals(ownerId) &
+                t.syncState.isIn(const ['pending', 'failed']),
+          ))
+          .get();
+
+  Future<CatchDraft?> draftByClientUuid(String ownerId, String clientUuid) =>
+      (select(catchDrafts)..where(
+            (t) => t.ownerId.equals(ownerId) & t.clientUuid.equals(clientUuid),
+          ))
+          .getSingleOrNull();
+
+  Stream<List<MySpot>> watchSpots(String ownerId) =>
+      (select(mySpots)
+            ..where((t) => t.ownerId.equals(ownerId))
+            ..orderBy([(t) => OrderingTerm.asc(t.label)]))
+          .watch();
+
+  Future<void> upsertSpot(MySpotsCompanion spot) =>
+      into(mySpots).insertOnConflictUpdate(spot);
+
+  Future<void> deleteSpot(String id) =>
+      (delete(mySpots)..where((t) => t.id.equals(id))).go();
+
+  Stream<List<CatalogueEntry>> watchCatalogue() => (select(
+    catalogueSpecies,
+  )..orderBy([(t) => OrderingTerm.asc(t.sortOrder)])).watch();
+
+  Future<void> replaceCatalogue(
+    String locale,
+    List<CatalogueSpeciesCompanion> rows,
+  ) => transaction(() async {
+    await (delete(
+      catalogueSpecies,
+    )..where((t) => t.locale.equals(locale))).go();
+    await batch((b) => b.insertAll(catalogueSpecies, rows));
+  });
 
   Future<String?> readSetting(String key) async {
     final row = await (select(

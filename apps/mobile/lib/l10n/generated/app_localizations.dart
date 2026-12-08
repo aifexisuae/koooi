@@ -939,6 +939,54 @@ abstract class AppLocalizations {
   /// **'On this phone'**
   String get diaryOnThisPhone;
 
+  /// No description provided for @logSavedSyncing.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved. Your catch syncs to your account when you are online.'**
+  String get logSavedSyncing;
+
+  /// No description provided for @logNoSpot.
+  ///
+  /// In en, this message translates to:
+  /// **'No saved spot'**
+  String get logNoSpot;
+
+  /// No description provided for @logSaveCatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Save catch'**
+  String get logSaveCatch;
+
+  /// No description provided for @diarySynced.
+  ///
+  /// In en, this message translates to:
+  /// **'Synced'**
+  String get diarySynced;
+
+  /// No description provided for @diaryWaitingToSync.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting to sync'**
+  String get diaryWaitingToSync;
+
+  /// No description provided for @diarySyncNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync now'**
+  String get diarySyncNow;
+
+  /// No description provided for @diarySyncOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline. Will sync later'**
+  String get diarySyncOffline;
+
+  /// No description provided for @diaryEmptySignedIn.
+  ///
+  /// In en, this message translates to:
+  /// **'No catches yet. Log your first catch and it will appear here.'**
+  String get diaryEmptySignedIn;
+
   /// No description provided for @diaryEmpty.
   ///
   /// In en, this message translates to:

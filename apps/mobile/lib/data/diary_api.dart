@@ -1,0 +1,214 @@
+import 'package:supabase_flutter/supabase_flutter.dart';
+
+/// One catch as the server returns it (`list_my_catches`).
+class RemoteCatch {
+  const RemoteCatch({
+    required this.id,
+    required this.clientUuid,
+    required this.caughtAt,
+    required this.version,
+    required this.deleted,
+    required this.updatedAt,
+    this.speciesSlug,
+    this.speciesName,
+    this.weightG,
+    this.lengthMm,
+    this.bait,
+    this.story,
+    this.released = false,
+    this.spotId,
+  });
+
+  factory RemoteCatch.fromJson(Map<String, dynamic> j) => RemoteCatch(
+    id: j['id'] as String,
+    clientUuid: j['client_uuid'] as String,
+    caughtAt: DateTime.parse(j['caught_at'] as String),
+    version: j['version'] as int,
+    deleted: j['deleted'] as bool? ?? false,
+    updatedAt: DateTime.parse(j['updated_at'] as String),
+    speciesSlug: j['species_slug'] as String?,
+    speciesName: j['species_name'] as String?,
+    weightG: j['weight_g'] as int?,
+    lengthMm: j['length_mm'] as int?,
+    bait: j['bait'] as String?,
+    story: j['story'] as String?,
+    released: j['released'] as bool? ?? false,
+    spotId: j['spot_id'] as String?,
+  );
+
+  final String id;
+  final String clientUuid;
+  final DateTime caughtAt;
+  final int version;
+  final bool deleted;
+  final DateTime updatedAt;
+  final String? speciesSlug;
+  final String? speciesName;
+  final int? weightG;
+  final int? lengthMm;
+  final String? bait;
+  final String? story;
+  final bool released;
+  final String? spotId;
+}
+
+class RemoteSpot {
+  const RemoteSpot({
+    required this.id,
+    required this.label,
+    required this.lat,
+    required this.lng,
+    required this.deleted,
+    required this.updatedAt,
+    this.waterType,
+  });
+
+  factory RemoteSpot.fromJson(Map<String, dynamic> j) => RemoteSpot(
+    id: j['id'] as String,
+    label: j['label'] as String,
+    lat: (j['lat'] as num).toDouble(),
+    lng: (j['lng'] as num).toDouble(),
+    deleted: j['deleted'] as bool? ?? false,
+    updatedAt: DateTime.parse(j['updated_at'] as String),
+    waterType: j['water_type'] as String?,
+  );
+
+  final String id;
+  final String label;
+  final double lat;
+  final double lng;
+  final bool deleted;
+  final DateTime updatedAt;
+  final String? waterType;
+}
+
+class RemoteSpecies {
+  const RemoteSpecies({
+    required this.slug,
+    required this.commonName,
+    required this.scientificName,
+    required this.habitat,
+    this.malayalamName,
+  });
+
+  factory RemoteSpecies.fromJson(Map<String, dynamic> j) => RemoteSpecies(
+    slug: j['slug'] as String,
+    commonName: j['common_name'] as String,
+    scientificName: j['scientific_name'] as String,
+    habitat: j['habitat'] as String,
+    malayalamName: j['malayalam_name'] as String?,
+  );
+
+  final String slug;
+  final String commonName;
+  final String scientificName;
+  final String habitat;
+  final String? malayalamName;
+}
+
+/// What the catch to send looks like. Units match the server (grams, mm).
+class CatchUpload {
+  const CatchUpload({
+    required this.clientUuid,
+    required this.caughtAt,
+    this.speciesSlug,
+    this.weightG,
+    this.lengthMm,
+    this.bait,
+    this.story,
+    this.released = false,
+    this.spotId,
+    this.baseVersion,
+  });
+
+  final String clientUuid;
+  final DateTime caughtAt;
+  final String? speciesSlug;
+  final int? weightG;
+  final int? lengthMm;
+  final String? bait;
+  final String? story;
+  final bool released;
+  final String? spotId;
+  final int? baseVersion;
+}
+
+/// The server refused an edit because the row changed elsewhere.
+class SyncConflict implements Exception {
+  const SyncConflict();
+}
+
+/// Calls to the diary RPCs. The database owns every rule (ownership,
+/// locality, validation); this only moves data.
+abstract class DiaryApi {
+  Future<List<RemoteSpecies>> listSpecies(String locale);
+  Future<({String id, int version})> saveCatch(CatchUpload upload);
+  Future<void> deleteCatch(String id);
+  Future<List<RemoteCatch>> listMyCatches(String locale, DateTime? since);
+  Future<List<RemoteSpot>> listMySpots(DateTime? since);
+}
+
+class SupabaseDiaryApi implements DiaryApi {
+  SupabaseDiaryApi(this._client);
+  final SupabaseClient _client;
+
+  List<Map<String, dynamic>> _rows(dynamic data) =>
+      (data as List).cast<Map<String, dynamic>>();
+
+  @override
+  Future<List<RemoteSpecies>> listSpecies(String locale) async =>
+      _rows(await _client.rpc('list_species', params: {'p_locale': locale}))
+          .map(RemoteSpecies.fromJson)
+          .toList();
+
+  @override
+  Future<({String id, int version})> saveCatch(CatchUpload u) async {
+    try {
+      final rows = _rows(
+        await _client.rpc(
+          'save_catch',
+          params: {
+            'p_client_uuid': u.clientUuid,
+            'p_caught_at': u.caughtAt.toUtc().toIso8601String(),
+            'p_species_slug': u.speciesSlug,
+            'p_weight_g': u.weightG,
+            'p_length_mm': u.lengthMm,
+            'p_bait': u.bait,
+            'p_story': u.story,
+            'p_released': u.released,
+            'p_spot_id': u.spotId,
+            'p_base_version': u.baseVersion,
+          },
+        ),
+      );
+      final row = rows.single;
+      return (id: row['id'] as String, version: row['version'] as int);
+    } on PostgrestException catch (e) {
+      if (e.code == '40001') throw const SyncConflict();
+      rethrow;
+    }
+  }
+
+  @override
+  Future<void> deleteCatch(String id) =>
+      _client.rpc('delete_catch', params: {'p_id': id});
+
+  @override
+  Future<List<RemoteCatch>> listMyCatches(
+    String locale,
+    DateTime? since,
+  ) async => _rows(
+    await _client.rpc(
+      'list_my_catches',
+      params: {'p_locale': locale, 'p_since': since?.toUtc().toIso8601String()},
+    ),
+  ).map(RemoteCatch.fromJson).toList();
+
+  @override
+  Future<List<RemoteSpot>> listMySpots(DateTime? since) async => _rows(
+    await _client.rpc(
+      'list_my_spots',
+      params: {'p_since': since?.toUtc().toIso8601String()},
+    ),
+  ).map(RemoteSpot.fromJson).toList();
+}
