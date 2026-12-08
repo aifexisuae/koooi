@@ -439,7 +439,22 @@ isOneToOne: false
             [_ in never]: never
           }
           Functions: {
-            "ai_provider_usage":
+            "admin_audit_log":
+{ Args: { "p_limit"?: number,"p_reason"?: string }; Returns: {
+              "action": string,"actor_aal": string,"actor_email": string,"entity_id": string,"entity_type": string,"id": number,"occurred_at": string,"reason": string
+            }[]
+                           },
+"admin_list_flags":
+{ Args: { "p_reason"?: string }; Returns: {
+              "description": string,"enabled": boolean,"key": string,"updated_at": string
+            }[]
+                           },
+"admin_species_queue":
+{ Args: { "p_reason"?: string }; Returns: {
+              "common_name": string,"habitat": string,"malayalam_name": string,"review_state": string,"scientific_name": string,"slug": string,"source": string
+            }[]
+                           },
+"ai_provider_usage":
 { Args: { "p_reason"?: string }; Returns: {
               "calls_today": number,"cost_per_call_minor": number,"day_limit_minor": number,"display_name": string,"enabled": boolean,"key": string,"month_limit_minor": number,"spent_month_minor": number,"spent_today_minor": number
             }[]
