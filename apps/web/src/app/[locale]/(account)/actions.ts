@@ -5,7 +5,11 @@ import { redirect } from "next/navigation";
 
 import { defaultLocale, isLocale, type Locale } from "@/i18n/config";
 import { getCurrentUser } from "@/lib/auth";
-import { authEnabled, supabasePublishableKey, supabaseUrl } from "@/lib/supabase/config";
+import {
+  authEnabled,
+  supabasePublishableKey,
+  supabaseUrl,
+} from "@/lib/supabase/config";
 import { createClient } from "@/lib/supabase/server";
 
 export type FormState =
@@ -35,11 +39,17 @@ function rateLimited(status: number | undefined) {
 }
 
 /** Step 1: email a one-time code. New addresses get an account. */
-export async function sendCode(_: FormState, form: FormData): Promise<FormState> {
+export async function sendCode(
+  _: FormState,
+  form: FormData,
+): Promise<FormState> {
   if (!authEnabled) return { error: "unavailable" };
   const locale = localeFrom(form);
-  const email = String(form.get("email") ?? "").trim().toLowerCase();
-  if (!EMAIL.test(email) || email.length > 254) return { error: "invalidEmail", values: { email } };
+  const email = String(form.get("email") ?? "")
+    .trim()
+    .toLowerCase();
+  if (!EMAIL.test(email) || email.length > 254)
+    return { error: "invalidEmail", values: { email } };
 
   const supabase = await createClient();
   const { error } = await supabase.auth.signInWithOtp({
@@ -47,24 +57,37 @@ export async function sendCode(_: FormState, form: FormData): Promise<FormState>
     options: { shouldCreateUser: true, data: { locale } },
   });
   if (error) {
-    return { error: rateLimited(error.status) ? "tooMany" : "generic", values: { email } };
+    return {
+      error: rateLimited(error.status) ? "tooMany" : "generic",
+      values: { email },
+    };
   }
 
   redirect(`/${locale}/sign-in/verify?email=${encodeURIComponent(email)}`);
 }
 
 /** Step 2: check the code and start the session. */
-export async function verifyCode(_: FormState, form: FormData): Promise<FormState> {
+export async function verifyCode(
+  _: FormState,
+  form: FormData,
+): Promise<FormState> {
   if (!authEnabled) return { error: "unavailable" };
   const locale = localeFrom(form);
-  const email = String(form.get("email") ?? "").trim().toLowerCase();
+  const email = String(form.get("email") ?? "")
+    .trim()
+    .toLowerCase();
   const token = String(form.get("code") ?? "").replace(/\s/g, "");
   if (!EMAIL.test(email)) return { error: "invalidEmail" };
   if (!/^\d{6,10}$/.test(token)) return { error: "invalidCode" };
 
   const supabase = await createClient();
-  const { error } = await supabase.auth.verifyOtp({ email, token, type: "email" });
-  if (error) return { error: rateLimited(error.status) ? "tooMany" : "invalidCode" };
+  const { error } = await supabase.auth.verifyOtp({
+    email,
+    token,
+    type: "email",
+  });
+  if (error)
+    return { error: rateLimited(error.status) ? "tooMany" : "invalidCode" };
 
   redirect(`/${locale}/account`);
 }
@@ -107,7 +130,8 @@ export async function deleteAccount(form: FormData): Promise<void> {
   const locale = localeFrom(form);
   if (!authEnabled) redirect(`/${locale}`);
   const confirm = String(form.get("confirm") ?? "").trim();
-  if (confirm !== "DELETE") redirect(`/${locale}/account?error=deleteConfirm#my-data`);
+  if (confirm !== "DELETE")
+    redirect(`/${locale}/account?error=deleteConfirm#my-data`);
   const supabase = await createClient();
   const { data } = await supabase.auth.getSession();
   const token = data.session?.access_token;
@@ -123,8 +147,11 @@ export async function deleteAccount(form: FormData): Promise<void> {
     cache: "no-store",
   }).catch(() => null);
   if (!res?.ok) {
-    const body = (await res?.json().catch(() => null)) as { error?: string } | null;
-    const key = body?.error === "staff_account" ? "deleteStaff" : "deleteFailed";
+    const body = (await res?.json().catch(() => null)) as {
+      error?: string;
+    } | null;
+    const key =
+      body?.error === "staff_account" ? "deleteStaff" : "deleteFailed";
     redirect(`/${locale}/account?error=${key}#my-data`);
   }
   await supabase.auth.signOut();
@@ -135,7 +162,10 @@ export async function deleteAccount(form: FormData): Promise<void> {
  * Saves profile basics. On first run it also records acceptance of the
  * current terms and privacy notice (versions come from server config).
  */
-export async function saveProfile(_: FormState, form: FormData): Promise<FormState> {
+export async function saveProfile(
+  _: FormState,
+  form: FormData,
+): Promise<FormState> {
   if (!authEnabled) return { error: "unavailable" };
   const user = await getCurrentUser();
   const formLocale = localeFrom(form);
@@ -149,7 +179,8 @@ export async function saveProfile(_: FormState, form: FormData): Promise<FormSta
   const values = { displayName, regionId, preferredLocale };
   const fail = (error: AuthErrorKey): FormState => ({ error, values });
 
-  if (displayName.length < 1 || displayName.length > 60) return fail("nameRequired");
+  if (displayName.length < 1 || displayName.length > 60)
+    return fail("nameRequired");
   if (!regionId) return fail("regionRequired");
 
   const supabase = await createClient();
@@ -158,7 +189,10 @@ export async function saveProfile(_: FormState, form: FormData): Promise<FormSta
     if (form.get("acceptTerms") !== "on") return fail("termsRequired");
     const { data: config } = await supabase.rpc("get_config");
     const value = (key: string) => config?.find((c) => c.key === key)?.value;
-    if (value("onboarding.require_adult_confirmation") === true && form.get("adult") !== "on") {
+    if (
+      value("onboarding.require_adult_confirmation") === true &&
+      form.get("adult") !== "on"
+    ) {
       return fail("adultRequired");
     }
     for (const [type, key] of [
@@ -167,16 +201,45 @@ export async function saveProfile(_: FormState, form: FormData): Promise<FormSta
     ] as const) {
       const version = value(key);
       if (typeof version !== "string") return fail("generic");
-      const { error } = await supabase.rpc("record_consent", { p_type: type, p_version: version });
+      const { error } = await supabase.rpc("record_consent", {
+        p_type: type,
+        p_version: version,
+      });
       if (error) return fail("generic");
     }
   }
 
   const { error } = await supabase
     .from("profiles")
-    .update({ display_name: displayName, region_id: regionId, locale: preferredLocale })
+    .update({
+      display_name: displayName,
+      region_id: regionId,
+      locale: preferredLocale,
+    })
     .eq("id", user.id);
   if (error) return fail(error.code === "23503" ? "regionRequired" : "generic");
 
   redirect(`/${preferredLocale}/account?saved=1`);
+}
+
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+/** Appeal a moderator removal once (rules live in appeal_moderation). */
+export async function appealRemoval(form: FormData): Promise<void> {
+  const locale = localeFrom(form);
+  if (!authEnabled) redirect(`/${locale}`);
+  const id = String(form.get("id") ?? "");
+  const body = String(form.get("body") ?? "")
+    .trim()
+    .slice(0, 1000);
+  if (!UUID.test(id) || body.length < 10)
+    redirect(`/${locale}/account?error=appeal#notices`);
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("appeal_moderation", {
+    p_action_id: id,
+    p_body: body,
+  });
+  redirect(
+    `/${locale}/account?${error ? "error=appeal" : "saved=appeal"}#notices`,
+  );
 }

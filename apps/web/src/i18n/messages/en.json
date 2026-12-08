@@ -84,7 +84,17 @@
     "deleteButton": "Delete my account",
     "deleteConfirm": "Type DELETE in capitals to confirm.",
     "deleteStaff": "Staff accounts must have their roles removed by an admin first.",
-    "deleteFailed": "Your account was not deleted. Please try again."
+    "deleteFailed": "Your account was not deleted. Please try again.",
+    "noticesTitle": "Removed by moderators",
+    "noticesIntro": "These posts or comments were removed. You can appeal each one once, within 30 days. A different moderator reviews it.",
+    "noticeReason": "Reason: {reason}",
+    "appealLabel": "Why should it come back?",
+    "appealButton": "Send appeal",
+    "appealSent": "Appeal sent. We'll show the decision here.",
+    "appealFailed": "The appeal could not be sent. Write at least 10 characters.",
+    "appealOpen": "Appeal under review",
+    "appealUpheld": "Appeal reviewed: the removal stands",
+    "appealOverturned": "Appeal accepted: it is visible again"
   },
   "site": {
     "today": "Today",
