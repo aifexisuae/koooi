@@ -585,6 +585,24 @@ class AppLocalizationsMl extends AppLocalizations {
   String get statPersonalBests => 'വ്യക്തിഗത മികച്ചവ';
 
   @override
+  String get statByTime => 'സമയം തിരിച്ച്';
+
+  @override
+  String get statBySpot => 'സ്ഥലം തിരിച്ച്';
+
+  @override
+  String get timeDawn => 'പുലർച്ച (4–8)';
+
+  @override
+  String get timeDay => 'പകൽ (8–4)';
+
+  @override
+  String get timeDusk => 'സന്ധ്യ (4–8)';
+
+  @override
+  String get timeNight => 'രാത്രി (8–4)';
+
+  @override
   String statZeroTrips(int count) {
     return 'മീൻ കിട്ടാത്ത $count യാത്രകളും കണക്കിലുണ്ട്.';
   }

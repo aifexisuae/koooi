@@ -571,6 +571,24 @@ class AppLocalizationsAr extends AppLocalizations {
   String get statPersonalBests => 'أفضل أرقامك';
 
   @override
+  String get statByTime => 'الصيد حسب وقت اليوم';
+
+  @override
+  String get statBySpot => 'الصيد حسب المكان';
+
+  @override
+  String get timeDawn => 'الفجر (4–8 ص)';
+
+  @override
+  String get timeDay => 'النهار (8 ص–4 م)';
+
+  @override
+  String get timeDusk => 'الغروب (4–8 م)';
+
+  @override
+  String get timeNight => 'الليل (8 م–4 ص)';
+
+  @override
   String statZeroTrips(int count) {
     return 'تُحتسب أيضًا $count رحلات بلا صيد.';
   }

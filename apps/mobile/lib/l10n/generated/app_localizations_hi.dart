@@ -580,6 +580,24 @@ class AppLocalizationsHi extends AppLocalizations {
   String get statPersonalBests => 'व्यक्तिगत सर्वश्रेष्ठ';
 
   @override
+  String get statByTime => 'दिन के समय के अनुसार';
+
+  @override
+  String get statBySpot => 'जगह के अनुसार';
+
+  @override
+  String get timeDawn => 'भोर (4–8 बजे)';
+
+  @override
+  String get timeDay => 'दिन (8–4 बजे)';
+
+  @override
+  String get timeDusk => 'शाम (4–8 बजे)';
+
+  @override
+  String get timeNight => 'रात (8–4 बजे)';
+
+  @override
   String statZeroTrips(int count) {
     return 'बिना पकड़ वाली $count यात्राएँ भी गिनी गई हैं।';
   }
