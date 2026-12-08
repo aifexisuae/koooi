@@ -427,6 +427,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get logUnknownSpecies => 'I don\'t know';
 
   @override
+  String get suggestSpeciesTitle => 'Suggest a fish';
+
+  @override
+  String get suggestSpeciesHint => 'Not in the list? Tell our curators.';
+
+  @override
+  String get suggestSpeciesName => 'Fish name';
+
+  @override
+  String get suggestSpeciesSend => 'Send';
+
+  @override
+  String get suggestSpeciesThanks => 'Thanks. A curator will review it.';
+
+  @override
   String get logDetails => 'Catch details';
 
   @override
@@ -595,6 +610,24 @@ class AppLocalizationsEn extends AppLocalizations {
   String get statPersonalBests => 'Personal bests';
 
   @override
+  String get statByTime => 'Catches by time of day';
+
+  @override
+  String get statBySpot => 'Catches by spot';
+
+  @override
+  String get timeDawn => 'Dawn (4–8 am)';
+
+  @override
+  String get timeDay => 'Day (8 am–4 pm)';
+
+  @override
+  String get timeDusk => 'Dusk (4–8 pm)';
+
+  @override
+  String get timeNight => 'Night (8 pm–4 am)';
+
+  @override
   String statZeroTrips(int count) {
     return '$count trips with no catch are counted too.';
   }
@@ -638,6 +671,35 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sharePublishPrototype => 'Prototype: nothing was published.';
+
+  @override
+  String get shareCreateLink => 'Create share link';
+
+  @override
+  String get shareLinkCopied =>
+      'Link copied. Anyone with the link can see this catch.';
+
+  @override
+  String get shareStopLink => 'Stop sharing';
+
+  @override
+  String get shareLinkStopped => 'Link turned off.';
+
+  @override
+  String get shareOff => 'Sharing isn\'t switched on yet.';
+
+  @override
+  String get shareNeedsSync =>
+      'Wait until this catch has synced, then try again.';
+
+  @override
+  String get shareNoWebsite => 'Share links aren\'t set up in this app build.';
+
+  @override
+  String get sharePublicDistrictAuto => 'District only, worked out by Koooi';
+
+  @override
+  String get sharePublicSpecies => 'Species, day and size';
 
   @override
   String get feedAll => 'All';
@@ -796,4 +858,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get themeNavy => 'Navy and lime';
+
+  @override
+  String get liveHighTide => 'High tide';
+
+  @override
+  String get liveLowTide => 'Low tide';
+
+  @override
+  String get liveTideNote =>
+      'Tide times are a forecast model, not an official tide table.';
+
+  @override
+  String advisoryFor(String region) {
+    return 'Notice for $region';
+  }
 }

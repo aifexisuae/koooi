@@ -81,7 +81,7 @@ void main() {
     expect(find.text('On this phone'), findsNothing);
   });
 
-  testWidgets('analytics shows totals, species, moon and bests', (
+  testWidgets('analytics shows totals, species, moon, time of day and bests', (
     tester,
   ) async {
     await pumpKoooi(tester, route: '/diary');
@@ -98,6 +98,7 @@ void main() {
       ),
     );
     expect(find.text('Personal bests'), findsOneWidget);
+    expect(find.text('Catches by time of day'), findsOneWidget);
   });
 
   for (final locale in ['ml', 'hi', 'ar']) {

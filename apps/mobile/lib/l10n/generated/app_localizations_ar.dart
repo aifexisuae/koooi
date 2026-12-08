@@ -423,6 +423,21 @@ class AppLocalizationsAr extends AppLocalizations {
   String get logUnknownSpecies => 'لا أعرف';
 
   @override
+  String get suggestSpeciesTitle => 'اقترح سمكة';
+
+  @override
+  String get suggestSpeciesHint => 'ليست في القائمة؟ أخبر فريق المراجعة.';
+
+  @override
+  String get suggestSpeciesName => 'اسم السمكة';
+
+  @override
+  String get suggestSpeciesSend => 'إرسال';
+
+  @override
+  String get suggestSpeciesThanks => 'شكرًا. سيراجعها أحد المختصين.';
+
+  @override
   String get logDetails => 'تفاصيل الصيد';
 
   @override
@@ -590,6 +605,24 @@ class AppLocalizationsAr extends AppLocalizations {
   String get statPersonalBests => 'أفضل أرقامك';
 
   @override
+  String get statByTime => 'الصيد حسب وقت اليوم';
+
+  @override
+  String get statBySpot => 'الصيد حسب المكان';
+
+  @override
+  String get timeDawn => 'الفجر (4–8 ص)';
+
+  @override
+  String get timeDay => 'النهار (8 ص–4 م)';
+
+  @override
+  String get timeDusk => 'الغروب (4–8 م)';
+
+  @override
+  String get timeNight => 'الليل (8 م–4 ص)';
+
+  @override
   String statZeroTrips(int count) {
     return 'تُحتسب أيضًا $count رحلات بلا صيد.';
   }
@@ -633,6 +666,35 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get sharePublishPrototype => 'نموذج أولي: لم يُنشر أي شيء.';
+
+  @override
+  String get shareCreateLink => 'إنشاء رابط مشاركة';
+
+  @override
+  String get shareLinkCopied =>
+      'نُسخ الرابط. يمكن لأي شخص لديه الرابط رؤية هذا الصيد.';
+
+  @override
+  String get shareStopLink => 'إيقاف المشاركة';
+
+  @override
+  String get shareLinkStopped => 'أُوقف الرابط.';
+
+  @override
+  String get shareOff => 'المشاركة غير مفعّلة بعد.';
+
+  @override
+  String get shareNeedsSync => 'انتظر حتى تتم مزامنة هذا الصيد ثم حاول مجددًا.';
+
+  @override
+  String get shareNoWebsite =>
+      'روابط المشاركة غير مُعدّة في هذا الإصدار من التطبيق.';
+
+  @override
+  String get sharePublicDistrictAuto => 'المنطقة فقط، يحددها Koooi';
+
+  @override
+  String get sharePublicSpecies => 'النوع واليوم والحجم';
 
   @override
   String get feedAll => 'الكل';
@@ -791,4 +853,19 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get themeNavy => 'الكحلي والليموني';
+
+  @override
+  String get liveHighTide => 'المد';
+
+  @override
+  String get liveLowTide => 'الجزر';
+
+  @override
+  String get liveTideNote =>
+      'أوقات المد تقديرات من نموذج توقعات، وليست جدول مد رسميًا.';
+
+  @override
+  String advisoryFor(String region) {
+    return 'تنبيه لـ $region';
+  }
 }

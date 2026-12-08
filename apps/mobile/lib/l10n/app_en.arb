@@ -213,6 +213,11 @@
   "logNoneOfThese": "None of these, choose myself",
   "logPickSpecies": "Choose the species",
   "logUnknownSpecies": "I don't know",
+  "suggestSpeciesTitle": "Suggest a fish",
+  "suggestSpeciesHint": "Not in the list? Tell our curators.",
+  "suggestSpeciesName": "Fish name",
+  "suggestSpeciesSend": "Send",
+  "suggestSpeciesThanks": "Thanks. A curator will review it.",
   "logDetails": "Catch details",
   "logChange": "Change",
   "logWhen": "When",
@@ -267,6 +272,12 @@
   "statBySpecies": "Catches by species",
   "statByMoon": "Catches by moon phase",
   "statPersonalBests": "Personal bests",
+  "statByTime": "Catches by time of day",
+  "statBySpot": "Catches by spot",
+  "timeDawn": "Dawn (4–8 am)",
+  "timeDay": "Day (8 am–4 pm)",
+  "timeDusk": "Dusk (4–8 pm)",
+  "timeNight": "Night (8 pm–4 am)",
   "statZeroTrips": "{count} trips with no catch are counted too.",
   "@statZeroTrips": {
     "placeholders": {
@@ -307,6 +318,15 @@
   },
   "sharePublish": "Publish to community",
   "sharePublishPrototype": "Prototype: nothing was published.",
+  "shareCreateLink": "Create share link",
+  "shareLinkCopied": "Link copied. Anyone with the link can see this catch.",
+  "shareStopLink": "Stop sharing",
+  "shareLinkStopped": "Link turned off.",
+  "shareOff": "Sharing isn't switched on yet.",
+  "shareNeedsSync": "Wait until this catch has synced, then try again.",
+  "shareNoWebsite": "Share links aren't set up in this app build.",
+  "sharePublicDistrictAuto": "District only, worked out by Koooi",
+  "sharePublicSpecies": "Species, day and size",
   "feedAll": "All",
   "feedNearMe": "Near me",
   "feedCatches": "Catches",
@@ -402,5 +422,16 @@
   "themeOcean": "Ocean blue and sunshine",
   "themeElectric": "Electric blue and coral",
   "themeIndigo": "Indigo and pink",
-  "themeNavy": "Navy and lime"
+  "themeNavy": "Navy and lime",
+  "liveHighTide": "High tide",
+  "liveLowTide": "Low tide",
+  "liveTideNote": "Tide times are a forecast model, not an official tide table.",
+  "advisoryFor": "Notice for {region}",
+  "@advisoryFor": {
+    "placeholders": {
+      "region": {
+        "type": "String"
+      }
+    }
+  }
 }

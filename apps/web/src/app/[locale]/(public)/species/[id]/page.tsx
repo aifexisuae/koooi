@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 
-import { Card, SampleBadge, SectionTitle, SpeciesTile } from "@/components/ui";
+import { Card, PrototypeNotice, SectionTitle } from "@/components/ui";
+import { locales } from "@/i18n/config";
 import { getLocale, getMessages } from "@/i18n/messages";
-import { catches, species, speciesById, spotById, tx } from "@/prototype/data";
+import { loadCatalogue, loadFish } from "@/lib/species-catalogue";
 
-export function generateStaticParams() {
-  return species.map((s) => ({ id: s.id }));
+import { FishTile } from "../fish-tile";
+
+export async function generateStaticParams() {
+  return (await loadCatalogue("en")).map((s) => ({ id: s.slug }));
 }
 
 export async function generateMetadata({
@@ -15,66 +17,102 @@ export async function generateMetadata({
 }: PageProps<"/[locale]/species/[id]">): Promise<Metadata> {
   const { id } = await params;
   const locale = await getLocale();
-  const s = speciesById(id);
-  return s
-    ? { title: `${tx(locale, s.common)} (${s.malayalam}, ${s.scientific})` }
-    : {};
+  const s = await loadFish(id, locale);
+  if (!s) return {};
+  const malayalam = s.malayalam && locale !== "ml" ? `, ${s.malayalam}` : "";
+  return {
+    title: `${s.common} (${s.scientific}${malayalam})`,
+    description: s.description ?? `${s.common} · ${s.scientific}`,
+    alternates: {
+      canonical: `/${locale}/species/${s.slug}`,
+      languages: Object.fromEntries(
+        locales.map((l) => [l, `/${l}/species/${s.slug}`]),
+      ),
+    },
+  };
 }
 
+/** One public species page: names in every language, habitat and status. */
 export default async function SpeciesDetail({
   params,
 }: PageProps<"/[locale]/species/[id]">) {
   const { id } = await params;
   const locale = await getLocale();
   const t = await getMessages();
-  const s = speciesById(id);
+  const p = t.speciesPage;
+  const s = await loadFish(id, locale);
   if (!s) notFound();
-  const where = [
-    ...new Set(catches.filter((c) => c.speciesId === s.id).map((c) => c.spotId)),
-  ].map((spotId) => spotById(spotId)!);
+  const status = (key: string | null) =>
+    key ? ((p as Record<string, string>)[`status_${key}`] ?? key) : null;
+  const origin = (key: string | null) =>
+    key ? ((p as Record<string, string>)[`origin_${key}`] ?? key) : null;
+  const otherNames = locales.filter((l) => l !== locale && s.names[l]);
+
   return (
     <article className="flex flex-col gap-4">
-      <SpeciesTile species={s} size="lg" />
+      <FishTile colour={s.colour} size="lg" />
       <header>
-        <h1 className="text-3xl font-bold">{tx(locale, s.common)}</h1>
-        <SampleBadge t={t} />
+        <h1 className="text-3xl font-bold">{s.common}</h1>
+        <p lang="la" className="text-lg italic text-muted">
+          {s.scientific}
+        </p>
       </header>
+      {s.sample && <PrototypeNotice t={t} />}
+      {s.releaseAdvised && (
+        <p
+          role="note"
+          className="rounded-lg border border-sun-200 bg-sun-200/40 p-3 font-semibold"
+        >
+          {p.releaseAdvised}
+        </p>
+      )}
+      {s.description && <p>{s.description}</p>}
       <dl className="grid gap-3 sm:grid-cols-3">
         <Card>
-          <dt className="text-sm text-muted">{t.speciesPage.malayalam}</dt>
-          <dd lang="ml" className="text-lg">
-            {s.malayalam}
-          </dd>
-        </Card>
-        <Card>
-          <dt className="text-sm text-muted">{t.speciesPage.scientific}</dt>
-          <dd lang="la" className="text-lg italic">
-            {s.scientific}
-          </dd>
-        </Card>
-        <Card>
-          <dt className="text-sm text-muted">{t.speciesPage.habitat}</dt>
+          <dt className="text-sm text-muted">{p.habitat}</dt>
           <dd className="text-lg">{t.habitat[s.habitat]}</dd>
         </Card>
+        {s.origin && (
+          <Card>
+            <dt className="text-sm text-muted">{p.originLabel}</dt>
+            <dd className="text-lg">{origin(s.origin)}</dd>
+          </Card>
+        )}
+        {s.conservation && (
+          <Card>
+            <dt className="text-sm text-muted">{p.conservationLabel}</dt>
+            <dd className="text-lg">{status(s.conservation)}</dd>
+          </Card>
+        )}
       </dl>
-      {where.length > 0 && (
+      {(otherNames.length > 0 || s.aliases.length > 0) && (
         <>
-          <SectionTitle>{t.speciesPage.whereCaught}</SectionTitle>
-          <ul className="flex flex-wrap gap-2">
-            {where.map((spot) => (
-              <li key={spot.id}>
-                <Link
-                  href={`/${locale}/spots/${spot.id}`}
-                  className="inline-flex min-h-12 items-center rounded-full border border-line px-4 hover:border-primary"
+          <SectionTitle>{p.namesTitle}</SectionTitle>
+          <dl className="grid gap-2 sm:grid-cols-2">
+            {otherNames.map((l) => (
+              <div key={l}>
+                <dt className="text-sm text-muted">
+                  {(p as Record<string, string>)[`language_${l}`]}
+                </dt>
+                <dd
+                  lang={l}
+                  dir={l === "ar" ? "rtl" : undefined}
+                  className="text-lg"
                 >
-                  {tx(locale, spot.name)}
-                </Link>
-              </li>
+                  {s.names[l]}
+                </dd>
+              </div>
             ))}
-          </ul>
+            {s.aliases.length > 0 && (
+              <div>
+                <dt className="text-sm text-muted">{p.otherNames}</dt>
+                <dd>{s.aliases.join(", ")}</dd>
+              </div>
+            )}
+          </dl>
         </>
       )}
-      <p className="mt-4 rounded-lg bg-blue-100 p-3">{t.speciesPage.idInApp}</p>
+      <p className="mt-4 rounded-lg bg-blue-100 p-3">{p.idInApp}</p>
     </article>
   );
 }

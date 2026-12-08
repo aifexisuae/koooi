@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 
 import { defaultLocale, isLocale, type Locale } from "@/i18n/config";
 import { getCurrentUser } from "@/lib/auth";
-import { authEnabled } from "@/lib/supabase/config";
+import { authEnabled, supabasePublishableKey, supabaseUrl } from "@/lib/supabase/config";
 import { createClient } from "@/lib/supabase/server";
 
 export type FormState =
@@ -97,6 +97,38 @@ export async function signOut(form: FormData): Promise<void> {
     await supabase.auth.signOut();
   }
   redirect(`/${locale}`);
+}
+
+/**
+ * Deletes the account through the delete-account Edge Function, which
+ * checks the typed confirmation, removes photos and deletes every row.
+ */
+export async function deleteAccount(form: FormData): Promise<void> {
+  const locale = localeFrom(form);
+  if (!authEnabled) redirect(`/${locale}`);
+  const confirm = String(form.get("confirm") ?? "").trim();
+  if (confirm !== "DELETE") redirect(`/${locale}/account?error=deleteConfirm#my-data`);
+  const supabase = await createClient();
+  const { data } = await supabase.auth.getSession();
+  const token = data.session?.access_token;
+  if (!token) redirect(`/${locale}/sign-in`);
+  const res = await fetch(`${supabaseUrl}/functions/v1/delete-account`, {
+    method: "POST",
+    headers: {
+      authorization: `Bearer ${token}`,
+      apikey: supabasePublishableKey,
+      "content-type": "application/json",
+    },
+    body: JSON.stringify({ confirm }),
+    cache: "no-store",
+  }).catch(() => null);
+  if (!res?.ok) {
+    const body = (await res?.json().catch(() => null)) as { error?: string } | null;
+    const key = body?.error === "staff_account" ? "deleteStaff" : "deleteFailed";
+    redirect(`/${locale}/account?error=${key}#my-data`);
+  }
+  await supabase.auth.signOut();
+  redirect(`/${locale}?deleted=1`);
 }
 
 /**

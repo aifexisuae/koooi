@@ -861,6 +861,36 @@ abstract class AppLocalizations {
   /// **'I don\'t know'**
   String get logUnknownSpecies;
 
+  /// No description provided for @suggestSpeciesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggest a fish'**
+  String get suggestSpeciesTitle;
+
+  /// No description provided for @suggestSpeciesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Not in the list? Tell our curators.'**
+  String get suggestSpeciesHint;
+
+  /// No description provided for @suggestSpeciesName.
+  ///
+  /// In en, this message translates to:
+  /// **'Fish name'**
+  String get suggestSpeciesName;
+
+  /// No description provided for @suggestSpeciesSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get suggestSpeciesSend;
+
+  /// No description provided for @suggestSpeciesThanks.
+  ///
+  /// In en, this message translates to:
+  /// **'Thanks. A curator will review it.'**
+  String get suggestSpeciesThanks;
+
   /// No description provided for @logDetails.
   ///
   /// In en, this message translates to:
@@ -1185,6 +1215,42 @@ abstract class AppLocalizations {
   /// **'Personal bests'**
   String get statPersonalBests;
 
+  /// No description provided for @statByTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Catches by time of day'**
+  String get statByTime;
+
+  /// No description provided for @statBySpot.
+  ///
+  /// In en, this message translates to:
+  /// **'Catches by spot'**
+  String get statBySpot;
+
+  /// No description provided for @timeDawn.
+  ///
+  /// In en, this message translates to:
+  /// **'Dawn (4–8 am)'**
+  String get timeDawn;
+
+  /// No description provided for @timeDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Day (8 am–4 pm)'**
+  String get timeDay;
+
+  /// No description provided for @timeDusk.
+  ///
+  /// In en, this message translates to:
+  /// **'Dusk (4–8 pm)'**
+  String get timeDusk;
+
+  /// No description provided for @timeNight.
+  ///
+  /// In en, this message translates to:
+  /// **'Night (8 pm–4 am)'**
+  String get timeNight;
+
   /// No description provided for @statZeroTrips.
   ///
   /// In en, this message translates to:
@@ -1262,6 +1328,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Prototype: nothing was published.'**
   String get sharePublishPrototype;
+
+  /// No description provided for @shareCreateLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Create share link'**
+  String get shareCreateLink;
+
+  /// No description provided for @shareLinkCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Link copied. Anyone with the link can see this catch.'**
+  String get shareLinkCopied;
+
+  /// No description provided for @shareStopLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop sharing'**
+  String get shareStopLink;
+
+  /// No description provided for @shareLinkStopped.
+  ///
+  /// In en, this message translates to:
+  /// **'Link turned off.'**
+  String get shareLinkStopped;
+
+  /// No description provided for @shareOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Sharing isn\'t switched on yet.'**
+  String get shareOff;
+
+  /// No description provided for @shareNeedsSync.
+  ///
+  /// In en, this message translates to:
+  /// **'Wait until this catch has synced, then try again.'**
+  String get shareNeedsSync;
+
+  /// No description provided for @shareNoWebsite.
+  ///
+  /// In en, this message translates to:
+  /// **'Share links aren\'t set up in this app build.'**
+  String get shareNoWebsite;
+
+  /// No description provided for @sharePublicDistrictAuto.
+  ///
+  /// In en, this message translates to:
+  /// **'District only, worked out by Koooi'**
+  String get sharePublicDistrictAuto;
+
+  /// No description provided for @sharePublicSpecies.
+  ///
+  /// In en, this message translates to:
+  /// **'Species, day and size'**
+  String get sharePublicSpecies;
 
   /// No description provided for @feedAll.
   ///
@@ -1544,6 +1664,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Navy and lime'**
   String get themeNavy;
+
+  /// No description provided for @liveHighTide.
+  ///
+  /// In en, this message translates to:
+  /// **'High tide'**
+  String get liveHighTide;
+
+  /// No description provided for @liveLowTide.
+  ///
+  /// In en, this message translates to:
+  /// **'Low tide'**
+  String get liveLowTide;
+
+  /// No description provided for @liveTideNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Tide times are a forecast model, not an official tide table.'**
+  String get liveTideNote;
+
+  /// No description provided for @advisoryFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Notice for {region}'**
+  String advisoryFor(String region);
 }
 
 class _AppLocalizationsDelegate
