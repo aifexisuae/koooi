@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 
+import { AuthFrame } from "@/components/brand";
 import { getLocale, getMessages } from "@/i18n/messages";
 import { getCurrentUser } from "@/lib/auth";
 import { authEnabled } from "@/lib/supabase/config";
@@ -18,22 +19,23 @@ export default async function SignInPage({
   searchParams,
 }: PageProps<"/[locale]/sign-in">) {
   const t = await getMessages();
+  const frame = { headline: t.auth.welcomeHeadline, tagline: t.auth.welcomeTagline };
   if (!authEnabled) {
     return (
-      <>
-        <h1 className="text-2xl font-bold">{t.auth.unavailableTitle}</h1>
-        <p>{t.auth.unavailableBody}</p>
-      </>
+      <AuthFrame {...frame}>
+        <h1 className="text-2xl font-extrabold">{t.auth.unavailableTitle}</h1>
+        <p className="text-muted">{t.auth.unavailableBody}</p>
+      </AuthFrame>
     );
   }
   return (
-    <>
-      <h1 className="text-2xl font-bold">{t.auth.signInTitle}</h1>
-      <p>{t.auth.signInIntro}</p>
+    <AuthFrame {...frame}>
+      <h1 className="text-2xl font-extrabold">{t.auth.signInTitle}</h1>
+      <p className="text-muted">{t.auth.signInIntro}</p>
       <Suspense fallback={null}>
         <SignInOptions searchParams={searchParams} />
       </Suspense>
-    </>
+    </AuthFrame>
   );
 }
 
