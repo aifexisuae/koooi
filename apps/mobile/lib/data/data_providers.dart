@@ -185,3 +185,17 @@ final liveConditionsProvider = FutureProvider<LiveConditions?>((ref) async {
     return null;
   }
 });
+
+/// Live district and state safety notices, in the app language. Empty
+/// offline or without a backend. Notices are not behind a flag: with none
+/// posted, nothing shows.
+final advisoriesProvider = FutureProvider<List<Advisory>>((ref) async {
+  final api = ref.watch(conditionsApiProvider);
+  if (api == null) return const [];
+  final locale = await ref.watch(localeProvider.future);
+  try {
+    return await api.advisories(locale.languageCode);
+  } on Exception {
+    return const [];
+  }
+});

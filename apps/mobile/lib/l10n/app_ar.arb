@@ -254,5 +254,9 @@
   "themeOcean": "أزرق المحيط وأشعة الشمس",
   "themeElectric": "الأزرق الكهربائي والمرجاني",
   "themeIndigo": "النيلي والوردي",
-  "themeNavy": "الكحلي والليموني"
+  "themeNavy": "الكحلي والليموني",
+  "liveHighTide": "المد",
+  "liveLowTide": "الجزر",
+  "liveTideNote": "أوقات المد تقديرات من نموذج توقعات، وليست جدول مد رسميًا.",
+  "advisoryFor": "تنبيه لـ {region}"
 }

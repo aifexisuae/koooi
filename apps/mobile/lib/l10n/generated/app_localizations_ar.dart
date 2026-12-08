@@ -834,4 +834,19 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get themeNavy => 'الكحلي والليموني';
+
+  @override
+  String get liveHighTide => 'المد';
+
+  @override
+  String get liveLowTide => 'الجزر';
+
+  @override
+  String get liveTideNote =>
+      'أوقات المد تقديرات من نموذج توقعات، وليست جدول مد رسميًا.';
+
+  @override
+  String advisoryFor(String region) {
+    return 'تنبيه لـ $region';
+  }
 }

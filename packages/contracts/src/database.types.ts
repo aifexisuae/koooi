@@ -484,10 +484,18 @@ isOneToOne: false
               "action": string,"actor_aal": string,"actor_email": string,"entity_id": string,"entity_type": string,"id": number,"occurred_at": string,"reason": string
             }[]
                            },
+"admin_list_advisories":
+{ Args: { "p_reason"?: string }; Returns: {
+              "ends_at": string,"id": string,"languages": (string)[],"region_code": string,"severity": string,"starts_at": string,"title": string
+            }[]
+                           },
 "admin_list_flags":
 { Args: { "p_reason"?: string }; Returns: {
               "description": string,"enabled": boolean,"key": string,"updated_at": string
             }[]
+                           },
+"admin_post_advisory":
+{ Args: { "p_ends_at": string,"p_reason": string,"p_region_code": string,"p_severity": string,"p_starts_at"?: string,"p_texts": Json }; Returns: string
                            },
 "admin_species_names":
 { Args: { "p_reason"?: string,"p_slug": string }; Returns: {
@@ -503,6 +511,9 @@ isOneToOne: false
 { Args: { "p_reason"?: string }; Returns: {
               "created_at": string,"id": string,"locale": string,"note": string,"proposed_name": string,"scientific": string
             }[]
+                           },
+"admin_withdraw_advisory":
+{ Args: { "p_id": string,"p_reason": string }; Returns: undefined
                            },
 "ai_provider_usage":
 { Args: { "p_reason"?: string }; Returns: {
@@ -536,6 +547,11 @@ isOneToOne: false
                            },
 "export_my_data":
 { Args: never; Returns: Json
+                           },
+"get_advisories":
+{ Args: { "p_locale"?: string,"p_region_code"?: string }; Returns: {
+              "body": string,"ends_at": string,"id": string,"region_code": string,"region_name": string,"severity": string,"starts_at": string,"title": string
+            }[]
                            },
 "get_config":
 { Args: Record<PropertyKey, never>; Returns: {

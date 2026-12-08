@@ -5,7 +5,7 @@ import { authEnabled } from "@/lib/config";
 import { requireStaff } from "@/lib/staff";
 import { createClient } from "@/lib/supabase";
 
-import { resolveSuggestion, setFlag, setSpeciesState, signOut } from "./actions";
+import { postAdvisory, resolveSuggestion, setFlag, setSpeciesState, signOut, withdrawAdvisory } from "./actions";
 import { Alert, button, colours, input } from "./ui";
 import { Wireframe } from "./wireframe";
 
@@ -50,13 +50,15 @@ async function Dashboard({ searchParams }: { searchParams: PageProps<"/">["searc
   const isAdmin = staff.roles.includes("admin");
   const canCurate = isAdmin || staff.roles.includes("curator");
   const supabase = await createClient();
-  const [flags, usage, audit, queue, suggestions, catalogue] = await Promise.all([
+  const [flags, usage, audit, queue, suggestions, catalogue, advisories, regions] = await Promise.all([
     isAdmin ? supabase.rpc("admin_list_flags", {}) : null,
     isAdmin ? supabase.rpc("ai_provider_usage", {}) : null,
     isAdmin ? supabase.rpc("admin_audit_log", { p_limit: 25 }) : null,
     canCurate ? supabase.rpc("admin_species_queue", {}) : null,
     canCurate ? supabase.rpc("admin_species_suggestions", {}) : null,
     canCurate ? supabase.rpc("list_species", { p_locale: "en" }) : null,
+    canCurate ? supabase.rpc("admin_list_advisories", {}) : null,
+    canCurate ? supabase.rpc("list_regions", { p_locale: "en" }) : null,
   ]);
   const { saved, error } = await searchParams;
 
@@ -87,6 +89,7 @@ async function Dashboard({ searchParams }: { searchParams: PageProps<"/">["searc
         {saved && <p role="status">Saved and recorded in the audit log.</p>}
         {error === "reason" && <Alert>Give a reason of at least 5 characters.</Alert>}
         {error === "denied" && <Alert>The database refused that change.</Alert>}
+        {error === "english" && <Alert>A notice needs at least an English title.</Alert>}
 
         {flags && (
           <Section id="flags" title="Flags (kill switches)">
@@ -190,6 +193,114 @@ async function Dashboard({ searchParams }: { searchParams: PageProps<"/">["searc
                 </li>
               ))}
             </ul>
+          </Section>
+        )}
+
+        {advisories && (
+          <Section id="advisories" title="Safety notices (districts)">
+            <p style={{ color: colours.muted, marginTop: 0 }}>
+              Shown on the Today screen to everyone in the district (state notices show in every district). English is
+              required; other languages fall back to English.
+            </p>
+            {(advisories.data ?? []).length === 0 && <p>No live notices.</p>}
+            <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: 8 }}>
+              {(advisories.data ?? []).map((a) => (
+                <li key={a.id} style={{ padding: 12, borderRadius: 8, background: colours.surface }}>
+                  <strong>{a.title}</strong>
+                  <div style={{ color: colours.muted, fontSize: 14 }}>
+                    {a.region_code} · {a.severity} · until {a.ends_at.slice(0, 16).replace("T", " ")} UTC ·{" "}
+                    {(a.languages ?? []).join(", ")}
+                  </div>
+                  <form action={withdrawAdvisory} style={{ display: "flex", flexWrap: "wrap", gap: 8, marginTop: 8 }}>
+                    <input type="hidden" name="id" value={a.id} />
+                    <input
+                      name="reason"
+                      aria-label={`Reason to withdraw ${a.title}`}
+                      placeholder="Reason"
+                      required
+                      minLength={5}
+                      style={{ ...input, flex: 1, minWidth: 160 }}
+                    />
+                    <button type="submit" style={{ ...button, background: colours.danger }}>
+                      Withdraw
+                    </button>
+                  </form>
+                </li>
+              ))}
+            </ul>
+            <form action={postAdvisory} style={{ display: "grid", gap: 8, marginTop: 16 }}>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+                <select name="region" aria-label="Region" required defaultValue="" style={input}>
+                  <option value="" disabled>
+                    Region
+                  </option>
+                  {(regions?.data ?? [])
+                    .filter((r) => r.level !== "country")
+                    .map((r) => (
+                      <option key={r.code} value={r.code}>
+                        {r.name} ({r.level})
+                      </option>
+                    ))}
+                </select>
+                <select name="severity" aria-label="Severity" defaultValue="caution" style={input}>
+                  <option value="info">Info</option>
+                  <option value="caution">Caution</option>
+                  <option value="danger">Danger</option>
+                </select>
+                <select name="hours" aria-label="Lasts for" defaultValue="24" style={input}>
+                  <option value="6">6 hours</option>
+                  <option value="24">1 day</option>
+                  <option value="72">3 days</option>
+                  <option value="168">1 week</option>
+                  <option value="744">31 days</option>
+                </select>
+              </div>
+              {(
+                [
+                  ["en", "English (required)", "ltr"],
+                  ["ml", "Malayalam", "ltr"],
+                  ["hi", "Hindi", "ltr"],
+                  ["ar", "Arabic", "rtl"],
+                ] as const
+              ).map(([l, label, dir]) => (
+                <fieldset key={l} style={{ border: `1px solid ${colours.line}`, borderRadius: 8, padding: 8 }}>
+                  <legend>{label}</legend>
+                  <input
+                    name={`title_${l}`}
+                    aria-label={`${label} title`}
+                    placeholder="Title"
+                    lang={l}
+                    dir={dir}
+                    required={l === "en"}
+                    maxLength={120}
+                    style={{ ...input, width: "100%", boxSizing: "border-box" }}
+                  />
+                  <textarea
+                    name={`body_${l}`}
+                    aria-label={`${label} details`}
+                    placeholder="Details (optional)"
+                    lang={l}
+                    dir={dir}
+                    maxLength={1000}
+                    rows={2}
+                    style={{ ...input, width: "100%", boxSizing: "border-box", marginTop: 8 }}
+                  />
+                </fieldset>
+              ))}
+              <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+                <input
+                  name="reason"
+                  aria-label="Reason for posting"
+                  placeholder="Reason (for example: IMD rough sea warning)"
+                  required
+                  minLength={5}
+                  style={{ ...input, flex: 1, minWidth: 200 }}
+                />
+                <button type="submit" style={button}>
+                  Post notice
+                </button>
+              </div>
+            </form>
           </Section>
         )}
 

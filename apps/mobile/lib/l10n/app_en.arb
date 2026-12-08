@@ -416,5 +416,16 @@
   "themeOcean": "Ocean blue and sunshine",
   "themeElectric": "Electric blue and coral",
   "themeIndigo": "Indigo and pink",
-  "themeNavy": "Navy and lime"
+  "themeNavy": "Navy and lime",
+  "liveHighTide": "High tide",
+  "liveLowTide": "Low tide",
+  "liveTideNote": "Tide times are a forecast model, not an official tide table.",
+  "advisoryFor": "Notice for {region}",
+  "@advisoryFor": {
+    "placeholders": {
+      "region": {
+        "type": "String"
+      }
+    }
+  }
 }

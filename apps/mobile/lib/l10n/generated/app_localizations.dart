@@ -1628,6 +1628,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Navy and lime'**
   String get themeNavy;
+
+  /// No description provided for @liveHighTide.
+  ///
+  /// In en, this message translates to:
+  /// **'High tide'**
+  String get liveHighTide;
+
+  /// No description provided for @liveLowTide.
+  ///
+  /// In en, this message translates to:
+  /// **'Low tide'**
+  String get liveLowTide;
+
+  /// No description provided for @liveTideNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Tide times are a forecast model, not an official tide table.'**
+  String get liveTideNote;
+
+  /// No description provided for @advisoryFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Notice for {region}'**
+  String advisoryFor(String region);
 }
 
 class _AppLocalizationsDelegate
