@@ -840,8 +840,14 @@ abstract class AppLocalizations {
   /// No description provided for @logPhotoSampleNote.
   ///
   /// In en, this message translates to:
-  /// **'The prototype uses a sample photo instead of your camera.'**
+  /// **'Your photo stays private on your phone and in your diary. Fish suggestions are samples for now.'**
   String get logPhotoSampleNote;
+
+  /// No description provided for @logPhotoFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t open the camera or photos. Check the app\'s permissions.'**
+  String get logPhotoFailed;
 
   /// No description provided for @logIdentifying.
   ///

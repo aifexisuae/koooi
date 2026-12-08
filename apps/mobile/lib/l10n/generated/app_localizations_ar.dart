@@ -413,7 +413,11 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get logPhotoSampleNote =>
-      'يستخدم النموذج الأولي صورة تجريبية بدلًا من الكاميرا.';
+      'تبقى صورتك خاصة على هاتفك وفي مذكرتك. اقتراحات الأسماك نماذج حاليًا.';
+
+  @override
+  String get logPhotoFailed =>
+      'تعذّر فتح الكاميرا أو الصور. تحقّق من أذونات التطبيق.';
 
   @override
   String get logIdentifying => 'جارٍ فحص صورتك…';

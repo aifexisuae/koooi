@@ -439,6 +439,43 @@ class $CatchDraftsTable extends CatchDrafts
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _photoPathMeta = const VerificationMeta(
+    'photoPath',
+  );
+  @override
+  late final GeneratedColumn<String> photoPath = GeneratedColumn<String>(
+    'photo_path',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _photoClientUuidMeta = const VerificationMeta(
+    'photoClientUuid',
+  );
+  @override
+  late final GeneratedColumn<String> photoClientUuid = GeneratedColumn<String>(
+    'photo_client_uuid',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _photoUploadedMeta = const VerificationMeta(
+    'photoUploaded',
+  );
+  @override
+  late final GeneratedColumn<bool> photoUploaded = GeneratedColumn<bool>(
+    'photo_uploaded',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("photo_uploaded" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -460,6 +497,9 @@ class $CatchDraftsTable extends CatchDrafts
     syncState,
     pendingDelete,
     speciesName,
+    photoPath,
+    photoClientUuid,
+    photoUploaded,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -597,6 +637,30 @@ class $CatchDraftsTable extends CatchDrafts
         ),
       );
     }
+    if (data.containsKey('photo_path')) {
+      context.handle(
+        _photoPathMeta,
+        photoPath.isAcceptableOrUnknown(data['photo_path']!, _photoPathMeta),
+      );
+    }
+    if (data.containsKey('photo_client_uuid')) {
+      context.handle(
+        _photoClientUuidMeta,
+        photoClientUuid.isAcceptableOrUnknown(
+          data['photo_client_uuid']!,
+          _photoClientUuidMeta,
+        ),
+      );
+    }
+    if (data.containsKey('photo_uploaded')) {
+      context.handle(
+        _photoUploadedMeta,
+        photoUploaded.isAcceptableOrUnknown(
+          data['photo_uploaded']!,
+          _photoUploadedMeta,
+        ),
+      );
+    }
     return context;
   }
 
@@ -682,6 +746,18 @@ class $CatchDraftsTable extends CatchDrafts
         DriftSqlType.string,
         data['${effectivePrefix}species_name'],
       ),
+      photoPath: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}photo_path'],
+      ),
+      photoClientUuid: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}photo_client_uuid'],
+      ),
+      photoUploaded: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}photo_uploaded'],
+      )!,
     );
   }
 
@@ -720,6 +796,9 @@ class CatchDraft extends DataClass implements Insertable<CatchDraft> {
 
   /// Localised name from the server, for species outside the bundled set.
   final String? speciesName;
+  final String? photoPath;
+  final String? photoClientUuid;
+  final bool photoUploaded;
   const CatchDraft({
     required this.id,
     this.speciesId,
@@ -740,6 +819,9 @@ class CatchDraft extends DataClass implements Insertable<CatchDraft> {
     required this.syncState,
     required this.pendingDelete,
     this.speciesName,
+    this.photoPath,
+    this.photoClientUuid,
+    required this.photoUploaded,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -785,6 +867,13 @@ class CatchDraft extends DataClass implements Insertable<CatchDraft> {
     if (!nullToAbsent || speciesName != null) {
       map['species_name'] = Variable<String>(speciesName);
     }
+    if (!nullToAbsent || photoPath != null) {
+      map['photo_path'] = Variable<String>(photoPath);
+    }
+    if (!nullToAbsent || photoClientUuid != null) {
+      map['photo_client_uuid'] = Variable<String>(photoClientUuid);
+    }
+    map['photo_uploaded'] = Variable<bool>(photoUploaded);
     return map;
   }
 
@@ -827,6 +916,13 @@ class CatchDraft extends DataClass implements Insertable<CatchDraft> {
       speciesName: speciesName == null && nullToAbsent
           ? const Value.absent()
           : Value(speciesName),
+      photoPath: photoPath == null && nullToAbsent
+          ? const Value.absent()
+          : Value(photoPath),
+      photoClientUuid: photoClientUuid == null && nullToAbsent
+          ? const Value.absent()
+          : Value(photoClientUuid),
+      photoUploaded: Value(photoUploaded),
     );
   }
 
@@ -855,6 +951,9 @@ class CatchDraft extends DataClass implements Insertable<CatchDraft> {
       syncState: serializer.fromJson<String>(json['syncState']),
       pendingDelete: serializer.fromJson<bool>(json['pendingDelete']),
       speciesName: serializer.fromJson<String?>(json['speciesName']),
+      photoPath: serializer.fromJson<String?>(json['photoPath']),
+      photoClientUuid: serializer.fromJson<String?>(json['photoClientUuid']),
+      photoUploaded: serializer.fromJson<bool>(json['photoUploaded']),
     );
   }
   @override
@@ -880,6 +979,9 @@ class CatchDraft extends DataClass implements Insertable<CatchDraft> {
       'syncState': serializer.toJson<String>(syncState),
       'pendingDelete': serializer.toJson<bool>(pendingDelete),
       'speciesName': serializer.toJson<String?>(speciesName),
+      'photoPath': serializer.toJson<String?>(photoPath),
+      'photoClientUuid': serializer.toJson<String?>(photoClientUuid),
+      'photoUploaded': serializer.toJson<bool>(photoUploaded),
     };
   }
 
@@ -903,6 +1005,9 @@ class CatchDraft extends DataClass implements Insertable<CatchDraft> {
     String? syncState,
     bool? pendingDelete,
     Value<String?> speciesName = const Value.absent(),
+    Value<String?> photoPath = const Value.absent(),
+    Value<String?> photoClientUuid = const Value.absent(),
+    bool? photoUploaded,
   }) => CatchDraft(
     id: id ?? this.id,
     speciesId: speciesId.present ? speciesId.value : this.speciesId,
@@ -925,6 +1030,11 @@ class CatchDraft extends DataClass implements Insertable<CatchDraft> {
     syncState: syncState ?? this.syncState,
     pendingDelete: pendingDelete ?? this.pendingDelete,
     speciesName: speciesName.present ? speciesName.value : this.speciesName,
+    photoPath: photoPath.present ? photoPath.value : this.photoPath,
+    photoClientUuid: photoClientUuid.present
+        ? photoClientUuid.value
+        : this.photoClientUuid,
+    photoUploaded: photoUploaded ?? this.photoUploaded,
   );
   CatchDraft copyWithCompanion(CatchDraftsCompanion data) {
     return CatchDraft(
@@ -955,6 +1065,13 @@ class CatchDraft extends DataClass implements Insertable<CatchDraft> {
       speciesName: data.speciesName.present
           ? data.speciesName.value
           : this.speciesName,
+      photoPath: data.photoPath.present ? data.photoPath.value : this.photoPath,
+      photoClientUuid: data.photoClientUuid.present
+          ? data.photoClientUuid.value
+          : this.photoClientUuid,
+      photoUploaded: data.photoUploaded.present
+          ? data.photoUploaded.value
+          : this.photoUploaded,
     );
   }
 
@@ -979,13 +1096,16 @@ class CatchDraft extends DataClass implements Insertable<CatchDraft> {
           ..write('serverVersion: $serverVersion, ')
           ..write('syncState: $syncState, ')
           ..write('pendingDelete: $pendingDelete, ')
-          ..write('speciesName: $speciesName')
+          ..write('speciesName: $speciesName, ')
+          ..write('photoPath: $photoPath, ')
+          ..write('photoClientUuid: $photoClientUuid, ')
+          ..write('photoUploaded: $photoUploaded')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode => Object.hash(
+  int get hashCode => Object.hashAll([
     id,
     speciesId,
     spotId,
@@ -1005,7 +1125,10 @@ class CatchDraft extends DataClass implements Insertable<CatchDraft> {
     syncState,
     pendingDelete,
     speciesName,
-  );
+    photoPath,
+    photoClientUuid,
+    photoUploaded,
+  ]);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -1028,7 +1151,10 @@ class CatchDraft extends DataClass implements Insertable<CatchDraft> {
           other.serverVersion == this.serverVersion &&
           other.syncState == this.syncState &&
           other.pendingDelete == this.pendingDelete &&
-          other.speciesName == this.speciesName);
+          other.speciesName == this.speciesName &&
+          other.photoPath == this.photoPath &&
+          other.photoClientUuid == this.photoClientUuid &&
+          other.photoUploaded == this.photoUploaded);
 }
 
 class CatchDraftsCompanion extends UpdateCompanion<CatchDraft> {
@@ -1051,6 +1177,9 @@ class CatchDraftsCompanion extends UpdateCompanion<CatchDraft> {
   final Value<String> syncState;
   final Value<bool> pendingDelete;
   final Value<String?> speciesName;
+  final Value<String?> photoPath;
+  final Value<String?> photoClientUuid;
+  final Value<bool> photoUploaded;
   const CatchDraftsCompanion({
     this.id = const Value.absent(),
     this.speciesId = const Value.absent(),
@@ -1071,6 +1200,9 @@ class CatchDraftsCompanion extends UpdateCompanion<CatchDraft> {
     this.syncState = const Value.absent(),
     this.pendingDelete = const Value.absent(),
     this.speciesName = const Value.absent(),
+    this.photoPath = const Value.absent(),
+    this.photoClientUuid = const Value.absent(),
+    this.photoUploaded = const Value.absent(),
   });
   CatchDraftsCompanion.insert({
     this.id = const Value.absent(),
@@ -1092,6 +1224,9 @@ class CatchDraftsCompanion extends UpdateCompanion<CatchDraft> {
     this.syncState = const Value.absent(),
     this.pendingDelete = const Value.absent(),
     this.speciesName = const Value.absent(),
+    this.photoPath = const Value.absent(),
+    this.photoClientUuid = const Value.absent(),
+    this.photoUploaded = const Value.absent(),
   }) : caughtAt = Value(caughtAt),
        createdAt = Value(createdAt);
   static Insertable<CatchDraft> custom({
@@ -1114,6 +1249,9 @@ class CatchDraftsCompanion extends UpdateCompanion<CatchDraft> {
     Expression<String>? syncState,
     Expression<bool>? pendingDelete,
     Expression<String>? speciesName,
+    Expression<String>? photoPath,
+    Expression<String>? photoClientUuid,
+    Expression<bool>? photoUploaded,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
@@ -1135,6 +1273,9 @@ class CatchDraftsCompanion extends UpdateCompanion<CatchDraft> {
       if (syncState != null) 'sync_state': syncState,
       if (pendingDelete != null) 'pending_delete': pendingDelete,
       if (speciesName != null) 'species_name': speciesName,
+      if (photoPath != null) 'photo_path': photoPath,
+      if (photoClientUuid != null) 'photo_client_uuid': photoClientUuid,
+      if (photoUploaded != null) 'photo_uploaded': photoUploaded,
     });
   }
 
@@ -1158,6 +1299,9 @@ class CatchDraftsCompanion extends UpdateCompanion<CatchDraft> {
     Value<String>? syncState,
     Value<bool>? pendingDelete,
     Value<String?>? speciesName,
+    Value<String?>? photoPath,
+    Value<String?>? photoClientUuid,
+    Value<bool>? photoUploaded,
   }) {
     return CatchDraftsCompanion(
       id: id ?? this.id,
@@ -1179,6 +1323,9 @@ class CatchDraftsCompanion extends UpdateCompanion<CatchDraft> {
       syncState: syncState ?? this.syncState,
       pendingDelete: pendingDelete ?? this.pendingDelete,
       speciesName: speciesName ?? this.speciesName,
+      photoPath: photoPath ?? this.photoPath,
+      photoClientUuid: photoClientUuid ?? this.photoClientUuid,
+      photoUploaded: photoUploaded ?? this.photoUploaded,
     );
   }
 
@@ -1242,6 +1389,15 @@ class CatchDraftsCompanion extends UpdateCompanion<CatchDraft> {
     if (speciesName.present) {
       map['species_name'] = Variable<String>(speciesName.value);
     }
+    if (photoPath.present) {
+      map['photo_path'] = Variable<String>(photoPath.value);
+    }
+    if (photoClientUuid.present) {
+      map['photo_client_uuid'] = Variable<String>(photoClientUuid.value);
+    }
+    if (photoUploaded.present) {
+      map['photo_uploaded'] = Variable<bool>(photoUploaded.value);
+    }
     return map;
   }
 
@@ -1266,7 +1422,10 @@ class CatchDraftsCompanion extends UpdateCompanion<CatchDraft> {
           ..write('serverVersion: $serverVersion, ')
           ..write('syncState: $syncState, ')
           ..write('pendingDelete: $pendingDelete, ')
-          ..write('speciesName: $speciesName')
+          ..write('speciesName: $speciesName, ')
+          ..write('photoPath: $photoPath, ')
+          ..write('photoClientUuid: $photoClientUuid, ')
+          ..write('photoUploaded: $photoUploaded')
           ..write(')'))
         .toString();
   }
@@ -2344,6 +2503,9 @@ typedef $$CatchDraftsTableCreateCompanionBuilder =
       Value<String> syncState,
       Value<bool> pendingDelete,
       Value<String?> speciesName,
+      Value<String?> photoPath,
+      Value<String?> photoClientUuid,
+      Value<bool> photoUploaded,
     });
 typedef $$CatchDraftsTableUpdateCompanionBuilder =
     CatchDraftsCompanion Function({
@@ -2366,6 +2528,9 @@ typedef $$CatchDraftsTableUpdateCompanionBuilder =
       Value<String> syncState,
       Value<bool> pendingDelete,
       Value<String?> speciesName,
+      Value<String?> photoPath,
+      Value<String?> photoClientUuid,
+      Value<bool> photoUploaded,
     });
 
 class $$CatchDraftsTableFilterComposer
@@ -2469,6 +2634,21 @@ class $$CatchDraftsTableFilterComposer
 
   ColumnFilters<String> get speciesName => $composableBuilder(
     column: $table.speciesName,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get photoPath => $composableBuilder(
+    column: $table.photoPath,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get photoClientUuid => $composableBuilder(
+    column: $table.photoClientUuid,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get photoUploaded => $composableBuilder(
+    column: $table.photoUploaded,
     builder: (column) => ColumnFilters(column),
   );
 }
@@ -2576,6 +2756,21 @@ class $$CatchDraftsTableOrderingComposer
     column: $table.speciesName,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<String> get photoPath => $composableBuilder(
+    column: $table.photoPath,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get photoClientUuid => $composableBuilder(
+    column: $table.photoClientUuid,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get photoUploaded => $composableBuilder(
+    column: $table.photoUploaded,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$CatchDraftsTableAnnotationComposer
@@ -2651,6 +2846,19 @@ class $$CatchDraftsTableAnnotationComposer
     column: $table.speciesName,
     builder: (column) => column,
   );
+
+  GeneratedColumn<String> get photoPath =>
+      $composableBuilder(column: $table.photoPath, builder: (column) => column);
+
+  GeneratedColumn<String> get photoClientUuid => $composableBuilder(
+    column: $table.photoClientUuid,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get photoUploaded => $composableBuilder(
+    column: $table.photoUploaded,
+    builder: (column) => column,
+  );
 }
 
 class $$CatchDraftsTableTableManager
@@ -2703,6 +2911,9 @@ class $$CatchDraftsTableTableManager
                 Value<String> syncState = const Value.absent(),
                 Value<bool> pendingDelete = const Value.absent(),
                 Value<String?> speciesName = const Value.absent(),
+                Value<String?> photoPath = const Value.absent(),
+                Value<String?> photoClientUuid = const Value.absent(),
+                Value<bool> photoUploaded = const Value.absent(),
               }) => CatchDraftsCompanion(
                 id: id,
                 speciesId: speciesId,
@@ -2723,6 +2934,9 @@ class $$CatchDraftsTableTableManager
                 syncState: syncState,
                 pendingDelete: pendingDelete,
                 speciesName: speciesName,
+                photoPath: photoPath,
+                photoClientUuid: photoClientUuid,
+                photoUploaded: photoUploaded,
               ),
           createCompanionCallback:
               ({
@@ -2745,6 +2959,9 @@ class $$CatchDraftsTableTableManager
                 Value<String> syncState = const Value.absent(),
                 Value<bool> pendingDelete = const Value.absent(),
                 Value<String?> speciesName = const Value.absent(),
+                Value<String?> photoPath = const Value.absent(),
+                Value<String?> photoClientUuid = const Value.absent(),
+                Value<bool> photoUploaded = const Value.absent(),
               }) => CatchDraftsCompanion.insert(
                 id: id,
                 speciesId: speciesId,
@@ -2765,6 +2982,9 @@ class $$CatchDraftsTableTableManager
                 syncState: syncState,
                 pendingDelete: pendingDelete,
                 speciesName: speciesName,
+                photoPath: photoPath,
+                photoClientUuid: photoClientUuid,
+                photoUploaded: photoUploaded,
               ),
           withReferenceMapper: (p0) => p0
               .map(

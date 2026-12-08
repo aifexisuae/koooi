@@ -420,7 +420,11 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get logPhotoSampleNote =>
-      'प्रोटोटाइप आपके कैमरे की जगह एक नमूना फ़ोटो इस्तेमाल करता है।';
+      'आपकी फ़ोटो आपके फ़ोन और डायरी में निजी रहती है। मछली के सुझाव अभी नमूने हैं।';
+
+  @override
+  String get logPhotoFailed =>
+      'कैमरा या फ़ोटो नहीं खुल सके। ऐप की अनुमतियाँ जाँचें।';
 
   @override
   String get logIdentifying => 'आपकी फ़ोटो देखी जा रही है…';

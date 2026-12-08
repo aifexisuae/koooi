@@ -42,6 +42,13 @@ void main() {
     expect(drafts.single.speciesId, 'pearl-spot');
     expect(drafts.single.weightKg, 0.6);
     expect(drafts.single.isPrivate, isTrue);
+    expect(drafts.single.hasPhoto, isTrue);
+    expect(drafts.single.photoPath, testPhotoPath);
+    expect(
+      drafts.single.photoClientUuid,
+      isNull,
+      reason: 'guests keep it local',
+    );
     expect(find.text('On this phone'), findsOneWidget);
   });
 

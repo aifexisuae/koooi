@@ -416,7 +416,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get logPhotoSampleNote =>
-      'The prototype uses a sample photo instead of your camera.';
+      'Your photo stays private on your phone and in your diary. Fish suggestions are samples for now.';
+
+  @override
+  String get logPhotoFailed =>
+      'Couldn\'t open the camera or photos. Check the app\'s permissions.';
 
   @override
   String get logIdentifying => 'Looking at your photo…';
