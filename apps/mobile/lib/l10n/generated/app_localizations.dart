@@ -1935,6 +1935,12 @@ abstract class AppLocalizations {
   /// **'Moderation decisions about my posts'**
   String get inboxPrefModeration;
 
+  /// No description provided for @inboxTicketReply.
+  ///
+  /// In en, this message translates to:
+  /// **'Koooi support answered your question. Read it under Help on the website.'**
+  String get inboxTicketReply;
+
   /// No description provided for @deleteAccount.
   ///
   /// In en, this message translates to:

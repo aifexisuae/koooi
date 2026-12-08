@@ -1031,6 +1031,10 @@ class AppLocalizationsMl extends AppLocalizations {
       'എന്റെ പോസ്റ്റുകളെക്കുറിച്ചുള്ള മോഡറേഷൻ തീരുമാനങ്ങൾ';
 
   @override
+  String get inboxTicketReply =>
+      'Koooi പിന്തുണ നിങ്ങളുടെ ചോദ്യത്തിന് മറുപടി നൽകി. വെബ്സൈറ്റിലെ സഹായം വിഭാഗത്തിൽ വായിക്കാം.';
+
+  @override
   String get deleteAccount => 'അക്കൗണ്ട് ഇല്ലാതാക്കുക';
 
   @override

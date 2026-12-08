@@ -426,13 +426,45 @@
       "follow": "Someone started following you.",
       "removed": "A moderator removed something you posted. You can appeal from your account page.",
       "appeal_upheld": "Your appeal was reviewed. The removal stands.",
-      "appeal_overturned": "Your appeal was accepted. Your post is visible again."
+      "appeal_overturned": "Your appeal was accepted. Your post is visible again.",
+      "ticket_reply": "Koooi support answered your question."
     },
     "view": "View post",
     "settingsTitle": "What to tell me about",
     "social": "Comments, likes and follows",
     "moderation": "Moderation decisions about my posts",
     "save": "Save",
-    "saved": "Saved."
+    "saved": "Saved.",
+    "viewTicket": "View answer"
+  },
+  "supportPage": {
+    "title": "Help and support",
+    "link": "Help and support",
+    "intro": "Ask us anything about Koooi. We reply here and tell you in your notifications.",
+    "newTitle": "Ask for help",
+    "category": "Topic",
+    "subject": "Subject",
+    "message": "Message",
+    "privacyNote": "Don't share passwords or exact fishing spots. Our support team sees your display name only.",
+    "send": "Send",
+    "reply": "Add a reply",
+    "close": "Close this ticket",
+    "back": "All my tickets",
+    "fromYou": "You",
+    "fromSupport": "Koooi support",
+    "formError": "Please fill in the subject and message.",
+    "limit": "You've opened several tickets today. Please add to an existing one.",
+    "categories": {
+      "account": "My account",
+      "app_problem": "Something isn't working",
+      "safety": "Safety concern",
+      "privacy": "Privacy or my data",
+      "other": "Something else"
+    },
+    "states": {
+      "open": "Waiting for support",
+      "answered": "Answered",
+      "closed": "Closed"
+    }
   }
 }

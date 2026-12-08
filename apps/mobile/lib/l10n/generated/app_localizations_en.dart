@@ -1015,6 +1015,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get inboxPrefModeration => 'Moderation decisions about my posts';
 
   @override
+  String get inboxTicketReply =>
+      'Koooi support answered your question. Read it under Help on the website.';
+
+  @override
   String get deleteAccount => 'Delete account';
 
   @override

@@ -351,14 +351,14 @@ isOneToOne: false
                   ]
                 },"notifications": {
                   Row: {
-                    "category": string,"count": number,"created_at": string,"id": string,"kind": string,"post_id": string | null,"read_at": string | null,"user_id": string
+                    "category": string,"count": number,"created_at": string,"id": string,"kind": string,"post_id": string | null,"read_at": string | null,"ticket_id": string | null,"user_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "category": string,"count"?: number,"created_at"?: string,"id"?: string,"kind": string,"post_id"?: string | null,"read_at"?: string | null,"user_id": string
+                    "category": string,"count"?: number,"created_at"?: string,"id"?: string,"kind": string,"post_id"?: string | null,"read_at"?: string | null,"ticket_id"?: string | null,"user_id": string
                   }
                   Update: {
-                    "category"?: string,"count"?: number,"created_at"?: string,"id"?: string,"kind"?: string,"post_id"?: string | null,"read_at"?: string | null,"user_id"?: string
+                    "category"?: string,"count"?: number,"created_at"?: string,"id"?: string,"kind"?: string,"post_id"?: string | null,"read_at"?: string | null,"ticket_id"?: string | null,"user_id"?: string
                   }
                   Relationships: [
                     {
@@ -366,6 +366,12 @@ isOneToOne: false
       columns: ["post_id"]
 isOneToOne: false
       referencedRelation: "posts"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "notifications_ticket_id_fkey"
+      columns: ["ticket_id"]
+isOneToOne: false
+      referencedRelation: "tickets"
       referencedColumns: ["id"]
     }
                   ]
@@ -729,6 +735,40 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"ticket_messages": {
+                  Row: {
+                    "author_id": string | null,"body": string,"created_at": string,"from_staff": boolean,"id": string,"ticket_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "author_id"?: string | null,"body": string,"created_at"?: string,"from_staff"?: boolean,"id"?: string,"ticket_id": string
+                  }
+                  Update: {
+                    "author_id"?: string | null,"body"?: string,"created_at"?: string,"from_staff"?: boolean,"id"?: string,"ticket_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "ticket_messages_ticket_id_fkey"
+      columns: ["ticket_id"]
+isOneToOne: false
+      referencedRelation: "tickets"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"tickets": {
+                  Row: {
+                    "category": string,"created_at": string,"id": string,"state": string,"subject": string,"updated_at": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "category": string,"created_at"?: string,"id"?: string,"state"?: string,"subject": string,"updated_at"?: string,"user_id": string
+                  }
+                  Update: {
+                    "category"?: string,"created_at"?: string,"id"?: string,"state"?: string,"subject"?: string,"updated_at"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"trips": {
                   Row: {
                     "client_uuid": string,"created_at": string,"deleted_at": string | null,"ended_at": string | null,"id": string,"notes": string | null,"owner_id": string,"spot_id": string | null,"started_at": string,"updated_at": string,"version": number,"zero_catch": boolean
@@ -757,6 +797,9 @@ isOneToOne: false
           Functions: {
             "add_comment":
 { Args: { "p_body": string,"p_post_id": string }; Returns: string
+                           },
+"admin_answer_ticket":
+{ Args: { "p_body": string,"p_close": boolean,"p_reason": string,"p_ticket_id": string }; Returns: undefined
                            },
 "admin_appeal_queue":
 { Args: { "p_reason"?: string }; Returns: {
@@ -818,6 +861,16 @@ isOneToOne: false
               "created_at": string,"id": string,"locale": string,"note": string,"proposed_name": string,"scientific": string
             }[]
                            },
+"admin_ticket_messages":
+{ Args: { "p_reason"?: string,"p_ticket_id": string }; Returns: {
+              "body": string,"created_at": string,"from_staff": boolean,"id": string
+            }[]
+                           },
+"admin_ticket_queue":
+{ Args: { "p_reason"?: string,"p_state"?: string }; Returns: {
+              "category": string,"created_at": string,"id": string,"member_name": string,"messages": number,"state": string,"subject": string,"updated_at": string
+            }[]
+                           },
 "admin_withdraw_advisory":
 { Args: { "p_id": string,"p_reason": string }; Returns: undefined
                            },
@@ -844,6 +897,9 @@ isOneToOne: false
                            },
 "block_author":
 { Args: { "p_id": string,"p_kind": string }; Returns: undefined
+                           },
+"close_ticket":
+{ Args: { "p_ticket_id": string }; Returns: undefined
                            },
 "confirm_catch_photo":
 { Args: { "p_media_id": string }; Returns: string
@@ -978,13 +1034,26 @@ isOneToOne: false
                            },
 "my_notifications":
 { Args: { "p_limit"?: number }; Returns: {
-              "category": string,"count": number,"created_at": string,"id": string,"kind": string,"post_id": string,"read": boolean
+              "category": string,"count": number,"created_at": string,"id": string,"kind": string,"post_id": string,"read": boolean,"ticket_id": string
             }[]
                            },
 "my_posts":
 { Args: { "p_locale"?: string }; Returns: {
               "body": string,"catch_id": string,"created_at": string,"id": string,"kind": string,"moderation_state": string
             }[]
+                           },
+"my_ticket_messages":
+{ Args: { "p_ticket_id": string }; Returns: {
+              "body": string,"created_at": string,"from_staff": boolean,"id": string
+            }[]
+                           },
+"my_tickets":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "category": string,"created_at": string,"id": string,"state": string,"subject": string,"updated_at": string
+            }[]
+                           },
+"open_ticket":
+{ Args: { "p_body": string,"p_category": string,"p_subject": string }; Returns: string
                            },
 "post_photo_readable":
 { Args: { "p_path": string }; Returns: boolean
@@ -1022,6 +1091,9 @@ isOneToOne: false
 { Args: { "p_byte_size"?: number,"p_catch_id": string,"p_checksum"?: string,"p_client_uuid": string,"p_mime_type": string }; Returns: {
               "id": string,"object_path": string,"upload_state": string
             }[]
+                           },
+"reply_ticket":
+{ Args: { "p_body": string,"p_ticket_id": string }; Returns: undefined
                            },
 "report_content":
 { Args: { "p_id": string,"p_kind": string,"p_note"?: string,"p_reason": string }; Returns: undefined
