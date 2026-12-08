@@ -73,6 +73,26 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"catch_shares": {
+                  Row: {
+                    "catch_id": string,"created_at": string,"id": string,"owner_id": string,"revoked_at": string | null,"token": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "catch_id": string,"created_at"?: string,"id"?: string,"owner_id": string,"revoked_at"?: string | null,"token": string
+                  }
+                  Update: {
+                    "catch_id"?: string,"created_at"?: string,"id"?: string,"owner_id"?: string,"revoked_at"?: string | null,"token"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "catch_shares_catch_id_fkey"
+      columns: ["catch_id"]
+isOneToOne: false
+      referencedRelation: "catches"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"catches": {
                   Row: {
                     "bait": string | null,"caught_at": string,"client_uuid": string,"created_at": string,"deleted_at": string | null,"id": string,"length_mm": number | null,"owner_id": string,"private_point": unknown,"public_locality_id": string | null,"released": boolean,"species_id": string | null,"species_note": string | null,"spot_id": string | null,"story": string | null,"trip_id": string | null,"updated_at": string,"version": number,"water_type": string | null,"weight_g": number | null
@@ -489,14 +509,14 @@ isOneToOne: false
               "key": string,"value": Json
             }[]
                            },
-"get_shared_catch":
-{ Args: { "p_locale"?: string,"p_token": string }; Returns: {
-              "caught_on": string,"common_name": string,"district": string,"length_mm": number,"local_name": string,"released": boolean,"scientific_name": string,"species_slug": string,"weight_g": number
-            }[]
-                           },
 "get_flags":
 { Args: { "p_app_version"?: string,"p_region_code"?: string }; Returns: {
               "enabled": boolean,"key": string
+            }[]
+                           },
+"get_shared_catch":
+{ Args: { "p_locale"?: string,"p_token": string }; Returns: {
+              "caught_on": string,"common_name": string,"district": string,"length_mm": number,"local_name": string,"released": boolean,"scientific_name": string,"species_slug": string,"weight_g": number
             }[]
                            },
 "get_species":
@@ -601,8 +621,14 @@ isOneToOne: false
 "set_species_review_state":
 { Args: { "p_reason": string,"p_slug": string,"p_state": string }; Returns: undefined
                            },
+"share_catch":
+{ Args: { "p_catch_id": string }; Returns: string
+                           },
 "store_conditions":
 { Args: { "p_cell": string,"p_payload": Json }; Returns: undefined
+                           },
+"unshare_catch":
+{ Args: { "p_catch_id": string }; Returns: undefined
                            },
 "withdraw_consent":
 { Args: { "p_type": string }; Returns: undefined
