@@ -412,6 +412,21 @@ class AppLocalizationsHi extends AppLocalizations {
   String get logUnknownSpecies => 'मुझे नहीं पता';
 
   @override
+  String get suggestSpeciesTitle => 'मछली सुझाएँ';
+
+  @override
+  String get suggestSpeciesHint => 'सूची में नहीं है? हमारे क्यूरेटर को बताएँ।';
+
+  @override
+  String get suggestSpeciesName => 'मछली का नाम';
+
+  @override
+  String get suggestSpeciesSend => 'भेजें';
+
+  @override
+  String get suggestSpeciesThanks => 'धन्यवाद। एक क्यूरेटर इसकी समीक्षा करेगा।';
+
+  @override
   String get logDetails => 'पकड़ का विवरण';
 
   @override

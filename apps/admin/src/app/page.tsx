@@ -1,10 +1,11 @@
+import Link from "next/link";
 import { Suspense, type ReactNode } from "react";
 
 import { authEnabled } from "@/lib/config";
 import { requireStaff } from "@/lib/staff";
 import { createClient } from "@/lib/supabase";
 
-import { setFlag, setSpeciesState, signOut } from "./actions";
+import { resolveSuggestion, setFlag, setSpeciesState, signOut } from "./actions";
 import { Alert, button, colours, input } from "./ui";
 import { Wireframe } from "./wireframe";
 
@@ -49,11 +50,13 @@ async function Dashboard({ searchParams }: { searchParams: PageProps<"/">["searc
   const isAdmin = staff.roles.includes("admin");
   const canCurate = isAdmin || staff.roles.includes("curator");
   const supabase = await createClient();
-  const [flags, usage, audit, queue] = await Promise.all([
+  const [flags, usage, audit, queue, suggestions, catalogue] = await Promise.all([
     isAdmin ? supabase.rpc("admin_list_flags", {}) : null,
     isAdmin ? supabase.rpc("ai_provider_usage", {}) : null,
     isAdmin ? supabase.rpc("admin_audit_log", { p_limit: 25 }) : null,
     canCurate ? supabase.rpc("admin_species_queue", {}) : null,
+    canCurate ? supabase.rpc("admin_species_suggestions", {}) : null,
+    canCurate ? supabase.rpc("list_species", { p_locale: "en" }) : null,
   ]);
   const { saved, error } = await searchParams;
 
@@ -162,7 +165,8 @@ async function Dashboard({ searchParams }: { searchParams: PageProps<"/">["searc
             <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: 8 }}>
               {(queue.data ?? []).map((s) => (
                 <li key={s.slug} style={{ padding: 12, borderRadius: 8, background: colours.surface }}>
-                  <strong>{s.common_name ?? s.slug}</strong> <i>{s.scientific_name}</i>
+                  <strong>{s.common_name ?? s.slug}</strong> <i>{s.scientific_name}</i>{" "}
+                  <Link href={`/species/${s.slug}`}>Edit names</Link>
                   <div style={{ color: colours.muted, fontSize: 14 }}>
                     {s.malayalam_name} · {s.habitat} · {s.review_state} · source: {s.source}
                   </div>
@@ -181,6 +185,51 @@ async function Dashboard({ searchParams }: { searchParams: PageProps<"/">["searc
                     </button>
                     <button type="submit" name="state" value="retired" style={{ ...button, background: colours.danger }}>
                       Retire
+                    </button>
+                  </form>
+                </li>
+              ))}
+            </ul>
+          </Section>
+        )}
+
+        {suggestions && (
+          <Section id="suggestions" title="Fish suggested by anglers">
+            <p style={{ color: colours.muted, marginTop: 0 }}>
+              Text only: the angler and any location stay private. Link an existing species when accepting a local name.
+            </p>
+            {(suggestions.data ?? []).length === 0 && <p>No open suggestions.</p>}
+            <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: 8 }}>
+              {(suggestions.data ?? []).map((g) => (
+                <li key={g.id} style={{ padding: 12, borderRadius: 8, background: colours.surface }}>
+                  <strong lang={g.locale}>{g.proposed_name}</strong> {g.scientific && <i>{g.scientific}</i>}
+                  <div style={{ color: colours.muted, fontSize: 14 }}>
+                    {g.locale} · {g.created_at.slice(0, 10)}
+                    {g.note && <> · {g.note}</>}
+                  </div>
+                  <form action={resolveSuggestion} style={{ display: "flex", flexWrap: "wrap", gap: 8, marginTop: 8 }}>
+                    <input type="hidden" name="id" value={g.id} />
+                    <select name="species" aria-label="Link to species" defaultValue="" style={input}>
+                      <option value="">No catalogue link</option>
+                      {(catalogue?.data ?? []).map((c) => (
+                        <option key={c.slug} value={c.slug}>
+                          {c.common_name} ({c.scientific_name})
+                        </option>
+                      ))}
+                    </select>
+                    <input
+                      name="reason"
+                      aria-label={`Reason for ${g.proposed_name}`}
+                      placeholder="Reason"
+                      required
+                      minLength={5}
+                      style={{ ...input, flex: 1, minWidth: 160 }}
+                    />
+                    <button type="submit" name="state" value="accepted" style={button}>
+                      Accept
+                    </button>
+                    <button type="submit" name="state" value="rejected" style={{ ...button, background: colours.danger }}>
+                      Reject
                     </button>
                   </form>
                 </li>

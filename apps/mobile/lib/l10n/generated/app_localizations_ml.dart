@@ -416,6 +416,22 @@ class AppLocalizationsMl extends AppLocalizations {
   String get logUnknownSpecies => 'എനിക്കറിയില്ല';
 
   @override
+  String get suggestSpeciesTitle => 'ഒരു മീൻ നിർദ്ദേശിക്കുക';
+
+  @override
+  String get suggestSpeciesHint =>
+      'പട്ടികയിൽ ഇല്ലേ? ഞങ്ങളുടെ ക്യൂറേറ്റർമാരെ അറിയിക്കുക.';
+
+  @override
+  String get suggestSpeciesName => 'മീനിന്റെ പേര്';
+
+  @override
+  String get suggestSpeciesSend => 'അയയ്ക്കുക';
+
+  @override
+  String get suggestSpeciesThanks => 'നന്ദി. ഒരു ക്യൂറേറ്റർ ഇത് പരിശോധിക്കും.';
+
+  @override
   String get logDetails => 'മീനിന്റെ വിവരങ്ങൾ';
 
   @override

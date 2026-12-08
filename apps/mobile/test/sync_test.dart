@@ -42,6 +42,14 @@ class FakeDiaryApi implements DiaryApi {
     );
   }
 
+  final suggestions = <String>[];
+
+  @override
+  Future<void> suggestSpecies(String name, String locale) async {
+    _check();
+    suggestions.add('$locale:$name');
+  }
+
   @override
   Future<void> unshareCatch(String id) async {
     _check();
@@ -385,6 +393,38 @@ void main() {
       }
       expect(shareApi.shared, isEmpty);
       expect(find.byKey(const Key('shareLink')), findsNothing);
+    });
+
+    testWidgets('signed-in anglers can suggest a missing fish', (tester) async {
+      final suggestApi = FakeDiaryApi();
+      await pumpKoooi(
+        tester,
+        overrides: [
+          authRepositoryProvider.overrideWithValue(
+            FakeAuth(
+              user: const AuthUser(id: 'u1', email: 'a@example.test'),
+            ),
+          ),
+          diaryApiProvider.overrideWithValue(suggestApi),
+        ],
+      );
+      await tester.pump(const Duration(seconds: 1));
+      await tester.tap(find.byIcon(Icons.add_a_photo_outlined));
+      await tester.pump(const Duration(milliseconds: 500));
+      await tester.tap(find.text('Log without a photo'));
+      await tester.pump(const Duration(milliseconds: 500));
+      await tester.scrollUntilVisible(
+        find.byKey(const Key('suggestSpecies')),
+        300,
+        scrollable: find.byType(Scrollable).last,
+      );
+      await tester.tap(find.byKey(const Key('suggestSpecies')));
+      await tester.pump(const Duration(milliseconds: 500));
+      await tester.enterText(find.byKey(const Key('suggestName')), 'Kallada');
+      await tester.tap(find.byKey(const Key('suggestSend')));
+      await tester.pump(const Duration(milliseconds: 500));
+      expect(suggestApi.suggestions, ['en:Kallada']);
+      expect(find.text('Thanks. A curator will review it.'), findsOneWidget);
     });
   });
 }

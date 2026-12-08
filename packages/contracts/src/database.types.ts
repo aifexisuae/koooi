@@ -449,9 +449,19 @@ isOneToOne: false
               "description": string,"enabled": boolean,"key": string,"updated_at": string
             }[]
                            },
+"admin_species_names":
+{ Args: { "p_reason"?: string,"p_slug": string }; Returns: {
+              "common_name": string,"description": string,"locale": string
+            }[]
+                           },
 "admin_species_queue":
 { Args: { "p_reason"?: string }; Returns: {
               "common_name": string,"habitat": string,"malayalam_name": string,"review_state": string,"scientific_name": string,"slug": string,"source": string
+            }[]
+                           },
+"admin_species_suggestions":
+{ Args: { "p_reason"?: string }; Returns: {
+              "created_at": string,"id": string,"locale": string,"note": string,"proposed_name": string,"scientific": string
             }[]
                            },
 "ai_provider_usage":
@@ -568,6 +578,9 @@ isOneToOne: false
 "revoke_role":
 { Args: { "p_reason": string,"p_role": string,"p_user": string }; Returns: undefined
                            },
+"resolve_species_suggestion":
+{ Args: { "p_id": string,"p_reason": string,"p_species_slug"?: string,"p_state": string }; Returns: undefined
+                           },
 "save_catch":
 { Args: { "p_bait"?: string,"p_base_version"?: number,"p_caught_at": string,"p_client_uuid": string,"p_lat"?: number,"p_length_mm"?: number,"p_lng"?: number,"p_released"?: boolean,"p_species_note"?: string,"p_species_slug"?: string,"p_spot_id"?: string,"p_story"?: string,"p_trip_id"?: string,"p_water_type"?: string,"p_weight_g"?: number }; Returns: {
               "id": string,"public_locality_id": string,"version": number
@@ -601,8 +614,17 @@ isOneToOne: false
 "set_species_review_state":
 { Args: { "p_reason": string,"p_slug": string,"p_state": string }; Returns: undefined
                            },
+"share_catch":
+{ Args: { "p_catch_id": string }; Returns: string
+                           },
 "store_conditions":
 { Args: { "p_cell": string,"p_payload": Json }; Returns: undefined
+                           },
+"suggest_species":
+{ Args: { "p_locale": string,"p_name": string,"p_note"?: string,"p_scientific"?: string }; Returns: string
+                           },
+"unshare_catch":
+{ Args: { "p_catch_id": string }; Returns: undefined
                            },
 "withdraw_consent":
 { Args: { "p_type": string }; Returns: undefined
