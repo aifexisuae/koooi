@@ -375,6 +375,92 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"offer_claims": {
+                  Row: {
+                    "code_hash": string,"code_hint": string,"created_at": string,"expires_at": string,"id": string,"offer_id": string,"purchase_amount": number | null,"redeemed_at": string | null,"redeemed_by": string | null,"shop_id": string,"state": string,"user_id": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "code_hash": string,"code_hint": string,"created_at"?: string,"expires_at": string,"id"?: string,"offer_id": string,"purchase_amount"?: number | null,"redeemed_at"?: string | null,"redeemed_by"?: string | null,"shop_id": string,"state"?: string,"user_id"?: string | null
+                  }
+                  Update: {
+                    "code_hash"?: string,"code_hint"?: string,"created_at"?: string,"expires_at"?: string,"id"?: string,"offer_id"?: string,"purchase_amount"?: number | null,"redeemed_at"?: string | null,"redeemed_by"?: string | null,"shop_id"?: string,"state"?: string,"user_id"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "offer_claims_offer_id_fkey"
+      columns: ["offer_id"]
+isOneToOne: false
+      referencedRelation: "offers"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "offer_claims_shop_id_fkey"
+      columns: ["shop_id"]
+isOneToOne: false
+      referencedRelation: "shops"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"offer_clicks": {
+                  Row: {
+                    "clicks": number,"day": string,"offer_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "clicks"?: number,"day"?: string,"offer_id": string
+                  }
+                  Update: {
+                    "clicks"?: number,"day"?: string,"offer_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "offer_clicks_offer_id_fkey"
+      columns: ["offer_id"]
+isOneToOne: false
+      referencedRelation: "offers"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"offer_translations": {
+                  Row: {
+                    "details": string | null,"locale": string,"offer_id": string,"terms": string | null,"title": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "details"?: string | null,"locale": string,"offer_id": string,"terms"?: string | null,"title": string
+                  }
+                  Update: {
+                    "details"?: string | null,"locale"?: string,"offer_id"?: string,"terms"?: string | null,"title"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "offer_translations_offer_id_fkey"
+      columns: ["offer_id"]
+isOneToOne: false
+      referencedRelation: "offers"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"offers": {
+                  Row: {
+                    "claim_days": number,"created_at": string,"created_by": string | null,"ends_at": string,"fulfilment": string,"id": string,"max_claims": number | null,"original_price": number | null,"price": number | null,"published_at": string | null,"shop_id": string,"sponsored": boolean,"starts_at": string,"state": string,"stock": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "claim_days"?: number,"created_at"?: string,"created_by"?: string | null,"ends_at": string,"fulfilment"?: string,"id"?: string,"max_claims"?: number | null,"original_price"?: number | null,"price"?: number | null,"published_at"?: string | null,"shop_id": string,"sponsored"?: boolean,"starts_at"?: string,"state"?: string,"stock"?: string,"updated_at"?: string
+                  }
+                  Update: {
+                    "claim_days"?: number,"created_at"?: string,"created_by"?: string | null,"ends_at"?: string,"fulfilment"?: string,"id"?: string,"max_claims"?: number | null,"original_price"?: number | null,"price"?: number | null,"published_at"?: string | null,"shop_id"?: string,"sponsored"?: boolean,"starts_at"?: string,"state"?: string,"stock"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "offers_shop_id_fkey"
+      columns: ["shop_id"]
+isOneToOne: false
+      referencedRelation: "shops"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"platform_roles": {
                   Row: {
                     "created_at": string,"description": string,"key": string,"requires_mfa": boolean
@@ -635,6 +721,66 @@ isOneToOne: false
       referencedColumns: ["key"]
     }
                   ]
+                },"shop_invites": {
+                  Row: {
+                    "code_hash": string,"created_at": string,"created_by": string | null,"expires_at": string,"id": string,"role": string,"shop_id": string,"used_at": string | null,"used_by": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "code_hash": string,"created_at"?: string,"created_by"?: string | null,"expires_at"?: string,"id"?: string,"role": string,"shop_id": string,"used_at"?: string | null,"used_by"?: string | null
+                  }
+                  Update: {
+                    "code_hash"?: string,"created_at"?: string,"created_by"?: string | null,"expires_at"?: string,"id"?: string,"role"?: string,"shop_id"?: string,"used_at"?: string | null,"used_by"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "shop_invites_shop_id_fkey"
+      columns: ["shop_id"]
+isOneToOne: false
+      referencedRelation: "shops"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"shop_staff": {
+                  Row: {
+                    "added_at": string,"role": string,"shop_id": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "added_at"?: string,"role": string,"shop_id": string,"user_id": string
+                  }
+                  Update: {
+                    "added_at"?: string,"role"?: string,"shop_id"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "shop_staff_shop_id_fkey"
+      columns: ["shop_id"]
+isOneToOne: false
+      referencedRelation: "shops"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"shops": {
+                  Row: {
+                    "about": string | null,"address": string,"created_at": string,"created_by": string | null,"delivery": boolean,"evidence_note": string | null,"hours": string | null,"id": string,"name": string,"phone": string | null,"pickup": boolean,"region_id": string,"slug": string,"state": string,"state_reason": string | null,"updated_at": string,"verified_at": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "about"?: string | null,"address": string,"created_at"?: string,"created_by"?: string | null,"delivery"?: boolean,"evidence_note"?: string | null,"hours"?: string | null,"id"?: string,"name": string,"phone"?: string | null,"pickup"?: boolean,"region_id": string,"slug": string,"state"?: string,"state_reason"?: string | null,"updated_at"?: string,"verified_at"?: string | null
+                  }
+                  Update: {
+                    "about"?: string | null,"address"?: string,"created_at"?: string,"created_by"?: string | null,"delivery"?: boolean,"evidence_note"?: string | null,"hours"?: string | null,"id"?: string,"name"?: string,"phone"?: string | null,"pickup"?: boolean,"region_id"?: string,"slug"?: string,"state"?: string,"state_reason"?: string | null,"updated_at"?: string,"verified_at"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "shops_region_id_fkey"
+      columns: ["region_id"]
+isOneToOne: false
+      referencedRelation: "regions"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"species": {
                   Row: {
                     "conservation": string,"created_at": string,"habitat": string,"id": string,"origin": string,"release_advised": boolean,"review_state": string,"scientific_name": string,"slug": string,"sort_order": number,"source": string,"updated_at": string
@@ -795,7 +941,10 @@ isOneToOne: false
             [_ in never]: never
           }
           Functions: {
-            "add_comment":
+            "accept_shop_invite":
+{ Args: { "p_code": string }; Returns: string
+                           },
+"add_comment":
 { Args: { "p_body": string,"p_post_id": string }; Returns: string
                            },
 "admin_answer_ticket":
@@ -846,6 +995,14 @@ isOneToOne: false
 "admin_save_article":
 { Args: { "p_reason": string,"p_slug": string,"p_texts": Json,"p_topic": string }; Returns: string
                            },
+"admin_set_shop_state":
+{ Args: { "p_reason": string,"p_shop": string,"p_state": string }; Returns: undefined
+                           },
+"admin_shop_queue":
+{ Args: { "p_reason"?: string,"p_state"?: string }; Returns: {
+              "address": string,"created_at": string,"evidence_note": string,"id": string,"name": string,"owner_name": string,"phone": string,"region_code": string,"slug": string,"state": string
+            }[]
+                           },
 "admin_species_names":
 { Args: { "p_reason"?: string,"p_slug": string }; Returns: {
               "common_name": string,"description": string,"locale": string
@@ -882,6 +1039,9 @@ isOneToOne: false
 "appeal_moderation":
 { Args: { "p_action_id": string,"p_body": string }; Returns: string
                            },
+"apply_shop":
+{ Args: { "p_about"?: string,"p_address": string,"p_delivery"?: boolean,"p_evidence_note"?: string,"p_hours"?: string,"p_name": string,"p_phone"?: string,"p_pickup"?: boolean,"p_region_code": string }; Returns: string
+                           },
 "attach_post_photo":
 { Args: { "p_height": number,"p_object_path": string,"p_post_id": string,"p_sort"?: number,"p_width": number }; Returns: string
                            },
@@ -898,11 +1058,22 @@ isOneToOne: false
 "block_author":
 { Args: { "p_id": string,"p_kind": string }; Returns: undefined
                            },
+"cancel_claim":
+{ Args: { "p_claim": string }; Returns: undefined
+                           },
+"claim_offer":
+{ Args: { "p_offer": string }; Returns: {
+              "claim_id": string,"code": string,"expires_at": string
+            }[]
+                           },
 "close_ticket":
 { Args: { "p_ticket_id": string }; Returns: undefined
                            },
 "confirm_catch_photo":
 { Args: { "p_media_id": string }; Returns: string
+                           },
+"create_shop_invite":
+{ Args: { "p_role": string,"p_shop": string }; Returns: string
                            },
 "delete_catch":
 { Args: { "p_id": string }; Returns: undefined
@@ -963,6 +1134,11 @@ isOneToOne: false
               "caught_on": string,"common_name": string,"district": string,"length_mm": number,"local_name": string,"released": boolean,"scientific_name": string,"species_slug": string,"weight_g": number
             }[]
                            },
+"get_shop":
+{ Args: { "p_locale"?: string,"p_slug": string }; Returns: {
+              "about": string,"address": string,"delivery": boolean,"district_code": string,"district_name": string,"hours": string,"name": string,"phone": string,"pickup": boolean,"slug": string
+            }[]
+                           },
 "get_species":
 { Args: { "p_locale"?: string,"p_slug": string }; Returns: {
               "aliases": (string)[],"common_name": string,"conservation": string,"description": string,"habitat": string,"id": string,"names": Json,"origin": string,"release_advised": boolean,"scientific_name": string,"slug": string
@@ -991,6 +1167,11 @@ isOneToOne: false
               "catch_count": number,"client_uuid": string,"deleted": boolean,"ended_at": string,"id": string,"notes": string,"spot_id": string,"started_at": string,"updated_at": string,"version": number,"zero_catch": boolean
             }[]
                            },
+"list_offers":
+{ Args: { "p_locale"?: string,"p_offer_id"?: string,"p_region_code"?: string,"p_shop_slug"?: string }; Returns: {
+              "details": string,"district_code": string,"district_name": string,"ends_at": string,"fulfilment": string,"id": string,"original_price": number,"price": number,"shop_name": string,"shop_slug": string,"sold_out": boolean,"sponsored": boolean,"starts_at": string,"stock": string,"terms": string,"text_locale": string,"title": string
+            }[]
+                           },
 "list_public_places":
 { Args: { "p_locale"?: string,"p_water_type"?: string }; Returns: {
               "access_note": string,"access_status": string,"district_code": string,"district_name": string,"id": string,"lat": number,"lng": number,"name": string,"slug": string,"water_type": string
@@ -999,6 +1180,11 @@ isOneToOne: false
 "list_regions":
 { Args: { "p_locale"?: string }; Returns: {
               "code": string,"id": string,"level": string,"name": string,"parent_id": string,"sort_order": number,"time_zone": string
+            }[]
+                           },
+"list_shops":
+{ Args: { "p_locale"?: string,"p_region_code"?: string }; Returns: {
+              "about": string,"address": string,"delivery": boolean,"district_code": string,"district_name": string,"hours": string,"live_offers": number,"name": string,"pickup": boolean,"slug": string
             }[]
                            },
 "list_species":
@@ -1012,6 +1198,11 @@ isOneToOne: false
 "my_blocks":
 { Args: Record<PropertyKey, never>; Returns: {
               "created_at": string,"display_name": string,"id": string
+            }[]
+                           },
+"my_claims":
+{ Args: { "p_locale"?: string }; Returns: {
+              "code_hint": string,"created_at": string,"expires_at": string,"id": string,"offer_id": string,"redeemed_at": string,"shop_name": string,"shop_slug": string,"state": string,"title": string
             }[]
                            },
 "my_diary_stats":
@@ -1043,6 +1234,11 @@ isOneToOne: false
 "my_posts":
 { Args: { "p_locale"?: string }; Returns: {
               "body": string,"catch_id": string,"created_at": string,"id": string,"kind": string,"moderation_state": string
+            }[]
+                           },
+"my_shops":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "created_at": string,"id": string,"name": string,"region_code": string,"role": string,"slug": string,"state": string,"state_reason": string
             }[]
                            },
 "my_ticket_messages":
@@ -1090,10 +1286,21 @@ isOneToOne: false
         isOneToOne: true
         isSetofReturn: false
       } },
+"record_offer_click":
+{ Args: { "p_offer": string }; Returns: undefined
+                           },
+"redeem_claim":
+{ Args: { "p_code": string,"p_purchase_amount"?: number,"p_shop": string }; Returns: {
+              "claim_id": string,"ok": boolean,"purchase_amount": number,"redeemed_at": string,"title": string
+            }[]
+                           },
 "register_catch_photo":
 { Args: { "p_byte_size"?: number,"p_catch_id": string,"p_checksum"?: string,"p_client_uuid": string,"p_mime_type": string }; Returns: {
               "id": string,"object_path": string,"upload_state": string
             }[]
+                           },
+"reissue_claim_code":
+{ Args: { "p_claim": string }; Returns: string
                            },
 "reply_ticket":
 { Args: { "p_body": string,"p_ticket_id": string }; Returns: undefined
@@ -1111,6 +1318,9 @@ isOneToOne: false
 { Args: { "p_bait"?: string,"p_base_version"?: number,"p_caught_at": string,"p_client_uuid": string,"p_lat"?: number,"p_length_mm"?: number,"p_lng"?: number,"p_released"?: boolean,"p_species_note"?: string,"p_species_slug"?: string,"p_spot_id"?: string,"p_story"?: string,"p_trip_id"?: string,"p_water_type"?: string,"p_weight_g"?: number }; Returns: {
               "id": string,"public_locality_id": string,"version": number
             }[]
+                           },
+"save_offer":
+{ Args: { "p_claim_days"?: number,"p_ends_at": string,"p_fulfilment": string,"p_max_claims": number,"p_offer": string,"p_original_price": number,"p_price": number,"p_shop": string,"p_sponsored": boolean,"p_starts_at": string,"p_stock": string,"p_texts": Json }; Returns: string
                            },
 "save_private_spot":
 { Args: { "p_base_version"?: number,"p_client_uuid": string,"p_label": string,"p_lat": number,"p_lng": number,"p_notes"?: string,"p_water_type": string }; Returns: {
@@ -1134,11 +1344,17 @@ isOneToOne: false
 "set_notification_pref":
 { Args: { "p_category": string,"p_enabled": boolean }; Returns: undefined
                            },
+"set_offer_state":
+{ Args: { "p_offer": string,"p_state": string }; Returns: undefined
+                           },
 "set_place_state":
 { Args: { "p_reason": string,"p_slug": string,"p_state": string }; Returns: undefined
                            },
 "set_reaction":
 { Args: { "p_on": boolean,"p_post_id": string }; Returns: undefined
+                           },
+"set_shop_staff":
+{ Args: { "p_role": string,"p_shop": string,"p_user": string }; Returns: undefined
                            },
 "set_species_name":
 { Args: { "p_common_name": string,"p_description"?: string,"p_locale": string,"p_reason": string,"p_slug": string }; Returns: undefined
@@ -1148,6 +1364,31 @@ isOneToOne: false
                            },
 "share_catch":
 { Args: { "p_catch_id": string }; Returns: string
+                           },
+"shop_dashboard":
+{ Args: { "p_from": string,"p_shop": string,"p_to": string }; Returns: {
+              "claims": number,"clicks": number,"offer_id": string,"purchase_total": number,"redemptions": number,"title": string,"verified_purchases": number
+            }[]
+                           },
+"shop_details":
+{ Args: { "p_shop": string }; Returns: {
+              "about": string,"address": string,"delivery": boolean,"hours": string,"id": string,"name": string,"phone": string,"pickup": boolean,"region_code": string,"role": string,"slug": string,"state": string,"state_reason": string
+            }[]
+                           },
+"shop_offers":
+{ Args: { "p_shop": string }; Returns: {
+              "claim_days": number,"claims": number,"ends_at": string,"fulfilment": string,"id": string,"max_claims": number,"original_price": number,"price": number,"redemptions": number,"sponsored": boolean,"starts_at": string,"state": string,"stock": string,"texts": Json,"title": string
+            }[]
+                           },
+"shop_redemptions":
+{ Args: { "p_from": string,"p_shop": string,"p_to": string }; Returns: {
+              "code_hint": string,"offer_title": string,"purchase_amount": number,"redeemed_at": string,"staff_name": string
+            }[]
+                           },
+"shop_staff_list":
+{ Args: { "p_shop": string }; Returns: {
+              "added_at": string,"display_name": string,"is_me": boolean,"role": string,"user_id": string
+            }[]
                            },
 "store_conditions":
 { Args: { "p_cell": string,"p_payload": Json }; Returns: undefined
@@ -1163,6 +1404,9 @@ isOneToOne: false
                            },
 "unshare_catch":
 { Args: { "p_catch_id": string }; Returns: undefined
+                           },
+"update_shop":
+{ Args: { "p_about": string,"p_address": string,"p_delivery": boolean,"p_hours": string,"p_name": string,"p_phone": string,"p_pickup": boolean,"p_region_code": string,"p_shop": string }; Returns: undefined
                            },
 "withdraw_consent":
 { Args: { "p_type": string }; Returns: undefined
