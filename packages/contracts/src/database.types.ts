@@ -534,6 +534,9 @@ isOneToOne: false
 "finish_identification":
 { Args: { "p_candidates"?: Json,"p_error_code"?: string,"p_latency_ms"?: number,"p_run_id": string,"p_status": string }; Returns: undefined
                            },
+"export_my_data":
+{ Args: never; Returns: Json
+                           },
 "get_config":
 { Args: Record<PropertyKey, never>; Returns: {
               "key": string,"value": Json
@@ -594,6 +597,9 @@ isOneToOne: false
 { Args: { "p_locale"?: string,"p_run_id": string }; Returns: {
               "common_name": string,"confidence": number,"malayalam_name": string,"scientific_name": string,"slug": string,"status": string
             }[]
+                           },
+"prepare_account_deletion":
+{ Args: { "p_confirm": string }; Returns: (string)[]
                            },
 "record_consent":
 { Args: { "p_type": string,"p_version": string }; Returns: {
