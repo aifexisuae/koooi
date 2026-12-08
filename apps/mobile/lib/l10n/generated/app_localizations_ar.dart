@@ -124,6 +124,25 @@ class AppLocalizationsAr extends AppLocalizations {
   String get profilePrivate => 'ملفك الشخصي خاص. لا يراه أحد غيرك.';
 
   @override
+  String get welcomeHeadline => 'صيد أذكى في كل رحلة';
+
+  @override
+  String get welcomeTagline =>
+      'اعرف ما اصطدته ومتى تنشط الأسماك، واحتفظ بمذكرات خاصة لكل رحلة.';
+
+  @override
+  String get exploreAsGuest => 'تصفّح كضيف';
+
+  @override
+  String get groupProfile => 'الملف الشخصي';
+
+  @override
+  String get groupMore => 'المزيد';
+
+  @override
+  String get privateProfileShort => 'ملف خاص';
+
+  @override
   String get signInToLog => 'سجّل الدخول لتسجيل صيدك';
 
   @override

@@ -2,8 +2,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../app/palette.dart';
 import '../../app/providers.dart';
+import '../../design/tokens.g.dart';
 import '../../l10n/generated/app_localizations.dart';
+import '../../ui/brand.dart';
 import 'account_providers.dart';
 import 'auth_repository.dart';
 
@@ -41,21 +44,171 @@ class AccountScreen extends ConsumerWidget {
       }
     });
 
-    Widget body;
     if (!repo.available) {
-      body = _Message(text: l.signInUnavailable);
-    } else {
-      body = user.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
-        error: (e, _) => _Message(text: l.errorGeneric),
-        data: (u) => u == null ? const SignInView() : _SignedIn(user: u),
-      );
+      return _WelcomeLayout(child: _Message(text: l.signInUnavailable));
     }
-    return Scaffold(
-      appBar: AppBar(title: Text(l.accountTitle)),
-      body: SafeArea(child: body),
+    return user.when(
+      loading: () => const _Loading(),
+      error: (e, _) => _WelcomeLayout(child: _Message(text: l.errorGeneric)),
+      data: (u) => u == null ? const SignInView() : _SignedIn(user: u),
     );
   }
+}
+
+class _Loading extends StatelessWidget {
+  const _Loading();
+  @override
+  Widget build(BuildContext context) =>
+      const Scaffold(body: Center(child: CircularProgressIndicator()));
+}
+
+/// Signed-out welcome: gradient page with the logo, an illustration, the
+/// app's promise, language chips and the sign-in card (polish pass).
+class _WelcomeLayout extends ConsumerWidget {
+  const _WelcomeLayout({required this.child});
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    final theme = Theme.of(context).textTheme;
+    final current = Localizations.localeOf(context).languageCode;
+    final p = context.palette;
+    void leave() => context.canPop() ? context.pop() : context.go('/today');
+    return Scaffold(
+      body: Container(
+        constraints: const BoxConstraints.expand(),
+        decoration: BoxDecoration(gradient: heroGradient(p)),
+        child: SafeArea(
+          // Not lazy: the whole page is short and stays built for tests
+          // and screen readers.
+          child: SingleChildScrollView(
+            padding: const EdgeInsetsDirectional.fromSTEB(
+              KoooiTokens.space5,
+              KoooiTokens.space2,
+              KoooiTokens.space5,
+              KoooiTokens.space6,
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Row(
+                  children: [
+                    const KoooiLogo(size: 34),
+                    const Spacer(),
+                    HeroIconButton(
+                      icon: Icons.close_rounded,
+                      tooltip: MaterialLocalizations.of(context)
+                          .closeButtonTooltip,
+                      onPressed: leave,
+                    ),
+                  ],
+                ),
+                const SizedBox(height: KoooiTokens.space2),
+                const Center(
+                  child: SizedBox(height: 150, child: WelcomeScene()),
+                ),
+                const SizedBox(height: KoooiTokens.space4),
+                Text(
+                  l.welcomeHeadline,
+                  style: theme.headlineMedium?.copyWith(color: Colors.white),
+                ),
+                const SizedBox(height: KoooiTokens.space2),
+                Text(
+                  l.welcomeTagline,
+                  style: theme.bodyLarge?.copyWith(
+                    color: Colors.white.withValues(alpha: 0.88),
+                  ),
+                ),
+                const SizedBox(height: KoooiTokens.space5),
+                Wrap(
+                  spacing: KoooiTokens.space2,
+                  runSpacing: KoooiTokens.space2,
+                  children: [
+                    for (final (code, name) in [
+                      ('ml', l.languageMalayalam),
+                      ('en', l.languageEnglish),
+                      ('hi', l.languageHindi),
+                      ('ar', l.languageArabic),
+                    ])
+                      _LanguageChip(
+                        label: name,
+                        selected: code == current,
+                        onTap: () => ref
+                            .read(localeProvider.notifier)
+                            .setLocale(Locale(code)),
+                      ),
+                  ],
+                ),
+                const SizedBox(height: KoooiTokens.space5),
+                Card(
+                  child: Padding(
+                    padding: const EdgeInsetsDirectional.all(
+                      KoooiTokens.space5,
+                    ),
+                    child: child,
+                  ),
+                ),
+                const SizedBox(height: KoooiTokens.space2),
+                TextButton(
+                  onPressed: leave,
+                  style: TextButton.styleFrom(foregroundColor: Colors.white),
+                  child: Text(l.exploreAsGuest),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _LanguageChip extends StatelessWidget {
+  const _LanguageChip({
+    required this.label,
+    required this.selected,
+    required this.onTap,
+  });
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    button: true,
+    selected: selected,
+    child: InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(KoooiTokens.radiusPill),
+      child: Container(
+        constraints: const BoxConstraints(
+          minHeight: KoooiTokens.touchTargetMin,
+        ),
+        padding: const EdgeInsetsDirectional.symmetric(
+          horizontal: KoooiTokens.space4,
+        ),
+        decoration: BoxDecoration(
+          color: selected ? Colors.white : Colors.white.withValues(alpha: 0.14),
+          borderRadius: BorderRadius.circular(KoooiTokens.radiusPill),
+          border: Border.all(
+            color: Colors.white.withValues(alpha: selected ? 1 : 0.3),
+            width: 1.5,
+          ),
+        ),
+        child: Center(
+          widthFactor: 1,
+          child: Text(
+            label,
+            style: TextStyle(
+              fontWeight: FontWeight.w700,
+              color: selected ? context.palette.primary : Colors.white,
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
 }
 
 class _Message extends StatelessWidget {
@@ -138,60 +291,91 @@ class _SignInViewState extends ConsumerState<SignInView> {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final sentTo = _sentTo;
-    return ListView(
-      padding: const EdgeInsets.all(24),
-      children: [
-        Text(l.signInTitle, style: Theme.of(context).textTheme.headlineSmall),
-        const SizedBox(height: 8),
-        if (sentTo == null) ...[
-          Text(l.signInIntro),
-          const SizedBox(height: 16),
-          TextField(
-            key: const Key('email'),
-            controller: _email,
-            keyboardType: TextInputType.emailAddress,
-            autofillHints: const [AutofillHints.email],
-            textDirection: TextDirection.ltr,
-            decoration: InputDecoration(labelText: l.emailLabel),
-          ),
-        ] else ...[
-          Text(l.codeSentTo(sentTo)),
-          const SizedBox(height: 16),
-          TextField(
-            key: const Key('code'),
-            controller: _code,
-            keyboardType: TextInputType.number,
-            autofillHints: const [AutofillHints.oneTimeCode],
-            textDirection: TextDirection.ltr,
-            decoration: InputDecoration(labelText: l.codeLabel),
-          ),
-        ],
-        if (_error != null) ...[
-          const SizedBox(height: 12),
+    final theme = Theme.of(context).textTheme;
+    return _WelcomeLayout(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(l.signInTitle, style: theme.titleLarge),
+          const SizedBox(height: KoooiTokens.space1),
           Text(
-            _error!,
-            style: TextStyle(color: Theme.of(context).colorScheme.error),
+            sentTo == null ? l.signInIntro : l.codeSentTo(sentTo),
+            style: theme.bodyMedium?.copyWith(color: KoooiTokens.textMuted),
           ),
+          const SizedBox(height: KoooiTokens.space4),
+          if (sentTo == null)
+            TextField(
+              key: const Key('email'),
+              controller: _email,
+              keyboardType: TextInputType.emailAddress,
+              autofillHints: const [AutofillHints.email],
+              textDirection: TextDirection.ltr,
+              decoration: InputDecoration(
+                labelText: l.emailLabel,
+                prefixIcon: const Icon(Icons.mail_outline_rounded),
+              ),
+            )
+          else
+            TextField(
+              key: const Key('code'),
+              controller: _code,
+              keyboardType: TextInputType.number,
+              autofillHints: const [AutofillHints.oneTimeCode],
+              textDirection: TextDirection.ltr,
+              style: const TextStyle(
+                fontSize: 22,
+                fontWeight: FontWeight.w700,
+                letterSpacing: 6,
+              ),
+              decoration: InputDecoration(
+                labelText: l.codeLabel,
+                prefixIcon: const Icon(Icons.password_rounded),
+              ),
+            ),
+          if (_error != null) ...[
+            const SizedBox(height: KoooiTokens.space3),
+            _ErrorText(_error!),
+          ],
+          const SizedBox(height: KoooiTokens.space4),
+          FilledButton(
+            onPressed: _busy ? null : (sentTo == null ? _send : _verify),
+            child: Text(sentTo == null ? l.sendCode : l.verifyCode),
+          ),
+          if (sentTo != null)
+            TextButton(
+              onPressed: _busy
+                  ? null
+                  : () => setState(() {
+                      _sentTo = null;
+                      _code.clear();
+                      _error = null;
+                    }),
+              child: Text(l.useDifferentEmail),
+            ),
         ],
-        const SizedBox(height: 16),
-        FilledButton(
-          onPressed: _busy ? null : (sentTo == null ? _send : _verify),
-          child: Text(sentTo == null ? l.sendCode : l.verifyCode),
-        ),
-        if (sentTo != null)
-          TextButton(
-            onPressed: _busy
-                ? null
-                : () => setState(() {
-                    _sentTo = null;
-                    _code.clear();
-                    _error = null;
-                  }),
-            child: Text(l.useDifferentEmail),
-          ),
-      ],
+      ),
     );
   }
+}
+
+class _ErrorText extends StatelessWidget {
+  const _ErrorText(this.text);
+  final String text;
+  @override
+  Widget build(BuildContext context) => Row(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      const Icon(
+        Icons.error_outline_rounded,
+        color: KoooiTokens.danger,
+        size: 20,
+      ),
+      const SizedBox(width: KoooiTokens.space2),
+      Expanded(
+        child: Text(text, style: const TextStyle(color: KoooiTokens.danger)),
+      ),
+    ],
+  );
 }
 
 class _SignedIn extends ConsumerWidget {
@@ -203,11 +387,13 @@ class _SignedIn extends ConsumerWidget {
     final l = AppLocalizations.of(context);
     final profile = ref.watch(profileProvider);
     return profile.when(
-      loading: () => const Center(child: CircularProgressIndicator()),
-      error: (e, _) => _Message(text: l.errorGeneric),
-      data: (p) => p == null
-          ? const Center(child: CircularProgressIndicator())
-          : ProfileForm(user: user, profile: p),
+      loading: () => const _Loading(),
+      error: (e, _) => Scaffold(
+        appBar: AppBar(title: Text(l.accountTitle)),
+        body: _Message(text: l.errorGeneric),
+      ),
+      data: (p) =>
+          p == null ? const _Loading() : ProfileForm(user: user, profile: p),
     );
   }
 }
@@ -332,91 +518,221 @@ class _ProfileFormState extends ConsumerState<ProfileForm> {
       'ar': l.languageArabic,
     };
     final districts = _districts;
-    return ListView(
-      padding: const EdgeInsets.all(24),
-      children: [
-        Text(
-          _firstRun ? l.setupTitle : l.accountTitle,
-          style: Theme.of(context).textTheme.headlineSmall,
-        ),
-        const SizedBox(height: 8),
-        Text(_firstRun ? l.setupIntro : l.profilePrivate),
-        const SizedBox(height: 16),
-        TextField(
-          key: const Key('displayName'),
-          controller: _name,
-          maxLength: 60,
-          decoration: InputDecoration(labelText: l.displayName),
-        ),
-        const SizedBox(height: 8),
-        if (districts == null)
-          const LinearProgressIndicator()
-        else
-          DropdownButtonFormField<String>(
-            key: const Key('district'),
-            initialValue: districts.any((d) => d.id == _regionId)
-                ? _regionId
-                : null,
-            decoration: InputDecoration(labelText: l.homeDistrict),
-            items: [
-              for (final d in districts)
-                DropdownMenuItem(value: d.id, child: Text(d.name)),
+    final theme = Theme.of(context).textTheme;
+    final name = widget.profile.displayName?.trim() ?? '';
+    final district = districts
+        ?.where((d) => d.id == widget.profile.regionId)
+        .map((d) => d.name)
+        .firstOrNull;
+    final email = widget.user.email;
+    return KoooiHeroScaffold(
+      hero: KoooiHero(
+        leading: context.canPop() ? const HeroBackButton() : null,
+        title: Text(_firstRun ? l.setupTitle : l.accountTitle),
+        child: Padding(
+          padding: const EdgeInsetsDirectional.only(top: KoooiTokens.space2),
+          child: Row(
+            children: [
+              _Avatar(name: name),
+              const SizedBox(width: KoooiTokens.space4),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    if (name.isNotEmpty)
+                      Text(
+                        name,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.headlineSmall?.copyWith(
+                          color: Colors.white,
+                        ),
+                      ),
+                    const SizedBox(height: KoooiTokens.space1),
+                    Wrap(
+                      spacing: KoooiTokens.space3,
+                      runSpacing: KoooiTokens.space1,
+                      children: [
+                        if (district != null)
+                          _HeroFact(Icons.location_on_outlined, district),
+                        _HeroFact(Icons.lock_outline, l.privateProfileShort),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
             ],
-            onChanged: (v) => setState(() => _regionId = v),
           ),
-        const SizedBox(height: 16),
-        DropdownButtonFormField<String>(
-          key: const Key('language'),
-          initialValue: _locale,
-          decoration: InputDecoration(labelText: l.appLanguage),
-          items: [
-            for (final e in languages.entries)
-              DropdownMenuItem(value: e.key, child: Text(e.value)),
-          ],
-          onChanged: (v) => setState(() => _locale = v ?? _locale),
         ),
-        if (_firstRun) ...[
-          const SizedBox(height: 8),
-          CheckboxListTile(
-            key: const Key('terms'),
-            contentPadding: EdgeInsets.zero,
-            controlAffinity: ListTileControlAffinity.leading,
-            value: _terms,
-            onChanged: (v) => setState(() => _terms = v ?? false),
-            title: Text(l.acceptTerms),
-          ),
-          if (_askAdult)
-            CheckboxListTile(
-              key: const Key('adult'),
-              contentPadding: EdgeInsets.zero,
-              controlAffinity: ListTileControlAffinity.leading,
-              value: _adult,
-              onChanged: (v) => setState(() => _adult = v ?? false),
-              title: Text(l.confirmAdult),
+      ),
+      children: [
+        Card(
+          child: Padding(
+            padding: const EdgeInsetsDirectional.all(KoooiTokens.space5),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(l.groupProfile, style: theme.titleLarge),
+                const SizedBox(height: KoooiTokens.space1),
+                Text(
+                  _firstRun ? l.setupIntro : l.profilePrivate,
+                  style: theme.bodyMedium?.copyWith(
+                    color: KoooiTokens.textMuted,
+                  ),
+                ),
+                const SizedBox(height: KoooiTokens.space5),
+                TextField(
+                  key: const Key('displayName'),
+                  controller: _name,
+                  maxLength: 60,
+                  decoration: InputDecoration(
+                    labelText: l.displayName,
+                    prefixIcon: const Icon(Icons.badge_outlined),
+                  ),
+                ),
+                const SizedBox(height: KoooiTokens.space2),
+                if (districts == null)
+                  const LinearProgressIndicator()
+                else
+                  DropdownButtonFormField<String>(
+                    key: const Key('district'),
+                    initialValue: districts.any((d) => d.id == _regionId)
+                        ? _regionId
+                        : null,
+                    decoration: InputDecoration(
+                      labelText: l.homeDistrict,
+                      prefixIcon: const Icon(Icons.location_city_outlined),
+                    ),
+                    borderRadius: BorderRadius.circular(KoooiTokens.radiusLg),
+                    items: [
+                      for (final d in districts)
+                        DropdownMenuItem(value: d.id, child: Text(d.name)),
+                    ],
+                    onChanged: (v) => setState(() => _regionId = v),
+                  ),
+                const SizedBox(height: KoooiTokens.space4),
+                DropdownButtonFormField<String>(
+                  key: const Key('language'),
+                  initialValue: _locale,
+                  decoration: InputDecoration(
+                    labelText: l.appLanguage,
+                    prefixIcon: const Icon(Icons.translate),
+                  ),
+                  borderRadius: BorderRadius.circular(KoooiTokens.radiusLg),
+                  items: [
+                    for (final e in languages.entries)
+                      DropdownMenuItem(value: e.key, child: Text(e.value)),
+                  ],
+                  onChanged: (v) => setState(() => _locale = v ?? _locale),
+                ),
+                if (_firstRun) ...[
+                  const SizedBox(height: KoooiTokens.space2),
+                  CheckboxListTile(
+                    key: const Key('terms'),
+                    contentPadding: EdgeInsets.zero,
+                    controlAffinity: ListTileControlAffinity.leading,
+                    value: _terms,
+                    onChanged: (v) => setState(() => _terms = v ?? false),
+                    title: Text(l.acceptTerms),
+                  ),
+                  if (_askAdult)
+                    CheckboxListTile(
+                      key: const Key('adult'),
+                      contentPadding: EdgeInsets.zero,
+                      controlAffinity: ListTileControlAffinity.leading,
+                      value: _adult,
+                      onChanged: (v) => setState(() => _adult = v ?? false),
+                      title: Text(l.confirmAdult),
+                    ),
+                ],
+                if (_error != null) ...[
+                  const SizedBox(height: KoooiTokens.space3),
+                  _ErrorText(_error!),
+                ],
+                const SizedBox(height: KoooiTokens.space5),
+                FilledButton(
+                  key: const Key('save'),
+                  onPressed: _busy ? null : _save,
+                  child: Text(l.save),
+                ),
+              ],
             ),
-        ],
-        if (_error != null) ...[
-          const SizedBox(height: 8),
-          Text(
-            _error!,
-            style: TextStyle(color: Theme.of(context).colorScheme.error),
           ),
-        ],
-        const SizedBox(height: 16),
-        FilledButton(
-          key: const Key('save'),
-          onPressed: _busy ? null : _save,
-          child: Text(l.save),
         ),
-        const SizedBox(height: 24),
-        if (widget.user.email != null) Text(l.signedInAs(widget.user.email!)),
-        const SizedBox(height: 8),
-        OutlinedButton(
-          key: const Key('signOut'),
-          onPressed: () => ref.read(authRepositoryProvider).signOut(),
-          child: Text(l.signOut),
+        GroupLabel(l.groupMore),
+        GroupedList(
+          children: [
+            if (!_firstRun)
+              GroupedTile(
+                icon: Icons.menu_book_outlined,
+                tone: TileTone.leaf,
+                title: l.diary,
+                onTap: () => context.push('/diary'),
+              ),
+            GroupedTile(
+              icon: Icons.palette_outlined,
+              tone: TileTone.slate,
+              title: l.settingsColourTheme,
+              onTap: () => context.push('/settings'),
+            ),
+            GroupedTile(
+              key: const Key('signOut'),
+              icon: Icons.logout_rounded,
+              tone: TileTone.coral,
+              title: l.signOut,
+              subtitle: email == null ? null : l.signedInAs(email),
+              destructive: true,
+              onTap: () => ref.read(authRepositoryProvider).signOut(),
+            ),
+          ],
         ),
       ],
     );
   }
+}
+
+class _HeroFact extends StatelessWidget {
+  const _HeroFact(this.icon, this.text);
+  final IconData icon;
+  final String text;
+  @override
+  Widget build(BuildContext context) => Row(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      Icon(icon, size: 16, color: Colors.white.withValues(alpha: 0.88)),
+      const SizedBox(width: KoooiTokens.space1),
+      Text(text, style: TextStyle(color: Colors.white.withValues(alpha: 0.88))),
+    ],
+  );
+}
+
+/// Initial on an accent tile; a person icon until a name is saved.
+class _Avatar extends StatelessWidget {
+  const _Avatar({required this.name});
+  final String name;
+  @override
+  Widget build(BuildContext context) => Container(
+    width: 68,
+    height: 68,
+    decoration: BoxDecoration(
+      color: context.palette.accent,
+      borderRadius: BorderRadius.circular(22),
+      border: Border.all(color: Colors.white.withValues(alpha: 0.3), width: 3),
+    ),
+    alignment: Alignment.center,
+    child: name.isEmpty
+        ? const Icon(
+            Icons.person_rounded,
+            size: 34,
+            color: KoooiTokens.colorNeutral900,
+          )
+        : Text(
+            name.characters.first.toUpperCase(),
+            style: const TextStyle(
+              fontSize: 28,
+              fontWeight: FontWeight.w800,
+              color: KoooiTokens.colorNeutral900,
+            ),
+          ),
+  );
 }

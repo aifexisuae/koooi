@@ -255,11 +255,13 @@ class KoooiHeroScaffold extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Scaffold(
     floatingActionButton: floatingActionButton,
-    body: CustomScrollView(
-      slivers: [
-        SliverToBoxAdapter(child: hero),
-        SliverToBoxAdapter(
-          child: Transform.translate(
+    // One column, so the cards paint above the hero they overlap.
+    body: SingleChildScrollView(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          hero,
+          Transform.translate(
             offset: Offset(0, -overlap),
             child: Padding(
               padding: const EdgeInsetsDirectional.symmetric(
@@ -276,11 +278,9 @@ class KoooiHeroScaffold extends StatelessWidget {
               ),
             ),
           ),
-        ),
-        SliverToBoxAdapter(
-          child: SizedBox(height: math.max(0, bottomPadding - overlap)),
-        ),
-      ],
+          SizedBox(height: math.max(0, bottomPadding - overlap)),
+        ],
+      ),
     ),
   );
 }

@@ -315,6 +315,42 @@ abstract class AppLocalizations {
   /// **'Your profile is private. Only you can see it.'**
   String get profilePrivate;
 
+  /// No description provided for @welcomeHeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'Fish smarter, every trip'**
+  String get welcomeHeadline;
+
+  /// No description provided for @welcomeTagline.
+  ///
+  /// In en, this message translates to:
+  /// **'Know what you caught, when fish bite, and keep a private diary of every trip.'**
+  String get welcomeTagline;
+
+  /// No description provided for @exploreAsGuest.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore as guest'**
+  String get exploreAsGuest;
+
+  /// No description provided for @groupProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get groupProfile;
+
+  /// No description provided for @groupMore.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get groupMore;
+
+  /// No description provided for @privateProfileShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Private profile'**
+  String get privateProfileShort;
+
   /// No description provided for @signInToLog.
   ///
   /// In en, this message translates to:
