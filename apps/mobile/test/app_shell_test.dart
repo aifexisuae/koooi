@@ -1,6 +1,7 @@
 import 'package:drift/native.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:koooi/features/shell/home_shell.dart';
 import 'package:koooi/app/app.dart';
 import 'package:koooi/app/providers.dart';
 import 'package:koooi/data/local_db.dart';
@@ -32,7 +33,7 @@ void main() {
     ]) {
       expect(find.text(label), findsWidgets);
     }
-    expect(find.byType(NavigationDestination), findsNWidgets(5));
+    expect(find.byType(KoooiNavItem), findsNWidgets(5));
   });
 
   testWidgets('tabs navigate', (tester) async {
@@ -73,7 +74,7 @@ void main() {
 
     await _pumpApp(tester, db: db);
     expect(find.widgetWithText(AppBar, 'اليوم'), findsOneWidget);
-    final context = tester.element(find.byType(NavigationBar));
+    final context = tester.element(find.byType(KoooiNavBar));
     expect(Directionality.of(context), TextDirection.rtl);
   });
 
@@ -84,7 +85,7 @@ void main() {
 
     await _pumpApp(tester, db: db);
     expect(find.widgetWithText(AppBar, 'आज'), findsOneWidget);
-    final context = tester.element(find.byType(NavigationBar));
+    final context = tester.element(find.byType(KoooiNavBar));
     expect(Directionality.of(context), TextDirection.ltr);
   });
 }
