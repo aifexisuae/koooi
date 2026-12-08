@@ -253,6 +253,58 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
+                },"post_photos": {
+                  Row: {
+                    "created_at": string,"height": number | null,"id": string,"object_path": string,"post_id": string,"sort_order": number,"width": number | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"height"?: number | null,"id"?: string,"object_path": string,"post_id": string,"sort_order"?: number,"width"?: number | null
+                  }
+                  Update: {
+                    "created_at"?: string,"height"?: number | null,"id"?: string,"object_path"?: string,"post_id"?: string,"sort_order"?: number,"width"?: number | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "post_photos_post_id_fkey"
+      columns: ["post_id"]
+isOneToOne: false
+      referencedRelation: "posts"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"posts": {
+                  Row: {
+                    "author_id": string,"body": string | null,"catch_id": string | null,"caught_on": string | null,"created_at": string,"deleted_at": string | null,"id": string,"kind": string,"length_mm": number | null,"locale": string,"moderation_state": string,"region_id": string,"released": boolean | null,"species_id": string | null,"updated_at": string,"water_type": string | null,"weight_g": number | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "author_id": string,"body"?: string | null,"catch_id"?: string | null,"caught_on"?: string | null,"created_at"?: string,"deleted_at"?: string | null,"id"?: string,"kind": string,"length_mm"?: number | null,"locale": string,"moderation_state"?: string,"region_id": string,"released"?: boolean | null,"species_id"?: string | null,"updated_at"?: string,"water_type"?: string | null,"weight_g"?: number | null
+                  }
+                  Update: {
+                    "author_id"?: string,"body"?: string | null,"catch_id"?: string | null,"caught_on"?: string | null,"created_at"?: string,"deleted_at"?: string | null,"id"?: string,"kind"?: string,"length_mm"?: number | null,"locale"?: string,"moderation_state"?: string,"region_id"?: string,"released"?: boolean | null,"species_id"?: string | null,"updated_at"?: string,"water_type"?: string | null,"weight_g"?: number | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "posts_catch_id_fkey"
+      columns: ["catch_id"]
+isOneToOne: false
+      referencedRelation: "catches"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "posts_region_id_fkey"
+      columns: ["region_id"]
+isOneToOne: false
+      referencedRelation: "regions"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "posts_species_id_fkey"
+      columns: ["species_id"]
+isOneToOne: false
+      referencedRelation: "species"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"private_spots": {
                   Row: {
                     "client_uuid": string,"created_at": string,"deleted_at": string | null,"id": string,"label": string,"notes": string | null,"owner_id": string,"point": unknown,"public_locality_id": string | null,"updated_at": string,"version": number,"water_type": string
