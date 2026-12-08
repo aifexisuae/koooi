@@ -2,8 +2,9 @@
 // { "confirm": "DELETE" } with the user's access token. Steps:
 // 1. prepare_account_deletion as the user: confirms, refuses staff accounts,
 //    turns off share links, writes the audit entry and lists photo files.
-// 2. With the service role: remove those photo files, then delete the auth
-//    user. Every user-owned table cascades from auth.users.
+// 2. With the service role: remove those photo files and the community
+//    photo copies (post-photos), then delete the auth user. Every
+//    user-owned table cascades from auth.users.
 // The user id always comes from the validated token, never from the body.
 import { createClient } from "npm:@supabase/supabase-js@2";
 
@@ -28,6 +29,9 @@ Deno.serve(async (req) => {
   if (userError || !userData.user) return json(401, { error: "sign_in_required" });
 
   const body = await req.json().catch(() => null);
+  // Community copies are listed first: their rows go with the account.
+  const { data: postPaths, error: postError } = await userClient.rpc("my_post_photo_paths");
+  if (postError) return json(500, { error: "photo_cleanup_failed" });
   const { data: paths, error: prepError } = await userClient.rpc("prepare_account_deletion", {
     p_confirm: body?.confirm ?? null,
   });
@@ -40,6 +44,11 @@ Deno.serve(async (req) => {
   const files: string[] = Array.isArray(paths) ? paths : [];
   for (let i = 0; i < files.length; i += 100) {
     const { error } = await admin.storage.from("catch-originals").remove(files.slice(i, i + 100));
+    if (error) return json(500, { error: "photo_cleanup_failed" });
+  }
+  const copies: string[] = Array.isArray(postPaths) ? postPaths : [];
+  for (let i = 0; i < copies.length; i += 100) {
+    const { error } = await admin.storage.from("post-photos").remove(copies.slice(i, i + 100));
     if (error) return json(500, { error: "photo_cleanup_failed" });
   }
   const { error: deleteError } = await admin.auth.admin.deleteUser(userData.user.id);
