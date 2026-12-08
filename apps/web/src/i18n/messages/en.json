@@ -273,6 +273,19 @@
     "deleted": "Catch deleted.",
     "errorInvalid": "Check the date, weight and length, then try again.",
     "errorSave": "That did not save. Please try again.",
-    "link": "My diary"
+    "link": "My diary",
+    "insightsTitle": "Insights",
+    "statSpecies": "Species",
+    "bySpecies": "Catches by species",
+    "byMoon": "Catches by moon phase",
+    "byTime": "Catches by time of day",
+    "bySpot": "Catches by spot",
+    "best": "best {weight}",
+    "zeroTrips": "Trips with no catch: {count}",
+    "timeDawn": "Dawn (4–8 am)",
+    "timeDay": "Day (8 am–4 pm)",
+    "timeDusk": "Dusk (4–8 pm)",
+    "timeNight": "Night (8 pm–4 am)",
+    "insightsEmpty": "Log a few catches to see patterns here."
   }
 }

@@ -1149,6 +1149,42 @@ abstract class AppLocalizations {
   /// **'Personal bests'**
   String get statPersonalBests;
 
+  /// No description provided for @statByTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Catches by time of day'**
+  String get statByTime;
+
+  /// No description provided for @statBySpot.
+  ///
+  /// In en, this message translates to:
+  /// **'Catches by spot'**
+  String get statBySpot;
+
+  /// No description provided for @timeDawn.
+  ///
+  /// In en, this message translates to:
+  /// **'Dawn (4–8 am)'**
+  String get timeDawn;
+
+  /// No description provided for @timeDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Day (8 am–4 pm)'**
+  String get timeDay;
+
+  /// No description provided for @timeDusk.
+  ///
+  /// In en, this message translates to:
+  /// **'Dusk (4–8 pm)'**
+  String get timeDusk;
+
+  /// No description provided for @timeNight.
+  ///
+  /// In en, this message translates to:
+  /// **'Night (8 pm–4 am)'**
+  String get timeNight;
+
   /// No description provided for @statZeroTrips.
   ///
   /// In en, this message translates to:

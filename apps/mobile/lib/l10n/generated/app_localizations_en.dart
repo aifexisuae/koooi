@@ -576,6 +576,24 @@ class AppLocalizationsEn extends AppLocalizations {
   String get statPersonalBests => 'Personal bests';
 
   @override
+  String get statByTime => 'Catches by time of day';
+
+  @override
+  String get statBySpot => 'Catches by spot';
+
+  @override
+  String get timeDawn => 'Dawn (4–8 am)';
+
+  @override
+  String get timeDay => 'Day (8 am–4 pm)';
+
+  @override
+  String get timeDusk => 'Dusk (4–8 pm)';
+
+  @override
+  String get timeNight => 'Night (8 pm–4 am)';
+
+  @override
   String statZeroTrips(int count) {
     return '$count trips with no catch are counted too.';
   }

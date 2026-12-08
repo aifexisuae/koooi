@@ -8,6 +8,7 @@ import { authEnabled } from "@/lib/supabase/config";
 import { createClient } from "@/lib/supabase/server";
 
 import { deleteCatch, saveCatch } from "./actions";
+import { DiaryInsights, type Insights } from "./insights";
 import { TimezoneField } from "./timezone-field";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -15,17 +16,19 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t.diaryPage.title };
 }
 
-const input = "min-h-12 w-full rounded border border-current/40 bg-transparent px-3 py-2";
+const input =
+  "min-h-12 w-full rounded border border-current/40 bg-transparent px-3 py-2";
 
-type Stats = {
-  catches: number;
+type Stats = Insights & {
   released: number;
   heaviest_g: number | null;
-  by_species: { slug: string; name: string | null; count: number }[];
+  species?: number;
 };
 
 /** The signed-in angler's private diary (FR-05, FR-17) from the backend. */
-export default async function DiaryPage({ searchParams }: PageProps<"/[locale]/diary">) {
+export default async function DiaryPage({
+  searchParams,
+}: PageProps<"/[locale]/diary">) {
   const t = await getMessages();
   if (!authEnabled) {
     return (
@@ -36,7 +39,9 @@ export default async function DiaryPage({ searchParams }: PageProps<"/[locale]/d
     );
   }
   return (
-    <Suspense fallback={<h1 className="text-2xl font-bold">{t.diaryPage.title}</h1>}>
+    <Suspense
+      fallback={<h1 className="text-2xl font-bold">{t.diaryPage.title}</h1>}
+    >
       <DiaryBody searchParams={searchParams} />
     </Suspense>
   );
@@ -52,13 +57,17 @@ async function DiaryBody({
   const d = t.diaryPage;
   await requireUser(locale);
   const supabase = await createClient();
-  const [{ data: catches }, { data: stats }, { data: species }, { data: spots }] =
-    await Promise.all([
-      supabase.rpc("list_my_catches", { p_locale: locale }),
-      supabase.rpc("my_diary_stats", { p_locale: locale }),
-      supabase.rpc("list_species", { p_locale: locale }),
-      supabase.rpc("list_my_spots", {}),
-    ]);
+  const [
+    { data: catches },
+    { data: stats },
+    { data: species },
+    { data: spots },
+  ] = await Promise.all([
+    supabase.rpc("list_my_catches", { p_locale: locale }),
+    supabase.rpc("my_diary_stats", { p_locale: locale }),
+    supabase.rpc("list_species", { p_locale: locale }),
+    supabase.rpc("list_my_spots", {}),
+  ]);
   const s = (stats ?? null) as Stats | null;
   const spotNames = new Map((spots ?? []).map((p) => [p.id, p.label]));
   const { saved, deleted, error } = await searchParams;
@@ -72,7 +81,8 @@ async function DiaryBody({
     numberingSystem: "latn",
   });
   const status = saved ? d.saved : deleted ? d.deleted : null;
-  const problem = error === "invalid" ? d.errorInvalid : error ? d.errorSave : null;
+  const problem =
+    error === "invalid" ? d.errorInvalid : error ? d.errorSave : null;
 
   return (
     <>
@@ -88,7 +98,7 @@ async function DiaryBody({
       )}
 
       {s && (
-        <dl className="grid grid-cols-3 gap-2 text-center">
+        <dl className="grid grid-cols-2 gap-2 text-center sm:grid-cols-4">
           <div className="rounded-card border border-neutral-100 p-2">
             <dt className="text-sm">{d.statCatches}</dt>
             <dd className="text-2xl font-bold">{s.catches}</dd>
@@ -96,6 +106,10 @@ async function DiaryBody({
           <div className="rounded-card border border-neutral-100 p-2">
             <dt className="text-sm">{d.statReleased}</dt>
             <dd className="text-2xl font-bold">{s.released}</dd>
+          </div>
+          <div className="rounded-card border border-neutral-100 p-2">
+            <dt className="text-sm">{d.statSpecies}</dt>
+            <dd className="text-2xl font-bold">{s.species ?? 0}</dd>
           </div>
           <div className="rounded-card border border-neutral-100 p-2">
             <dt className="text-sm">{d.statHeaviest}</dt>
@@ -106,6 +120,14 @@ async function DiaryBody({
         </dl>
       )}
 
+      {s && (
+        <DiaryInsights
+          stats={s}
+          t={t}
+          formatKg={(g) => `${fmtNum.format(g / 1000)} kg`}
+        />
+      )}
+
       <section aria-labelledby="catches" className="flex flex-col gap-2">
         <h2 id="catches" className="text-xl font-semibold">
           {d.catches}
@@ -113,8 +135,13 @@ async function DiaryBody({
         {(catches ?? []).length === 0 && <p>{d.empty}</p>}
         <ul className="flex flex-col gap-2">
           {(catches ?? []).map((c) => (
-            <li key={c.id} className="rounded-card border border-neutral-100 bg-surface p-3">
-              <p className="font-semibold">{c.species_name ?? d.unknownSpecies}</p>
+            <li
+              key={c.id}
+              className="rounded-card border border-neutral-100 bg-surface p-3"
+            >
+              <p className="font-semibold">
+                {c.species_name ?? d.unknownSpecies}
+              </p>
               <p className="text-sm">
                 {[
                   fmtDate.format(new Date(c.caught_at)),
@@ -130,7 +157,10 @@ async function DiaryBody({
               <form action={deleteCatch} className="mt-2">
                 <input type="hidden" name="locale" value={locale} />
                 <input type="hidden" name="id" value={c.id} />
-                <button type="submit" className="min-h-11 text-sm font-semibold underline">
+                <button
+                  type="submit"
+                  className="min-h-11 text-sm font-semibold underline"
+                >
                   {d.delete}
                 </button>
               </form>
@@ -160,7 +190,12 @@ async function DiaryBody({
           </label>
           <label className="flex flex-col gap-1">
             <span className="font-medium">{d.when}</span>
-            <input type="datetime-local" name="caught_at" required className={input} />
+            <input
+              type="datetime-local"
+              name="caught_at"
+              required
+              className={input}
+            />
           </label>
           <label className="flex flex-col gap-1">
             <span className="font-medium">{d.spot}</span>
@@ -189,7 +224,12 @@ async function DiaryBody({
           </label>
           <label className="flex flex-col gap-1">
             <span className="font-medium">{d.story}</span>
-            <textarea name="story" maxLength={2000} rows={3} className={input} />
+            <textarea
+              name="story"
+              maxLength={2000}
+              rows={3}
+              className={input}
+            />
           </label>
           <label className="flex items-center gap-3">
             <input type="checkbox" name="released" className="size-5" />

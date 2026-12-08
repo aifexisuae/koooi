@@ -261,6 +261,12 @@
   "statBySpecies": "Catches by species",
   "statByMoon": "Catches by moon phase",
   "statPersonalBests": "Personal bests",
+  "statByTime": "Catches by time of day",
+  "statBySpot": "Catches by spot",
+  "timeDawn": "Dawn (4–8 am)",
+  "timeDay": "Day (8 am–4 pm)",
+  "timeDusk": "Dusk (4–8 pm)",
+  "timeNight": "Night (8 pm–4 am)",
   "statZeroTrips": "{count} trips with no catch are counted too.",
   "@statZeroTrips": {
     "placeholders": {

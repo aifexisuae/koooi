@@ -209,8 +209,13 @@ class _Analytics extends ConsumerWidget {
     final bySpecies = <String, int>{};
     final best = <String, double>{};
     final byMoon = <MoonPhase, int>{};
+    final byTime = <_DayBand, int>{};
+    final bySpot = <String, int>{};
     for (final e in entries) {
       byMoon.update(moonPhase(e.caughtAt), (n) => n + 1, ifAbsent: () => 1);
+      byTime.update(_DayBand.of(e.caughtAt), (n) => n + 1, ifAbsent: () => 1);
+      final spot = e.spotLabel;
+      if (spot != null) bySpot.update(spot, (n) => n + 1, ifAbsent: () => 1);
       final id = e.speciesId;
       if (id == null || !catalogue.containsKey(id)) continue;
       bySpecies.update(id, (n) => n + 1, ifAbsent: () => 1);
@@ -218,6 +223,8 @@ class _Analytics extends ConsumerWidget {
       if (w != null && w > (best[id] ?? 0)) best[id] = w;
     }
     final speciesRows = bySpecies.entries.toList()
+      ..sort((a, b) => b.value.compareTo(a.value));
+    final spotRows = bySpot.entries.toList()
       ..sort((a, b) => b.value.compareTo(a.value));
 
     return ListView(
@@ -257,6 +264,20 @@ class _Analytics extends ConsumerWidget {
               max: byMoon.values.reduce((a, b) => a > b ? a : b),
               colour: context.palette.secondary,
             ),
+        SectionTitle(l.statByTime),
+        for (final band in _DayBand.values)
+          if (byTime[band] != null)
+            _Bar(
+              label: band.label(l),
+              value: byTime[band]!,
+              max: byTime.values.reduce((a, b) => a > b ? a : b),
+              colour: context.palette.secondary,
+            ),
+        if (spotRows.isNotEmpty) ...[
+          SectionTitle(l.statBySpot),
+          for (final row in spotRows)
+            _Bar(label: row.key, value: row.value, max: spotRows.first.value),
+        ],
         SectionTitle(l.statPersonalBests),
         for (final b in best.entries)
           ListTile(
@@ -271,6 +292,30 @@ class _Analytics extends ConsumerWidget {
       ],
     );
   }
+}
+
+/// Time of day on the phone's clock: dawn 4-8, day 8-16, dusk 16-20, night.
+/// Same bands as the server's diary insights.
+enum _DayBand {
+  dawn,
+  day,
+  dusk,
+  night;
+
+  static _DayBand of(DateTime when) {
+    final h = when.toLocal().hour;
+    if (h >= 4 && h < 8) return dawn;
+    if (h >= 8 && h < 16) return day;
+    if (h >= 16 && h < 20) return dusk;
+    return night;
+  }
+
+  String label(AppLocalizations l) => switch (this) {
+    dawn => l.timeDawn,
+    day => l.timeDay,
+    dusk => l.timeDusk,
+    night => l.timeNight,
+  };
 }
 
 class _Stat extends StatelessWidget {
