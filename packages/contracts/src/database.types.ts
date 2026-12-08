@@ -489,6 +489,11 @@ isOneToOne: false
               "key": string,"value": Json
             }[]
                            },
+"get_shared_catch":
+{ Args: { "p_locale"?: string,"p_token": string }; Returns: {
+              "caught_on": string,"common_name": string,"district": string,"length_mm": number,"local_name": string,"released": boolean,"scientific_name": string,"species_slug": string,"weight_g": number
+            }[]
+                           },
 "get_flags":
 { Args: { "p_app_version"?: string,"p_region_code"?: string }; Returns: {
               "enabled": boolean,"key": string

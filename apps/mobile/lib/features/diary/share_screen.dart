@@ -4,6 +4,9 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../app/providers.dart';
+import '../../data/data_providers.dart';
+import '../../data/diary_api.dart';
 import '../../design/tokens.g.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../../prototype/sample_data.dart';
@@ -26,7 +29,11 @@ class ShareScreen extends ConsumerWidget {
         .watch(diaryProvider)
         .where((e) => e.key == entryKey)
         .firstOrNull;
-    // Sharing real catches waits for the public locality from the server.
+    // A synced catch shares through a server link; the server decides what
+    // becomes public (species, day, size, district) and never the spot.
+    if (entry != null && entry.source == EntrySource.synced) {
+      return _RealShare(entry: entry);
+    }
     if (entry == null ||
         entry.speciesId == null ||
         entry.spotId == null ||
@@ -107,6 +114,136 @@ class ShareScreen extends ConsumerWidget {
             icon: const Icon(Icons.public),
             label: Text(l.sharePublish),
           ),
+        ],
+      ),
+    );
+  }
+}
+
+class _RealShare extends ConsumerStatefulWidget {
+  const _RealShare({required this.entry});
+  final DiaryEntry entry;
+  @override
+  ConsumerState<_RealShare> createState() => _RealShareState();
+}
+
+class _RealShareState extends ConsumerState<_RealShare> {
+  String? _link;
+  bool _busy = false;
+
+  Future<String?> _serverId() async {
+    final draft = await ref
+        .read(localDbProvider)
+        .draftById(widget.entry.draftId!);
+    return draft?.serverId;
+  }
+
+  Future<void> _run(
+    Future<void> Function(DiaryApi api, String id) action,
+  ) async {
+    final l = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    final api = ref.read(diaryApiProvider);
+    void say(String text) => messenger
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text(text)));
+    if (ref.read(webUrlProvider).isEmpty || api == null) {
+      return say(l.shareNoWebsite);
+    }
+    setState(() => _busy = true);
+    try {
+      final id = await _serverId();
+      if (id == null) return say(l.shareNeedsSync);
+      await action(api, id);
+    } on SharingOff {
+      say(l.shareOff);
+    } catch (_) {
+      say(l.errorGeneric);
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  Future<void> _create() => _run((api, id) async {
+    final l = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    final locale = Localizations.localeOf(context).languageCode;
+    final token = await api.shareCatch(id);
+    final link = '${ref.read(webUrlProvider)}/$locale/c/$token';
+    await Clipboard.setData(ClipboardData(text: link));
+    if (mounted) setState(() => _link = link);
+    messenger.showSnackBar(SnackBar(content: Text(l.shareLinkCopied)));
+  });
+
+  Future<void> _stop() => _run((api, id) async {
+    final messenger = ScaffoldMessenger.of(context);
+    final l = AppLocalizations.of(context);
+    await api.unshareCatch(id);
+    if (mounted) setState(() => _link = null);
+    messenger.showSnackBar(SnackBar(content: Text(l.shareLinkStopped)));
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final locale = Localizations.localeOf(context);
+    final fmt = Fmt(context);
+    final e = widget.entry;
+    final catalogue = ref.watch(speciesCatalogueProvider);
+    final species = e.speciesId == null ? null : catalogue[e.speciesId];
+    final name =
+        species?.common.of(locale) ?? e.speciesName ?? l.unknownSpecies;
+    return Scaffold(
+      appBar: AppBar(title: Text(l.shareTitle)),
+      body: ListView(
+        padding: const EdgeInsetsDirectional.all(KoooiTokens.space4),
+        children: [
+          Card(
+            child: Padding(
+              padding: const EdgeInsetsDirectional.all(KoooiTokens.space4),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(name, style: Theme.of(context).textTheme.headlineSmall),
+                  const SizedBox(height: KoooiTokens.space2),
+                  Text(
+                    [
+                      fmt.date(e.caughtAt),
+                      if (e.weightKg != null) '${fmt.number(e.weightKg!)} kg',
+                      if (e.lengthCm != null) '${fmt.number(e.lengthCm!)} cm',
+                    ].join(' · '),
+                  ),
+                  const SizedBox(height: KoooiTokens.space3),
+                  _BlurredMap(label: l.shareMapBlurred),
+                ],
+              ),
+            ),
+          ),
+          SectionTitle(l.shareWhatPublic),
+          _Line(ok: true, text: l.sharePublicSpecies),
+          _Line(ok: true, text: l.sharePublicDistrictAuto),
+          _Line(ok: false, text: l.sharePrivateSpot),
+          _Line(ok: false, text: l.sharePrivateNotes),
+          if (_link != null) ...[
+            const SizedBox(height: KoooiTokens.space3),
+            SelectableText(_link!, key: const Key('shareLink')),
+          ],
+          const SizedBox(height: KoooiTokens.space6),
+          FilledButton.icon(
+            key: const Key('createLink'),
+            onPressed: _busy ? null : _create,
+            icon: const Icon(Icons.link),
+            label: Text(l.shareCreateLink),
+          ),
+          if (_link != null) ...[
+            const SizedBox(height: KoooiTokens.space2),
+            OutlinedButton.icon(
+              key: const Key('stopLink'),
+              onPressed: _busy ? null : _stop,
+              icon: const Icon(Icons.link_off),
+              label: Text(l.shareStopLink),
+            ),
+          ],
         ],
       ),
     );

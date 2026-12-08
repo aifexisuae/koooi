@@ -1,3 +1,5 @@
+import '../core/env.dart';
+
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -15,6 +17,9 @@ import 'local_db.dart';
 /// Overridden in main() when Supabase is configured; null keeps the app on
 /// the phone only (guests, tests, builds without settings).
 final diaryApiProvider = Provider<DiaryApi?>((ref) => null);
+
+/// Public website base for share links (WEB_URL at build time).
+final webUrlProvider = Provider<String>((ref) => Env.webUrl);
 
 /// Id of the signed-in angler, or null for guests.
 final signedInUidProvider = Provider<String?>(

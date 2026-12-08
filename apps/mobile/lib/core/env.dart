@@ -5,6 +5,10 @@ class Env {
   static const supabasePublishableKey = String.fromEnvironment(
     'SUPABASE_PUBLISHABLE_KEY',
   );
+
+  /// Public website base URL for share links, e.g. https://example.app.
+  static const webUrl = String.fromEnvironment('WEB_URL');
+
   static const appEnv = String.fromEnvironment('APP_ENV', defaultValue: 'dev');
 
   /// Phase 1 prototype: screens use bundled sample data and save drafts on

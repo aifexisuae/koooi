@@ -634,6 +634,35 @@ class AppLocalizationsAr extends AppLocalizations {
   String get sharePublishPrototype => 'نموذج أولي: لم يُنشر أي شيء.';
 
   @override
+  String get shareCreateLink => 'إنشاء رابط مشاركة';
+
+  @override
+  String get shareLinkCopied =>
+      'نُسخ الرابط. يمكن لأي شخص لديه الرابط رؤية هذا الصيد.';
+
+  @override
+  String get shareStopLink => 'إيقاف المشاركة';
+
+  @override
+  String get shareLinkStopped => 'أُوقف الرابط.';
+
+  @override
+  String get shareOff => 'المشاركة غير مفعّلة بعد.';
+
+  @override
+  String get shareNeedsSync => 'انتظر حتى تتم مزامنة هذا الصيد ثم حاول مجددًا.';
+
+  @override
+  String get shareNoWebsite =>
+      'روابط المشاركة غير مُعدّة في هذا الإصدار من التطبيق.';
+
+  @override
+  String get sharePublicDistrictAuto => 'المنطقة فقط، يحددها Koooi';
+
+  @override
+  String get sharePublicSpecies => 'النوع واليوم والحجم';
+
+  @override
   String get feedAll => 'الكل';
 
   @override

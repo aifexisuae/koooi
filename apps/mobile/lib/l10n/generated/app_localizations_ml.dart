@@ -649,6 +649,36 @@ class AppLocalizationsMl extends AppLocalizations {
       'പ്രോട്ടോടൈപ്പ്: ഒന്നും പ്രസിദ്ധീകരിച്ചിട്ടില്ല.';
 
   @override
+  String get shareCreateLink => 'പങ്കിടാൻ ലിങ്ക് ഉണ്ടാക്കുക';
+
+  @override
+  String get shareLinkCopied =>
+      'ലിങ്ക് പകർത്തി. ലിങ്ക് ഉള്ള ആർക്കും ഈ മീൻ കാണാം.';
+
+  @override
+  String get shareStopLink => 'പങ്കിടൽ നിർത്തുക';
+
+  @override
+  String get shareLinkStopped => 'ലിങ്ക് ഓഫാക്കി.';
+
+  @override
+  String get shareOff => 'പങ്കിടൽ ഇതുവരെ ഓണാക്കിയിട്ടില്ല.';
+
+  @override
+  String get shareNeedsSync =>
+      'ഈ മീൻ സിങ്ക് ആകുന്നതുവരെ കാത്തിരുന്ന് വീണ്ടും ശ്രമിക്കുക.';
+
+  @override
+  String get shareNoWebsite =>
+      'ഈ ആപ്പ് പതിപ്പിൽ പങ്കിടൽ ലിങ്കുകൾ സജ്ജമാക്കിയിട്ടില്ല.';
+
+  @override
+  String get sharePublicDistrictAuto => 'ജില്ല മാത്രം, Koooi കണ്ടെത്തുന്നത്';
+
+  @override
+  String get sharePublicSpecies => 'ഇനം, ദിവസം, വലിപ്പം';
+
+  @override
   String get feedAll => 'എല്ലാം';
 
   @override

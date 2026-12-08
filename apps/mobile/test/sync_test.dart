@@ -23,11 +23,29 @@ class FakeDiaryApi implements DiaryApi {
   final deleted = <String>[];
   bool offline = false;
   bool conflict = false;
+  bool sharingOn = true;
+  final shared = <String, String>{};
   int _n = 0;
   DateTime clock = DateTime.utc(2026, 12, 7, 1);
 
   void _check() {
     if (offline) throw Exception('offline');
+  }
+
+  @override
+  Future<String> shareCatch(String id) async {
+    _check();
+    if (!sharingOn) throw const SharingOff();
+    return shared.putIfAbsent(
+      id,
+      () => 'tok${shared.length}'.padRight(22, 'x'),
+    );
+  }
+
+  @override
+  Future<void> unshareCatch(String id) async {
+    _check();
+    shared.remove(id);
   }
 
   @override
@@ -307,6 +325,66 @@ void main() {
         () => db.select(db.catalogueSpecies).get(),
       );
       expect(cached!.map((r) => r.slug), contains('giant-mudskipper'));
+    });
+
+    testWidgets('a synced catch gets a share link that can be stopped', (
+      tester,
+    ) async {
+      final shareApi = FakeDiaryApi();
+      await pumpKoooi(
+        tester,
+        overrides: [
+          authRepositoryProvider.overrideWithValue(
+            FakeAuth(
+              user: const AuthUser(id: 'u1', email: 'a@example.test'),
+            ),
+          ),
+          diaryApiProvider.overrideWithValue(shareApi),
+          webUrlProvider.overrideWithValue('https://koooi.test'),
+        ],
+        seed: (db) async => queue(db),
+      );
+      await tester.pump(const Duration(seconds: 1));
+      GoRouter.of(tester.element(find.byType(Navigator).first)).push('/diary');
+      for (var i = 0; i < 5; i++) {
+        await tester.pump(const Duration(milliseconds: 300));
+      }
+      await tester.tap(find.text('Share'));
+      for (var i = 0; i < 3; i++) {
+        await tester.pump(const Duration(milliseconds: 300));
+      }
+      expect(find.text('District only, worked out by Koooi'), findsOneWidget);
+
+      shareApi.sharingOn = false;
+      await tester.tap(find.byKey(const Key('createLink')));
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 50)),
+      );
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(find.text("Sharing isn't switched on yet."), findsOneWidget);
+
+      shareApi.sharingOn = true;
+      await tester.ensureVisible(find.byKey(const Key('createLink')));
+      await tester.tap(find.byKey(const Key('createLink')));
+      // Drift reads and the clipboard finish outside the fake clock.
+      for (var i = 0; i < 3; i++) {
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 50)),
+        );
+        await tester.pump(const Duration(milliseconds: 300));
+      }
+      expect(find.textContaining('https://koooi.test/en/c/'), findsOneWidget);
+      expect(shareApi.shared, hasLength(1));
+
+      await tester.tap(find.byKey(const Key('stopLink')));
+      for (var i = 0; i < 3; i++) {
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 50)),
+        );
+        await tester.pump(const Duration(milliseconds: 300));
+      }
+      expect(shareApi.shared, isEmpty);
+      expect(find.byKey(const Key('shareLink')), findsNothing);
     });
   });
 }

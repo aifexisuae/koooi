@@ -287,5 +287,18 @@
     "timeDusk": "Dusk (4–8 pm)",
     "timeNight": "Night (8 pm–4 am)",
     "insightsEmpty": "Log a few catches to see patterns here."
+  },
+  "sharePage": {
+    "title": "{species}, caught on Koooi",
+    "fallbackSpecies": "A catch",
+    "caughtOn": "Caught on",
+    "weight": "Weight",
+    "length": "Length",
+    "district": "District",
+    "released": "Released back to the water",
+    "privacy": "The exact spot stays private. Only the district is shown.",
+    "gone": "This catch is no longer shared",
+    "goneBody": "The angler may have removed the link.",
+    "cta": "Explore Koooi"
   }
 }

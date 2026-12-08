@@ -643,6 +643,35 @@ class AppLocalizationsHi extends AppLocalizations {
   String get sharePublishPrototype => 'प्रोटोटाइप: कुछ भी प्रकाशित नहीं हुआ।';
 
   @override
+  String get shareCreateLink => 'साझा करने का लिंक बनाएँ';
+
+  @override
+  String get shareLinkCopied =>
+      'लिंक कॉपी हो गया। लिंक वाला कोई भी यह पकड़ देख सकता है।';
+
+  @override
+  String get shareStopLink => 'साझा करना बंद करें';
+
+  @override
+  String get shareLinkStopped => 'लिंक बंद कर दिया गया।';
+
+  @override
+  String get shareOff => 'साझा करना अभी चालू नहीं है।';
+
+  @override
+  String get shareNeedsSync =>
+      'इस पकड़ के सिंक होने तक रुकें, फिर दोबारा कोशिश करें।';
+
+  @override
+  String get shareNoWebsite => 'इस ऐप बिल्ड में साझा लिंक सेट नहीं हैं।';
+
+  @override
+  String get sharePublicDistrictAuto => 'केवल ज़िला, Koooi द्वारा तय';
+
+  @override
+  String get sharePublicSpecies => 'प्रजाति, दिन और आकार';
+
+  @override
   String get feedAll => 'सभी';
 
   @override

@@ -287,5 +287,18 @@
     "timeDusk": "الغروب (4–8 م)",
     "timeNight": "الليل (8 م–4 ص)",
     "insightsEmpty": "سجّل بعض الصيد لترى الأنماط هنا."
+  },
+  "sharePage": {
+    "title": "{species}، صيد على Koooi",
+    "fallbackSpecies": "صيد",
+    "caughtOn": "تاريخ الصيد",
+    "weight": "الوزن",
+    "length": "الطول",
+    "district": "المنطقة",
+    "released": "أُعيدت إلى الماء",
+    "privacy": "المكان الدقيق يبقى خاصًا. تظهر المنطقة فقط.",
+    "gone": "لم يعد هذا الصيد مشاركًا",
+    "goneBody": "ربما أزال الصياد الرابط.",
+    "cta": "استكشف Koooi"
   }
 }
