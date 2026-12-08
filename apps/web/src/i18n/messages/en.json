@@ -412,5 +412,27 @@
       "conservation": "Conservation",
       "news": "News"
     }
+  },
+  "notificationsPage": {
+    "title": "Notifications",
+    "link": "Notifications",
+    "empty": "Nothing new. We'll tell you when someone comments, likes or follows.",
+    "markAll": "Mark all as read",
+    "unread": "New",
+    "kinds": {
+      "comment": "Someone commented on your post.",
+      "like": "{count} people liked your post.",
+      "like_one": "Someone liked your post.",
+      "follow": "Someone started following you.",
+      "removed": "A moderator removed something you posted. You can appeal from your account page.",
+      "appeal_upheld": "Your appeal was reviewed. The removal stands.",
+      "appeal_overturned": "Your appeal was accepted. Your post is visible again."
+    },
+    "view": "View post",
+    "settingsTitle": "What to tell me about",
+    "social": "Comments, likes and follows",
+    "moderation": "Moderation decisions about my posts",
+    "save": "Save",
+    "saved": "Saved."
   }
 }

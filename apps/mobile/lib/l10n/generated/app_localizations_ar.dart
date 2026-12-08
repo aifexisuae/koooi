@@ -960,4 +960,49 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get learnFallback => 'غير متوفر بلغتك بعد، لذا يُعرض بالإنجليزية.';
+
+  @override
+  String get inboxTitle => 'الإشعارات';
+
+  @override
+  String get inboxEmpty =>
+      'لا جديد. سنخبرك عندما يعلّق أحد أو يعجبه منشورك أو يتابعك.';
+
+  @override
+  String get inboxMarkAll => 'تعليم الكل كمقروء';
+
+  @override
+  String get inboxComment => 'علّق أحدهم على منشورك.';
+
+  @override
+  String inboxLike(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'أعجب $count أشخاص بمنشورك.',
+      one: 'أعجب أحدهم بمنشورك.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get inboxFollow => 'بدأ أحدهم بمتابعتك.';
+
+  @override
+  String get inboxRemoved => 'أزال مشرف شيئًا نشرته. يمكنك الطعن عبر الموقع.';
+
+  @override
+  String get inboxAppealUpheld => 'تمت مراجعة طعنك. تبقى الإزالة.';
+
+  @override
+  String get inboxAppealOverturned => 'قُبل طعنك. منشورك مرئي مجددًا.';
+
+  @override
+  String get inboxSettings => 'ما الذي تريد أن نخبرك به';
+
+  @override
+  String get inboxPrefSocial => 'التعليقات والإعجابات والمتابعات';
+
+  @override
+  String get inboxPrefModeration => 'قرارات الإشراف على منشوراتي';
 }

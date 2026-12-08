@@ -11,6 +11,7 @@ import '../features/learn/learn_screen.dart';
 import '../features/log/log_catch_screen.dart';
 import '../features/map/map_screen.dart';
 import '../features/map/spot_screen.dart';
+import '../features/notifications/inbox_screen.dart';
 import '../features/settings/settings_screen.dart';
 import '../features/shell/home_shell.dart';
 import '../features/shops/shops_screen.dart';
@@ -47,6 +48,10 @@ GoRouter buildRouter() => GoRouter(
     GoRoute(path: '/diary', builder: (context, state) => const DiaryScreen()),
     GoRoute(path: '/events', builder: (context, state) => const EventsScreen()),
     GoRoute(path: '/learn', builder: (context, state) => const LearnScreen()),
+    GoRoute(
+      path: '/notifications',
+      builder: (context, state) => const InboxScreen(),
+    ),
     GoRoute(
       path: '/learn/:slug',
       builder: (context, state) =>

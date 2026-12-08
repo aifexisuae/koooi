@@ -12,6 +12,7 @@ import '../prototype/sample_data.dart';
 import 'catch_sync.dart';
 import 'articles_api.dart';
 import 'community_api.dart';
+import 'notifications_api.dart';
 import 'conditions_api.dart';
 import 'diary_api.dart';
 import 'local_db.dart';
@@ -216,3 +217,6 @@ final liveCommunityProvider = Provider<bool>((ref) {
 
 /// Published articles (Learn). Null when the backend is not configured.
 final articlesApiProvider = Provider<ArticlesApi?>((ref) => null);
+
+/// Notification inbox. Null when the backend is not configured.
+final notificationsApiProvider = Provider<NotificationsApi?>((ref) => null);

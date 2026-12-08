@@ -882,6 +882,9 @@ isOneToOne: false
               "common_name": string,"conservation": string,"habitat": string,"id": string,"malayalam_name": string,"origin": string,"release_advised": boolean,"scientific_name": string,"slug": string
             }[]
                            },
+"mark_notifications_read":
+{ Args: { "p_ids"?: (string)[] }; Returns: number
+                           },
 "my_blocks":
 { Args: Record<PropertyKey, never>; Returns: {
               "created_at": string,"display_name": string,"id": string
@@ -898,6 +901,16 @@ isOneToOne: false
 "my_moderation_notices":
 { Args: Record<PropertyKey, never>; Returns: {
               "action_id": string,"appeal_state": string,"can_appeal": boolean,"decided_at": string,"excerpt": string,"reason": string,"target_kind": string
+            }[]
+                           },
+"my_notification_prefs":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "category": string,"enabled": boolean
+            }[]
+                           },
+"my_notifications":
+{ Args: { "p_limit"?: number }; Returns: {
+              "category": string,"count": number,"created_at": string,"id": string,"kind": string,"post_id": string,"read": boolean
             }[]
                            },
 "my_posts":
@@ -975,6 +988,9 @@ isOneToOne: false
 "set_flag":
 { Args: { "p_description"?: string,"p_enabled": boolean,"p_key": string,"p_reason": string,"p_rules": Json }; Returns: undefined
                            },
+"set_notification_pref":
+{ Args: { "p_category": string,"p_enabled": boolean }; Returns: undefined
+                           },
 "set_place_state":
 { Args: { "p_reason": string,"p_slug": string,"p_state": string }; Returns: undefined
                            },
@@ -998,6 +1014,9 @@ isOneToOne: false
                            },
 "unblock":
 { Args: { "p_block_id": string }; Returns: undefined
+                           },
+"unread_notifications":
+{ Args: Record<PropertyKey, never>; Returns: number
                            },
 "unshare_catch":
 { Args: { "p_catch_id": string }; Returns: undefined

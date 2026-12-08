@@ -11,6 +11,7 @@ import 'data/conditions_api.dart';
 import 'data/data_providers.dart';
 import 'data/diary_api.dart';
 import 'data/local_db.dart';
+import 'data/notifications_api.dart';
 import 'features/account/account_providers.dart';
 import 'features/account/auth_repository.dart';
 
@@ -24,6 +25,7 @@ Future<void> main() async {
   ConditionsApi? conditions;
   CommunityApi? community;
   ArticlesApi? articles;
+  NotificationsApi? notifications;
   if (Env.authConfigured) {
     await Supabase.initialize(
       url: Env.supabaseUrl,
@@ -34,6 +36,7 @@ Future<void> main() async {
     conditions = SupabaseConditionsApi(Supabase.instance.client);
     community = SupabaseCommunityApi(Supabase.instance.client);
     articles = SupabaseArticlesApi(Supabase.instance.client);
+    notifications = SupabaseNotificationsApi(Supabase.instance.client);
   }
 
   runApp(
@@ -45,6 +48,7 @@ Future<void> main() async {
         conditionsApiProvider.overrideWithValue(conditions),
         communityApiProvider.overrideWithValue(community),
         articlesApiProvider.overrideWithValue(articles),
+        notificationsApiProvider.overrideWithValue(notifications),
       ],
       child: const KoooiApp(),
     ),

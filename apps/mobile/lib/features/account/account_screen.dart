@@ -664,6 +664,14 @@ class _ProfileFormState extends ConsumerState<ProfileForm> {
           children: [
             if (!_firstRun)
               GroupedTile(
+                key: const Key('openInbox'),
+                icon: Icons.notifications_outlined,
+                tone: TileTone.sun,
+                title: l.inboxTitle,
+                onTap: () => context.push('/notifications'),
+              ),
+            if (!_firstRun)
+              GroupedTile(
                 icon: Icons.menu_book_outlined,
                 tone: TileTone.leaf,
                 title: l.diary,

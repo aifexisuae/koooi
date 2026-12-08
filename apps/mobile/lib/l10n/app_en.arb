@@ -476,5 +476,24 @@
   "reportPrivateInfo": "Shares private information",
   "learnTitle": "Learn",
   "learnEmpty": "No articles yet. Check back soon.",
-  "learnFallback": "Not in your language yet, so shown in English."
+  "learnFallback": "Not in your language yet, so shown in English.",
+  "inboxTitle": "Notifications",
+  "inboxEmpty": "Nothing new. We'll tell you when someone comments, likes or follows.",
+  "inboxMarkAll": "Mark all as read",
+  "inboxComment": "Someone commented on your post.",
+  "inboxLike": "{count, plural, =1{Someone liked your post.} other{{count} people liked your post.}}",
+  "@inboxLike": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "inboxFollow": "Someone started following you.",
+  "inboxRemoved": "A moderator removed something you posted. You can appeal on the website.",
+  "inboxAppealUpheld": "Your appeal was reviewed. The removal stands.",
+  "inboxAppealOverturned": "Your appeal was accepted. Your post is visible again.",
+  "inboxSettings": "What to tell me about",
+  "inboxPrefSocial": "Comments, likes and follows",
+  "inboxPrefModeration": "Moderation decisions about my posts"
 }

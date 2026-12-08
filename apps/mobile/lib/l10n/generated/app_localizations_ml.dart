@@ -980,4 +980,53 @@ class AppLocalizationsMl extends AppLocalizations {
   @override
   String get learnFallback =>
       'ഇതുവരെ നിങ്ങളുടെ ഭാഷയിലില്ല, അതിനാൽ ഇംഗ്ലീഷിൽ കാണിക്കുന്നു.';
+
+  @override
+  String get inboxTitle => 'അറിയിപ്പുകൾ';
+
+  @override
+  String get inboxEmpty =>
+      'പുതിയതൊന്നുമില്ല. ആരെങ്കിലും കമന്റ് ചെയ്യുകയോ ലൈക്ക് ചെയ്യുകയോ പിന്തുടരുകയോ ചെയ്താൽ അറിയിക്കാം.';
+
+  @override
+  String get inboxMarkAll => 'എല്ലാം വായിച്ചതായി അടയാളപ്പെടുത്തുക';
+
+  @override
+  String get inboxComment => 'നിങ്ങളുടെ പോസ്റ്റിൽ ഒരാൾ കമന്റ് ചെയ്തു.';
+
+  @override
+  String inboxLike(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count പേർ നിങ്ങളുടെ പോസ്റ്റ് ലൈക്ക് ചെയ്തു.',
+      one: 'ഒരാൾ നിങ്ങളുടെ പോസ്റ്റ് ലൈക്ക് ചെയ്തു.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get inboxFollow => 'ഒരാൾ നിങ്ങളെ പിന്തുടരാൻ തുടങ്ങി.';
+
+  @override
+  String get inboxRemoved =>
+      'നിങ്ങൾ പോസ്റ്റ് ചെയ്ത ഒന്ന് മോഡറേറ്റർ നീക്കം ചെയ്തു. വെബ്സൈറ്റിൽ അപ്പീൽ നൽകാം.';
+
+  @override
+  String get inboxAppealUpheld =>
+      'നിങ്ങളുടെ അപ്പീൽ പരിശോധിച്ചു. നീക്കം ചെയ്തത് തുടരും.';
+
+  @override
+  String get inboxAppealOverturned =>
+      'നിങ്ങളുടെ അപ്പീൽ അംഗീകരിച്ചു. പോസ്റ്റ് വീണ്ടും ദൃശ്യമാണ്.';
+
+  @override
+  String get inboxSettings => 'എന്തിനെക്കുറിച്ച് അറിയിക്കണം';
+
+  @override
+  String get inboxPrefSocial => 'കമന്റുകൾ, ലൈക്കുകൾ, പിന്തുടരലുകൾ';
+
+  @override
+  String get inboxPrefModeration =>
+      'എന്റെ പോസ്റ്റുകളെക്കുറിച്ചുള്ള മോഡറേഷൻ തീരുമാനങ്ങൾ';
 }

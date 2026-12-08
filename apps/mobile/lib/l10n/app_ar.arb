@@ -293,5 +293,17 @@
   "reportPrivateInfo": "يشارك معلومات خاصة",
   "learnTitle": "تعلّم",
   "learnEmpty": "لا توجد مقالات بعد. عد قريبًا.",
-  "learnFallback": "غير متوفر بلغتك بعد، لذا يُعرض بالإنجليزية."
+  "learnFallback": "غير متوفر بلغتك بعد، لذا يُعرض بالإنجليزية.",
+  "inboxTitle": "الإشعارات",
+  "inboxEmpty": "لا جديد. سنخبرك عندما يعلّق أحد أو يعجبه منشورك أو يتابعك.",
+  "inboxMarkAll": "تعليم الكل كمقروء",
+  "inboxComment": "علّق أحدهم على منشورك.",
+  "inboxLike": "{count, plural, =1{أعجب أحدهم بمنشورك.} other{أعجب {count} أشخاص بمنشورك.}}",
+  "inboxFollow": "بدأ أحدهم بمتابعتك.",
+  "inboxRemoved": "أزال مشرف شيئًا نشرته. يمكنك الطعن عبر الموقع.",
+  "inboxAppealUpheld": "تمت مراجعة طعنك. تبقى الإزالة.",
+  "inboxAppealOverturned": "قُبل طعنك. منشورك مرئي مجددًا.",
+  "inboxSettings": "ما الذي تريد أن نخبرك به",
+  "inboxPrefSocial": "التعليقات والإعجابات والمتابعات",
+  "inboxPrefModeration": "قرارات الإشراف على منشوراتي"
 }
