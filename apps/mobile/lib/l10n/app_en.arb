@@ -473,5 +473,8 @@
   "feedFollowing": "Following",
   "feedStories": "Stories",
   "reportOther": "Something else",
-  "reportPrivateInfo": "Shares private information"
+  "reportPrivateInfo": "Shares private information",
+  "learnTitle": "Learn",
+  "learnEmpty": "No articles yet. Check back soon.",
+  "learnFallback": "Not in your language yet, so shown in English."
 }

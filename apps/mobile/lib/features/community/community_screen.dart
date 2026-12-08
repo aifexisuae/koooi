@@ -12,6 +12,7 @@ import '../../prototype/sample_data.dart';
 import '../../ui/labels.dart';
 import '../../ui/widgets.dart';
 import '../common/app_bar_actions.dart';
+import '../learn/learn_screen.dart';
 import '../../ui/brand.dart';
 import 'live_community.dart';
 
@@ -138,7 +139,7 @@ class _CommunityScreenState extends State<_SampleCommunity> {
       appBar: AppBar(
         flexibleSpace: const HeroGradient(),
         title: Text(l.tabCommunity),
-        actions: commonAppBarActions(context),
+        actions: [learnButton(context), ...commonAppBarActions(context)],
       ),
       floatingActionButton: FloatingActionButton.extended(
         heroTag: null,

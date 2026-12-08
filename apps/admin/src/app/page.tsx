@@ -5,6 +5,7 @@ import { authEnabled } from "@/lib/config";
 import { requireStaff } from "@/lib/staff";
 import { createClient } from "@/lib/supabase";
 
+import { ArticlesSection } from "./articles";
 import {
   decideAppeal,
   moderate,
@@ -60,7 +61,8 @@ async function Dashboard({ searchParams }: { searchParams: PageProps<"/">["searc
   const canCurate = isAdmin || staff.roles.includes("curator");
   const canModerate = isAdmin || staff.roles.includes("moderator");
   const supabase = await createClient();
-  const [flags, usage, audit, queue, suggestions, catalogue, advisories, regions, reports, appeals] = await Promise.all([
+  const [flags, usage, audit, queue, suggestions, catalogue, advisories, regions, reports, appeals, articles] =
+    await Promise.all([
     isAdmin ? supabase.rpc("admin_list_flags", {}) : null,
     isAdmin ? supabase.rpc("ai_provider_usage", {}) : null,
     isAdmin ? supabase.rpc("admin_audit_log", { p_limit: 25 }) : null,
@@ -71,6 +73,7 @@ async function Dashboard({ searchParams }: { searchParams: PageProps<"/">["searc
     canCurate ? supabase.rpc("list_regions", { p_locale: "en" }) : null,
     canModerate ? supabase.rpc("admin_moderation_queue", {}) : null,
     canModerate ? supabase.rpc("admin_appeal_queue", {}) : null,
+    canCurate ? supabase.rpc("admin_list_articles", {}) : null,
   ]);
   const { saved, error } = await searchParams;
 
@@ -102,6 +105,7 @@ async function Dashboard({ searchParams }: { searchParams: PageProps<"/">["searc
         {error === "reason" && <Alert>Give a reason of at least 5 characters.</Alert>}
         {error === "denied" && <Alert>The database refused that change.</Alert>}
         {error === "english" && <Alert>A notice needs at least an English title.</Alert>}
+        {error === "article" && <Alert>An article needs at least an English title and body.</Alert>}
 
         {flags && (
           <Section id="flags" title="Flags (kill switches)">
@@ -292,6 +296,12 @@ async function Dashboard({ searchParams }: { searchParams: PageProps<"/">["searc
                 </li>
               ))}
             </ul>
+          </Section>
+        )}
+
+        {articles && (
+          <Section id="articles" title="Articles (Learn)">
+            <ArticlesSection rows={articles.data ?? []} />
           </Section>
         )}
 

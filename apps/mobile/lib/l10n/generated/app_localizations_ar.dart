@@ -951,4 +951,13 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get reportPrivateInfo => 'يشارك معلومات خاصة';
+
+  @override
+  String get learnTitle => 'تعلّم';
+
+  @override
+  String get learnEmpty => 'لا توجد مقالات بعد. عد قريبًا.';
+
+  @override
+  String get learnFallback => 'غير متوفر بلغتك بعد، لذا يُعرض بالإنجليزية.';
 }

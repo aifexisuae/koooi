@@ -970,4 +970,14 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get reportPrivateInfo => 'സ്വകാര്യ വിവരങ്ങൾ പങ്കിടുന്നു';
+
+  @override
+  String get learnTitle => 'പഠിക്കാം';
+
+  @override
+  String get learnEmpty => 'ഇതുവരെ ലേഖനങ്ങളില്ല. ഉടൻ വീണ്ടും നോക്കൂ.';
+
+  @override
+  String get learnFallback =>
+      'ഇതുവരെ നിങ്ങളുടെ ഭാഷയിലില്ല, അതിനാൽ ഇംഗ്ലീഷിൽ കാണിക്കുന്നു.';
 }

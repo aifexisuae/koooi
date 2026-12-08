@@ -695,6 +695,9 @@ isOneToOne: false
               "appeal_body": string,"appeal_id": string,"appealed_at": string,"can_decide": boolean,"excerpt": string,"removal_reason": string,"target_id": string,"target_kind": string
             }[]
                            },
+"admin_article_transition":
+{ Args: { "p_action": string,"p_reason": string,"p_slug": string }; Returns: undefined
+                           },
 "admin_audit_log":
 { Args: { "p_limit"?: number,"p_reason"?: string }; Returns: {
               "action": string,"actor_aal": string,"actor_email": string,"entity_id": string,"entity_type": string,"id": number,"occurred_at": string,"reason": string
@@ -706,6 +709,11 @@ isOneToOne: false
 "admin_list_advisories":
 { Args: { "p_reason"?: string }; Returns: {
               "ends_at": string,"id": string,"languages": (string)[],"region_code": string,"severity": string,"starts_at": string,"title": string
+            }[]
+                           },
+"admin_list_articles":
+{ Args: { "p_reason"?: string }; Returns: {
+              "edited_by_me": boolean,"languages": (string)[],"published_at": string,"slug": string,"state": string,"texts": Json,"title": string,"topic": string,"updated_at": string
             }[]
                            },
 "admin_list_flags":
@@ -723,6 +731,9 @@ isOneToOne: false
                            },
 "admin_post_advisory":
 { Args: { "p_ends_at": string,"p_reason": string,"p_region_code": string,"p_severity": string,"p_starts_at"?: string,"p_texts": Json }; Returns: string
+                           },
+"admin_save_article":
+{ Args: { "p_reason": string,"p_slug": string,"p_texts": Json,"p_topic": string }; Returns: string
                            },
 "admin_species_names":
 { Args: { "p_reason"?: string,"p_slug": string }; Returns: {
@@ -798,6 +809,11 @@ isOneToOne: false
               "body": string,"ends_at": string,"id": string,"region_code": string,"region_name": string,"severity": string,"starts_at": string,"title": string
             }[]
                            },
+"get_article":
+{ Args: { "p_locale"?: string,"p_slug": string }; Returns: {
+              "body": string,"languages": (string)[],"locale": string,"published_at": string,"slug": string,"summary": string,"title": string,"topic": string,"updated_at": string
+            }[]
+                           },
 "get_comments":
 { Args: { "p_post_id": string }; Returns: {
               "author_name": string,"body": string,"created_at": string,"id": string,"is_mine": boolean
@@ -830,6 +846,11 @@ isOneToOne: false
                            },
 "grant_role":
 { Args: { "p_expires_at"?: string,"p_reason": string,"p_role": string,"p_user": string }; Returns: string
+                           },
+"list_articles":
+{ Args: { "p_limit"?: number,"p_locale"?: string,"p_topic"?: string }; Returns: {
+              "locale": string,"published_at": string,"slug": string,"summary": string,"title": string,"topic": string
+            }[]
                            },
 "list_my_catches":
 { Args: { "p_locale"?: string,"p_since"?: string }; Returns: {

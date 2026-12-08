@@ -254,3 +254,55 @@ export async function decideAppeal(form: FormData): Promise<void> {
   revalidatePath("/");
   redirect(`/?${error ? "error=denied" : "saved=appeal"}#appeals`);
 }
+
+const TOPICS = ["guide", "species", "safety", "conservation", "news"] as const;
+const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+
+/** Save an article draft in up to four languages (curator, aal2, reason, audited). */
+export async function saveArticle(form: FormData): Promise<void> {
+  await requireStaff();
+  const slug = String(form.get("slug") ?? "").trim().toLowerCase();
+  const topic = String(form.get("topic") ?? "");
+  const reason = reasonFrom(form);
+  if (reason.length < 5) redirect("/?error=reason#articles");
+  if (!SLUG.test(slug) || slug.length > 80 || !(TOPICS as readonly string[]).includes(topic)) {
+    redirect("/?error=denied#articles");
+  }
+  const texts: Record<string, { title: string; summary?: string; body: string }> = {};
+  for (const l of LOCALES) {
+    const title = String(form.get(`title_${l}`) ?? "").trim().slice(0, 140);
+    const summary = String(form.get(`summary_${l}`) ?? "").trim().slice(0, 300);
+    const body = String(form.get(`body_${l}`) ?? "").trim().slice(0, 20000);
+    if (title && body) texts[l] = summary ? { title, summary, body } : { title, body };
+  }
+  if (!texts.en) redirect("/?error=article#articles");
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("admin_save_article", {
+    p_slug: slug,
+    p_topic: topic,
+    p_texts: texts,
+    p_reason: reason,
+  });
+  revalidatePath("/");
+  redirect(`/?${error ? "error=denied" : "saved=article"}#articles`);
+}
+
+/** Submit, publish (another curator), reject or archive an article. */
+export async function moveArticle(form: FormData): Promise<void> {
+  await requireStaff();
+  const slug = String(form.get("slug") ?? "");
+  const action = String(form.get("action") ?? "");
+  const reason = reasonFrom(form);
+  if (reason.length < 5) redirect("/?error=reason#articles");
+  if (!SLUG.test(slug) || !["submit", "publish", "reject", "archive"].includes(action)) {
+    redirect("/?error=denied#articles");
+  }
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("admin_article_transition", {
+    p_slug: slug,
+    p_action: action,
+    p_reason: reason,
+  });
+  revalidatePath("/");
+  redirect(`/?${error ? "error=denied" : "saved=article"}#articles`);
+}

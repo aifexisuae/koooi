@@ -290,5 +290,8 @@
   "feedFollowing": "फ़ॉलो किए गए",
   "feedStories": "कहानियाँ",
   "reportOther": "कुछ और",
-  "reportPrivateInfo": "निजी जानकारी साझा करता है"
+  "reportPrivateInfo": "निजी जानकारी साझा करता है",
+  "learnTitle": "सीखें",
+  "learnEmpty": "अभी कोई लेख नहीं। जल्द फिर देखें।",
+  "learnFallback": "अभी आपकी भाषा में नहीं है, इसलिए अंग्रेज़ी में दिखाया गया है।"
 }

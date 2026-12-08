@@ -290,5 +290,8 @@
   "feedFollowing": "المتابَعون",
   "feedStories": "قصص",
   "reportOther": "شيء آخر",
-  "reportPrivateInfo": "يشارك معلومات خاصة"
+  "reportPrivateInfo": "يشارك معلومات خاصة",
+  "learnTitle": "تعلّم",
+  "learnEmpty": "لا توجد مقالات بعد. عد قريبًا.",
+  "learnFallback": "غير متوفر بلغتك بعد، لذا يُعرض بالإنجليزية."
 }

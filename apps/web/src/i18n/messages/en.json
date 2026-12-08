@@ -108,7 +108,8 @@
     "footerNote": "Koooi prototype. Sample data only.",
     "portals": "For shops and clubs",
     "settings": "Settings",
-    "account": "Account"
+    "account": "Account",
+    "learn": "Learn"
   },
   "proto": {
     "sample": "Sample data",
@@ -397,5 +398,19 @@
     "gone": "This catch is no longer shared",
     "goneBody": "The angler may have removed the link.",
     "cta": "Explore Koooi"
+  },
+  "learnPage": {
+    "title": "Learn",
+    "intro": "Guides on fishing in Kerala: tides, species, safety and looking after our waters.",
+    "empty": "No articles yet. Check back soon.",
+    "back": "All articles",
+    "fallback": "This article is not in your language yet, so it is shown in English.",
+    "topics": {
+      "guide": "Guide",
+      "species": "Species",
+      "safety": "Safety",
+      "conservation": "Conservation",
+      "news": "News"
+    }
   }
 }
