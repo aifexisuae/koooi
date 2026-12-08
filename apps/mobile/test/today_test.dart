@@ -22,7 +22,7 @@ void main() {
     expect(find.text('Weather'), findsOneWidget);
     await tester.scrollUntilVisible(find.text('Tides'), 200);
     await tester.scrollUntilVisible(find.text('Your spots'), 200);
-    expect(find.text('Log a catch'), findsOneWidget);
+    expect(find.byIcon(Icons.add_a_photo_outlined), findsOneWidget);
   });
 
   for (final locale in ['ml', 'hi', 'ar']) {
@@ -33,9 +33,9 @@ void main() {
     });
   }
 
-  testWidgets('quick log opens the Log catch tab', (tester) async {
+  testWidgets('the raised Log catch tab opens Log catch', (tester) async {
     await pumpAt(tester, 'en');
-    await tester.tap(find.text('Log a catch'));
+    await tester.tap(find.byIcon(Icons.add_a_photo_outlined));
     await tester.pumpAndSettle();
     expect(find.widgetWithText(AppBar, 'Log catch'), findsOneWidget);
   });

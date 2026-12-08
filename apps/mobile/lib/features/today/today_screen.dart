@@ -37,12 +37,6 @@ class TodayScreen extends ConsumerWidget {
           ...commonAppBarActions(context),
         ],
       ),
-      floatingActionButton: FloatingActionButton.extended(
-        heroTag: null,
-        onPressed: () => context.go('/log'),
-        icon: const Icon(Icons.add),
-        label: Text(l.logCatchCta),
-      ),
       body: ListView(
         padding: const EdgeInsetsDirectional.fromSTEB(
           KoooiTokens.space4,
