@@ -374,6 +374,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Something went wrong. Please try again.'**
   String get errorGeneric;
+
+  /// No description provided for @sampleData.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample data'**
+  String get sampleData;
+
+  /// No description provided for @prototypeNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Prototype: everything here is sample data. Nothing is saved to your account.'**
+  String get prototypeNotice;
+
+  /// No description provided for @habitatFreshwater.
+  ///
+  /// In en, this message translates to:
+  /// **'Freshwater'**
+  String get habitatFreshwater;
+
+  /// No description provided for @habitatBrackish.
+  ///
+  /// In en, this message translates to:
+  /// **'Brackish'**
+  String get habitatBrackish;
+
+  /// No description provided for @habitatMarine.
+  ///
+  /// In en, this message translates to:
+  /// **'Sea'**
+  String get habitatMarine;
+
+  /// No description provided for @waterBackwater.
+  ///
+  /// In en, this message translates to:
+  /// **'Backwater'**
+  String get waterBackwater;
+
+  /// No description provided for @waterRiver.
+  ///
+  /// In en, this message translates to:
+  /// **'River'**
+  String get waterRiver;
+
+  /// No description provided for @waterSea.
+  ///
+  /// In en, this message translates to:
+  /// **'Sea'**
+  String get waterSea;
+
+  /// No description provided for @waterReservoir.
+  ///
+  /// In en, this message translates to:
+  /// **'Reservoir'**
+  String get waterReservoir;
+
+  /// No description provided for @waterPond.
+  ///
+  /// In en, this message translates to:
+  /// **'Pond or canal'**
+  String get waterPond;
+
+  /// No description provided for @moonNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New moon'**
+  String get moonNew;
+
+  /// No description provided for @moonWaxingCrescent.
+  ///
+  /// In en, this message translates to:
+  /// **'Waxing crescent'**
+  String get moonWaxingCrescent;
+
+  /// No description provided for @moonFirstQuarter.
+  ///
+  /// In en, this message translates to:
+  /// **'First quarter'**
+  String get moonFirstQuarter;
+
+  /// No description provided for @moonWaxingGibbous.
+  ///
+  /// In en, this message translates to:
+  /// **'Waxing gibbous'**
+  String get moonWaxingGibbous;
+
+  /// No description provided for @moonFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Full moon'**
+  String get moonFull;
+
+  /// No description provided for @moonWaningGibbous.
+  ///
+  /// In en, this message translates to:
+  /// **'Waning gibbous'**
+  String get moonWaningGibbous;
+
+  /// No description provided for @moonLastQuarter.
+  ///
+  /// In en, this message translates to:
+  /// **'Last quarter'**
+  String get moonLastQuarter;
+
+  /// No description provided for @moonWaningCrescent.
+  ///
+  /// In en, this message translates to:
+  /// **'Waning crescent'**
+  String get moonWaningCrescent;
 }
 
 class _AppLocalizationsDelegate

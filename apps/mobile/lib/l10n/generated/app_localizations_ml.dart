@@ -161,4 +161,59 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get errorGeneric => 'എന്തോ പിശക് സംഭവിച്ചു. വീണ്ടും ശ്രമിക്കുക.';
+
+  @override
+  String get sampleData => 'സാമ്പിൾ ഡാറ്റ';
+
+  @override
+  String get prototypeNotice =>
+      'പ്രോട്ടോടൈപ്പ്: ഇവിടെയുള്ളതെല്ലാം സാമ്പിൾ ഡാറ്റയാണ്. ഒന്നും നിങ്ങളുടെ അക്കൗണ്ടിൽ സേവ് ചെയ്യുന്നില്ല.';
+
+  @override
+  String get habitatFreshwater => 'ശുദ്ധജലം';
+
+  @override
+  String get habitatBrackish => 'ഓരുജലം';
+
+  @override
+  String get habitatMarine => 'കടൽ';
+
+  @override
+  String get waterBackwater => 'കായൽ';
+
+  @override
+  String get waterRiver => 'പുഴ';
+
+  @override
+  String get waterSea => 'കടൽ';
+
+  @override
+  String get waterReservoir => 'ജലസംഭരണി';
+
+  @override
+  String get waterPond => 'കുളം അല്ലെങ്കിൽ തോട്';
+
+  @override
+  String get moonNew => 'അമാവാസി';
+
+  @override
+  String get moonWaxingCrescent => 'വളരുന്ന ചന്ദ്രക്കല';
+
+  @override
+  String get moonFirstQuarter => 'ശുക്ലപക്ഷ അഷ്ടമി';
+
+  @override
+  String get moonWaxingGibbous => 'വളരുന്ന ചന്ദ്രൻ';
+
+  @override
+  String get moonFull => 'പൗർണ്ണമി';
+
+  @override
+  String get moonWaningGibbous => 'കുറയുന്ന ചന്ദ്രൻ';
+
+  @override
+  String get moonLastQuarter => 'കൃഷ്ണപക്ഷ അഷ്ടമി';
+
+  @override
+  String get moonWaningCrescent => 'കുറയുന്ന ചന്ദ്രക്കല';
 }

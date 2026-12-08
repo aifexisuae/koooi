@@ -160,4 +160,59 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get errorGeneric => 'कुछ गलत हो गया। फिर कोशिश करें।';
+
+  @override
+  String get sampleData => 'नमूना डेटा';
+
+  @override
+  String get prototypeNotice =>
+      'प्रोटोटाइप: यहाँ सब कुछ नमूना डेटा है। आपके खाते में कुछ भी सेव नहीं होता।';
+
+  @override
+  String get habitatFreshwater => 'मीठा पानी';
+
+  @override
+  String get habitatBrackish => 'खारा-मीठा पानी';
+
+  @override
+  String get habitatMarine => 'समुद्री';
+
+  @override
+  String get waterBackwater => 'बैकवाटर';
+
+  @override
+  String get waterRiver => 'नदी';
+
+  @override
+  String get waterSea => 'समुद्र';
+
+  @override
+  String get waterReservoir => 'जलाशय';
+
+  @override
+  String get waterPond => 'तालाब या नहर';
+
+  @override
+  String get moonNew => 'अमावस्या';
+
+  @override
+  String get moonWaxingCrescent => 'बढ़ता अर्धचंद्र';
+
+  @override
+  String get moonFirstQuarter => 'शुक्ल अष्टमी';
+
+  @override
+  String get moonWaxingGibbous => 'बढ़ता चंद्रमा';
+
+  @override
+  String get moonFull => 'पूर्णिमा';
+
+  @override
+  String get moonWaningGibbous => 'घटता चंद्रमा';
+
+  @override
+  String get moonLastQuarter => 'कृष्ण अष्टमी';
+
+  @override
+  String get moonWaningCrescent => 'घटता अर्धचंद्र';
 }
