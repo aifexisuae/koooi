@@ -113,6 +113,40 @@ isOneToOne: true
       referencedColumns: ["id"]
     }
                   ]
+                },"article_translations": {
+                  Row: {
+                    "article_id": string,"body": string,"locale": string,"summary": string | null,"title": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "article_id": string,"body": string,"locale": string,"summary"?: string | null,"title": string
+                  }
+                  Update: {
+                    "article_id"?: string,"body"?: string,"locale"?: string,"summary"?: string | null,"title"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "article_translations_article_id_fkey"
+      columns: ["article_id"]
+isOneToOne: false
+      referencedRelation: "articles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"articles": {
+                  Row: {
+                    "created_at": string,"edited_by": string | null,"id": string,"published_at": string | null,"published_by": string | null,"slug": string,"state": string,"topic": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"edited_by"?: string | null,"id"?: string,"published_at"?: string | null,"published_by"?: string | null,"slug": string,"state"?: string,"topic"?: string,"updated_at"?: string
+                  }
+                  Update: {
+                    "created_at"?: string,"edited_by"?: string | null,"id"?: string,"published_at"?: string | null,"published_by"?: string | null,"slug"?: string,"state"?: string,"topic"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"blocks": {
                   Row: {
                     "blocked_id": string,"blocker_id": string,"created_at": string,"id": string
@@ -300,6 +334,40 @@ isOneToOne: false
                   }
                   Relationships: [
                     
+                  ]
+                },"notification_prefs": {
+                  Row: {
+                    "category": string,"enabled": boolean,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "category": string,"enabled": boolean,"user_id": string
+                  }
+                  Update: {
+                    "category"?: string,"enabled"?: boolean,"user_id"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"notifications": {
+                  Row: {
+                    "category": string,"count": number,"created_at": string,"id": string,"kind": string,"post_id": string | null,"read_at": string | null,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "category": string,"count"?: number,"created_at"?: string,"id"?: string,"kind": string,"post_id"?: string | null,"read_at"?: string | null,"user_id": string
+                  }
+                  Update: {
+                    "category"?: string,"count"?: number,"created_at"?: string,"id"?: string,"kind"?: string,"post_id"?: string | null,"read_at"?: string | null,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "notifications_post_id_fkey"
+      columns: ["post_id"]
+isOneToOne: false
+      referencedRelation: "posts"
+      referencedColumns: ["id"]
+    }
                   ]
                 },"platform_roles": {
                   Row: {
