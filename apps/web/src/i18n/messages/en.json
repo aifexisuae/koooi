@@ -68,7 +68,17 @@
     "saved": "Saved.",
     "signedInAs": "Signed in as {email}",
     "signOut": "Sign out",
-    "privateNote": "Your profile is private. Only you can see it."
+    "privateNote": "Your profile is private. Only you can see it.",
+    "myDataTitle": "Your data",
+    "myDataIntro": "Download everything Koooi holds about you, or delete your account.",
+    "download": "Download my data",
+    "deleteTitle": "Delete my account",
+    "deleteWarning": "This removes your profile, spots, catches, photos and share links for good. It cannot be undone.",
+    "deleteConfirmLabel": "Type DELETE to confirm",
+    "deleteButton": "Delete my account",
+    "deleteConfirm": "Type DELETE in capitals to confirm.",
+    "deleteStaff": "Staff accounts must have their roles removed by an admin first.",
+    "deleteFailed": "Your account was not deleted. Please try again."
   },
   "site": {
     "today": "Today",
