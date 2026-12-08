@@ -416,6 +416,22 @@ class AppLocalizationsMl extends AppLocalizations {
   String get logUnknownSpecies => 'എനിക്കറിയില്ല';
 
   @override
+  String get suggestSpeciesTitle => 'ഒരു മീൻ നിർദ്ദേശിക്കുക';
+
+  @override
+  String get suggestSpeciesHint =>
+      'പട്ടികയിൽ ഇല്ലേ? ഞങ്ങളുടെ ക്യൂറേറ്റർമാരെ അറിയിക്കുക.';
+
+  @override
+  String get suggestSpeciesName => 'മീനിന്റെ പേര്';
+
+  @override
+  String get suggestSpeciesSend => 'അയയ്ക്കുക';
+
+  @override
+  String get suggestSpeciesThanks => 'നന്ദി. ഒരു ക്യൂറേറ്റർ ഇത് പരിശോധിക്കും.';
+
+  @override
   String get logDetails => 'മീനിന്റെ വിവരങ്ങൾ';
 
   @override
@@ -585,6 +601,24 @@ class AppLocalizationsMl extends AppLocalizations {
   String get statPersonalBests => 'വ്യക്തിഗത മികച്ചവ';
 
   @override
+  String get statByTime => 'സമയം തിരിച്ച്';
+
+  @override
+  String get statBySpot => 'സ്ഥലം തിരിച്ച്';
+
+  @override
+  String get timeDawn => 'പുലർച്ച (4–8)';
+
+  @override
+  String get timeDay => 'പകൽ (8–4)';
+
+  @override
+  String get timeDusk => 'സന്ധ്യ (4–8)';
+
+  @override
+  String get timeNight => 'രാത്രി (8–4)';
+
+  @override
   String statZeroTrips(int count) {
     return 'മീൻ കിട്ടാത്ത $count യാത്രകളും കണക്കിലുണ്ട്.';
   }
@@ -629,6 +663,36 @@ class AppLocalizationsMl extends AppLocalizations {
   @override
   String get sharePublishPrototype =>
       'പ്രോട്ടോടൈപ്പ്: ഒന്നും പ്രസിദ്ധീകരിച്ചിട്ടില്ല.';
+
+  @override
+  String get shareCreateLink => 'പങ്കിടാൻ ലിങ്ക് ഉണ്ടാക്കുക';
+
+  @override
+  String get shareLinkCopied =>
+      'ലിങ്ക് പകർത്തി. ലിങ്ക് ഉള്ള ആർക്കും ഈ മീൻ കാണാം.';
+
+  @override
+  String get shareStopLink => 'പങ്കിടൽ നിർത്തുക';
+
+  @override
+  String get shareLinkStopped => 'ലിങ്ക് ഓഫാക്കി.';
+
+  @override
+  String get shareOff => 'പങ്കിടൽ ഇതുവരെ ഓണാക്കിയിട്ടില്ല.';
+
+  @override
+  String get shareNeedsSync =>
+      'ഈ മീൻ സിങ്ക് ആകുന്നതുവരെ കാത്തിരുന്ന് വീണ്ടും ശ്രമിക്കുക.';
+
+  @override
+  String get shareNoWebsite =>
+      'ഈ ആപ്പ് പതിപ്പിൽ പങ്കിടൽ ലിങ്കുകൾ സജ്ജമാക്കിയിട്ടില്ല.';
+
+  @override
+  String get sharePublicDistrictAuto => 'ജില്ല മാത്രം, Koooi കണ്ടെത്തുന്നത്';
+
+  @override
+  String get sharePublicSpecies => 'ഇനം, ദിവസം, വലിപ്പം';
 
   @override
   String get feedAll => 'എല്ലാം';
@@ -789,4 +853,19 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get themeNavy => 'നേവി നീലയും നാരങ്ങപ്പച്ചയും';
+
+  @override
+  String get liveHighTide => 'വേലിയേറ്റം';
+
+  @override
+  String get liveLowTide => 'വേലിയിറക്കം';
+
+  @override
+  String get liveTideNote =>
+      'വേലിയേറ്റ സമയങ്ങൾ ഒരു പ്രവചന മാതൃകയാണ്, ഔദ്യോഗിക പട്ടികയല്ല.';
+
+  @override
+  String advisoryFor(String region) {
+    return '$region അറിയിപ്പ്';
+  }
 }

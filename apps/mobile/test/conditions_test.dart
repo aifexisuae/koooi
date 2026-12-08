@@ -7,8 +7,9 @@ import 'package:material_ui/material_ui.dart';
 import 'test_app.dart';
 
 class FakeConditionsApi implements ConditionsApi {
-  FakeConditionsApi(this.flags);
+  FakeConditionsApi(this.flags, {this.notices = const []});
   final Set<String> flags;
+  final List<Advisory> notices;
   final asked = <(double, double)>[];
 
   @override
@@ -19,6 +20,9 @@ class FakeConditionsApi implements ConditionsApi {
     asked.add((lat, lng));
     return LiveConditions.fromJson(sample);
   }
+
+  @override
+  Future<List<Advisory>> advisories(String locale) async => notices;
 
   @override
   Future<void> saveSpot({
@@ -42,6 +46,11 @@ const sample = {
     },
   ],
   'marine': {'wave_m': 1.2, 'wave_period_s': 7.5, 'sea_temp_c': 28.1},
+  'tides': [
+    {'time': '2026-12-07T03:00', 'kind': 'high', 'height_m': 0.41},
+    {'time': '2026-12-07T09:00', 'kind': 'low', 'height_m': -0.38},
+    {'time': '2026-12-07T15:00', 'kind': 'high', 'height_m': 0.36},
+  ],
 };
 
 void main() {
@@ -53,6 +62,14 @@ void main() {
     expect(c.rainChancePct, 40);
     final inland = LiveConditions.fromJson({...sample, 'marine': null});
     expect(inland.waveM, isNull);
+    final next = c.nextTides(DateTime(2026, 12, 7, 6, 30));
+    expect(next.high?.at, DateTime(2026, 12, 7, 15));
+    expect(next.low?.heightM, -0.38);
+    // Payloads cached before tides existed still parse.
+    expect(
+      LiveConditions.fromJson({...sample}..remove('tides')).tides,
+      isEmpty,
+    );
   });
 
   testWidgets('Today shows live conditions only when the flag is on', (
@@ -77,8 +94,40 @@ void main() {
     expect(find.text('29 °C'), findsOneWidget);
     expect(find.text('1.2 m'), findsOneWidget);
     expect(find.textContaining('Open-Meteo'), findsOneWidget);
+    // Next tides after the fixed 06:30 clock.
+    expect(find.text('15:00'), findsOneWidget);
+    expect(find.text('09:00'), findsOneWidget);
+    expect(find.textContaining('not an official tide table'), findsOneWidget);
     // Guests get the default point; never a device position.
     expect(on.asked.single, (9.93, 76.26));
+  });
+
+  testWidgets('Today shows district notices even with the forecast off', (
+    tester,
+  ) async {
+    await pumpKoooi(
+      tester,
+      overrides: [
+        conditionsApiProvider.overrideWithValue(
+          FakeConditionsApi(
+            {},
+            notices: const [
+              Advisory(
+                id: 'a1',
+                severity: 'danger',
+                title: 'Rough sea',
+                regionName: 'Ernakulam',
+                body: 'Stay off the breakwater',
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+    expect(find.byKey(const Key('advisory-a1')), findsOneWidget);
+    expect(find.text('Notice for Ernakulam'), findsOneWidget);
+    expect(find.text('Rough sea'), findsOneWidget);
+    expect(find.byKey(const Key('liveConditions')), findsNothing);
   });
 
   testWidgets('Map uses real tiles only when the flag is on', (tester) async {

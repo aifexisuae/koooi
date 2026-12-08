@@ -158,16 +158,6 @@
 
     // Store analytical data in S3 for running ETL jobs over Iceberg Catalog
     // This feature is only available on the hosted platform.
-    // Per-function settings. get-conditions serves guests too (weather is
-  // public); it reads no user data, rounds positions server-side and is
-  // behind the conditions.open_meteo kill switch. Publishable (sb_) keys
-  // are not JWTs, so gateway JWT checks would reject guest calls.
-  "functions": {
-    "get-conditions": {
-      "verify_jwt": false
-    }
-  },
-
   "analytics": {
       "enabled": false,
       "max_namespaces": 5,
@@ -457,6 +447,16 @@
       "authorization_url_path": "/oauth/consent",
       // Allow dynamic client registration
       "allow_dynamic_registration": false
+    }
+  },
+
+  // Per-function settings. get-conditions serves guests too (weather is
+  // public); it reads no user data, rounds positions server-side and is
+  // behind the conditions.open_meteo kill switch. Publishable (sb_) keys
+  // are not JWTs, so gateway JWT checks would reject guest calls.
+  "functions": {
+    "get-conditions": {
+      "verify_jwt": false
     }
   },
 
