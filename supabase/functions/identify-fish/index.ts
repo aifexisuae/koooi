@@ -2,8 +2,9 @@
 // at most 8 MB), optional `catch_id` and `region`. Requires a signed-in user.
 // Flow: begin_identification (kill switch, quota, budget, provider choice)
 // -> provider call with timeout -> finish_identification (candidates are
-// filtered to approved species). Returns { run_id, candidates } where the
-// app shows candidates for the angler to confirm; nothing is auto-assigned.
+// filtered to approved species). Returns { run_id }; the app then reads the
+// candidates with my_identification(run_id) and shows them for the angler
+// to confirm; nothing is auto-assigned.
 import { createClient } from "npm:@supabase/supabase-js@2";
 
 import { providers } from "../_shared/fish-id-providers.ts";
