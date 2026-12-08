@@ -1063,4 +1063,76 @@ class AppLocalizationsMl extends AppLocalizations {
   @override
   String get deleteAccountStaff =>
       'സ്റ്റാഫ് അക്കൗണ്ടുകൾ ഒരു അഡ്മിനിസ്ട്രേറ്റർ ആണ് അടയ്ക്കുന്നത്.';
+
+  @override
+  String get liveNoOffers => 'ഇപ്പോൾ ലൈവ് ഓഫറുകളില്ല.';
+
+  @override
+  String get liveNoShops => 'ഇതുവരെ പരിശോധിച്ച കടകളില്ല.';
+
+  @override
+  String get myOffersTitle => 'എന്റെ ഓഫറുകൾ';
+
+  @override
+  String get myOffersEmpty =>
+      'നിങ്ങൾ ഇതുവരെ ഓഫറുകളൊന്നും ക്ലെയിം ചെയ്തിട്ടില്ല.';
+
+  @override
+  String get claimSignIn => 'ഓഫറുകൾ ക്ലെയിം ചെയ്യാൻ സൈൻ ഇൻ ചെയ്യുക.';
+
+  @override
+  String get claimAlready =>
+      'നിങ്ങൾ ഇതിനകം ഈ ഓഫർ ക്ലെയിം ചെയ്തു. എന്റെ ഓഫറുകളിൽ കാണാം.';
+
+  @override
+  String get claimUnavailable => 'ഈ ഓഫർ ഇപ്പോൾ ക്ലെയിം ചെയ്യാനാവില്ല.';
+
+  @override
+  String get claimCodeOnce =>
+      'ഇപ്പോൾ തന്നെ സൂക്ഷിക്കുക. സുരക്ഷയ്ക്കായി ഇത് വീണ്ടും കാണിക്കില്ല; എന്റെ ഓഫറുകളിൽ നിന്ന് പുതിയ കോഡ് എടുക്കാം.';
+
+  @override
+  String get claimNewCode => 'പുതിയ കോഡ് എടുക്കുക';
+
+  @override
+  String get claimCancel => 'ക്ലെയിം റദ്ദാക്കുക';
+
+  @override
+  String get claimStateClaimed => 'ഉപയോഗിക്കാൻ തയ്യാർ';
+
+  @override
+  String get claimStateRedeemed => 'ഉപയോഗിച്ചു';
+
+  @override
+  String get claimStateExpired => 'കാലാവധി കഴിഞ്ഞു';
+
+  @override
+  String get claimStateCancelled => 'റദ്ദാക്കി';
+
+  @override
+  String get offerSoldOut => 'എല്ലാം ക്ലെയിം ചെയ്തു';
+
+  @override
+  String get offerTranslationMissing =>
+      'കട ഇതുവരെ ഈ ഓഫർ വിവർത്തനം ചെയ്തിട്ടില്ല.';
+
+  @override
+  String claimUseBy(String date) {
+    return '$date-നകം ഉപയോഗിക്കുക';
+  }
+
+  @override
+  String claimCodeEnds(String hint) {
+    return 'കോഡ് അവസാനം …$hint';
+  }
+
+  @override
+  String offerPrice(String price) {
+    return '₹$price';
+  }
+
+  @override
+  String offerWasPrice(String price) {
+    return 'മുമ്പ് ₹$price';
+  }
 }

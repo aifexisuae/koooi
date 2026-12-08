@@ -505,5 +505,53 @@
   "deleteAccountConfirm": "Delete for good",
   "deleteAccountDone": "Your account has been deleted.",
   "deleteAccountFailed": "That did not delete. Please try again.",
-  "deleteAccountStaff": "Staff accounts are closed by an administrator."
+  "deleteAccountStaff": "Staff accounts are closed by an administrator.",
+  "liveNoOffers": "No live offers right now.",
+  "liveNoShops": "No verified shops yet.",
+  "myOffersTitle": "My offers",
+  "myOffersEmpty": "You haven't claimed any offers yet.",
+  "claimSignIn": "Sign in to claim offers.",
+  "claimAlready": "You've already claimed this offer. Find it in My offers.",
+  "claimUnavailable": "This offer can't be claimed right now.",
+  "claimCodeOnce": "Save this now. For safety we can't show it again, but you can get a new code from My offers.",
+  "claimNewCode": "Get a new code",
+  "claimCancel": "Cancel claim",
+  "claimStateClaimed": "Ready to use",
+  "claimStateRedeemed": "Used",
+  "claimStateExpired": "Expired",
+  "claimStateCancelled": "Cancelled",
+  "offerSoldOut": "All claimed",
+  "offerTranslationMissing": "The shop hasn't translated this offer yet.",
+  "claimUseBy": "Use by {date}",
+  "@claimUseBy": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "claimCodeEnds": "Code ends …{hint}",
+  "@claimCodeEnds": {
+    "placeholders": {
+      "hint": {
+        "type": "String"
+      }
+    }
+  },
+  "offerPrice": "₹{price}",
+  "@offerPrice": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "offerWasPrice": "was ₹{price}",
+  "@offerWasPrice": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  }
 }

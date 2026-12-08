@@ -1037,4 +1037,73 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get deleteAccountStaff => 'يغلق المسؤول حسابات الموظفين.';
+
+  @override
+  String get liveNoOffers => 'لا توجد عروض حالية.';
+
+  @override
+  String get liveNoShops => 'لا توجد متاجر موثّقة بعد.';
+
+  @override
+  String get myOffersTitle => 'عروضي';
+
+  @override
+  String get myOffersEmpty => 'لم تحصل على أي عروض بعد.';
+
+  @override
+  String get claimSignIn => 'سجّل الدخول للحصول على العروض.';
+
+  @override
+  String get claimAlready => 'لقد حصلت على هذا العرض مسبقًا. تجده في عروضي.';
+
+  @override
+  String get claimUnavailable => 'لا يمكن الحصول على هذا العرض الآن.';
+
+  @override
+  String get claimCodeOnce =>
+      'احفظه الآن. لن نعرضه مجددًا حفاظًا على الأمان، لكن يمكنك طلب رمز جديد من عروضي.';
+
+  @override
+  String get claimNewCode => 'احصل على رمز جديد';
+
+  @override
+  String get claimCancel => 'إلغاء المطالبة';
+
+  @override
+  String get claimStateClaimed => 'جاهز للاستخدام';
+
+  @override
+  String get claimStateRedeemed => 'مستخدم';
+
+  @override
+  String get claimStateExpired => 'منتهي';
+
+  @override
+  String get claimStateCancelled => 'ملغى';
+
+  @override
+  String get offerSoldOut => 'نفدت المطالبات';
+
+  @override
+  String get offerTranslationMissing => 'لم يترجم المتجر هذا العرض بعد.';
+
+  @override
+  String claimUseBy(String date) {
+    return 'استخدمه قبل $date';
+  }
+
+  @override
+  String claimCodeEnds(String hint) {
+    return 'ينتهي الرمز بـ …$hint';
+  }
+
+  @override
+  String offerPrice(String price) {
+    return '₹$price';
+  }
+
+  @override
+  String offerWasPrice(String price) {
+    return 'كان ₹$price';
+  }
 }

@@ -1047,4 +1047,75 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get deleteAccountStaff =>
       'Staff accounts are closed by an administrator.';
+
+  @override
+  String get liveNoOffers => 'No live offers right now.';
+
+  @override
+  String get liveNoShops => 'No verified shops yet.';
+
+  @override
+  String get myOffersTitle => 'My offers';
+
+  @override
+  String get myOffersEmpty => 'You haven\'t claimed any offers yet.';
+
+  @override
+  String get claimSignIn => 'Sign in to claim offers.';
+
+  @override
+  String get claimAlready =>
+      'You\'ve already claimed this offer. Find it in My offers.';
+
+  @override
+  String get claimUnavailable => 'This offer can\'t be claimed right now.';
+
+  @override
+  String get claimCodeOnce =>
+      'Save this now. For safety we can\'t show it again, but you can get a new code from My offers.';
+
+  @override
+  String get claimNewCode => 'Get a new code';
+
+  @override
+  String get claimCancel => 'Cancel claim';
+
+  @override
+  String get claimStateClaimed => 'Ready to use';
+
+  @override
+  String get claimStateRedeemed => 'Used';
+
+  @override
+  String get claimStateExpired => 'Expired';
+
+  @override
+  String get claimStateCancelled => 'Cancelled';
+
+  @override
+  String get offerSoldOut => 'All claimed';
+
+  @override
+  String get offerTranslationMissing =>
+      'The shop hasn\'t translated this offer yet.';
+
+  @override
+  String claimUseBy(String date) {
+    return 'Use by $date';
+  }
+
+  @override
+  String claimCodeEnds(String hint) {
+    return 'Code ends …$hint';
+  }
+
+  @override
+  String offerPrice(String price) {
+    return '₹$price';
+  }
+
+  @override
+  String offerWasPrice(String price) {
+    return 'was ₹$price';
+  }
 }
