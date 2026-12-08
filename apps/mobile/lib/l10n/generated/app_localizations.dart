@@ -1263,6 +1263,60 @@ abstract class AppLocalizations {
   /// **'Prototype: nothing was published.'**
   String get sharePublishPrototype;
 
+  /// No description provided for @shareCreateLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Create share link'**
+  String get shareCreateLink;
+
+  /// No description provided for @shareLinkCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Link copied. Anyone with the link can see this catch.'**
+  String get shareLinkCopied;
+
+  /// No description provided for @shareStopLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop sharing'**
+  String get shareStopLink;
+
+  /// No description provided for @shareLinkStopped.
+  ///
+  /// In en, this message translates to:
+  /// **'Link turned off.'**
+  String get shareLinkStopped;
+
+  /// No description provided for @shareOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Sharing isn\'t switched on yet.'**
+  String get shareOff;
+
+  /// No description provided for @shareNeedsSync.
+  ///
+  /// In en, this message translates to:
+  /// **'Wait until this catch has synced, then try again.'**
+  String get shareNeedsSync;
+
+  /// No description provided for @shareNoWebsite.
+  ///
+  /// In en, this message translates to:
+  /// **'Share links aren\'t set up in this app build.'**
+  String get shareNoWebsite;
+
+  /// No description provided for @sharePublicDistrictAuto.
+  ///
+  /// In en, this message translates to:
+  /// **'District only, worked out by Koooi'**
+  String get sharePublicDistrictAuto;
+
+  /// No description provided for @sharePublicSpecies.
+  ///
+  /// In en, this message translates to:
+  /// **'Species, day and size'**
+  String get sharePublicSpecies;
+
   /// No description provided for @feedAll.
   ///
   /// In en, this message translates to:

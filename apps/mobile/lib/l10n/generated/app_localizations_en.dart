@@ -639,6 +639,35 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sharePublishPrototype => 'Prototype: nothing was published.';
 
   @override
+  String get shareCreateLink => 'Create share link';
+
+  @override
+  String get shareLinkCopied =>
+      'Link copied. Anyone with the link can see this catch.';
+
+  @override
+  String get shareStopLink => 'Stop sharing';
+
+  @override
+  String get shareLinkStopped => 'Link turned off.';
+
+  @override
+  String get shareOff => 'Sharing isn\'t switched on yet.';
+
+  @override
+  String get shareNeedsSync =>
+      'Wait until this catch has synced, then try again.';
+
+  @override
+  String get shareNoWebsite => 'Share links aren\'t set up in this app build.';
+
+  @override
+  String get sharePublicDistrictAuto => 'District only, worked out by Koooi';
+
+  @override
+  String get sharePublicSpecies => 'Species, day and size';
+
+  @override
   String get feedAll => 'All';
 
   @override
