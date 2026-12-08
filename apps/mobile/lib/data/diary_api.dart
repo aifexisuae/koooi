@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 /// One catch as the server returns it (`list_my_catches`).
@@ -157,6 +159,21 @@ abstract class DiaryApi {
   /// Posts one of my synced catches to the community feed (public fields
   /// only), then asks the server to add re-encoded photos. Returns the post id.
   Future<String> publishCatch(String id, String locale);
+
+  /// Uploads a catch photo to my private folder: the server reserves the
+  /// path (idempotent per [clientUuid]), then confirms the object exists.
+  Future<void> uploadCatchPhoto({
+    required String catchId,
+    required String clientUuid,
+    required List<int> bytes,
+    required String mimeType,
+    required String checksum,
+  });
+}
+
+/// The server did not find the uploaded photo.
+class PhotoNotStored implements Exception {
+  const PhotoNotStored();
 }
 
 /// Community posts are switched off on the server (flag community.posts).
@@ -282,5 +299,48 @@ class SupabaseDiaryApi implements DiaryApi {
       // Ignored; the author can still see the post without photos.
     }
     return postId;
+  }
+
+  @override
+  Future<void> uploadCatchPhoto({
+    required String catchId,
+    required String clientUuid,
+    required List<int> bytes,
+    required String mimeType,
+    required String checksum,
+  }) async {
+    final slot = _rows(
+      await _client.rpc(
+        'register_catch_photo',
+        params: {
+          'p_catch_id': catchId,
+          'p_client_uuid': clientUuid,
+          'p_mime_type': mimeType,
+          'p_byte_size': bytes.length,
+          'p_checksum': checksum,
+        },
+      ),
+    ).single;
+    if (slot['upload_state'] == 'pending') {
+      try {
+        await _client.storage
+            .from('catch-originals')
+            .uploadBinary(
+              slot['object_path'] as String,
+              Uint8List.fromList(bytes),
+              fileOptions: FileOptions(contentType: mimeType),
+            );
+      } on StorageException catch (e) {
+        // A retry after a lost reply finds the object already there.
+        if (e.statusCode != '409' && e.statusCode != '400') rethrow;
+      }
+      final state = await _client.rpc(
+        'confirm_catch_photo',
+        params: {'p_media_id': slot['id']},
+      );
+      if (state != 'uploaded' && state != 'processed') {
+        throw const PhotoNotStored();
+      }
+    }
   }
 }

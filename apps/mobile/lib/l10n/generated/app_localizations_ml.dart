@@ -424,7 +424,11 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get logPhotoSampleNote =>
-      'പ്രോട്ടോടൈപ്പ് ക്യാമറയ്ക്ക് പകരം ഒരു സാമ്പിൾ ഫോട്ടോ ഉപയോഗിക്കുന്നു.';
+      'നിങ്ങളുടെ ഫോട്ടോ ഫോണിലും ഡയറിയിലും സ്വകാര്യമായി തുടരും. മത്സ്യ നിർദ്ദേശങ്ങൾ ഇപ്പോൾ സാമ്പിളുകളാണ്.';
+
+  @override
+  String get logPhotoFailed =>
+      'ക്യാമറയോ ഫോട്ടോകളോ തുറക്കാനായില്ല. ആപ്പിന്റെ അനുമതികൾ പരിശോധിക്കുക.';
 
   @override
   String get logIdentifying => 'നിങ്ങളുടെ ഫോട്ടോ പരിശോധിക്കുന്നു…';

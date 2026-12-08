@@ -50,6 +50,13 @@ class CatchDrafts extends Table {
 
   /// Localised name from the server, for species outside the bundled set.
   TextColumn get speciesName => text().nullable()();
+
+  // Photo (schema 4). A private copy in the app folder; uploaded to the
+  // angler's private storage folder once the catch is on the server.
+  TextColumn get photoPath => text().nullable()();
+  TextColumn get photoClientUuid => text().nullable()();
+  BoolColumn get photoUploaded =>
+      boolean().withDefault(const Constant(false))();
 }
 
 /// The signed-in angler's private spots, cached from `list_my_spots`.
@@ -86,7 +93,7 @@ class LocalDb extends _$LocalDb {
     : super(executor ?? driftDatabase(name: 'koooi_local'));
 
   @override
-  int get schemaVersion => 3;
+  int get schemaVersion => 4;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -113,6 +120,12 @@ class LocalDb extends _$LocalDb {
         await m.createTable(mySpots);
         await m.createTable(catalogueSpecies);
       }
+      // Schema 2 is rebuilt above with every current column.
+      if (from == 3) {
+        await m.addColumn(catchDrafts, catchDrafts.photoPath);
+        await m.addColumn(catchDrafts, catchDrafts.photoClientUuid);
+        await m.addColumn(catchDrafts, catchDrafts.photoUploaded);
+      }
     },
   );
 
@@ -131,6 +144,17 @@ class LocalDb extends _$LocalDb {
 
   Future<void> updateDraft(int id, CatchDraftsCompanion changes) =>
       (update(catchDrafts)..where((t) => t.id.equals(id))).write(changes);
+
+  /// Synced rows of [ownerId] whose photo is not uploaded yet.
+  Future<List<CatchDraft>> photosToUpload(String ownerId) =>
+      (select(catchDrafts)..where(
+            (t) =>
+                t.ownerId.equals(ownerId) &
+                t.serverId.isNotNull() &
+                t.photoPath.isNotNull() &
+                t.photoUploaded.equals(false),
+          ))
+          .get();
 
   /// Rows of [ownerId] that still need to reach the server.
   Future<List<CatchDraft>> unsyncedFor(String ownerId) =>

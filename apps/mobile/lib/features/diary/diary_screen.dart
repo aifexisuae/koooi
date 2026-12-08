@@ -138,9 +138,12 @@ class _EntryCard extends ConsumerWidget {
           children: [
             Row(
               children: [
-                species == null
-                    ? const Icon(Icons.help_outline, size: 48)
-                    : SpeciesAvatar(species: species),
+                if (entry.photoPath != null)
+                  LocalPhoto(path: entry.photoPath!, size: 48)
+                else if (species == null)
+                  const Icon(Icons.help_outline, size: 48)
+                else
+                  SpeciesAvatar(species: species),
                 const SizedBox(width: KoooiTokens.space3),
                 Expanded(
                   child: species != null

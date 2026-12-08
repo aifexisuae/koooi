@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import '../app/palette.dart';
 
 import 'package:material_ui/material_ui.dart';
@@ -129,6 +131,43 @@ class SpeciesNames extends StatelessWidget {
           ),
         ),
       ],
+    );
+  }
+}
+
+/// The angler's own photo, from the copy kept on the phone.
+class LocalPhoto extends StatelessWidget {
+  const LocalPhoto({super.key, required this.path, this.size});
+  final String path;
+
+  /// Square thumbnail of this size; null shows a wide photo.
+  final double? size;
+
+  @override
+  Widget build(BuildContext context) {
+    final fallback = Container(
+      color: context.palette.aqua700,
+      alignment: Alignment.center,
+      child: Icon(
+        Icons.set_meal,
+        size: (size ?? 96) / 2,
+        color: Colors.white70,
+      ),
+    );
+    final image = Image.file(
+      File(path),
+      fit: BoxFit.cover,
+      cacheWidth: size == null ? 1200 : (size! * 3).round(),
+      errorBuilder: (_, _, _) => fallback,
+    );
+    final radius = BorderRadius.circular(
+      size == null ? KoooiTokens.radiusLg : KoooiTokens.radiusMd,
+    );
+    return ClipRRect(
+      borderRadius: radius,
+      child: size == null
+          ? AspectRatio(aspectRatio: 4 / 3, child: image)
+          : SizedBox.square(dimension: size, child: image),
     );
   }
 }
