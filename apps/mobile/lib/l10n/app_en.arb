@@ -128,7 +128,7 @@
       }
     }
   },
-  "moonApproximate": "Approximate times, worked out on your phone.",
+  "moonApproximate": "Times for your location, worked out on your phone. A planning guide, not a catch forecast.",
   "weatherCardTitle": "Weather",
   "weatherWind": "Wind {speed} km/h {direction}",
   "@weatherWind": {
@@ -663,5 +663,54 @@
         "type": "int"
       }
     }
-  }
+  },
+  "skyMoonrise": "Moonrise",
+  "skyMoonset": "Moonset",
+  "skyNone": "None today",
+  "windowOverhead": "Moon overhead",
+  "windowUnderfoot": "Moon underfoot",
+  "windowRise": "Moonrise",
+  "windowSet": "Moonset",
+  "forecastTitle": "Next days",
+  "forecastToday": "Today",
+  "weatherClear": "Clear",
+  "weatherCloudy": "Cloudy",
+  "weatherFog": "Fog",
+  "weatherDrizzle": "Drizzle",
+  "weatherRainy": "Rain",
+  "weatherStorm": "Thunderstorm",
+  "liveWavePeriod": "Wave period",
+  "liveWindFrom": "Wind from {degrees}°",
+  "@liveWindFrom": {
+    "placeholders": {
+      "degrees": {
+        "type": "String"
+      }
+    }
+  },
+  "tideChartTitle": "Sea level, next two days",
+  "tideChartNow": "Now",
+  "dataTime": "Forecast data from {time}",
+  "@dataTime": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "officialAdvisories": "Official sea warnings (INCOIS)",
+  "officialAdvisoriesNote": "Always check official warnings before going out. Koooi does not say when it is safe.",
+  "accessOpen": "Open access",
+  "accessPermit": "Permit needed",
+  "accessRestricted": "Restricted",
+  "accessClosed": "Closed",
+  "placeDirections": "Directions",
+  "publicPlace": "Public place",
+  "mapWaterType": "Water type",
+  "conditionsHere": "Conditions here",
+  "conditionsUnavailable": "Live conditions are not available right now.",
+  "spotDeleteTitle": "Delete this spot?",
+  "spotDeleteBody": "It disappears from your map on all your devices.",
+  "spotDeleted": "Spot deleted.",
+  "spotDeleteFailed": "Could not delete. Try again when online."
 }

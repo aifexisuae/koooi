@@ -1,40 +1,51 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-/// Normalised forecast from the get-conditions Edge Function.
+/// Normalised forecast from the get-conditions Edge Function. Fields added
+/// later (daily forecast, tide curve, wind direction) are optional, so an
+/// older cached payload still reads.
 class LiveConditions {
   const LiveConditions({
     required this.attribution,
     this.tempC,
     this.windKmh,
+    this.windDirDeg,
+    this.weatherCode,
     this.rainChancePct,
     this.sunrise,
     this.sunset,
     this.waveM,
+    this.wavePeriodS,
     this.seaTempC,
     this.tides = const [],
+    this.tideCurve = const [],
+    this.days = const [],
+    this.sourceTime,
     this.fetchedAt,
   });
 
   factory LiveConditions.fromJson(Map<String, dynamic> j) {
     final current = (j['current'] as Map?)?.cast<String, dynamic>() ?? {};
-    final daily = (j['daily'] as List?) ?? const [];
-    final today = daily.isEmpty
-        ? const <String, dynamic>{}
-        : (daily.first as Map).cast<String, dynamic>();
+    final daily = [
+      for (final d in (j['daily'] as List?) ?? const [])
+        if (d is Map) d.cast<String, dynamic>(),
+    ];
+    final today = daily.isEmpty ? const <String, dynamic>{} : daily.first;
     final marine = (j['marine'] as Map?)?.cast<String, dynamic>();
-    double? n(Object? v) => v is num ? v.toDouble() : null;
     // Provider times are local wall-clock times without an offset.
     String? hm(Object? v) =>
         v is String && v.length >= 16 ? v.substring(11, 16) : null;
     return LiveConditions(
       attribution: j['attribution'] as String? ?? '',
-      tempC: n(current['temp_c']),
-      windKmh: n(current['wind_kmh']),
-      rainChancePct: n(today['rain_chance_pct']),
+      tempC: _n(current['temp_c']),
+      windKmh: _n(current['wind_kmh']),
+      windDirDeg: _n(current['wind_dir_deg']),
+      weatherCode: _n(current['weather_code'])?.round(),
+      rainChancePct: _n(today['rain_chance_pct']),
       sunrise: hm(today['sunrise']),
       sunset: hm(today['sunset']),
-      waveM: n(marine?['wave_m']),
-      seaTempC: n(marine?['sea_temp_c']),
+      waveM: _n(marine?['wave_m']),
+      wavePeriodS: _n(marine?['wave_period_s']),
+      seaTempC: _n(marine?['sea_temp_c']),
       tides: [
         for (final t in (j['tides'] as List?) ?? const [])
           if (t is Map &&
@@ -46,6 +57,30 @@ class LiveConditions {
               heightM: (t['height_m'] as num).toDouble(),
             ),
       ],
+      tideCurve: [
+        for (final t in (j['tide_curve'] as List?) ?? const [])
+          if (t is Map &&
+              DateTime.tryParse('${t['time']}') != null &&
+              t['height_m'] is num)
+            (
+              at: DateTime.parse('${t['time']}'),
+              heightM: (t['height_m'] as num).toDouble(),
+            ),
+      ],
+      days: [
+        for (final d in daily)
+          if (DateTime.tryParse('${d['date']}') != null)
+            DayForecast(
+              date: DateTime.parse('${d['date']}'),
+              tempMaxC: _n(d['temp_max_c']),
+              tempMinC: _n(d['temp_min_c']),
+              rainChancePct: _n(d['rain_chance_pct']),
+              windMaxKmh: _n(d['wind_max_kmh']),
+              windDirDeg: _n(d['wind_dir_deg']),
+              weatherCode: _n(d['weather_code'])?.round(),
+            ),
+      ],
+      sourceTime: DateTime.tryParse('${j['fetched_at']}')?.toLocal(),
     );
   }
 
@@ -64,12 +99,28 @@ class LiveConditions {
   final String attribution;
   final double? tempC;
   final double? windKmh;
+
+  /// Where the wind blows from, degrees clockwise from north.
+  final double? windDirDeg;
+
+  /// WMO weather code (0 clear … 95+ thunderstorm).
+  final int? weatherCode;
   final double? rainChancePct;
   final String? sunrise;
   final String? sunset;
   final double? waveM;
+  final double? wavePeriodS;
   final double? seaTempC;
   final List<Tide> tides;
+
+  /// Hourly modelled sea level (wall-clock times), for the tide chart.
+  final List<({DateTime at, double heightM})> tideCurve;
+
+  /// Today and the next days, in order.
+  final List<DayForecast> days;
+
+  /// When the provider's data was fetched (shared cache), if known.
+  final DateTime? sourceTime;
 
   /// When the app received this forecast (for "updated … ago").
   final DateTime? fetchedAt;
@@ -78,14 +129,79 @@ class LiveConditions {
     attribution: attribution,
     tempC: tempC,
     windKmh: windKmh,
+    windDirDeg: windDirDeg,
+    weatherCode: weatherCode,
     rainChancePct: rainChancePct,
     sunrise: sunrise,
     sunset: sunset,
     waveM: waveM,
+    wavePeriodS: wavePeriodS,
     seaTempC: seaTempC,
     tides: tides,
+    tideCurve: tideCurve,
+    days: days,
+    sourceTime: sourceTime,
     fetchedAt: at,
   );
+}
+
+double? _n(Object? v) => v is num ? v.toDouble() : null;
+
+/// One day of the forecast.
+class DayForecast {
+  const DayForecast({
+    required this.date,
+    this.tempMaxC,
+    this.tempMinC,
+    this.rainChancePct,
+    this.windMaxKmh,
+    this.windDirDeg,
+    this.weatherCode,
+  });
+  final DateTime date;
+  final double? tempMaxC;
+  final double? tempMinC;
+  final double? rainChancePct;
+  final double? windMaxKmh;
+  final double? windDirDeg;
+  final int? weatherCode;
+}
+
+/// A public place curated by the Koooi team (FR-02).
+class PublicPlace {
+  const PublicPlace({
+    required this.id,
+    required this.slug,
+    required this.name,
+    required this.waterType,
+    required this.accessStatus,
+    required this.lat,
+    required this.lng,
+    this.accessNote,
+    this.districtName,
+  });
+
+  factory PublicPlace.fromJson(Map<String, dynamic> j) => PublicPlace(
+    id: j['id'] as String,
+    slug: j['slug'] as String,
+    name: j['name'] as String? ?? '',
+    waterType: j['water_type'] as String? ?? 'backwater',
+    accessStatus: j['access_status'] as String? ?? 'open',
+    lat: (j['lat'] as num).toDouble(),
+    lng: (j['lng'] as num).toDouble(),
+    accessNote: j['access_note'] as String?,
+    districtName: j['district_name'] as String?,
+  );
+
+  final String id;
+  final String slug;
+  final String name;
+  final String waterType;
+  final String accessStatus;
+  final double lat;
+  final double lng;
+  final String? accessNote;
+  final String? districtName;
 }
 
 /// The district a position is in, in the app language.
@@ -146,7 +262,14 @@ abstract class ConditionsApi {
     required String label,
     required double lat,
     required double lng,
+    required String waterType,
   });
+
+  /// Soft-deletes one of the angler's own spots.
+  Future<void> deleteSpot(String id);
+
+  /// Published public places, names in [locale].
+  Future<List<PublicPlace>> publicPlaces(String locale);
 }
 
 class SupabaseConditionsApi implements ConditionsApi {
@@ -207,6 +330,7 @@ class SupabaseConditionsApi implements ConditionsApi {
     required String label,
     required double lat,
     required double lng,
+    required String waterType,
   }) => _client.rpc(
     'save_private_spot',
     params: {
@@ -214,6 +338,20 @@ class SupabaseConditionsApi implements ConditionsApi {
       'p_label': label,
       'p_lat': lat,
       'p_lng': lng,
+      'p_water_type': waterType,
     },
   );
+
+  @override
+  Future<void> deleteSpot(String id) =>
+      _client.rpc('delete_private_spot', params: {'p_id': id});
+
+  @override
+  Future<List<PublicPlace>> publicPlaces(String locale) async {
+    final rows = (await _client.rpc(
+      'list_public_places',
+      params: {'p_locale': locale},
+    ) as List).cast<Map<String, dynamic>>();
+    return [for (final r in rows) PublicPlace.fromJson(r)];
+  }
 }

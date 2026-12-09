@@ -21,6 +21,34 @@ extension KoooiLabels on AppLocalizations {
     WaterType.pond => waterPond,
   };
 
+  /// Water type as the server names it (private spots, public places).
+  String waterKey(String w) => switch (w) {
+    'backwater' => waterBackwater,
+    'river' => waterRiver,
+    'sea' => waterSea,
+    'reservoir' => waterReservoir,
+    'lake' => waterLake,
+    _ => waterPond,
+  };
+
+  String access(String a) => switch (a) {
+    'permit' => accessPermit,
+    'restricted' => accessRestricted,
+    'closed' => accessClosed,
+    _ => accessOpen,
+  };
+
+  /// WMO weather code as words.
+  String weather(int code) => switch (code) {
+    0 || 1 => weatherClear,
+    2 => weatherPartlyCloudy,
+    3 => weatherCloudy,
+    45 || 48 => weatherFog,
+    >= 51 && <= 57 => weatherDrizzle,
+    >= 95 => weatherStorm,
+    _ => weatherRainy,
+  };
+
   String moon(MoonPhase p) => switch (p) {
     MoonPhase.newMoon => moonNew,
     MoonPhase.waxingCrescent => moonWaxingCrescent,
@@ -53,3 +81,14 @@ class Fmt {
   ).format(n);
   String percent(double f) => NumberFormat.percentPattern(_locale).format(f);
 }
+
+/// An icon for a WMO weather code.
+IconData weatherIcon(int code) => switch (code) {
+  0 || 1 => Icons.wb_sunny_outlined,
+  2 => Icons.wb_cloudy_outlined,
+  3 => Icons.cloud_outlined,
+  45 || 48 => Icons.foggy,
+  >= 95 => Icons.thunderstorm_outlined,
+  >= 51 => Icons.water_drop_outlined,
+  _ => Icons.cloud_outlined,
+};

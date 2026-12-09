@@ -281,7 +281,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get moonApproximate => 'Approximate times, worked out on your phone.';
+  String get moonApproximate =>
+      'Times for your location, worked out on your phone. A planning guide, not a catch forecast.';
 
   @override
   String get weatherCardTitle => 'Weather';
@@ -1362,4 +1363,116 @@ class AppLocalizationsEn extends AppLocalizations {
   String eventMm(int value) {
     return '$value mm';
   }
+
+  @override
+  String get skyMoonrise => 'Moonrise';
+
+  @override
+  String get skyMoonset => 'Moonset';
+
+  @override
+  String get skyNone => 'None today';
+
+  @override
+  String get windowOverhead => 'Moon overhead';
+
+  @override
+  String get windowUnderfoot => 'Moon underfoot';
+
+  @override
+  String get windowRise => 'Moonrise';
+
+  @override
+  String get windowSet => 'Moonset';
+
+  @override
+  String get forecastTitle => 'Next days';
+
+  @override
+  String get forecastToday => 'Today';
+
+  @override
+  String get weatherClear => 'Clear';
+
+  @override
+  String get weatherCloudy => 'Cloudy';
+
+  @override
+  String get weatherFog => 'Fog';
+
+  @override
+  String get weatherDrizzle => 'Drizzle';
+
+  @override
+  String get weatherRainy => 'Rain';
+
+  @override
+  String get weatherStorm => 'Thunderstorm';
+
+  @override
+  String get liveWavePeriod => 'Wave period';
+
+  @override
+  String liveWindFrom(String degrees) {
+    return 'Wind from $degrees°';
+  }
+
+  @override
+  String get tideChartTitle => 'Sea level, next two days';
+
+  @override
+  String get tideChartNow => 'Now';
+
+  @override
+  String dataTime(String time) {
+    return 'Forecast data from $time';
+  }
+
+  @override
+  String get officialAdvisories => 'Official sea warnings (INCOIS)';
+
+  @override
+  String get officialAdvisoriesNote =>
+      'Always check official warnings before going out. Koooi does not say when it is safe.';
+
+  @override
+  String get accessOpen => 'Open access';
+
+  @override
+  String get accessPermit => 'Permit needed';
+
+  @override
+  String get accessRestricted => 'Restricted';
+
+  @override
+  String get accessClosed => 'Closed';
+
+  @override
+  String get placeDirections => 'Directions';
+
+  @override
+  String get publicPlace => 'Public place';
+
+  @override
+  String get mapWaterType => 'Water type';
+
+  @override
+  String get conditionsHere => 'Conditions here';
+
+  @override
+  String get conditionsUnavailable =>
+      'Live conditions are not available right now.';
+
+  @override
+  String get spotDeleteTitle => 'Delete this spot?';
+
+  @override
+  String get spotDeleteBody =>
+      'It disappears from your map on all your devices.';
+
+  @override
+  String get spotDeleted => 'Spot deleted.';
+
+  @override
+  String get spotDeleteFailed => 'Could not delete. Try again when online.';
 }

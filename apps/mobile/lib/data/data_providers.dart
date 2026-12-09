@@ -265,6 +265,45 @@ final liveConditionsProvider = FutureProvider<LiveConditions?>((ref) async {
   }
 });
 
+/// Where Today's moon and sun times are for: the phone, else the first
+/// saved spot, else the default point. Worked out on the phone only.
+final skyPointProvider = Provider<({double lat, double lng})>((ref) {
+  final here = ref.watch(devicePositionProvider).value?.position;
+  if (here != null) return (lat: here.lat, lng: here.lng);
+  final spots = ref.watch(mySpotsProvider).value ?? const [];
+  if (spots.isNotEmpty) return (lat: spots.first.lat, lng: spots.first.lng);
+  return defaultConditionsPoint;
+});
+
+/// The forecast at one place (a spot or public place page). Null when the
+/// flag is off, offline or without a backend. The server rounds the point
+/// to a 0.1 degree cell and does not store it.
+final conditionsAtProvider = FutureProvider.autoDispose
+    .family<LiveConditions?, ({double lat, double lng})>((ref, at) async {
+      final api = ref.watch(conditionsApiProvider);
+      final flags = await ref.watch(enabledFlagsProvider.future);
+      if (api == null || !flags.contains('conditions.open_meteo')) return null;
+      try {
+        final c = await api.conditions(at.lat, at.lng);
+        return c?.stamped(DateTime.now());
+      } on Exception {
+        return null;
+      }
+    });
+
+/// Published public places in the app language (anyone can browse). Empty
+/// offline or without a backend.
+final publicPlacesProvider = FutureProvider<List<PublicPlace>>((ref) async {
+  final api = ref.watch(conditionsApiProvider);
+  if (api == null) return const [];
+  final locale = await ref.watch(localeProvider.future);
+  try {
+    return await api.publicPlaces(locale.languageCode);
+  } on Exception {
+    return const [];
+  }
+});
+
 /// Live district and state safety notices, in the app language. Empty
 /// offline or without a backend. Notices are not behind a flag: with none
 /// posted, nothing shows.

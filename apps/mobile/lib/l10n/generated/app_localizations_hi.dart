@@ -284,7 +284,8 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get moonApproximate => 'अनुमानित समय, आपके फ़ोन पर गणना किया गया।';
+  String get moonApproximate =>
+      'आपकी जगह के लिए समय, आपके फ़ोन पर निकाले गए। योजना के लिए सुझाव, पकड़ का पूर्वानुमान नहीं।';
 
   @override
   String get weatherCardTitle => 'मौसम';
@@ -1370,4 +1371,115 @@ class AppLocalizationsHi extends AppLocalizations {
   String eventMm(int value) {
     return '$value मिमी';
   }
+
+  @override
+  String get skyMoonrise => 'चंद्रोदय';
+
+  @override
+  String get skyMoonset => 'चंद्रास्त';
+
+  @override
+  String get skyNone => 'आज नहीं';
+
+  @override
+  String get windowOverhead => 'चंद्रमा सिर के ऊपर';
+
+  @override
+  String get windowUnderfoot => 'चंद्रमा पैरों के नीचे';
+
+  @override
+  String get windowRise => 'चंद्रोदय';
+
+  @override
+  String get windowSet => 'चंद्रास्त';
+
+  @override
+  String get forecastTitle => 'अगले दिन';
+
+  @override
+  String get forecastToday => 'आज';
+
+  @override
+  String get weatherClear => 'साफ़';
+
+  @override
+  String get weatherCloudy => 'बादल';
+
+  @override
+  String get weatherFog => 'कोहरा';
+
+  @override
+  String get weatherDrizzle => 'बूंदाबांदी';
+
+  @override
+  String get weatherRainy => 'बारिश';
+
+  @override
+  String get weatherStorm => 'आंधी-तूफ़ान';
+
+  @override
+  String get liveWavePeriod => 'लहर अंतराल';
+
+  @override
+  String liveWindFrom(String degrees) {
+    return 'हवा की दिशा $degrees°';
+  }
+
+  @override
+  String get tideChartTitle => 'समुद्र स्तर, अगले दो दिन';
+
+  @override
+  String get tideChartNow => 'अभी';
+
+  @override
+  String dataTime(String time) {
+    return '$time का पूर्वानुमान डेटा';
+  }
+
+  @override
+  String get officialAdvisories => 'आधिकारिक समुद्री चेतावनियाँ (INCOIS)';
+
+  @override
+  String get officialAdvisoriesNote =>
+      'निकलने से पहले हमेशा आधिकारिक चेतावनियाँ देखें। Koooi यह नहीं बताता कि कब सुरक्षित है।';
+
+  @override
+  String get accessOpen => 'खुली पहुँच';
+
+  @override
+  String get accessPermit => 'अनुमति ज़रूरी';
+
+  @override
+  String get accessRestricted => 'प्रतिबंधित';
+
+  @override
+  String get accessClosed => 'बंद';
+
+  @override
+  String get placeDirections => 'रास्ता';
+
+  @override
+  String get publicPlace => 'सार्वजनिक जगह';
+
+  @override
+  String get mapWaterType => 'पानी का प्रकार';
+
+  @override
+  String get conditionsHere => 'यहाँ की स्थिति';
+
+  @override
+  String get conditionsUnavailable => 'लाइव स्थिति अभी उपलब्ध नहीं है।';
+
+  @override
+  String get spotDeleteTitle => 'यह जगह हटाएँ?';
+
+  @override
+  String get spotDeleteBody => 'यह आपके सभी डिवाइस के नक्शे से हट जाएगी।';
+
+  @override
+  String get spotDeleted => 'जगह हटा दी गई।';
+
+  @override
+  String get spotDeleteFailed =>
+      'हटाया नहीं जा सका। ऑनलाइन होने पर फिर कोशिश करें।';
 }

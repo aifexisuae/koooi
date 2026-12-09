@@ -18,6 +18,7 @@ import '../../ui/brand.dart';
 import '../../ui/labels.dart';
 import '../../ui/widgets.dart';
 import '../common/app_bar_actions.dart';
+import '../conditions/sky_card.dart';
 import 'live_conditions_card.dart';
 
 /// Today (FR-04, doc 04 §4): saved spots, dated lunar windows, separate
@@ -81,6 +82,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
     final theme = Theme.of(context).textTheme;
     final live = ref.watch(liveConditionsProvider).value != null;
     final prototype = ref.watch(prototypeModeProvider);
+    final sky = ref.watch(skyPointProvider);
     // Only real builds list the angler's spots (the prototype shows samples).
     final mySpots = prototype || !ref.watch(realDataProvider)
         ? const <MySpot>[]
@@ -117,13 +119,13 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
         ),
       ),
       children: [
-        _NextWindowCard(now: now),
+        _NextWindowCard(now: now, lat: sky.lat, lng: sky.lng),
         const LiveConditionsCard(),
         const PrototypeBanner(),
         // Sample advisory, weather and tides only explain the prototype;
         // real builds show live data or nothing.
         if (prototype) _AdvisoryBanner(now: now),
-        _MoonCard(now: now),
+        SkyCard(now: now, lat: sky.lat, lng: sky.lng),
         if (prototype && !live) const _WeatherCard(),
         if (prototype && !live) _TideCard(now: now),
         if (prototype) ...[
@@ -145,7 +147,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
                   tone: TileTone.blue,
                   title: s.label,
                   subtitle: l.mapSpotPrivateNote,
-                  onTap: () => context.go('/map'),
+                  onTap: () => context.push('/my-spot/${s.id}'),
                 ),
             ],
           ),
@@ -250,8 +252,14 @@ class _LocationPill extends StatelessWidget {
 /// The feeding window on now, or the next one today, as the first thing
 /// on the screen. Worked out on the phone from the moon (no data sent).
 class _NextWindowCard extends StatelessWidget {
-  const _NextWindowCard({required this.now});
+  const _NextWindowCard({
+    required this.now,
+    required this.lat,
+    required this.lng,
+  });
   final DateTime now;
+  final double lat;
+  final double lng;
 
   @override
   Widget build(BuildContext context) {
@@ -259,8 +267,7 @@ class _NextWindowCard extends StatelessWidget {
     final fmt = Fmt(context);
     final theme = Theme.of(context).textTheme;
     final p = context.palette;
-    final windows = [...feedingWindows(now)]
-      ..sort((a, b) => a.start.compareTo(b.start));
+    final windows = upcomingWindows(now, lat, lng);
     final current = windows
         .where((w) => !now.isBefore(w.start) && now.isBefore(w.end))
         .firstOrNull;
@@ -305,7 +312,7 @@ class _NextWindowCard extends StatelessWidget {
                     spacing: KoooiTokens.space2,
                     crossAxisAlignment: WrapCrossAlignment.center,
                     children: [
-                      _KindTag(major: major),
+                      WindowKindTag(major: major),
                       Text(
                         '${fmt.time(next.start)} – ${fmt.time(next.end)}',
                         style: const TextStyle(fontWeight: FontWeight.w600),
@@ -316,34 +323,6 @@ class _NextWindowCard extends StatelessWidget {
               ),
             ),
           ],
-        ),
-      ),
-    );
-  }
-}
-
-class _KindTag extends StatelessWidget {
-  const _KindTag({required this.major});
-  final bool major;
-
-  @override
-  Widget build(BuildContext context) {
-    final l = AppLocalizations.of(context);
-    final p = context.palette;
-    return Container(
-      padding: const EdgeInsetsDirectional.symmetric(
-        horizontal: KoooiTokens.space2 + 2,
-        vertical: 2,
-      ),
-      decoration: BoxDecoration(
-        color: major ? p.blue100 : p.aqua100,
-        borderRadius: BorderRadius.circular(KoooiTokens.radiusMd),
-      ),
-      child: Text(
-        major ? l.windowMajor : l.windowMinor,
-        style: TextStyle(
-          fontWeight: FontWeight.w700,
-          color: major ? p.blue900 : p.aqua700,
         ),
       ),
     );
@@ -432,93 +411,6 @@ class _CardShell extends StatelessWidget {
     trailing: sample ? const SampleBadge() : null,
     child: child,
   );
-}
-
-class _MoonCard extends StatelessWidget {
-  const _MoonCard({required this.now});
-  final DateTime now;
-
-  @override
-  Widget build(BuildContext context) {
-    final l = AppLocalizations.of(context);
-    final fmt = Fmt(context);
-    final windows = feedingWindows(now);
-    return _CardShell(
-      icon: Icons.nightlight_round,
-      tone: TileTone.blue,
-      title: l.moonCardTitle,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            '${l.moon(moonPhase(now))} · ${l.moonLit(fmt.percent(moonIllumination(now)))}',
-            style: const TextStyle(color: KoooiTokens.textMuted),
-          ),
-          const SizedBox(height: KoooiTokens.space2),
-          for (final w in windows)
-            _WindowRow(
-              window: w,
-              active: !now.isBefore(w.start) && now.isBefore(w.end),
-            ),
-          const SizedBox(height: KoooiTokens.space2),
-          Text(
-            l.moonApproximate,
-            style: Theme.of(context).textTheme.bodySmall
-                ?.copyWith(color: KoooiTokens.textMuted),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _WindowRow extends StatelessWidget {
-  const _WindowRow({required this.window, required this.active});
-  final FeedingWindow window;
-  final bool active;
-
-  @override
-  Widget build(BuildContext context) {
-    final l = AppLocalizations.of(context);
-    final fmt = Fmt(context);
-    final major = window.kind == WindowKind.major;
-    return Container(
-      padding: const EdgeInsetsDirectional.symmetric(
-        vertical: KoooiTokens.space2,
-      ),
-      decoration: const BoxDecoration(
-        border: Border(top: BorderSide(color: KoooiTokens.colorNeutral100)),
-      ),
-      child: Row(
-        children: [
-          SizedBox(
-            width: 100,
-            child: Align(
-              alignment: AlignmentDirectional.centerStart,
-              child: _KindTag(major: major),
-            ),
-          ),
-          Expanded(
-            child: Text(
-              '${fmt.time(window.start)} – ${fmt.time(window.end)}',
-              style: const TextStyle(
-                fontWeight: FontWeight.w600,
-                fontFeatures: [FontFeature.tabularFigures()],
-              ),
-            ),
-          ),
-          if (active)
-            Text(
-              l.windowNow,
-              style: const TextStyle(
-                color: KoooiTokens.success,
-                fontWeight: FontWeight.w700,
-              ),
-            ),
-        ],
-      ),
-    );
-  }
 }
 
 class _WeatherCard extends StatelessWidget {

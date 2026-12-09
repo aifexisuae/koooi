@@ -278,7 +278,8 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get moonApproximate => 'أوقات تقريبية، محسوبة على هاتفك.';
+  String get moonApproximate =>
+      'أوقات لموقعك، محسوبة على هاتفك. دليل للتخطيط، وليست توقعًا للصيد.';
 
   @override
   String get weatherCardTitle => 'الطقس';
@@ -1350,4 +1351,114 @@ class AppLocalizationsAr extends AppLocalizations {
   String eventMm(int value) {
     return '$value مم';
   }
+
+  @override
+  String get skyMoonrise => 'شروق القمر';
+
+  @override
+  String get skyMoonset => 'غروب القمر';
+
+  @override
+  String get skyNone => 'لا يوجد اليوم';
+
+  @override
+  String get windowOverhead => 'القمر في السمت';
+
+  @override
+  String get windowUnderfoot => 'القمر تحت الأفق';
+
+  @override
+  String get windowRise => 'شروق القمر';
+
+  @override
+  String get windowSet => 'غروب القمر';
+
+  @override
+  String get forecastTitle => 'الأيام القادمة';
+
+  @override
+  String get forecastToday => 'اليوم';
+
+  @override
+  String get weatherClear => 'صافٍ';
+
+  @override
+  String get weatherCloudy => 'غائم';
+
+  @override
+  String get weatherFog => 'ضباب';
+
+  @override
+  String get weatherDrizzle => 'رذاذ';
+
+  @override
+  String get weatherRainy => 'مطر';
+
+  @override
+  String get weatherStorm => 'عاصفة رعدية';
+
+  @override
+  String get liveWavePeriod => 'فترة الموج';
+
+  @override
+  String liveWindFrom(String degrees) {
+    return 'الرياح من $degrees°';
+  }
+
+  @override
+  String get tideChartTitle => 'مستوى البحر، اليومان القادمان';
+
+  @override
+  String get tideChartNow => 'الآن';
+
+  @override
+  String dataTime(String time) {
+    return 'بيانات التوقعات من $time';
+  }
+
+  @override
+  String get officialAdvisories => 'تحذيرات البحر الرسمية (INCOIS)';
+
+  @override
+  String get officialAdvisoriesNote =>
+      'تحقق دائمًا من التحذيرات الرسمية قبل الخروج. لا يحدد Koooi متى يكون الوضع آمنًا.';
+
+  @override
+  String get accessOpen => 'دخول مفتوح';
+
+  @override
+  String get accessPermit => 'يلزم تصريح';
+
+  @override
+  String get accessRestricted => 'مقيّد';
+
+  @override
+  String get accessClosed => 'مغلق';
+
+  @override
+  String get placeDirections => 'الاتجاهات';
+
+  @override
+  String get publicPlace => 'مكان عام';
+
+  @override
+  String get mapWaterType => 'نوع المياه';
+
+  @override
+  String get conditionsHere => 'الأحوال هنا';
+
+  @override
+  String get conditionsUnavailable => 'الأحوال المباشرة غير متاحة الآن.';
+
+  @override
+  String get spotDeleteTitle => 'حذف هذا الموقع؟';
+
+  @override
+  String get spotDeleteBody => 'سيختفي من خريطتك على جميع أجهزتك.';
+
+  @override
+  String get spotDeleted => 'تم حذف الموقع.';
+
+  @override
+  String get spotDeleteFailed => 'تعذّر الحذف. حاول مجددًا عند الاتصال.';
 }
