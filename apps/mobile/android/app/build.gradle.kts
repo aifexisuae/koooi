@@ -19,7 +19,7 @@ if (hasReleaseKey) {
 }
 
 android {
-    namespace = "com.koooi.koooi"
+    namespace = "com.aifexis.koooi"
     compileSdk = 36
     ndkVersion = flutter.ndkVersion
 
@@ -31,7 +31,7 @@ android {
     defaultConfig {
         // Placeholder until the owner decides the final ID (D-13). Changing it
         // after the first Play upload is not possible.
-        applicationId = "com.koooi.koooi"
+        applicationId = "com.aifexis.koooi"
         minSdk = 24
         targetSdk = 36
         // Uses the version code from pubspec.yaml. When using split APKs, 1000 * ABI_VERSION
