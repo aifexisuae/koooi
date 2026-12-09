@@ -8,6 +8,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../app/providers.dart';
 import '../../data/data_providers.dart';
+import '../../data/local_db.dart';
 import '../../data/device_location.dart';
 import '../../design/tokens.g.dart';
 import '../../l10n/generated/app_localizations.dart';
@@ -80,7 +81,10 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
     final theme = Theme.of(context).textTheme;
     final live = ref.watch(liveConditionsProvider).value != null;
     final prototype = ref.watch(prototypeModeProvider);
-    final mySpots = ref.watch(mySpotsProvider).value ?? const [];
+    // Only real builds list the angler's spots (the prototype shows samples).
+    final mySpots = prototype || !ref.watch(realDataProvider)
+        ? const <MySpot>[]
+        : ref.watch(mySpotsProvider).value ?? const <MySpot>[];
     return KoooiHeroScaffold(
       onRefresh: _refresh,
       hero: KoooiHero(
