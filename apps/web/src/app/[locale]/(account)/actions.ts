@@ -195,6 +195,14 @@ export async function saveProfile(
     ) {
       return fail("adultRequired");
     }
+    if (form.get("adult") === "on") {
+      // Recorded first: the backend refuses the terms without it when required.
+      const { error } = await supabase.rpc("record_consent", {
+        p_type: "age_18",
+        p_version: "v1",
+      });
+      if (error) return fail("generic");
+    }
     for (const [type, key] of [
       ["terms", "legal.terms_version"],
       ["privacy", "legal.privacy_version"],
@@ -205,7 +213,7 @@ export async function saveProfile(
         p_type: type,
         p_version: version,
       });
-      if (error) return fail("generic");
+      if (error) return fail(error.code === "22023" ? "adultRequired" : "generic");
     }
   }
 

@@ -511,6 +511,7 @@ class _ProfileFormState extends ConsumerState<ProfileForm> {
             regionId: _regionId!,
             locale: _locale,
             firstRun: _firstRun,
+            adultConfirmed: _firstRun && _askAdult && _adult,
           );
       await ref
           .read(localeProvider.notifier)
