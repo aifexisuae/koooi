@@ -1020,7 +1020,98 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get inboxTicketReply =>
-      'Koooi support answered your question. Read it under Help on the website.';
+      'Koooi support answered your question. Tap to read it.';
+
+  @override
+  String get supportTitle => 'Help and support';
+
+  @override
+  String get supportIntro =>
+      'Ask us anything about Koooi. We reply here and tell you in your notifications.';
+
+  @override
+  String get supportNew => 'Ask for help';
+
+  @override
+  String get supportCategory => 'Topic';
+
+  @override
+  String get supportSubject => 'Subject';
+
+  @override
+  String get supportMessage => 'Message';
+
+  @override
+  String get supportPrivacyNote =>
+      'Don\'t share passwords or exact fishing spots. Our support team sees your display name only.';
+
+  @override
+  String get supportSend => 'Send';
+
+  @override
+  String get supportReply => 'Add a reply';
+
+  @override
+  String get supportClose => 'Close this ticket';
+
+  @override
+  String get supportFromYou => 'You';
+
+  @override
+  String get supportFromStaff => 'Koooi support';
+
+  @override
+  String get supportFormError => 'Please fill in the subject and message.';
+
+  @override
+  String get supportLimit =>
+      'You\'ve opened several tickets today. Please add to an existing one.';
+
+  @override
+  String get supportEmpty => 'You haven\'t asked anything yet.';
+
+  @override
+  String get supportNotFound => 'This ticket isn\'t available.';
+
+  @override
+  String get supportOpenFailed =>
+      'Couldn\'t send. Check the subject (3 to 120 characters) and message.';
+
+  @override
+  String get supportCatAccount => 'My account';
+
+  @override
+  String get supportCatAppProblem => 'Something isn\'t working';
+
+  @override
+  String get supportCatSafety => 'Safety concern';
+
+  @override
+  String get supportCatPrivacy => 'Privacy or my data';
+
+  @override
+  String get supportCatOther => 'Something else';
+
+  @override
+  String get supportStateOpen => 'Waiting for support';
+
+  @override
+  String get supportStateAnswered => 'Answered';
+
+  @override
+  String get supportStateClosed => 'Closed';
+
+  @override
+  String get groupLegal => 'Legal';
+
+  @override
+  String get legalPrivacy => 'Privacy notice';
+
+  @override
+  String get legalTerms => 'Terms of use';
+
+  @override
+  String get legalCommunity => 'Community rules';
 
   @override
   String get deleteAccount => 'Delete account';

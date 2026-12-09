@@ -15,6 +15,7 @@ import '../features/notifications/inbox_screen.dart';
 import '../features/settings/settings_screen.dart';
 import '../features/shell/home_shell.dart';
 import '../features/shops/shops_screen.dart';
+import '../features/support/support_screen.dart';
 import '../features/today/today_screen.dart';
 import '../l10n/generated/app_localizations.dart';
 
@@ -51,6 +52,15 @@ GoRouter buildRouter() => GoRouter(
     GoRoute(
       path: '/notifications',
       builder: (context, state) => const InboxScreen(),
+    ),
+    GoRoute(
+      path: '/support',
+      builder: (context, state) => const SupportScreen(),
+    ),
+    GoRoute(
+      path: '/support/:id',
+      builder: (context, state) =>
+          TicketScreen(ticketId: state.pathParameters['id']!),
     ),
     GoRoute(
       path: '/learn/:slug',

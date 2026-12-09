@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../app/palette.dart';
 import '../../app/providers.dart';
+import '../../data/data_providers.dart';
 import '../../design/tokens.g.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../../ui/brand.dart';
@@ -556,6 +557,8 @@ class _ProfileFormState extends ConsumerState<ProfileForm> {
         .map((d) => d.name)
         .firstOrNull;
     final email = widget.user.email;
+    final web = ref.watch(webUrlProvider);
+    final lang = Localizations.localeOf(context).languageCode;
     return KoooiHeroScaffold(
       hero: KoooiHero(
         leading: context.canPop() ? const HeroBackButton() : null,
@@ -701,6 +704,14 @@ class _ProfileFormState extends ConsumerState<ProfileForm> {
                 title: l.inboxTitle,
                 onTap: () => context.push('/notifications'),
               ),
+            if (!_firstRun && ref.watch(supportApiProvider) != null)
+              GroupedTile(
+                key: const Key('openSupport'),
+                icon: Icons.support_agent_outlined,
+                tone: TileTone.aqua,
+                title: l.supportTitle,
+                onTap: () => context.push('/support'),
+              ),
             if (!_firstRun)
               GroupedTile(
                 icon: Icons.menu_book_outlined,
@@ -735,6 +746,38 @@ class _ProfileFormState extends ConsumerState<ProfileForm> {
               ),
           ],
         ),
+        if (web.isNotEmpty) ...[
+          GroupLabel(l.groupLegal),
+          GroupedList(
+            children: [
+              for (final (key, path, title, icon) in [
+                ('legalPrivacy', 'privacy', l.legalPrivacy, Icons.lock_outline),
+                (
+                  'legalTerms',
+                  'terms',
+                  l.legalTerms,
+                  Icons.description_outlined,
+                ),
+                (
+                  'legalCommunity',
+                  'community-rules',
+                  l.legalCommunity,
+                  Icons.groups_outlined,
+                ),
+              ])
+                GroupedTile(
+                  key: Key(key),
+                  icon: icon,
+                  tone: TileTone.slate,
+                  title: title,
+                  trailing: const Icon(Icons.open_in_new, size: 18),
+                  onTap: () => ref.read(linkOpenerProvider)(
+                    Uri.parse('$web/$lang/legal/$path'),
+                  ),
+                ),
+            ],
+          ),
+        ],
       ],
     );
   }

@@ -13,6 +13,7 @@ import 'catch_sync.dart';
 import 'articles_api.dart';
 import 'community_api.dart';
 import 'notifications_api.dart';
+import 'support_api.dart';
 import 'events_api.dart';
 import 'shops_api.dart';
 import 'conditions_api.dart';
@@ -222,6 +223,14 @@ final articlesApiProvider = Provider<ArticlesApi?>((ref) => null);
 
 /// Notification inbox. Null when the backend is not configured.
 final notificationsApiProvider = Provider<NotificationsApi?>((ref) => null);
+
+/// Support tickets. Null when the backend is not configured.
+final supportApiProvider = Provider<SupportApi?>((ref) => null);
+
+/// Opens a web page outside the app (legal pages). Overridden in tests.
+final linkOpenerProvider = Provider<Future<void> Function(Uri)>(
+  (ref) => (uri) async {},
+);
 
 /// Shops and offers. Null when the backend is not configured.
 final shopsApiProvider = Provider<ShopsApi?>((ref) => null);

@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import 'app/app.dart';
 import 'app/providers.dart';
@@ -12,6 +13,7 @@ import 'data/data_providers.dart';
 import 'data/diary_api.dart';
 import 'data/local_db.dart';
 import 'data/notifications_api.dart';
+import 'data/support_api.dart';
 import 'data/events_api.dart';
 import 'data/shops_api.dart';
 import 'features/account/account_providers.dart';
@@ -28,6 +30,7 @@ Future<void> main() async {
   CommunityApi? community;
   ArticlesApi? articles;
   NotificationsApi? notifications;
+  SupportApi? support;
   ShopsApi? shops;
   EventsApi? events;
   if (Env.authConfigured) {
@@ -41,6 +44,7 @@ Future<void> main() async {
     community = SupabaseCommunityApi(Supabase.instance.client);
     articles = SupabaseArticlesApi(Supabase.instance.client);
     notifications = SupabaseNotificationsApi(Supabase.instance.client);
+    support = SupabaseSupportApi(Supabase.instance.client);
     shops = SupabaseShopsApi(Supabase.instance.client);
     events = SupabaseEventsApi(Supabase.instance.client);
   }
@@ -55,6 +59,10 @@ Future<void> main() async {
         communityApiProvider.overrideWithValue(community),
         articlesApiProvider.overrideWithValue(articles),
         notificationsApiProvider.overrideWithValue(notifications),
+        supportApiProvider.overrideWithValue(support),
+        linkOpenerProvider.overrideWithValue(
+          (uri) => launchUrl(uri, mode: LaunchMode.externalApplication),
+        ),
         shopsApiProvider.overrideWithValue(shops),
         eventsApiProvider.overrideWithValue(events),
       ],
