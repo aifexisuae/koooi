@@ -96,7 +96,7 @@ create index order_events_order on public.order_events (order_id, at);
 
 create trigger order_events_append_only
   before update or delete on public.order_events
-  for each row execute function private.no_update_delete();
+  for each row execute function private.no_update_delete('by_user');
 
 alter table public.orders enable row level security;
 alter table public.order_items enable row level security;

@@ -5,6 +5,10 @@
 //        signed-in buyer, mock provider and PAYMENTS_TEST_MODE=true only:
 //        builds and signs a provider event and sends it through the same
 //        verification path as a real webhook.
+//   POST { action: "refund", order_id, items?, reason, restock? }
+//        shop manager: opens a refund (rules in request_refund) and asks the
+//        provider; with the mock provider in test mode the confirmation is
+//        signed and sent through the webhook path at once.
 //   POST ?webhook=<provider>                 provider webhook (no user token):
 //        the raw body's signature is checked before anything else.
 // The browser or app is never trusted to say a payment succeeded; the order
@@ -29,6 +33,19 @@ async function handleEvent(providerId: string, rawBody: string, headers: Headers
   if (!(await provider.verify(rawBody, headers))) return json(401, { error: "bad_signature" });
   const event = provider.parse(rawBody);
   if (!event) return json(400, { error: "bad_event" });
+  if (event.type.startsWith("refund.")) {
+    const { data, error } = await admin().rpc("record_refund_event", {
+      p_provider: provider.id,
+      p_event_id: event.eventId,
+      p_event_type: event.type,
+      p_refund: event.refundId,
+      p_provider_ref: event.providerRef,
+      p_amount_minor: event.amountMinor,
+      p_digest: await sha256Hex(rawBody),
+    });
+    if (error) return json(500, { error: "record_failed" });
+    return json(200, { outcome: data });
+  }
   const { data, error } = await admin().rpc("record_payment_event", {
     p_provider: provider.id,
     p_event_id: event.eventId,
@@ -42,6 +59,52 @@ async function handleEvent(providerId: string, rawBody: string, headers: Headers
   // A 5xx makes the provider retry; replays are safe.
   if (error) return json(500, { error: "record_failed" });
   return json(200, { outcome: data });
+}
+
+type Opened = { refund_id: string; provider: string; payment_id: string; provider_ref: string | null; amount_minor: number; currency: string };
+
+const signedMock = async (event: Record<string, unknown>) => {
+  const secret = Deno.env.get("PAYMENTS_MOCK_SECRET") ?? "";
+  const raw = JSON.stringify(event);
+  return { raw, headers: new Headers({ [MOCK_SIGNATURE_HEADER]: await hmacSha256Hex(secret, raw) }) };
+};
+
+// deno-lint-ignore no-explicit-any
+async function refund(userClient: any, body: { order_id?: string; items?: unknown; reason?: string; restock?: boolean }) {
+  // As the shop manager: role, window, amounts and one-at-a-time are checked here.
+  const { data: opened, error } = await userClient
+    .rpc("request_refund", {
+      p_order: body.order_id,
+      p_items: body.items ?? null,
+      p_reason: body.reason ?? null,
+      p_restock: body.restock === true,
+    })
+    .single() as { data: Opened | null; error: { code?: string } | null };
+  if (error || !opened) {
+    const code = error?.code;
+    const reason = code === "42501" ? "not_allowed" : code === "55000" ? "not_refundable" : code === "23514" ? "too_much" : "bad_request";
+    return json(409, { error: reason });
+  }
+  const provider = getProvider(opened.provider);
+  if (!provider) return json(503, { error: "provider_unavailable" });
+  const asked = await provider.createRefund({
+    refundId: opened.refund_id,
+    paymentRef: opened.provider_ref,
+    amountMinor: opened.amount_minor,
+    currency: opened.currency,
+  });
+  if (provider.id === "mock" && Deno.env.get("PAYMENTS_TEST_MODE") === "true") {
+    const { raw, headers } = await signedMock({
+      id: `mock_evt_${crypto.randomUUID()}`,
+      type: "refund.succeeded",
+      refund_id: opened.refund_id,
+      provider_ref: asked.providerRef,
+      amount_minor: opened.amount_minor,
+    });
+    return handleEvent("mock", raw, headers);
+  }
+  // Real providers confirm later through the webhook.
+  return json(202, { refund_id: opened.refund_id, state: "processing" });
 }
 
 type Started = { payment_id: string; provider: string; amount_minor: number; currency: string; order_ref: string };
@@ -58,10 +121,15 @@ Deno.serve(async (req) => {
   const { data: userData, error: userError } = await userClient.auth.getUser();
   if (userError || !userData.user) return json(401, { error: "sign_in_required" });
 
-  const body = await req.json().catch(() => null) as { action?: string; order_id?: string; outcome?: string } | null;
-  if (!body?.order_id || (body.action !== "start" && body.action !== "mock_pay")) {
+  const body = await req.json().catch(() => null) as {
+    action?: string; order_id?: string; outcome?: string;
+    items?: { item_id: string; qty: number }[] | null; reason?: string; restock?: boolean;
+  } | null;
+  if (!body?.order_id || !["start", "mock_pay", "refund"].includes(body.action ?? "")) {
     return json(400, { error: "bad_request" });
   }
+
+  if (body.action === "refund") return refund(userClient, body);
 
   // As the buyer: proves ownership, the order is unpaid and unexpired.
   const { data: started, error: startError } = await userClient
@@ -93,9 +161,8 @@ Deno.serve(async (req) => {
   if (provider.id !== "mock" || Deno.env.get("PAYMENTS_TEST_MODE") !== "true") {
     return json(403, { error: "test_mode_only" });
   }
-  const secret = Deno.env.get("PAYMENTS_MOCK_SECRET") ?? "";
-  if (!secret) return json(503, { error: "provider_unavailable" });
-  const raw = JSON.stringify({
+  if (!Deno.env.get("PAYMENTS_MOCK_SECRET")) return json(503, { error: "provider_unavailable" });
+  const { raw, headers } = await signedMock({
     id: `mock_evt_${crypto.randomUUID()}`,
     type: body.outcome === "fail" ? "payment.failed" : "payment.captured",
     payment_id: started.payment_id,
@@ -103,6 +170,5 @@ Deno.serve(async (req) => {
     amount_minor: started.amount_minor,
     currency: started.currency,
   });
-  const headers = new Headers({ [MOCK_SIGNATURE_HEADER]: await hmacSha256Hex(secret, raw) });
   return handleEvent("mock", raw, headers);
 });

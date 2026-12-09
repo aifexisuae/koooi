@@ -299,6 +299,44 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"commission_ledger": {
+                  Row: {
+                    "basis_minor": number,"commission_minor": number,"created_at": string,"currency": string,"entry_type": string,"id": number,"order_id": string,"order_item_id": string,"rate_bps": number,"refund_id": string | null,"seller_minor": number,"shop_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "basis_minor": number,"commission_minor": number,"created_at"?: string,"currency": string,"entry_type": string,"id"?: never,"order_id": string,"order_item_id": string,"rate_bps": number,"refund_id"?: string | null,"seller_minor": number,"shop_id": string
+                  }
+                  Update: {
+                    "basis_minor"?: number,"commission_minor"?: number,"created_at"?: string,"currency"?: string,"entry_type"?: string,"id"?: never,"order_id"?: string,"order_item_id"?: string,"rate_bps"?: number,"refund_id"?: string | null,"seller_minor"?: number,"shop_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "commission_ledger_order_id_fkey"
+      columns: ["order_id"]
+isOneToOne: false
+      referencedRelation: "orders"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "commission_ledger_order_item_id_fkey"
+      columns: ["order_item_id"]
+isOneToOne: false
+      referencedRelation: "order_items"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "commission_ledger_refund_id_fkey"
+      columns: ["refund_id"]
+isOneToOne: false
+      referencedRelation: "refunds"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "commission_ledger_shop_id_fkey"
+      columns: ["shop_id"]
+isOneToOne: false
+      referencedRelation: "shops"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"conditions_cache": {
                   Row: {
                     "cell": string,"fetched_at": string,"payload": NonNullable<Json>
@@ -727,14 +765,14 @@ isOneToOne: false
                   ]
                 },"orders": {
                   Row: {
-                    "buyer_id": string | null,"client_key": string,"closed_at": string | null,"created_at": string,"currency": string,"discount_minor": number,"expires_at": string,"fulfilment": string,"id": string,"paid_at": string | null,"ref": string,"shipping_minor": number,"shop_id": string,"state": string,"subtotal_minor": number,"total_minor": number,"updated_at": string
+                    "buyer_id": string | null,"client_key": string,"closed_at": string | null,"commission_bps": number | null,"created_at": string,"currency": string,"discount_minor": number,"expires_at": string,"fulfilment": string,"id": string,"paid_at": string | null,"ref": string,"shipping_minor": number,"shop_id": string,"state": string,"subtotal_minor": number,"total_minor": number,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "buyer_id"?: string | null,"client_key": string,"closed_at"?: string | null,"created_at"?: string,"currency": string,"discount_minor"?: number,"expires_at": string,"fulfilment"?: string,"id"?: string,"paid_at"?: string | null,"ref": string,"shipping_minor"?: number,"shop_id": string,"state"?: string,"subtotal_minor": number,"total_minor": number,"updated_at"?: string
+                    "buyer_id"?: string | null,"client_key": string,"closed_at"?: string | null,"commission_bps"?: number | null,"created_at"?: string,"currency": string,"discount_minor"?: number,"expires_at": string,"fulfilment"?: string,"id"?: string,"paid_at"?: string | null,"ref": string,"shipping_minor"?: number,"shop_id": string,"state"?: string,"subtotal_minor": number,"total_minor": number,"updated_at"?: string
                   }
                   Update: {
-                    "buyer_id"?: string | null,"client_key"?: string,"closed_at"?: string | null,"created_at"?: string,"currency"?: string,"discount_minor"?: number,"expires_at"?: string,"fulfilment"?: string,"id"?: string,"paid_at"?: string | null,"ref"?: string,"shipping_minor"?: number,"shop_id"?: string,"state"?: string,"subtotal_minor"?: number,"total_minor"?: number,"updated_at"?: string
+                    "buyer_id"?: string | null,"client_key"?: string,"closed_at"?: string | null,"commission_bps"?: number | null,"created_at"?: string,"currency"?: string,"discount_minor"?: number,"expires_at"?: string,"fulfilment"?: string,"id"?: string,"paid_at"?: string | null,"ref"?: string,"shipping_minor"?: number,"shop_id"?: string,"state"?: string,"subtotal_minor"?: number,"total_minor"?: number,"updated_at"?: string
                   }
                   Relationships: [
                     {
@@ -1057,6 +1095,58 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"refund_items": {
+                  Row: {
+                    "amount_minor": number,"order_item_id": string,"qty": number,"refund_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "amount_minor": number,"order_item_id": string,"qty": number,"refund_id": string
+                  }
+                  Update: {
+                    "amount_minor"?: number,"order_item_id"?: string,"qty"?: number,"refund_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "refund_items_order_item_id_fkey"
+      columns: ["order_item_id"]
+isOneToOne: false
+      referencedRelation: "order_items"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "refund_items_refund_id_fkey"
+      columns: ["refund_id"]
+isOneToOne: false
+      referencedRelation: "refunds"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"refunds": {
+                  Row: {
+                    "actor": string,"amount_minor": number,"completed_at": string | null,"created_at": string,"currency": string,"id": string,"order_id": string,"payment_id": string,"provider_ref": string | null,"reason": string,"requested_by": string | null,"restock": boolean,"state": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "actor": string,"amount_minor": number,"completed_at"?: string | null,"created_at"?: string,"currency": string,"id"?: string,"order_id": string,"payment_id": string,"provider_ref"?: string | null,"reason": string,"requested_by"?: string | null,"restock"?: boolean,"state"?: string
+                  }
+                  Update: {
+                    "actor"?: string,"amount_minor"?: number,"completed_at"?: string | null,"created_at"?: string,"currency"?: string,"id"?: string,"order_id"?: string,"payment_id"?: string,"provider_ref"?: string | null,"reason"?: string,"requested_by"?: string | null,"restock"?: boolean,"state"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "refunds_order_id_fkey"
+      columns: ["order_id"]
+isOneToOne: false
+      referencedRelation: "orders"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "refunds_payment_id_fkey"
+      columns: ["payment_id"]
+isOneToOne: false
+      referencedRelation: "payments"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"region_translations": {
                   Row: {
                     "locale": string,"name": string,"region_id": string
@@ -1155,6 +1245,26 @@ isOneToOne: false
 isOneToOne: false
       referencedRelation: "platform_roles"
       referencedColumns: ["key"]
+    }
+                  ]
+                },"shop_commission_rates": {
+                  Row: {
+                    "created_at": string,"effective_from": string,"id": number,"note": string | null,"rate_bps": number,"set_by": string | null,"shop_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"effective_from"?: string,"id"?: never,"note"?: string | null,"rate_bps": number,"set_by"?: string | null,"shop_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"effective_from"?: string,"id"?: never,"note"?: string | null,"rate_bps"?: number,"set_by"?: string | null,"shop_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "shop_commission_rates_shop_id_fkey"
+      columns: ["shop_id"]
+isOneToOne: false
+      referencedRelation: "shops"
+      referencedColumns: ["id"]
     }
                   ]
                 },"shop_invites": {
@@ -1836,6 +1946,9 @@ isOneToOne: false
 "record_payment_event":
 { Args: { "p_amount_minor": number,"p_currency": string,"p_digest": string,"p_event_id": string,"p_event_type": string,"p_payment": string,"p_provider": string,"p_provider_ref": string }; Returns: string
                            },
+"record_refund_event":
+{ Args: { "p_amount_minor": number,"p_digest": string,"p_event_id": string,"p_event_type": string,"p_provider": string,"p_provider_ref": string,"p_refund": string }; Returns: string
+                           },
 "redeem_claim":
 { Args: { "p_code": string,"p_purchase_amount"?: number,"p_shop": string }; Returns: {
               "claim_id": string,"ok": boolean,"purchase_amount": number,"redeemed_at": string,"title": string
@@ -1857,6 +1970,11 @@ isOneToOne: false
                            },
 "report_content":
 { Args: { "p_id": string,"p_kind": string,"p_note"?: string,"p_reason": string }; Returns: undefined
+                           },
+"request_refund":
+{ Args: { "p_items": Json,"p_order": string,"p_reason": string,"p_restock"?: boolean }; Returns: {
+              "amount_minor": number,"currency": string,"payment_id": string,"provider": string,"provider_ref": string,"refund_id": string
+            }[]
                            },
 "resolve_species_suggestion":
 { Args: { "p_id": string,"p_reason": string,"p_species_slug"?: string,"p_state": string }; Returns: undefined
@@ -1947,6 +2065,11 @@ isOneToOne: false
 "shop_details":
 { Args: { "p_shop": string }; Returns: {
               "about": string,"address": string,"delivery": boolean,"hours": string,"id": string,"name": string,"phone": string,"pickup": boolean,"region_code": string,"role": string,"slug": string,"state": string,"state_reason": string
+            }[]
+                           },
+"shop_finance":
+{ Args: { "p_from": string,"p_shop": string,"p_to": string }; Returns: {
+              "commission_minor": number,"currency": string,"gross_minor": number,"orders": number,"refunds_minor": number,"seller_minor": number
             }[]
                            },
 "shop_offers":

@@ -14,8 +14,9 @@ export type PaymentStart = {
 
 export type NormalisedEvent = {
   eventId: string;
-  type: "payment.captured" | "payment.failed" | string;
+  type: "payment.captured" | "payment.failed" | "refund.succeeded" | "refund.failed" | string;
   paymentId: string | null;
+  refundId: string | null;
   providerRef: string | null;
   amountMinor: number | null;
   currency: string | null;
@@ -25,6 +26,8 @@ export interface PaymentProvider {
   id: string;
   /** Opens a provider session; returns its reference and what the client needs. */
   createSession(start: PaymentStart): Promise<{ providerRef: string; client: Record<string, unknown> }>;
+  /** Asks the provider to refund part or all of a captured payment. */
+  createRefund(refund: { refundId: string; paymentRef: string | null; amountMinor: number; currency: string }): Promise<{ providerRef: string }>;
   /** True only if the raw body carries a valid signature. */
   verify(rawBody: string, headers: Headers): Promise<boolean>;
   parse(rawBody: string): NormalisedEvent | null;
@@ -63,6 +66,9 @@ export function mockProvider(secret: string): PaymentProvider {
         client: { mode: "mock", amount_minor: start.amountMinor, currency: start.currency, order_ref: start.orderRef },
       });
     },
+    createRefund(refund) {
+      return Promise.resolve({ providerRef: `mock_rf_${refund.refundId}` });
+    },
     async verify(rawBody, headers) {
       const given = headers.get(MOCK_SIGNATURE_HEADER) ?? "";
       if (!secret || !given) return false;
@@ -76,6 +82,7 @@ export function mockProvider(secret: string): PaymentProvider {
           eventId: e.id,
           type: e.type,
           paymentId: typeof e.payment_id === "string" ? e.payment_id : null,
+          refundId: typeof e.refund_id === "string" ? e.refund_id : null,
           providerRef: typeof e.provider_ref === "string" ? e.provider_ref : null,
           amountMinor: Number.isInteger(e.amount_minor) ? e.amount_minor : null,
           currency: typeof e.currency === "string" ? e.currency : null,

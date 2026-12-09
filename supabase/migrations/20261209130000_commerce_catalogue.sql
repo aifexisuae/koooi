@@ -91,13 +91,33 @@ alter table public.product_variants enable row level security;
 alter table public.inventory enable row level security;
 alter table public.inventory_movements enable row level security;
 
--- The movement log is append-only, even for definer functions.
+-- Append-only tables, even for definer functions. Trigger arguments name
+-- user-reference columns that may only be cleared (set to null), so that
+-- deleting an account (right to erasure) still works and leaves the record.
 create or replace function private.no_update_delete()
 returns trigger
 language plpgsql
 set search_path = ''
 as $$
+declare
+  v_old jsonb;
+  v_new jsonb;
+  v_col text;
 begin
+  if tg_op = 'UPDATE' and tg_nargs > 0 then
+    v_old := to_jsonb(old);
+    v_new := to_jsonb(new);
+    foreach v_col in array tg_argv loop
+      if v_new -> v_col is distinct from v_old -> v_col and v_new -> v_col <> 'null'::jsonb then
+        raise exception '% is append-only', tg_table_name using errcode = '42501';
+      end if;
+      v_old := v_old - v_col;
+      v_new := v_new - v_col;
+    end loop;
+    if v_old = v_new then
+      return new;
+    end if;
+  end if;
   raise exception '% is append-only', tg_table_name using errcode = '42501';
 end;
 $$;
@@ -106,7 +126,7 @@ revoke all on function private.no_update_delete() from public, anon, authenticat
 
 create trigger inventory_movements_append_only
   before update or delete on public.inventory_movements
-  for each row execute function private.no_update_delete();
+  for each row execute function private.no_update_delete('by_user');
 
 -- The shop that owns a product, or an error.
 create or replace function private.product_shop(p_product uuid)
