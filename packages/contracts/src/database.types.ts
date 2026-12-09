@@ -1523,6 +1523,16 @@ isOneToOne: false
 "admin_decide_appeal":
 { Args: { "p_appeal_id": string,"p_decision": string,"p_reason": string }; Returns: undefined
                            },
+"admin_finance_by_shop":
+{ Args: { "p_from": string,"p_reason": string,"p_to": string }; Returns: {
+              "commission_minor": number,"currency": string,"current_rate_bps": number,"gross_minor": number,"paid_orders": number,"refunds_minor": number,"seller_minor": number,"shop_id": string,"shop_name": string
+            }[]
+                           },
+"admin_finance_summary":
+{ Args: { "p_from": string,"p_reason": string,"p_to": string }; Returns: {
+              "captured_minor": number,"commission_minor": number,"currency": string,"gross_minor": number,"open_reconciliation": number,"paid_orders": number,"refunds_minor": number,"refunds_processing": number,"seller_minor": number
+            }[]
+                           },
 "admin_list_advisories":
 { Args: { "p_reason"?: string }; Returns: {
               "ends_at": string,"id": string,"languages": (string)[],"region_code": string,"severity": string,"starts_at": string,"title": string
@@ -1546,14 +1556,35 @@ isOneToOne: false
               "author_name": string,"body": string,"district_name": string,"first_reported_at": string,"moderation_state": string,"open_reports": number,"post_id": string,"reasons": (string)[],"target_id": string,"target_kind": string
             }[]
                            },
+"admin_orders":
+{ Args: { "p_reason": string,"p_shop": string,"p_state": string }; Returns: {
+              "created_at": string,"currency": string,"detail": Json,"id": string,"paid_at": string,"payments": Json,"ref": string,"refunds": Json,"shop_name": string,"state": string,"total_minor": number
+            }[]
+                           },
 "admin_post_advisory":
 { Args: { "p_ends_at": string,"p_reason": string,"p_region_code": string,"p_severity": string,"p_starts_at"?: string,"p_texts": Json }; Returns: string
+                           },
+"admin_reconciliation":
+{ Args: { "p_reason": string,"p_state": string }; Returns: {
+              "amount_minor": number,"created_at": string,"currency": string,"id": string,"order_id": string,"order_ref": string,"order_state": string,"order_total_minor": number,"provider": string,"provider_ref": string,"reason": string,"resolution": string,"resolved_at": string,"state": string
+            }[]
+                           },
+"admin_refund":
+{ Args: { "p_items": Json,"p_order": string,"p_reason": string,"p_restock"?: boolean }; Returns: {
+              "amount_minor": number,"currency": string,"payment_id": string,"provider": string,"provider_ref": string,"refund_id": string
+            }[]
+                           },
+"admin_resolve_reconciliation":
+{ Args: { "p_id": string,"p_reason": string,"p_resolution": string }; Returns: undefined
                            },
 "admin_save_article":
 { Args: { "p_reason": string,"p_slug": string,"p_texts": Json,"p_topic": string }; Returns: string
                            },
 "admin_set_club_state":
 { Args: { "p_club": string,"p_reason": string,"p_state": string }; Returns: undefined
+                           },
+"admin_set_commission_rate":
+{ Args: { "p_rate_bps": number,"p_reason": string,"p_shop": string }; Returns: undefined
                            },
 "admin_set_shop_state":
 { Args: { "p_reason": string,"p_shop": string,"p_state": string }; Returns: undefined

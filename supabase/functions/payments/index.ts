@@ -6,7 +6,7 @@
 //        builds and signs a provider event and sends it through the same
 //        verification path as a real webhook.
 //   POST { action: "refund", order_id, items?, reason, restock? }
-//        shop manager: opens a refund (rules in request_refund) and asks the
+//        shop manager (or as_admin: true, KOOOI admin with MFA): opens a refund (rules in request_refund) and asks the
 //        provider; with the mock provider in test mode the confirmation is
 //        signed and sent through the webhook path at once.
 //   POST ?webhook=<provider>                 provider webhook (no user token):
@@ -69,11 +69,15 @@ const signedMock = async (event: Record<string, unknown>) => {
   return { raw, headers: new Headers({ [MOCK_SIGNATURE_HEADER]: await hmacSha256Hex(secret, raw) }) };
 };
 
-// deno-lint-ignore no-explicit-any
-async function refund(userClient: any, body: { order_id?: string; items?: unknown; reason?: string; restock?: boolean }) {
-  // As the shop manager: role, window, amounts and one-at-a-time are checked here.
+async function refund(
+  // deno-lint-ignore no-explicit-any
+  userClient: any,
+  body: { order_id?: string; items?: unknown; reason?: string; restock?: boolean; as_admin?: boolean },
+) {
+  // As the shop manager (request_refund) or a KOOOI admin with MFA
+  // (admin_refund): role, window, amounts and one-at-a-time are checked there.
   const { data: opened, error } = await userClient
-    .rpc("request_refund", {
+    .rpc(body.as_admin === true ? "admin_refund" : "request_refund", {
       p_order: body.order_id,
       p_items: body.items ?? null,
       p_reason: body.reason ?? null,
@@ -123,7 +127,7 @@ Deno.serve(async (req) => {
 
   const body = await req.json().catch(() => null) as {
     action?: string; order_id?: string; outcome?: string;
-    items?: { item_id: string; qty: number }[] | null; reason?: string; restock?: boolean;
+    items?: { item_id: string; qty: number }[] | null; reason?: string; restock?: boolean; as_admin?: boolean;
   } | null;
   if (!body?.order_id || !["start", "mock_pay", "refund"].includes(body.action ?? "")) {
     return json(400, { error: "bad_request" });
