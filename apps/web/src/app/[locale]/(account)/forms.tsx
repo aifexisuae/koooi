@@ -226,7 +226,16 @@ export function ProfileForm({
             onChange={(e) => setAcceptTerms(e.target.checked)}
             className="mt-1 size-5"
           />
-          <span>{t.acceptTerms}</span>
+          <span>
+            {t.acceptTerms}{" "}
+            <a className="underline" href={`/${locale}/legal/terms`} target="_blank" rel="noopener">
+              {t.termsLink}
+            </a>{" "}
+            ·{" "}
+            <a className="underline" href={`/${locale}/legal/privacy`} target="_blank" rel="noopener">
+              {t.privacyLink}
+            </a>
+          </span>
         </label>
       )}
       {firstRun && askAdult && (
