@@ -20,7 +20,7 @@ Without it the app runs as a guest and the account screen says sign-in is not av
 `test/local/` checks the real Supabase repository against the local stack only and is skipped in CI.
 
 ## Android build settings
-- Application ID `com.koooi.koooi` is a placeholder until the owner decides the final ID (D-13). It cannot change after the first Play upload.
+- Android application ID is `com.koooi.app` (owner decision D-13, 9 Dec 2026). It cannot change after the first Play upload. The iOS bundle ID is still the placeholder `com.koooi.koooi` until iOS distribution is set up.
 - minSdk 24, compileSdk 36, targetSdk 36. Re-check the Play target API requirement before each upload.
 - The `INTERNET` permission is declared in the main manifest so release builds can reach the backend.
 

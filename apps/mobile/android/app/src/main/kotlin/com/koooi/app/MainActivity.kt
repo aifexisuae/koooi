@@ -1,4 +1,4 @@
-package com.koooi.koooi
+package com.koooi.app
 
 import io.flutter.embedding.android.FlutterActivity
 

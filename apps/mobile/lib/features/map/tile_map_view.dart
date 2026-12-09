@@ -100,7 +100,7 @@ class TileMapView extends ConsumerWidget {
         children: [
           TileLayer(
             urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-            userAgentPackageName: 'com.koooi.koooi',
+            userAgentPackageName: 'com.koooi.app',
           ),
           MarkerLayer(
             markers: [
