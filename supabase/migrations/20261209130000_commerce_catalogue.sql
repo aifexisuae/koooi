@@ -331,14 +331,14 @@ $$;
 -- Public catalogue (anyone, commerce on): active products of verified shops.
 create or replace function public.list_products(
   p_locale text default 'ml', p_shop_slug text default null, p_product_id uuid default null)
-returns table (id uuid, shop_slug text, shop_name text, name text, description text, text_locale text,
+returns table (id uuid, shop_id uuid, shop_slug text, shop_name text, name text, description text, text_locale text,
                pickup boolean, delivery boolean, variants jsonb)
 language sql
 stable
 security definer
 set search_path = ''
 as $$
-  select p.id, s.slug, s.name, tx.name, tx.description, tx.locale, p.pickup and s.pickup, p.delivery and s.delivery,
+  select p.id, s.id, s.slug, s.name, tx.name, tx.description, tx.locale, p.pickup and s.pickup, p.delivery and s.delivery,
          (select jsonb_agg(jsonb_build_object(
                    'id', v.id, 'label', v.label, 'price_minor', v.price_minor, 'currency', v.currency,
                    'in_stock', i.on_hand - i.reserved > 0) order by v.price_minor, v.label)

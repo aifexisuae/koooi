@@ -1350,4 +1350,85 @@ class AppLocalizationsAr extends AppLocalizations {
   String eventMm(int value) {
     return '$value مم';
   }
+
+  @override
+  String get ordersProducts => 'المنتجات';
+
+  @override
+  String get ordersMine => 'طلباتي';
+
+  @override
+  String get ordersNoProducts => 'لا توجد منتجات للحجز بعد.';
+
+  @override
+  String get ordersPayAtShop =>
+      'احجز الآن وادفع في المتجر عند الاستلام. لا دفع داخل التطبيق.';
+
+  @override
+  String get ordersReserve => 'احجز';
+
+  @override
+  String get ordersOutOfStock => 'غير متوفر';
+
+  @override
+  String get ordersQuantity => 'الكمية';
+
+  @override
+  String ordersConfirmTitle(String shop) {
+    return 'الحجز لدى $shop؟';
+  }
+
+  @override
+  String ordersConfirmTotal(String amount) {
+    return 'الإجمالي المستحق في المتجر: $amount';
+  }
+
+  @override
+  String get ordersConfirm => 'احجز';
+
+  @override
+  String get ordersBack => 'ليس الآن';
+
+  @override
+  String ordersPlaced(String ref) {
+    return 'تم الحجز. اعرض $ref في المتجر.';
+  }
+
+  @override
+  String get ordersSignIn => 'سجّل الدخول للحجز.';
+
+  @override
+  String get ordersSoldOutNow => 'عذرًا، نفد للتو.';
+
+  @override
+  String get ordersEmpty => 'لم تحجز أي شيء بعد.';
+
+  @override
+  String ordersCollectBy(String date) {
+    return 'الاستلام قبل $date';
+  }
+
+  @override
+  String get ordersCancel => 'إلغاء الحجز';
+
+  @override
+  String get ordersStatePlaced => 'بانتظار المتجر';
+
+  @override
+  String get ordersStateAccepted => 'قبله المتجر';
+
+  @override
+  String get ordersStateReady => 'جاهز للاستلام';
+
+  @override
+  String get ordersStateCollected => 'تم الاستلام';
+
+  @override
+  String get ordersStateDeclined => 'رفضه المتجر';
+
+  @override
+  String get ordersStateCancelled => 'ملغى';
+
+  @override
+  String get ordersStateExpired => 'لم يُستلم في الوقت';
 }

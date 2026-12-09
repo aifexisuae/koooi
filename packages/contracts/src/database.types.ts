@@ -1628,7 +1628,7 @@ isOneToOne: false
                            },
 "list_products":
 { Args: { "p_locale"?: string,"p_product_id"?: string,"p_shop_slug"?: string }; Returns: {
-              "delivery": boolean,"description": string,"id": string,"name": string,"pickup": boolean,"shop_name": string,"shop_slug": string,"text_locale": string,"variants": Json
+              "delivery": boolean,"description": string,"id": string,"name": string,"pickup": boolean,"shop_id": string,"shop_name": string,"shop_slug": string,"text_locale": string,"variants": Json
             }[]
                            },
 "list_public_places":

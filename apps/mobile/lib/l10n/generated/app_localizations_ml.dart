@@ -1380,4 +1380,85 @@ class AppLocalizationsMl extends AppLocalizations {
   String eventMm(int value) {
     return '$value മി.മീ.';
   }
+
+  @override
+  String get ordersProducts => 'ഉൽപ്പന്നങ്ങൾ';
+
+  @override
+  String get ordersMine => 'എന്റെ ഓർഡറുകൾ';
+
+  @override
+  String get ordersNoProducts => 'റിസർവ് ചെയ്യാൻ ഇതുവരെ ഉൽപ്പന്നങ്ങളില്ല.';
+
+  @override
+  String get ordersPayAtShop =>
+      'ഇപ്പോൾ റിസർവ് ചെയ്യുക, വാങ്ങാൻ ചെല്ലുമ്പോൾ കടയിൽ പണം നൽകുക. ആപ്പിൽ പേയ്മെന്റില്ല.';
+
+  @override
+  String get ordersReserve => 'റിസർവ് ചെയ്യുക';
+
+  @override
+  String get ordersOutOfStock => 'സ്റ്റോക്കില്ല';
+
+  @override
+  String get ordersQuantity => 'എണ്ണം';
+
+  @override
+  String ordersConfirmTitle(String shop) {
+    return '$shop-ൽ റിസർവ് ചെയ്യണോ?';
+  }
+
+  @override
+  String ordersConfirmTotal(String amount) {
+    return 'കടയിൽ നൽകേണ്ട ആകെ തുക: $amount';
+  }
+
+  @override
+  String get ordersConfirm => 'റിസർവ് ചെയ്യുക';
+
+  @override
+  String get ordersBack => 'ഇപ്പോൾ വേണ്ട';
+
+  @override
+  String ordersPlaced(String ref) {
+    return 'റിസർവ് ചെയ്തു. കടയിൽ $ref കാണിക്കുക.';
+  }
+
+  @override
+  String get ordersSignIn => 'റിസർവ് ചെയ്യാൻ സൈൻ ഇൻ ചെയ്യുക.';
+
+  @override
+  String get ordersSoldOutNow => 'ക്ഷമിക്കണം, അത് ഇപ്പോൾ തീർന്നുപോയി.';
+
+  @override
+  String get ordersEmpty => 'നിങ്ങൾ ഇതുവരെ ഒന്നും റിസർവ് ചെയ്തിട്ടില്ല.';
+
+  @override
+  String ordersCollectBy(String date) {
+    return '$date-നകം വാങ്ങുക';
+  }
+
+  @override
+  String get ordersCancel => 'റിസർവേഷൻ റദ്ദാക്കുക';
+
+  @override
+  String get ordersStatePlaced => 'കടയുടെ മറുപടിക്കായി കാത്തിരിക്കുന്നു';
+
+  @override
+  String get ordersStateAccepted => 'കട സ്വീകരിച്ചു';
+
+  @override
+  String get ordersStateReady => 'വാങ്ങാൻ തയ്യാർ';
+
+  @override
+  String get ordersStateCollected => 'വാങ്ങി';
+
+  @override
+  String get ordersStateDeclined => 'കട നിരസിച്ചു';
+
+  @override
+  String get ordersStateCancelled => 'റദ്ദാക്കി';
+
+  @override
+  String get ordersStateExpired => 'സമയത്ത് വാങ്ങിയില്ല';
 }

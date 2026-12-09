@@ -16,6 +16,7 @@ import 'community_api.dart';
 import 'notifications_api.dart';
 import 'support_api.dart';
 import 'events_api.dart';
+import 'orders_api.dart';
 import 'shops_api.dart';
 import 'conditions_api.dart';
 import 'device_location.dart';
@@ -313,6 +314,20 @@ final shopsApiProvider = Provider<ShopsApi?>((ref) => null);
 final liveShopsProvider = Provider<bool>((ref) {
   if (ref.watch(shopsApiProvider) == null) return false;
   return ref.watch(enabledFlagsProvider).value?.contains('shops.offers') ??
+      false;
+});
+
+/// Reserve online, pay at the shop (S10). Null when the backend is not
+/// configured.
+final ordersApiProvider = Provider<OrdersApi?>((ref) => null);
+
+/// Products and reservations show once both shops.offers and commerce.orders
+/// are on. No payments go through the app.
+final liveOrdersProvider = Provider<bool>((ref) {
+  if (ref.watch(ordersApiProvider) == null || !ref.watch(liveShopsProvider)) {
+    return false;
+  }
+  return ref.watch(enabledFlagsProvider).value?.contains('commerce.orders') ??
       false;
 });
 

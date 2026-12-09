@@ -1362,4 +1362,85 @@ class AppLocalizationsEn extends AppLocalizations {
   String eventMm(int value) {
     return '$value mm';
   }
+
+  @override
+  String get ordersProducts => 'Products';
+
+  @override
+  String get ordersMine => 'My orders';
+
+  @override
+  String get ordersNoProducts => 'No products to reserve yet.';
+
+  @override
+  String get ordersPayAtShop =>
+      'Reserve now, pay at the shop when you collect. No payment in the app.';
+
+  @override
+  String get ordersReserve => 'Reserve';
+
+  @override
+  String get ordersOutOfStock => 'Out of stock';
+
+  @override
+  String get ordersQuantity => 'Quantity';
+
+  @override
+  String ordersConfirmTitle(String shop) {
+    return 'Reserve at $shop?';
+  }
+
+  @override
+  String ordersConfirmTotal(String amount) {
+    return 'Total to pay at the shop: $amount';
+  }
+
+  @override
+  String get ordersConfirm => 'Reserve';
+
+  @override
+  String get ordersBack => 'Not now';
+
+  @override
+  String ordersPlaced(String ref) {
+    return 'Reserved. Show $ref at the shop.';
+  }
+
+  @override
+  String get ordersSignIn => 'Sign in to reserve.';
+
+  @override
+  String get ordersSoldOutNow => 'Sorry, that just sold out.';
+
+  @override
+  String get ordersEmpty => 'You haven\'t reserved anything yet.';
+
+  @override
+  String ordersCollectBy(String date) {
+    return 'Collect by $date';
+  }
+
+  @override
+  String get ordersCancel => 'Cancel reservation';
+
+  @override
+  String get ordersStatePlaced => 'Waiting for the shop';
+
+  @override
+  String get ordersStateAccepted => 'Accepted by the shop';
+
+  @override
+  String get ordersStateReady => 'Ready to collect';
+
+  @override
+  String get ordersStateCollected => 'Collected';
+
+  @override
+  String get ordersStateDeclined => 'Declined by the shop';
+
+  @override
+  String get ordersStateCancelled => 'Cancelled';
+
+  @override
+  String get ordersStateExpired => 'Not collected in time';
 }
