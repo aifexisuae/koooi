@@ -1,5 +1,6 @@
 import 'package:koooi/data/device_location.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:koooi/app/providers.dart';
 import 'package:koooi/data/conditions_api.dart';
 import 'package:koooi/data/data_providers.dart';
 import 'package:koooi/features/map/tile_map_view.dart';
@@ -259,5 +260,27 @@ void main() {
     expect(find.byKey(const Key('myPosition')), findsOneWidget);
     await tester.tap(find.byKey(const Key('locateMe')));
     await tester.pump();
+  });
+
+  testWidgets('real builds show only live data on Today and the map', (
+    tester,
+  ) async {
+    await pumpKoooi(
+      tester,
+      overrides: [
+        prototypeModeProvider.overrideWithValue(false),
+        conditionsApiProvider.overrideWithValue(
+          FakeConditionsApi({'map.osm_tiles'}),
+        ),
+      ],
+    );
+    // No sample advisory, weather, tides or sample spots.
+    expect(find.text('Weather'), findsNothing);
+    expect(find.text('Tides'), findsNothing);
+    expect(find.text('Your spots'), findsNothing);
+    await tester.tap(find.byIcon(Icons.map_outlined).first);
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('realMap')), findsOneWidget);
+    expect(find.byKey(const Key('mapSearch')), findsNothing);
   });
 }
