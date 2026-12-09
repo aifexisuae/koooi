@@ -5,6 +5,7 @@ import { Suspense } from "react";
 
 import { getLocale, getMessages } from "@/i18n/messages";
 import { requireUser } from "@/lib/auth";
+import { commerceLive } from "@/lib/commerce";
 import { authEnabled } from "@/lib/supabase/config";
 import { createClient } from "@/lib/supabase/server";
 import { fill } from "@/prototype/format";
@@ -62,6 +63,7 @@ async function Shop({
   const isOwner = shop.role === "owner";
   const to = new Date();
   const from = new Date(to.getTime() - 29 * 86400000);
+  const commerce = await commerceLive();
   const [offersRes, dashRes, staffRes, regionsRes] = await Promise.all([
     supabase.rpc("shop_offers", { p_shop: shopId }),
     canManage
@@ -70,6 +72,7 @@ async function Shop({
     canManage ? supabase.rpc("shop_staff_list", { p_shop: shopId }) : Promise.resolve({ data: null }),
     canManage ? supabase.rpc("list_regions", { p_locale: locale }) : Promise.resolve({ data: null }),
   ]);
+  const sh = t.merchantShop;
   const offers = offersRes.data ?? [];
   const dash = dashRes.data ?? [];
   const staff = staffRes.data ?? [];
@@ -172,6 +175,23 @@ async function Shop({
           >
             {m.exportCsv}
           </a>
+        </section>
+      )}
+
+      {commerce && (
+        <section id="commerce" aria-labelledby="commerce-t" className="flex flex-col gap-3">
+          <h2 id="commerce-t" className="text-xl font-extrabold">
+            {sh.section}
+          </h2>
+          <p className="text-sm text-muted">{sh.sectionIntro}</p>
+          <div className="flex flex-wrap gap-2">
+            <Link href={`/${locale}/merchant/${shop.id}/orders`} className={`${primaryButton} inline-flex items-center`}>
+              {sh.orders}
+            </Link>
+            <Link href={`/${locale}/merchant/${shop.id}/products`} className={`${plainButton} inline-flex items-center`}>
+              {sh.products}
+            </Link>
+          </div>
         </section>
       )}
 
