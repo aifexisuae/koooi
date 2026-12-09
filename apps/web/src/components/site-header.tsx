@@ -75,6 +75,19 @@ export function SiteFooter({ locale, t }: { locale: Locale; t: Messages }) {
             {t.portal.organiserTitle}
           </Link>
         </p>
+        <nav aria-label={t.site.legal}>
+          <Link className="underline" href={`/${locale}/legal/privacy`}>
+            {t.site.privacy}
+          </Link>{" "}
+          ·{" "}
+          <Link className="underline" href={`/${locale}/legal/terms`}>
+            {t.site.terms}
+          </Link>{" "}
+          ·{" "}
+          <Link className="underline" href={`/${locale}/legal/community-rules`}>
+            {t.site.communityRules}
+          </Link>
+        </nav>
         <p>{t.site.footerNote}</p>
       </div>
     </footer>

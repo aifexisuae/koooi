@@ -94,7 +94,9 @@
     "appealFailed": "The appeal could not be sent. Write at least 10 characters.",
     "appealOpen": "Appeal under review",
     "appealUpheld": "Appeal reviewed: the removal stands",
-    "appealOverturned": "Appeal accepted: it is visible again"
+    "appealOverturned": "Appeal accepted: it is visible again",
+    "termsLink": "Terms of use",
+    "privacyLink": "Privacy notice"
   },
   "site": {
     "today": "Today",
@@ -109,7 +111,11 @@
     "portals": "For shops and clubs",
     "settings": "Settings",
     "account": "Account",
-    "learn": "Learn"
+    "learn": "Learn",
+    "legal": "Legal",
+    "privacy": "Privacy",
+    "terms": "Terms",
+    "communityRules": "Community rules"
   },
   "proto": {
     "sample": "Sample data",
@@ -789,5 +795,116 @@
     "score": "Score",
     "catches": "Catches",
     "you": "You"
+  },
+  "legal": {
+    "draftNotice": "Draft for review. This text has not yet been checked by a lawyer, and Koooi is still a test service.",
+    "version": "Version {version}",
+    "contact": "Questions? Write to us through Support in your account.",
+    "privacy": {
+      "title": "Privacy notice",
+      "intro": "This notice explains what Koooi collects, why, and the choices you have. We collect as little as we can.",
+      "sections": [
+        {
+          "h": "What we collect",
+          "p": "Your email address, the name you choose, your district and language. What you add: catches, trips, photos, places, posts, comments, shop and club activity. Basic technical data such as app version and device type."
+        },
+        {
+          "h": "Your exact locations stay private",
+          "p": "Exact GPS points for your catches and private spots are visible only to you. Anything shared publicly shows an area name, never the exact point. We do not put exact locations in analytics."
+        },
+        {
+          "h": "Photos and fish identification",
+          "p": "Photos you share publicly are re-processed on our servers, which removes hidden location data. If you ask for fish identification, the photo is sent to an AI provider only to get suggestions. We will not let your photos be used to train AI models unless you agree."
+        },
+        {
+          "h": "Why we use your data",
+          "p": "To run your account and diary, show forecasts for your area, run the community, shops and club events you join, keep the service safe, and answer support requests. We do not sell personal data."
+        },
+        {
+          "h": "Who can see what",
+          "p": "Your public posts, comments and published event results can be seen by others. Shops see the offer codes you claim. Club organisers see the entries you submit to their events. Our staff see data only when needed for support, safety or the law, and those views are logged."
+        },
+        {
+          "h": "Where data is stored",
+          "p": "Data is stored with our hosting providers in India (Mumbai region). Some service providers, such as the AI provider or email delivery, may process data in other countries under contract."
+        },
+        {
+          "h": "How long we keep it",
+          "p": "We keep your data while your account is open. When you delete your account, we remove your personal data, except records we must keep by law or to settle disputes, such as moderation and shop redemption logs."
+        },
+        {
+          "h": "Your rights",
+          "p": "You can download your data and delete your account from your account page at any time. You can change consents and notification choices in settings. You can also contact us to correct data or to complain, and you may complain to the data protection authority in India."
+        }
+      ]
+    },
+    "terms": {
+      "title": "Terms of use",
+      "intro": "These terms apply when you use the Koooi app or website. By creating an account you agree to them.",
+      "sections": [
+        {
+          "h": "Who can use Koooi",
+          "p": "You must be old enough to agree to these terms where you live. During the pilot, Koooi may ask you to confirm that you are 18 or older."
+        },
+        {
+          "h": "Your account",
+          "p": "Keep your sign-in secure and do not share your account. You are responsible for what you post. Tell us if you think someone else is using your account."
+        },
+        {
+          "h": "Forecasts, tides and fish identification",
+          "p": "Forecasts, tides, moon times and fish identification are estimates and can be wrong. They are not safety advice. Check official warnings, local rules and conditions before you go out, and never take risks on the water."
+        },
+        {
+          "h": "Fishing rules",
+          "p": "You are responsible for following fishing laws, closed seasons, size limits and protected species rules. Koooi does not grant access to any water or private land."
+        },
+        {
+          "h": "What you post",
+          "p": "You keep ownership of your content. You give Koooi permission to store and show it so the service can work, for example in feeds and event results. Follow the community rules. We may remove content or restrict accounts that break them."
+        },
+        {
+          "h": "Shops, offers and club events",
+          "p": "Offers are made by the shops, and club events are run by the clubs. They are responsible for their offers, prizes and decisions. Koooi does not take payments during the pilot."
+        },
+        {
+          "h": "Changes and ending",
+          "p": "Koooi is in testing and may change or stop. We will tell you about important changes to these terms. You can delete your account at any time, and we may close accounts that break these terms."
+        },
+        {
+          "h": "Liability",
+          "p": "We work to keep Koooi running and safe, but we provide it as it is. To the extent the law allows, we are not responsible for losses caused by relying on forecasts or by things outside our control."
+        }
+      ]
+    },
+    "community": {
+      "title": "Community rules",
+      "intro": "Koooi is a place for anglers to share and learn. These rules keep it friendly and safe.",
+      "sections": [
+        {
+          "h": "Be respectful",
+          "p": "No harassment, hate, threats or personal attacks. Disagree about fishing, not about people."
+        },
+        {
+          "h": "Keep it real",
+          "p": "Post your own catches and photos. Do not fake weights, lengths or event entries. Entries may be checked."
+        },
+        {
+          "h": "Protect places and people",
+          "p": "Do not post someone else's private spot, home or personal details. Do not encourage trespassing."
+        },
+        {
+          "h": "Fish legally and safely",
+          "p": "No posts that promote illegal methods, protected species, closed-season catches or dangerous behaviour."
+        },
+        {
+          "h": "No spam or unlabelled ads",
+          "p": "Promotions belong in shop offers and are labelled as sponsored. Do not spam links or messages."
+        },
+        {
+          "h": "Reporting and appeals",
+          "p": "Use Report on anything that breaks these rules. Moderators may hide or remove content and will tell you why. You can appeal, and a different moderator reviews it."
+        }
+      ]
+    }
   }
 }
