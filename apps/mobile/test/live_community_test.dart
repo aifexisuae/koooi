@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:koooi/app/providers.dart';
 import 'package:koooi/data/community_api.dart';
 import 'package:koooi/data/data_providers.dart';
 import 'package:material_ui/material_ui.dart';
@@ -141,5 +142,18 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('liveCommunity')), findsNothing);
     expect(find.byKey(const Key('post-p1')), findsOneWidget);
+  });
+
+  testWidgets('real builds ask guests to sign in instead of sample posts', (
+    tester,
+  ) async {
+    await pumpKoooi(
+      tester,
+      overrides: [prototypeModeProvider.overrideWithValue(false)],
+    );
+    await tester.tap(find.byIcon(Icons.forum_outlined));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('post-p1')), findsNothing);
+    expect(find.text('Sign in to join the community'), findsOneWidget);
   });
 }

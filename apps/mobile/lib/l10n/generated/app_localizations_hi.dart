@@ -154,6 +154,13 @@ class AppLocalizationsHi extends AppLocalizations {
       'आपकी पकड़ डायरी निजी है और आपके खाते में सहेजी जाती है।';
 
   @override
+  String get signInToCommunity => 'समुदाय से जुड़ने के लिए साइन इन करें';
+
+  @override
+  String get signInToCommunityBody =>
+      'पास के मछुआरों की पोस्ट देखें, अपनी पकड़ साझा करें और दूसरों को फ़ॉलो करें।';
+
+  @override
   String get errorInvalidEmail => 'मान्य ईमेल पता दर्ज करें।';
 
   @override

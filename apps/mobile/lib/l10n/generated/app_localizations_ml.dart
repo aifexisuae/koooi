@@ -154,6 +154,13 @@ class AppLocalizationsMl extends AppLocalizations {
       'നിങ്ങളുടെ മീൻ ഡയറി സ്വകാര്യമാണ്, അത് നിങ്ങളുടെ അക്കൗണ്ടിൽ സൂക്ഷിക്കും.';
 
   @override
+  String get signInToCommunity => 'കമ്മ്യൂണിറ്റിയിൽ ചേരാൻ സൈൻ ഇൻ ചെയ്യുക';
+
+  @override
+  String get signInToCommunityBody =>
+      'അടുത്തുള്ള ചൂണ്ടക്കാരുടെ പോസ്റ്റുകൾ കാണുക, നിങ്ങളുടെ മീൻപിടിത്തം പങ്കിടുക, മറ്റുള്ളവരെ ഫോളോ ചെയ്യുക.';
+
+  @override
   String get errorInvalidEmail => 'ശരിയായ ഇമെയിൽ വിലാസം നൽകുക.';
 
   @override

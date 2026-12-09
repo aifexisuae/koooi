@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:geolocator/geolocator.dart';
 
 /// A position from the phone, used only on the device and for one-off
@@ -60,10 +61,18 @@ class GeolocatorDeviceLocation implements DeviceLocation {
     }
     try {
       final p = await Geolocator.getCurrentPosition(
-        locationSettings: const LocationSettings(
-          accuracy: LocationAccuracy.medium,
-          timeLimit: Duration(seconds: 15),
-        ),
+        locationSettings: defaultTargetPlatform == TargetPlatform.android
+            // The plain Android location manager doesn't pop Google's
+            // "improve location accuracy" dialog; district-level is enough.
+            ? AndroidSettings(
+                accuracy: LocationAccuracy.medium,
+                forceLocationManager: true,
+                timeLimit: const Duration(seconds: 15),
+              )
+            : const LocationSettings(
+                accuracy: LocationAccuracy.medium,
+                timeLimit: Duration(seconds: 15),
+              ),
       );
       return (lat: p.latitude, lng: p.longitude);
     } on Exception {

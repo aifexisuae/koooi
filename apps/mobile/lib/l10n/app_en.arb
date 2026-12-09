@@ -58,6 +58,8 @@
   "privateProfileShort": "Private profile",
   "signInToLog": "Sign in to log your catches",
   "signInToLogBody": "Your catch diary is private and saved to your account.",
+  "signInToCommunity": "Sign in to join the community",
+  "signInToCommunityBody": "See posts from anglers near you, share your catches and follow others.",
   "errorInvalidEmail": "Enter a valid email address.",
   "errorInvalidCode": "That code is wrong or has expired. Check the latest email and try again.",
   "errorTooMany": "Too many attempts. Please wait a few minutes and try again.",

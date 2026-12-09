@@ -149,6 +149,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get signInToLogBody => 'مذكرات صيدك خاصة وتُحفظ في حسابك.';
 
   @override
+  String get signInToCommunity => 'سجّل الدخول للانضمام إلى المجتمع';
+
+  @override
+  String get signInToCommunityBody =>
+      'شاهد منشورات الصيادين القريبين منك، وشارك صيدك وتابع الآخرين.';
+
+  @override
   String get errorInvalidEmail => 'أدخل بريدًا إلكترونيًا صحيحًا.';
 
   @override

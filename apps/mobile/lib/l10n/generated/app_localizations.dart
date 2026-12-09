@@ -363,6 +363,18 @@ abstract class AppLocalizations {
   /// **'Your catch diary is private and saved to your account.'**
   String get signInToLogBody;
 
+  /// No description provided for @signInToCommunity.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to join the community'**
+  String get signInToCommunity;
+
+  /// No description provided for @signInToCommunityBody.
+  ///
+  /// In en, this message translates to:
+  /// **'See posts from anglers near you, share your catches and follow others.'**
+  String get signInToCommunityBody;
+
   /// No description provided for @errorInvalidEmail.
   ///
   /// In en, this message translates to:

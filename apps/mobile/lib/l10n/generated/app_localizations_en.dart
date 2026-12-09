@@ -151,6 +151,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'Your catch diary is private and saved to your account.';
 
   @override
+  String get signInToCommunity => 'Sign in to join the community';
+
+  @override
+  String get signInToCommunityBody =>
+      'See posts from anglers near you, share your catches and follow others.';
+
+  @override
   String get errorInvalidEmail => 'Enter a valid email address.';
 
   @override

@@ -35,13 +35,23 @@ class TodayScreen extends ConsumerStatefulWidget {
 class _TodayScreenState extends ConsumerState<TodayScreen> {
   Timer? _timer;
   AppLifecycleListener? _lifecycle;
+  DateTime _lastRefresh = DateTime.now();
 
   @override
   void initState() {
     super.initState();
     _timer = Timer.periodic(TodayScreen.refreshEvery, (_) => _refresh());
-    _lifecycle = AppLifecycleListener(onResume: _refresh);
+    // Coming back to the app refreshes only if the data is a few minutes
+    // old: closing a system dialog (permission, location accuracy) also
+    // "resumes" the app and must not open the dialog again in a loop.
+    _lifecycle = AppLifecycleListener(
+      onResume: () {
+        if (DateTime.now().difference(_lastRefresh) >= _resumeGap) _refresh();
+      },
+    );
   }
+
+  static const _resumeGap = Duration(minutes: 5);
 
   @override
   void dispose() {
@@ -52,6 +62,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
 
   /// Reads the position again; district and forecast follow from it.
   Future<void> _refresh() async {
+    _lastRefresh = DateTime.now();
     ref.invalidate(devicePositionProvider);
     ref.invalidate(liveConditionsProvider);
     ref.invalidate(advisoriesProvider);

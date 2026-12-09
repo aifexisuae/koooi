@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../data/data_providers.dart';
 import '../../design/tokens.g.dart';
 import '../../l10n/generated/app_localizations.dart';
+import '../account/sign_in_gate.dart';
 import '../../prototype/models.dart';
 import '../../prototype/sample_data.dart';
 import '../../ui/labels.dart';
@@ -26,10 +27,17 @@ class CommunityScreen extends ConsumerWidget {
   const CommunityScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) =>
-      ref.watch(liveCommunityProvider)
-      ? const LiveCommunityScreen()
-      : const _SampleCommunity();
+  Widget build(BuildContext context, WidgetRef ref) {
+    if (ref.watch(liveCommunityProvider)) return const LiveCommunityScreen();
+    // Real builds never show sample posts as if they were real: guests are
+    // asked to sign in (the prototype keeps its labelled sample feed).
+    return SignInGate(
+      title: AppLocalizations.of(context).tabCommunity,
+      promptTitle: (l) => l.signInToCommunity,
+      promptBody: (l) => l.signInToCommunityBody,
+      child: const _SampleCommunity(),
+    );
+  }
 }
 
 class _SampleCommunity extends StatefulWidget {
