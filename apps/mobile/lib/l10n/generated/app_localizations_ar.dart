@@ -1011,8 +1011,98 @@ class AppLocalizationsAr extends AppLocalizations {
   String get inboxPrefModeration => 'قرارات الإشراف على منشوراتي';
 
   @override
-  String get inboxTicketReply =>
-      'رد دعم Koooi على سؤالك. اقرأه في قسم المساعدة على الموقع.';
+  String get inboxTicketReply => 'رد دعم Koooi على سؤالك. اضغط لقراءته.';
+
+  @override
+  String get supportTitle => 'المساعدة والدعم';
+
+  @override
+  String get supportIntro =>
+      'اسألنا أي شيء عن Koooi. نرد هنا ونخبرك في الإشعارات.';
+
+  @override
+  String get supportNew => 'اطلب المساعدة';
+
+  @override
+  String get supportCategory => 'الموضوع';
+
+  @override
+  String get supportSubject => 'العنوان';
+
+  @override
+  String get supportMessage => 'الرسالة';
+
+  @override
+  String get supportPrivacyNote =>
+      'لا تشارك كلمات المرور أو مواقع الصيد الدقيقة. يرى فريق الدعم اسمك المعروض فقط.';
+
+  @override
+  String get supportSend => 'إرسال';
+
+  @override
+  String get supportReply => 'أضف ردًا';
+
+  @override
+  String get supportClose => 'أغلق هذه التذكرة';
+
+  @override
+  String get supportFromYou => 'أنت';
+
+  @override
+  String get supportFromStaff => 'دعم Koooi';
+
+  @override
+  String get supportFormError => 'يرجى ملء العنوان والرسالة.';
+
+  @override
+  String get supportLimit =>
+      'فتحت عدة تذاكر اليوم. يرجى الإضافة إلى تذكرة موجودة.';
+
+  @override
+  String get supportEmpty => 'لم تسأل أي شيء بعد.';
+
+  @override
+  String get supportNotFound => 'هذه التذكرة غير متاحة.';
+
+  @override
+  String get supportOpenFailed =>
+      'تعذر الإرسال. تحقق من الموضوع (من 3 إلى 120 حرفًا) والرسالة.';
+
+  @override
+  String get supportCatAccount => 'حسابي';
+
+  @override
+  String get supportCatAppProblem => 'شيء لا يعمل';
+
+  @override
+  String get supportCatSafety => 'مخاوف تتعلق بالسلامة';
+
+  @override
+  String get supportCatPrivacy => 'الخصوصية أو بياناتي';
+
+  @override
+  String get supportCatOther => 'شيء آخر';
+
+  @override
+  String get supportStateOpen => 'بانتظار الدعم';
+
+  @override
+  String get supportStateAnswered => 'تم الرد';
+
+  @override
+  String get supportStateClosed => 'مغلقة';
+
+  @override
+  String get groupLegal => 'قانوني';
+
+  @override
+  String get legalPrivacy => 'إشعار الخصوصية';
+
+  @override
+  String get legalTerms => 'شروط الاستخدام';
+
+  @override
+  String get legalCommunity => 'قواعد المجتمع';
 
   @override
   String get deleteAccount => 'حذف الحساب';

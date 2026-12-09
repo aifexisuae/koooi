@@ -8,6 +8,7 @@ class InboxItem {
     required this.kind,
     required this.createdAt,
     this.postId,
+    this.ticketId,
     this.count = 1,
     this.read = false,
   });
@@ -16,6 +17,7 @@ class InboxItem {
     id: j['id'] as String,
     kind: j['kind'] as String,
     postId: j['post_id'] as String?,
+    ticketId: j['ticket_id'] as String?,
     count: (j['count'] as num?)?.toInt() ?? 1,
     read: j['read'] == true,
     createdAt: DateTime.parse(j['created_at'] as String),
@@ -24,6 +26,7 @@ class InboxItem {
   final String id;
   final String kind;
   final String? postId;
+  final String? ticketId;
   final int count;
   final bool read;
   final DateTime createdAt;

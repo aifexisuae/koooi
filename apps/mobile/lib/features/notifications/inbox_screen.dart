@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../data/data_providers.dart';
@@ -138,6 +139,9 @@ class _InboxScreenState extends ConsumerState<InboxScreen> {
                             : const TextStyle(fontWeight: FontWeight.w700),
                       ),
                       subtitle: Text(fmt.dateTime(n.createdAt.toLocal())),
+                      onTap: n.ticketId == null
+                          ? null
+                          : () => context.push('/support/${n.ticketId}'),
                     ),
                   const SizedBox(height: KoooiTokens.space4),
                   Text(

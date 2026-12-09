@@ -1036,7 +1036,98 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get inboxTicketReply =>
-      'Koooi പിന്തുണ നിങ്ങളുടെ ചോദ്യത്തിന് മറുപടി നൽകി. വെബ്സൈറ്റിലെ സഹായം വിഭാഗത്തിൽ വായിക്കാം.';
+      'Koooi സഹായം നിങ്ങളുടെ ചോദ്യത്തിന് മറുപടി നൽകി. വായിക്കാൻ ടാപ്പ് ചെയ്യുക.';
+
+  @override
+  String get supportTitle => 'സഹായവും പിന്തുണയും';
+
+  @override
+  String get supportIntro =>
+      'Koooi-യെക്കുറിച്ച് എന്തും ചോദിക്കൂ. ഞങ്ങൾ ഇവിടെ മറുപടി നൽകുകയും അറിയിപ്പുകളിൽ അറിയിക്കുകയും ചെയ്യും.';
+
+  @override
+  String get supportNew => 'സഹായം ചോദിക്കുക';
+
+  @override
+  String get supportCategory => 'വിഷയം';
+
+  @override
+  String get supportSubject => 'തലക്കെട്ട്';
+
+  @override
+  String get supportMessage => 'സന്ദേശം';
+
+  @override
+  String get supportPrivacyNote =>
+      'പാസ്‌വേഡുകളോ കൃത്യമായ മീൻപിടുത്ത സ്ഥലങ്ങളോ പങ്കിടരുത്. ഞങ്ങളുടെ പിന്തുണാ ടീം നിങ്ങളുടെ പ്രദർശന നാമം മാത്രമേ കാണൂ.';
+
+  @override
+  String get supportSend => 'അയയ്ക്കുക';
+
+  @override
+  String get supportReply => 'മറുപടി ചേർക്കുക';
+
+  @override
+  String get supportClose => 'ഈ ടിക്കറ്റ് അടയ്ക്കുക';
+
+  @override
+  String get supportFromYou => 'നിങ്ങൾ';
+
+  @override
+  String get supportFromStaff => 'Koooi പിന്തുണ';
+
+  @override
+  String get supportFormError => 'തലക്കെട്ടും സന്ദേശവും പൂരിപ്പിക്കുക.';
+
+  @override
+  String get supportLimit =>
+      'ഇന്ന് നിങ്ങൾ നിരവധി ടിക്കറ്റുകൾ തുറന്നു. നിലവിലുള്ള ഒന്നിൽ ചേർക്കുക.';
+
+  @override
+  String get supportEmpty => 'നിങ്ങൾ ഇതുവരെ ഒന്നും ചോദിച്ചിട്ടില്ല.';
+
+  @override
+  String get supportNotFound => 'ഈ ടിക്കറ്റ് ലഭ്യമല്ല.';
+
+  @override
+  String get supportOpenFailed =>
+      'അയയ്ക്കാനായില്ല. വിഷയം (3 മുതൽ 120 അക്ഷരം) സന്ദേശം എന്നിവ പരിശോധിക്കുക.';
+
+  @override
+  String get supportCatAccount => 'എന്റെ അക്കൗണ്ട്';
+
+  @override
+  String get supportCatAppProblem => 'എന്തോ പ്രവർത്തിക്കുന്നില്ല';
+
+  @override
+  String get supportCatSafety => 'സുരക്ഷാ ആശങ്ക';
+
+  @override
+  String get supportCatPrivacy => 'സ്വകാര്യത അല്ലെങ്കിൽ എന്റെ ഡാറ്റ';
+
+  @override
+  String get supportCatOther => 'മറ്റെന്തെങ്കിലും';
+
+  @override
+  String get supportStateOpen => 'പിന്തുണയ്ക്കായി കാത്തിരിക്കുന്നു';
+
+  @override
+  String get supportStateAnswered => 'മറുപടി ലഭിച്ചു';
+
+  @override
+  String get supportStateClosed => 'അടച്ചു';
+
+  @override
+  String get groupLegal => 'നിയമപരം';
+
+  @override
+  String get legalPrivacy => 'സ്വകാര്യതാ അറിയിപ്പ്';
+
+  @override
+  String get legalTerms => 'ഉപയോഗ നിബന്ധനകൾ';
+
+  @override
+  String get legalCommunity => 'കമ്മ്യൂണിറ്റി നിയമങ്ങൾ';
 
   @override
   String get deleteAccount => 'അക്കൗണ്ട് ഇല്ലാതാക്കുക';
