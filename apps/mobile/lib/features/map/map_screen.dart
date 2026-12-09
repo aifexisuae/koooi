@@ -10,6 +10,7 @@ import '../../prototype/models.dart';
 import '../../prototype/sample_data.dart';
 import '../../ui/labels.dart';
 import '../common/app_bar_actions.dart';
+import '../../app/providers.dart';
 import '../../data/data_providers.dart';
 import '../../ui/brand.dart';
 import 'kerala_outline.dart';
@@ -45,6 +46,24 @@ class _MapScreenState extends ConsumerState<MapScreen> {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
+    if (!ref.watch(prototypeModeProvider) && flagOn(ref, 'map.osm_tiles')) {
+      // Real builds: the live map with the angler's own spots and position.
+      // Sample places stay in the prototype; curated public places come
+      // from the backend once they are published.
+      return Scaffold(
+        appBar: AppBar(
+          flexibleSpace: const HeroGradient(),
+          title: Text(l.tabMap),
+          actions: commonAppBarActions(context),
+        ),
+        body: TileMapView(
+          key: const Key('realMap'),
+          spots: const [],
+          selected: null,
+          onSelect: (_) {},
+        ),
+      );
+    }
     final spots = _visible;
     return Scaffold(
       appBar: AppBar(

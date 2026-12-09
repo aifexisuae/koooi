@@ -8,6 +8,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../app/providers.dart';
 import '../../data/data_providers.dart';
+import '../../data/local_db.dart';
 import '../../data/device_location.dart';
 import '../../design/tokens.g.dart';
 import '../../l10n/generated/app_localizations.dart';
@@ -79,6 +80,11 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
     final fmt = Fmt(context);
     final theme = Theme.of(context).textTheme;
     final live = ref.watch(liveConditionsProvider).value != null;
+    final prototype = ref.watch(prototypeModeProvider);
+    // Only real builds list the angler's spots (the prototype shows samples).
+    final mySpots = prototype || !ref.watch(realDataProvider)
+        ? const <MySpot>[]
+        : ref.watch(mySpotsProvider).value ?? const <MySpot>[];
     return KoooiHeroScaffold(
       onRefresh: _refresh,
       hero: KoooiHero(
@@ -114,18 +120,36 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
         _NextWindowCard(now: now),
         const LiveConditionsCard(),
         const PrototypeBanner(),
-        _AdvisoryBanner(now: now),
+        // Sample advisory, weather and tides only explain the prototype;
+        // real builds show live data or nothing.
+        if (prototype) _AdvisoryBanner(now: now),
         _MoonCard(now: now),
-        // Sample cards only explain the screen until live data arrives.
-        if (!live) const _WeatherCard(),
-        if (!live) _TideCard(now: now),
-        GroupLabel(l.savedSpots),
-        GroupedList(
-          children: [
-            for (final id in SampleConditions.savedSpotIds)
-              _SpotTile(spotId: id),
-          ],
-        ),
+        if (prototype && !live) const _WeatherCard(),
+        if (prototype && !live) _TideCard(now: now),
+        if (prototype) ...[
+          GroupLabel(l.savedSpots),
+          GroupedList(
+            children: [
+              for (final id in SampleConditions.savedSpotIds)
+                _SpotTile(spotId: id),
+            ],
+          ),
+        ] else if (mySpots.isNotEmpty) ...[
+          GroupLabel(l.savedSpots),
+          GroupedList(
+            children: [
+              for (final s in mySpots.take(5))
+                GroupedTile(
+                  key: Key('mySpot-${s.id}'),
+                  icon: Icons.lock_outline,
+                  tone: TileTone.blue,
+                  title: s.label,
+                  subtitle: l.mapSpotPrivateNote,
+                  onTap: () => context.go('/map'),
+                ),
+            ],
+          ),
+        ],
       ],
     );
   }
