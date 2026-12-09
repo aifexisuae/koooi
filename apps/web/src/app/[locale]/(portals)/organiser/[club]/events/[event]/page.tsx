@@ -331,6 +331,24 @@ async function EventEditor({
                         .filter(Boolean)
                         .join(" · ")}
                     </p>
+                    {x.photos > 0 && (
+                      <ul className="flex flex-wrap gap-2" aria-label={fill(m.photos, { count: x.photos })}>
+                        {Array.from({ length: Math.min(x.photos, 6) }, (_, i) => (
+                          <li key={i}>
+                            <a href={`/api/organiser/entry-photo/${x.id}/${i}`} target="_blank" rel="noopener">
+                              {/* Re-encoded on the server without location data; not a static asset. */}
+                              {/* eslint-disable-next-line @next/next/no-img-element */}
+                              <img
+                                src={`/api/organiser/entry-photo/${x.id}/${i}`}
+                                alt={fill(m.photoAlt, { n: i + 1, name: x.entrant_name ?? m.angler })}
+                                loading="lazy"
+                                className="h-28 w-28 rounded-xl border border-neutral-200 object-cover"
+                              />
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
                     {flags.length === 0 ? (
                       <p className="text-sm text-muted">{m.noFlags}</p>
                     ) : (

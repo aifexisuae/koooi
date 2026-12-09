@@ -197,6 +197,11 @@ async function LiveEvents({ locale, t }: { locale: Locale; t: Messages }) {
       <SectionTitle>
         <span id="events-title">{e.title}</span>
       </SectionTitle>
+      <p className="mb-2 text-sm">
+        <Link className="underline" href={`/${locale}/clubs`}>
+          {t.clubsPage.link}
+        </Link>
+      </p>
       {events.length === 0 ? (
         <p className="text-muted">{e.none}</p>
       ) : (
