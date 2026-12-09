@@ -745,6 +745,52 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"payment_reconciliation": {
+                  Row: {
+                    "amount_minor": number | null,"created_at": string,"currency": string | null,"id": string,"order_id": string | null,"payment_id": string | null,"provider": string,"provider_ref": string | null,"reason": string,"resolution": string | null,"resolved_at": string | null,"resolved_by": string | null,"state": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "amount_minor"?: number | null,"created_at"?: string,"currency"?: string | null,"id"?: string,"order_id"?: string | null,"payment_id"?: string | null,"provider": string,"provider_ref"?: string | null,"reason": string,"resolution"?: string | null,"resolved_at"?: string | null,"resolved_by"?: string | null,"state"?: string
+                  }
+                  Update: {
+                    "amount_minor"?: number | null,"created_at"?: string,"currency"?: string | null,"id"?: string,"order_id"?: string | null,"payment_id"?: string | null,"provider"?: string,"provider_ref"?: string | null,"reason"?: string,"resolution"?: string | null,"resolved_at"?: string | null,"resolved_by"?: string | null,"state"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "payment_reconciliation_order_id_fkey"
+      columns: ["order_id"]
+isOneToOne: false
+      referencedRelation: "orders"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "payment_reconciliation_payment_id_fkey"
+      columns: ["payment_id"]
+isOneToOne: false
+      referencedRelation: "payments"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"payments": {
+                  Row: {
+                    "amount_minor": number,"captured_at": string | null,"created_at": string,"currency": string,"fee_minor": number | null,"id": string,"order_id": string,"provider": string,"provider_ref": string | null,"state": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "amount_minor": number,"captured_at"?: string | null,"created_at"?: string,"currency": string,"fee_minor"?: number | null,"id"?: string,"order_id": string,"provider": string,"provider_ref"?: string | null,"state"?: string,"updated_at"?: string
+                  }
+                  Update: {
+                    "amount_minor"?: number,"captured_at"?: string | null,"created_at"?: string,"currency"?: string,"fee_minor"?: number | null,"id"?: string,"order_id"?: string,"provider"?: string,"provider_ref"?: string | null,"state"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "payments_order_id_fkey"
+      columns: ["order_id"]
+isOneToOne: false
+      referencedRelation: "orders"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"platform_roles": {
                   Row: {
                     "created_at": string,"description": string,"key": string,"requires_mfa": boolean
@@ -948,6 +994,26 @@ isOneToOne: false
       columns: ["region_id"]
 isOneToOne: false
       referencedRelation: "regions"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"provider_events": {
+                  Row: {
+                    "digest": string,"event_id": string,"event_type": string,"id": number,"outcome": string,"payment_id": string | null,"provider": string,"received_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "digest": string,"event_id": string,"event_type": string,"id"?: never,"outcome": string,"payment_id"?: string | null,"provider": string,"received_at"?: string
+                  }
+                  Update: {
+                    "digest"?: string,"event_id"?: string,"event_type"?: string,"id"?: never,"outcome"?: string,"payment_id"?: string | null,"provider"?: string,"received_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "provider_events_payment_id_fkey"
+      columns: ["payment_id"]
+isOneToOne: false
+      referencedRelation: "payments"
       referencedColumns: ["id"]
     }
                   ]
@@ -1586,6 +1652,9 @@ isOneToOne: false
 "join_club":
 { Args: { "p_slug": string }; Returns: string
                            },
+"link_payment_ref":
+{ Args: { "p_payment": string,"p_provider_ref": string }; Returns: undefined
+                           },
 "list_articles":
 { Args: { "p_limit"?: number,"p_locale"?: string,"p_topic"?: string }; Returns: {
               "locale": string,"published_at": string,"slug": string,"summary": string,"title": string,"topic": string
@@ -1764,6 +1833,9 @@ isOneToOne: false
 "record_offer_click":
 { Args: { "p_offer": string }; Returns: undefined
                            },
+"record_payment_event":
+{ Args: { "p_amount_minor": number,"p_currency": string,"p_digest": string,"p_event_id": string,"p_event_type": string,"p_payment": string,"p_provider": string,"p_provider_ref": string }; Returns: string
+                           },
 "redeem_claim":
 { Args: { "p_code": string,"p_purchase_amount"?: number,"p_shop": string }; Returns: {
               "claim_id": string,"ok": boolean,"purchase_amount": number,"redeemed_at": string,"title": string
@@ -1900,6 +1972,11 @@ isOneToOne: false
 "shop_staff_list":
 { Args: { "p_shop": string }; Returns: {
               "added_at": string,"display_name": string,"is_me": boolean,"role": string,"user_id": string
+            }[]
+                           },
+"start_payment":
+{ Args: { "p_order": string }; Returns: {
+              "amount_minor": number,"currency": string,"order_ref": string,"payment_id": string,"provider": string
             }[]
                            },
 "store_conditions":
