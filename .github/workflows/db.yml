@@ -50,6 +50,8 @@ jobs:
         run: bash supabase/tests/race/redeem_race.sh
       - name: Generated types match the migrations
         run: npm run contracts:check
+      - name: Backup and restore rehearsal (T18)
+        run: bash supabase/scripts/restore_rehearsal.sh
       - name: Stop
         if: always()
         run: npx supabase stop --no-backup
