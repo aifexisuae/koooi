@@ -11,7 +11,7 @@ Labels used in all v0.2 documents: **[C]** Confirmed (source baseline or owner d
 - [C] Founder-led delivery with Claude Code; avoid enterprise complexity and premature spend (D-08).
 - [C] Pilot: one district selected by partner readiness, one club, two shops. Commercial fishing and charter booking out of initial scope.
 - [C] Built for geographic expansion: no Kerala-specific logic hard-coded; regions are data (D-09).
-- [C] Product name: Koooi (D-13). [C] Android application ID `com.koooi.app` (owner, 9 Dec 2026); it cannot change after the first Play upload. Domain to match (koooi.com) not yet registered or confirmed.
+- [C] Product name: Koooi (D-13). [C] Android application ID `com.aifexis.koooi` (owner, 9 Dec 2026); it cannot change after the first Play upload. Based on the owner's existing domain aifexis.com; a Koooi website domain is a separate, later decision.
 - [P] Eligibility 18+ at pilot (D-24).
 - References (Fishbrain, Fishing Points, Kayal Hook) are inspiration only; original design.
 
@@ -65,4 +65,4 @@ Angler: select locality → conditions → plan trip → capture/log → optiona
 Measure post-event return rate, confirmed redemptions, verified merchant demand, upload reliability, order resolution effort, cost per active user. No paid commerce until legal entity, seller onboarding, tax, settlement and refund responsibilities are confirmed. No unverified access or marine-safety promises. No exact private coordinates in telemetry. Separate production database before real users [C].
 
 ## 7. Open decisions
-Domain (D-13; Android ID decided: com.koooi.app), sign-in methods (D-20), age policy (D-24), AI providers and budget (D-25), map/weather providers (D-26), catalogue owner (D-27), pilot partners (D-28), production setup (D-29), commerce legal (D-30), retention periods.
+Domain (D-13; Android ID decided: com.aifexis.koooi), sign-in methods (D-20), age policy (D-24), AI providers and budget (D-25), map/weather providers (D-26), catalogue owner (D-27), pilot partners (D-28), production setup (D-29), commerce legal (D-30), retention periods.
