@@ -62,14 +62,16 @@ rows=$(awk '{s+=$2} END {print s}' "$work/before.txt")
 echo "Snapshot: $(wc -l < "$work/before.txt") tables, $rows rows"
 
 # Backup: data only, COPY format, the schemas that hold application and account data.
-npx supabase db dump --local --data-only --use-copy -s public,private,auth \
+npx supabase db dump --data-only --use-copy -s public,private,auth \
   -x auth.schema_migrations -f "$work/backup.sql"
 echo "Backup: $(wc -c < "$work/backup.sql") bytes"
 
 # Disaster: rebuild from migrations (no seed), then empty every table so the
 # restore is the only source of rows (migrations insert reference data).
+# Triggers are off for this session only: the audit log refuses deletes.
 npx supabase db reset --no-seed
 q <<'SQL'
+set session_replication_role = replica;
 do $$
 declare
   list text;
