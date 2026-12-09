@@ -25,7 +25,7 @@ insert into public.products (id, shop_id, state) values ('$PRODUCT', '$SHOP', 'a
 insert into public.product_translations (product_id, locale, name) values ('$PRODUCT', 'en', 'Race lure');
 insert into public.product_variants (id, product_id, label, price_minor) values ('$VARIANT', '$PRODUCT', 'One', 10000);
 insert into public.inventory (variant_id, on_hand) values ('$VARIANT', 5);
-update public.feature_flags set enabled = true where key in ('shops.offers', 'commerce.checkout');
+update public.feature_flags set enabled = true where key in ('shops.offers', 'commerce.orders');
 SQL
 
 out=$(mktemp -d)
@@ -33,7 +33,7 @@ for i in $(seq 1 50); do
   BUYER="00000000-0000-4000-b101-$(printf '%012d' "$i")"
   psql "$DB" -Atq -c "begin; set local role authenticated;
     select set_config('request.jwt.claims', '{\"sub\":\"$BUYER\",\"role\":\"authenticated\",\"aal\":\"aal1\"}', true);
-    select 'won' from public.checkout('$SHOP', '[{\"variant_id\":\"$VARIANT\",\"qty\":1}]', gen_random_uuid()); commit;" >"$out/$i" 2>&1 &
+    select 'won' from public.place_order('$SHOP', '[{\"variant_id\":\"$VARIANT\",\"qty\":1}]', gen_random_uuid()); commit;" >"$out/$i" 2>&1 &
 done
 wait
 
@@ -45,7 +45,7 @@ orders=$(psql "$DB" -Atq -c "select count(*) from public.orders where shop_id = 
 # triggers; foreign-key cascades are triggers too, so delete child rows first.
 psql "$DB" -v ON_ERROR_STOP=1 -q <<SQL
 set session_replication_role = replica;
-update public.feature_flags set enabled = false where key in ('shops.offers', 'commerce.checkout');
+update public.feature_flags set enabled = false where key in ('shops.offers', 'commerce.orders');
 delete from public.order_events where order_id in (select id from public.orders where shop_id = '$SHOP');
 delete from public.reservations where order_id in (select id from public.orders where shop_id = '$SHOP');
 delete from public.order_items where order_id in (select id from public.orders where shop_id = '$SHOP');

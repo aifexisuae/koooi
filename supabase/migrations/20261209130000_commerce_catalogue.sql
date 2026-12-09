@@ -1,5 +1,6 @@
 -- S10-01 Commerce catalogue and stock (FR-10, doc 03 commerce; SEC: RLS
--- default deny). Test money only, behind the commerce.checkout flag, which
+-- default deny). No payments in the app (anglers pay the shop at pickup),
+-- behind the commerce.orders flag, which
 -- stays off until the owner enables it. Verified shops list products with
 -- one or more variants; prices are integer minor units (paise for INR).
 -- Stock lives in inventory (on_hand, reserved; reserved <= on_hand) and
@@ -10,7 +11,7 @@
 -- these functions. Anglers see in stock / out of stock, never counts.
 
 insert into public.feature_flags (key, enabled, description) values
-  ('commerce.checkout', false, 'Shop products, checkout and test payments (no real money)')
+  ('commerce.orders', false, 'Shop products and orders: reserve online, pay at the shop (no payments in the app)')
 on conflict (key) do nothing;
 
 create or replace function private.commerce_on()
@@ -21,7 +22,7 @@ security definer
 set search_path = ''
 as $$
   select private.shops_on()
-     and coalesce((select f.enabled from public.feature_flags f where f.key = 'commerce.checkout'), false);
+     and coalesce((select f.enabled from public.feature_flags f where f.key = 'commerce.orders'), false);
 $$;
 
 revoke all on function private.commerce_on() from public, anon, authenticated;

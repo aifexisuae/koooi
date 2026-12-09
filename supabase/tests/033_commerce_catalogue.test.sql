@@ -32,7 +32,7 @@ insert into refs values ('b', public.apply_shop('Alappuzha Bait Point', 'IN-KL-A
 reset role;
 insert into public.shop_staff (shop_id, user_id, role)
   values ((select id from refs where name = 'a'), '00000000-0000-4000-a330-00000000000c', 'counter');
-update public.feature_flags set enabled = true where key in ('shops.offers', 'commerce.checkout');
+update public.feature_flags set enabled = true where key in ('shops.offers', 'commerce.orders');
 
 -- Owner A drafts a product with a variant.
 select pg_temp.claims('00000000-0000-4000-a330-00000000000a');
@@ -110,7 +110,7 @@ select throws_ok($$ select public.set_product_state((select id from refs where n
 reset role;
 
 -- Flag off hides the catalogue.
-update public.feature_flags set enabled = false where key = 'commerce.checkout';
+update public.feature_flags set enabled = false where key = 'commerce.orders';
 set local role anon;
 select is((select count(*)::int from public.list_products('en')), 0, 'commerce flag off hides the catalogue');
 reset role;

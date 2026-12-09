@@ -48,8 +48,8 @@ jobs:
         run: npx supabase test db
       - name: Concurrent redemption (50 at once, one success)
         run: bash supabase/tests/race/redeem_race.sh
-      - name: Concurrent checkout (50 buyers, 5 in stock, five successes)
-        run: bash supabase/tests/race/checkout_race.sh
+      - name: Concurrent orders (50 buyers, 5 in stock, five successes)
+        run: bash supabase/tests/race/order_race.sh
       - name: Generated types match the migrations
         run: npm run contracts:check
       - name: Backup and restore rehearsal (T18)

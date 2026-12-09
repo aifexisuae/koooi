@@ -457,11 +457,6 @@
   "functions": {
     "get-conditions": {
       "verify_jwt": false
-    },
-    // Provider webhooks carry no user token; the function checks the
-    // provider signature itself, and a user token for buyer actions.
-    "payments": {
-      "verify_jwt": false
     }
   },
 
