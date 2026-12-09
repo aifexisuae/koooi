@@ -1300,6 +1300,11 @@ isOneToOne: false
 "delete_trip":
 { Args: { "p_id": string }; Returns: undefined
                            },
+"entry_photo_sources":
+{ Args: { "p_entry": string }; Returns: {
+              "media_id": string,"mime_type": string,"object_path": string
+            }[]
+                           },
 "event_ranking_preview":
 { Args: { "p_event": string }; Returns: {
               "catches": number,"display_name": string,"rank": number,"score": number

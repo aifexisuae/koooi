@@ -737,7 +737,8 @@
     "score": "Score",
     "catches": "Catches",
     "grams": "{value} g",
-    "mm": "{value} mm"
+    "mm": "{value} mm",
+    "photoAlt": "Photo {n} of the entry by {name}"
   },
   "eventsPage": {
     "title": "Club events",
@@ -795,6 +796,18 @@
     "score": "Score",
     "catches": "Catches",
     "you": "You"
+  },
+  "clubsPage": {
+    "title": "Angling clubs",
+    "intro": "Verified clubs that run events on Koooi. Join one to take part in members-only events.",
+    "none": "No verified clubs yet.",
+    "notYet": "Clubs are coming soon.",
+    "members": "{count} members",
+    "member": "You're a member",
+    "join": "Join",
+    "joinFailed": "Couldn't join the club. Please sign in and try again.",
+    "startClub": "Run a club? Apply in the organiser portal.",
+    "link": "All clubs"
   },
   "legal": {
     "draftNotice": "Draft for review. This text has not yet been checked by a lawyer, and Koooi is still a test service.",
