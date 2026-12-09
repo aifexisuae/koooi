@@ -174,7 +174,11 @@ class _LiveCommunityScreenState extends ConsumerState<LiveCommunityScreen> {
     final posted = await showModalBottomSheet<bool>(
       context: context,
       isScrollControlled: true,
-      builder: (context) => _ComposeSheet(api: _api, locale: _locale),
+      builder: (context) => _ComposeSheet(
+        api: _api,
+        locale: _locale,
+        hereDistrict: ref.read(locatedDistrictProvider).value?.code,
+      ),
     );
     if (posted ?? false) {
       _say(l.communityStoryPosted);
@@ -558,9 +562,16 @@ class _CommentsSheetState extends State<_CommentsSheet> {
 
 /// A text story for one district's feed.
 class _ComposeSheet extends StatefulWidget {
-  const _ComposeSheet({required this.api, required this.locale});
+  const _ComposeSheet({
+    required this.api,
+    required this.locale,
+    this.hereDistrict,
+  });
   final CommunityApi api;
   final String locale;
+
+  /// District the phone is in, preselected when it is in the list.
+  final String? hereDistrict;
 
   @override
   State<_ComposeSheet> createState() => _ComposeSheetState();
@@ -578,7 +589,14 @@ class _ComposeSheetState extends State<_ComposeSheet> {
     widget.api
         .districts(widget.locale)
         .then((d) {
-          if (mounted) setState(() => _districts = d);
+          if (!mounted) return;
+          setState(() {
+            _districts = d;
+            final here = widget.hereDistrict;
+            if (_district == null && d.any((c) => c.code == here)) {
+              _district = here;
+            }
+          });
         })
         .catchError((_) {
           if (mounted) setState(() => _districts = const []);
