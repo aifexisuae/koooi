@@ -1944,8 +1944,182 @@ abstract class AppLocalizations {
   /// No description provided for @inboxTicketReply.
   ///
   /// In en, this message translates to:
-  /// **'Koooi support answered your question. Read it under Help on the website.'**
+  /// **'Koooi support answered your question. Tap to read it.'**
   String get inboxTicketReply;
+
+  /// No description provided for @supportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Help and support'**
+  String get supportTitle;
+
+  /// No description provided for @supportIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask us anything about Koooi. We reply here and tell you in your notifications.'**
+  String get supportIntro;
+
+  /// No description provided for @supportNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask for help'**
+  String get supportNew;
+
+  /// No description provided for @supportCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Topic'**
+  String get supportCategory;
+
+  /// No description provided for @supportSubject.
+  ///
+  /// In en, this message translates to:
+  /// **'Subject'**
+  String get supportSubject;
+
+  /// No description provided for @supportMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Message'**
+  String get supportMessage;
+
+  /// No description provided for @supportPrivacyNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Don\'t share passwords or exact fishing spots. Our support team sees your display name only.'**
+  String get supportPrivacyNote;
+
+  /// No description provided for @supportSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get supportSend;
+
+  /// No description provided for @supportReply.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a reply'**
+  String get supportReply;
+
+  /// No description provided for @supportClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close this ticket'**
+  String get supportClose;
+
+  /// No description provided for @supportFromYou.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get supportFromYou;
+
+  /// No description provided for @supportFromStaff.
+  ///
+  /// In en, this message translates to:
+  /// **'Koooi support'**
+  String get supportFromStaff;
+
+  /// No description provided for @supportFormError.
+  ///
+  /// In en, this message translates to:
+  /// **'Please fill in the subject and message.'**
+  String get supportFormError;
+
+  /// No description provided for @supportLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ve opened several tickets today. Please add to an existing one.'**
+  String get supportLimit;
+
+  /// No description provided for @supportEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'You haven\'t asked anything yet.'**
+  String get supportEmpty;
+
+  /// No description provided for @supportNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This ticket isn\'t available.'**
+  String get supportNotFound;
+
+  /// No description provided for @supportOpenFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t send. Check the subject (3 to 120 characters) and message.'**
+  String get supportOpenFailed;
+
+  /// No description provided for @supportCatAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'My account'**
+  String get supportCatAccount;
+
+  /// No description provided for @supportCatAppProblem.
+  ///
+  /// In en, this message translates to:
+  /// **'Something isn\'t working'**
+  String get supportCatAppProblem;
+
+  /// No description provided for @supportCatSafety.
+  ///
+  /// In en, this message translates to:
+  /// **'Safety concern'**
+  String get supportCatSafety;
+
+  /// No description provided for @supportCatPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy or my data'**
+  String get supportCatPrivacy;
+
+  /// No description provided for @supportCatOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Something else'**
+  String get supportCatOther;
+
+  /// No description provided for @supportStateOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for support'**
+  String get supportStateOpen;
+
+  /// No description provided for @supportStateAnswered.
+  ///
+  /// In en, this message translates to:
+  /// **'Answered'**
+  String get supportStateAnswered;
+
+  /// No description provided for @supportStateClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed'**
+  String get supportStateClosed;
+
+  /// No description provided for @groupLegal.
+  ///
+  /// In en, this message translates to:
+  /// **'Legal'**
+  String get groupLegal;
+
+  /// No description provided for @legalPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy notice'**
+  String get legalPrivacy;
+
+  /// No description provided for @legalTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms of use'**
+  String get legalTerms;
+
+  /// No description provided for @legalCommunity.
+  ///
+  /// In en, this message translates to:
+  /// **'Community rules'**
+  String get legalCommunity;
 
   /// No description provided for @deleteAccount.
   ///

@@ -1026,7 +1026,98 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get inboxTicketReply =>
-      'Koooi सहायता ने आपके सवाल का जवाब दिया। वेबसाइट पर मदद में पढ़ें।';
+      'Koooi सहायता ने आपके सवाल का जवाब दिया। पढ़ने के लिए टैप करें।';
+
+  @override
+  String get supportTitle => 'मदद और सहायता';
+
+  @override
+  String get supportIntro =>
+      'Koooi के बारे में कुछ भी पूछें। हम यहीं जवाब देंगे और सूचनाओं में बताएँगे।';
+
+  @override
+  String get supportNew => 'मदद माँगें';
+
+  @override
+  String get supportCategory => 'विषय';
+
+  @override
+  String get supportSubject => 'शीर्षक';
+
+  @override
+  String get supportMessage => 'संदेश';
+
+  @override
+  String get supportPrivacyNote =>
+      'पासवर्ड या मछली पकड़ने की सटीक जगह साझा न करें। हमारी सहायता टीम केवल आपका प्रदर्शित नाम देखती है।';
+
+  @override
+  String get supportSend => 'भेजें';
+
+  @override
+  String get supportReply => 'जवाब जोड़ें';
+
+  @override
+  String get supportClose => 'यह टिकट बंद करें';
+
+  @override
+  String get supportFromYou => 'आप';
+
+  @override
+  String get supportFromStaff => 'Koooi सहायता';
+
+  @override
+  String get supportFormError => 'कृपया शीर्षक और संदेश भरें।';
+
+  @override
+  String get supportLimit =>
+      'आज आपने कई टिकट खोले हैं। कृपया किसी मौजूदा टिकट में जोड़ें।';
+
+  @override
+  String get supportEmpty => 'आपने अभी तक कुछ नहीं पूछा है।';
+
+  @override
+  String get supportNotFound => 'यह टिकट उपलब्ध नहीं है।';
+
+  @override
+  String get supportOpenFailed =>
+      'भेजा नहीं जा सका। विषय (3 से 120 अक्षर) और संदेश जाँचें।';
+
+  @override
+  String get supportCatAccount => 'मेरा अकाउंट';
+
+  @override
+  String get supportCatAppProblem => 'कुछ काम नहीं कर रहा';
+
+  @override
+  String get supportCatSafety => 'सुरक्षा चिंता';
+
+  @override
+  String get supportCatPrivacy => 'निजता या मेरा डेटा';
+
+  @override
+  String get supportCatOther => 'कुछ और';
+
+  @override
+  String get supportStateOpen => 'सहायता की प्रतीक्षा';
+
+  @override
+  String get supportStateAnswered => 'जवाब मिला';
+
+  @override
+  String get supportStateClosed => 'बंद';
+
+  @override
+  String get groupLegal => 'कानूनी';
+
+  @override
+  String get legalPrivacy => 'गोपनीयता सूचना';
+
+  @override
+  String get legalTerms => 'उपयोग की शर्तें';
+
+  @override
+  String get legalCommunity => 'समुदाय के नियम';
 
   @override
   String get deleteAccount => 'खाता हटाएँ';

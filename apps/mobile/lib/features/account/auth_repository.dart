@@ -58,6 +58,7 @@ abstract class AuthRepository {
     required String regionId,
     required String locale,
     required bool firstRun,
+    bool adultConfirmed = false,
   });
 }
 
@@ -92,6 +93,7 @@ class UnavailableAuthRepository implements AuthRepository {
     required String regionId,
     required String locale,
     required bool firstRun,
+    bool adultConfirmed = false,
   }) async => _fail();
 }
 
@@ -233,10 +235,19 @@ class SupabaseAuthRepository implements AuthRepository {
     required String regionId,
     required String locale,
     required bool firstRun,
+    bool adultConfirmed = false,
   }) async {
     try {
       if (firstRun) {
         final config = await _config();
+        if (adultConfirmed) {
+          // Recorded first: the backend refuses the terms without it when
+          // the 18+ question is on.
+          await _client.rpc(
+            'record_consent',
+            params: {'p_type': 'age_18', 'p_version': 'v1'},
+          );
+        }
         for (final (type, key) in [
           ('terms', 'legal.terms_version'),
           ('privacy', 'legal.privacy_version'),

@@ -2,9 +2,11 @@ import 'dart:async';
 
 import 'package:drift/native.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:koooi/app/app.dart';
 import 'package:koooi/app/providers.dart';
+import 'package:koooi/data/data_providers.dart';
 import 'package:koooi/data/local_db.dart';
 import 'package:koooi/features/account/account_providers.dart';
 import 'package:koooi/features/account/auth_repository.dart';
@@ -86,12 +88,14 @@ class FakeAuth implements AuthRepository {
     required String regionId,
     required String locale,
     required bool firstRun,
+    bool adultConfirmed = false,
   }) async {
     saved = {
       'displayName': displayName,
       'regionId': regionId,
       'locale': locale,
       'firstRun': firstRun,
+      'adultConfirmed': adultConfirmed,
     };
     _profile = Profile(
       displayName: displayName,
@@ -107,6 +111,7 @@ Future<LocalDb> pumpApp(
   AuthRepository auth, {
   String? locale,
   bool prototype = false,
+  List<Override> overrides = const [],
 }) async {
   final db = LocalDb(NativeDatabase.memory());
   if (locale != null) await db.writeSetting('locale', locale);
@@ -116,6 +121,7 @@ Future<LocalDb> pumpApp(
         localDbProvider.overrideWithValue(db),
         authRepositoryProvider.overrideWithValue(auth),
         prototypeModeProvider.overrideWithValue(prototype),
+        ...overrides,
       ],
       child: const KoooiApp(),
     ),
@@ -250,6 +256,7 @@ void main() {
       'regionId': 'd-tsr',
       'locale': 'ar',
       'firstRun': true,
+      'adultConfirmed': false,
     });
     expect(await db.readSetting('locale'), 'ar');
     // Saving moves on: the account screen closes and the app is in Arabic.
@@ -287,6 +294,12 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Please confirm you are 18 or older.'), findsOneWidget);
     expect(auth.saved, isNull);
+
+    await tapVisible(tester, find.byKey(const Key('adult')));
+    await tester.pumpAndSettle();
+    await tapVisible(tester, find.byKey(const Key('save')));
+    await tester.pumpAndSettle();
+    expect(auth.saved?['adultConfirmed'], true);
   });
 
   testWidgets('restored session adopts the language saved on the account', (
@@ -360,5 +373,36 @@ void main() {
     await tester.pumpAndSettle();
     expect(auth.deletes, 1);
     expect(auth.currentUser, isNull);
+  });
+
+  testWidgets('legal pages open on the website in the app language', (
+    tester,
+  ) async {
+    final opened = <Uri>[];
+    final auth = FakeAuth(
+      user: const AuthUser(id: 'u1', email: 'a@example.test'),
+      profile: const Profile(
+        displayName: 'Angler',
+        regionId: 'd-ekm',
+        locale: 'ml',
+        onboarded: true,
+      ),
+    );
+    final db = await pumpApp(
+      tester,
+      auth,
+      locale: 'ml',
+      overrides: [
+        webUrlProvider.overrideWithValue('https://koooi.example'),
+        linkOpenerProvider.overrideWithValue((uri) async => opened.add(uri)),
+      ],
+    );
+    addTearDown(db.close);
+    await openAccount(tester);
+    await tapVisible(tester, find.byKey(const Key('legalPrivacy')));
+    await tester.pumpAndSettle();
+    expect(opened, [Uri.parse('https://koooi.example/ml/legal/privacy')]);
+    // No support desk without a backend.
+    expect(find.byKey(const Key('openSupport')), findsNothing);
   });
 }
