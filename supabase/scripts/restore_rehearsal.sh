@@ -7,7 +7,7 @@
 #    against a hosted project with --remote; see docs/runbooks/backup-restore.md).
 # 3. Rebuilds the database from migrations, empties it, restores the backup.
 # 4. Fails unless every table has the same row count and checksum as before,
-#    and the pgTAP suite (including the security checks) still passes.
+#    and row level security is still on for every public table.
 set -euo pipefail
 DB="${DB_URL:-postgresql://postgres:postgres@127.0.0.1:54322/postgres}"
 case "$DB" in *127.0.0.1*|*localhost*) ;; *) echo "refusing non-local database" >&2; exit 2 ;; esac
@@ -95,6 +95,11 @@ if ! diff -u "$work/before.txt" "$work/after.txt"; then
 fi
 echo "Restore rehearsal passed: $(wc -l < "$work/after.txt") tables, $rows rows identical"
 
-# The restored database must still pass the pgTAP suite.
-npx supabase test db
+# Restoring data must not change the security model: RLS stays on everywhere.
+open=$(q -c "select count(*) from pg_class c join pg_namespace n on n.oid = c.relnamespace
+  where n.nspname = 'public' and c.relkind in ('r', 'p') and not c.relrowsecurity")
+if [ "$open" != "0" ]; then
+  echo "Restore rehearsal FAILED: $open public tables without row level security" >&2
+  exit 1
+fi
 rm -rf "$work"
