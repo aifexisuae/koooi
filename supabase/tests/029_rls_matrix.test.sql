@@ -22,24 +22,26 @@ insert into public.role_grants (user_id, role, reason) values
   ('00000000-0000-4000-a900-0000000000e1', 'moderator', 'test moderator'),
   ('00000000-0000-4000-a900-0000000000f1', 'admin', 'test admin');
 
--- Angler A's private data, written directly (bypassing RLS) so every table has rows.
-insert into public.private_spots (id, owner_id, client_uuid, label, water_type, point) values
-  ('00000000-0000-4000-a900-0000000005a1', '00000000-0000-4000-a900-00000000000a', gen_random_uuid(),
-   'Secret jetty', 'backwater', 'SRID=4326;POINT(76.2673 9.9312)');
-insert into public.trips (id, owner_id, client_uuid, spot_id, started_at) values
-  ('00000000-0000-4000-a900-0000000007a1', '00000000-0000-4000-a900-00000000000a', gen_random_uuid(),
-   '00000000-0000-4000-a900-0000000005a1', now() - interval '3 hours');
-insert into public.catches (owner_id, client_uuid, trip_id, spot_id, caught_at, private_point) values
-  ('00000000-0000-4000-a900-00000000000a', gen_random_uuid(), '00000000-0000-4000-a900-0000000007a1',
-   '00000000-0000-4000-a900-0000000005a1', now() - interval '2 hours', 'SRID=4326;POINT(76.2673 9.9312)');
-insert into public.consents (user_id, consent_type, version) values
-  ('00000000-0000-4000-a900-00000000000a', 'terms', '2026-12'),
-  ('00000000-0000-4000-a900-00000000000a', 'privacy', '2026-12');
-
 create function pg_temp.claims(p_sub uuid, p_aal text default 'aal2') returns void language sql as $$
   select set_config('request.jwt.claims',
     json_build_object('sub', p_sub, 'role', 'authenticated', 'aal', p_aal)::text, true);
 $$;
+
+-- Angler A's private data, written as A (owner columns come from the session).
+select pg_temp.claims('00000000-0000-4000-a900-00000000000a');
+set local role authenticated;
+insert into public.private_spots (id, client_uuid, label, water_type, point) values
+  ('00000000-0000-4000-a900-0000000005a1', gen_random_uuid(), 'Secret jetty', 'backwater',
+   'SRID=4326;POINT(76.2673 9.9312)');
+insert into public.trips (id, client_uuid, spot_id, started_at) values
+  ('00000000-0000-4000-a900-0000000007a1', gen_random_uuid(), '00000000-0000-4000-a900-0000000005a1',
+   now() - interval '3 hours');
+insert into public.catches (client_uuid, trip_id, spot_id, caught_at, private_point) values
+  (gen_random_uuid(), '00000000-0000-4000-a900-0000000007a1', '00000000-0000-4000-a900-0000000005a1',
+   now() - interval '2 hours', 'SRID=4326;POINT(76.2673 9.9312)');
+select public.record_consent('terms', '2026-12');
+select public.record_consent('privacy', '2026-12');
+reset role;
 
 -- Rows of A visible to each viewer, across every personal table.
 create temp table matrix (viewer text, tbl text, foreign_rows bigint);
