@@ -338,6 +338,15 @@ class AppLocalizationsMl extends AppLocalizations {
   }
 
   @override
+  String get nearYou => 'നിങ്ങളുടെ അടുത്ത്';
+
+  @override
+  String get locationFinding => 'നിങ്ങളുടെ സ്ഥലം കണ്ടെത്തുന്നു…';
+
+  @override
+  String get locationOffTap => 'ലൊക്കേഷൻ ഓഫാണ് · അനുവദിക്കാൻ ടാപ്പ് ചെയ്യുക';
+
+  @override
   String get diary => 'ഡയറി';
 
   @override
@@ -568,6 +577,9 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get mapSpotSaved => 'സ്ഥലം സേവ് ചെയ്തു.';
+
+  @override
+  String get mapMyLocation => 'എന്റെ സ്ഥലം';
 
   @override
   String get mapSpotNotSaved =>

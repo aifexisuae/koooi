@@ -10,6 +10,7 @@ import 'data/articles_api.dart';
 import 'data/community_api.dart';
 import 'data/conditions_api.dart';
 import 'data/data_providers.dart';
+import 'data/device_location.dart';
 import 'data/diary_api.dart';
 import 'data/local_db.dart';
 import 'data/notifications_api.dart';
@@ -56,6 +57,9 @@ Future<void> main() async {
         authRepositoryProvider.overrideWithValue(auth),
         diaryApiProvider.overrideWithValue(diary),
         conditionsApiProvider.overrideWithValue(conditions),
+        deviceLocationProvider.overrideWithValue(
+          const GeolocatorDeviceLocation(),
+        ),
         communityApiProvider.overrideWithValue(community),
         articlesApiProvider.overrideWithValue(articles),
         notificationsApiProvider.overrideWithValue(notifications),

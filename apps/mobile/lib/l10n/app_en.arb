@@ -180,6 +180,9 @@
       }
     }
   },
+  "nearYou": "Near you",
+  "locationFinding": "Finding your location…",
+  "locationOffTap": "Location off · tap to allow",
   "diary": "Diary",
   "mapSearchHint": "Search places in Malayalam or English",
   "filterAll": "All",
@@ -269,6 +272,7 @@
   "mapSpotPrivateNote": "Private. Only you can see the exact place.",
   "mapSaveSpot": "Save spot",
   "mapSpotSaved": "Spot saved.",
+  "mapMyLocation": "My location",
   "mapSpotNotSaved": "Could not save the spot. Try again when online.",
   "mapSignInToSave": "Sign in to save your own spots.",
   "logSavedSyncing": "Saved. Your catch syncs to your account when you are online.",

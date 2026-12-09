@@ -1,3 +1,4 @@
+import 'package:koooi/data/device_location.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:koooi/data/conditions_api.dart';
 import 'package:koooi/data/data_providers.dart';
@@ -24,6 +25,20 @@ class FakeConditionsApi implements ConditionsApi {
   @override
   Future<List<Advisory>> advisories(String locale) async => notices;
 
+  final located = <(double, double, String)>[];
+
+  @override
+  Future<LocatedDistrict?> locateDistrict(
+    double lat,
+    double lng,
+    String locale,
+  ) async {
+    located.add((lat, lng, locale));
+    return lat > 8 && lat < 13
+        ? const LocatedDistrict(code: 'IN-KL-EKM', name: 'Ernakulam')
+        : null;
+  }
+
   @override
   Future<void> saveSpot({
     required String clientUuid,
@@ -31,6 +46,24 @@ class FakeConditionsApi implements ConditionsApi {
     required double lat,
     required double lng,
   }) async {}
+}
+
+class FakeDeviceLocation implements DeviceLocation {
+  FakeDeviceLocation({this.at, this.problem});
+  final DevicePosition? at;
+  final LocationProblem? problem;
+  var reads = 0;
+  var settingsOpened = 0;
+
+  @override
+  Future<DevicePosition> current() async {
+    reads++;
+    if (at != null) return at!;
+    throw LocationException(problem ?? LocationProblem.unavailable);
+  }
+
+  @override
+  Future<void> openSettings() async => settingsOpened++;
 }
 
 const sample = {
@@ -102,6 +135,70 @@ void main() {
     expect(on.asked.single, (9.93, 76.26));
   });
 
+  testWidgets('Today uses the phone position for district and forecast', (
+    tester,
+  ) async {
+    final api = FakeConditionsApi({'conditions.open_meteo'});
+    final gps = FakeDeviceLocation(at: (lat: 10.0, lng: 76.3));
+    await pumpKoooi(
+      tester,
+      overrides: [
+        conditionsApiProvider.overrideWithValue(api),
+        deviceLocationProvider.overrideWithValue(gps),
+      ],
+    );
+    expect(find.text('Near Ernakulam'), findsOneWidget);
+    expect(api.asked.last, (10.0, 76.3));
+    expect(api.located.single.$3, 'en');
+    expect(find.byKey(const Key('liveUpdated')), findsOneWidget);
+    // Live data replaces the sample weather and tide cards.
+    expect(find.text('Weather'), findsNothing);
+    expect(find.text('Tides'), findsNothing);
+
+    // Pull to refresh reads the position and forecast again.
+    final before = api.asked.length;
+    await tester.fling(
+      find.byType(SingleChildScrollView).first,
+      const Offset(0, 400),
+      1000,
+    );
+    await tester.pumpAndSettle();
+    expect(gps.reads, greaterThan(1));
+    expect(api.asked.length, greaterThan(before));
+  });
+
+  testWidgets('Today abroad says near you', (tester) async {
+    await pumpKoooi(
+      tester,
+      overrides: [
+        conditionsApiProvider.overrideWithValue(
+          FakeConditionsApi({'conditions.open_meteo'}),
+        ),
+        deviceLocationProvider.overrideWithValue(
+          FakeDeviceLocation(at: (lat: 51.5, lng: -0.12)),
+        ),
+      ],
+    );
+    expect(find.text('Near you'), findsOneWidget);
+  });
+
+  testWidgets('Today offers settings when location is blocked', (tester) async {
+    final gps = FakeDeviceLocation(problem: LocationProblem.deniedForever);
+    final api = FakeConditionsApi({'conditions.open_meteo'});
+    await pumpKoooi(
+      tester,
+      overrides: [
+        conditionsApiProvider.overrideWithValue(api),
+        deviceLocationProvider.overrideWithValue(gps),
+      ],
+    );
+    await tester.tap(find.byKey(const Key('locationOff')));
+    await tester.pumpAndSettle();
+    expect(gps.settingsOpened, 1);
+    // The forecast falls back to the default point.
+    expect(api.asked.last, (9.93, 76.26));
+  });
+
   testWidgets('Today shows district notices even with the forecast off', (
     tester,
   ) async {
@@ -142,5 +239,25 @@ void main() {
     );
     expect(find.byType(TileMapView), findsOneWidget);
     expect(find.text('© OpenStreetMap contributors'), findsOneWidget);
+  });
+
+  testWidgets('Map shows the phone position with a locate button', (
+    tester,
+  ) async {
+    await pumpKoooi(
+      tester,
+      route: '/map',
+      overrides: [
+        conditionsApiProvider.overrideWithValue(
+          FakeConditionsApi({'map.osm_tiles'}),
+        ),
+        deviceLocationProvider.overrideWithValue(
+          FakeDeviceLocation(at: (lat: 9.95, lng: 76.27)),
+        ),
+      ],
+    );
+    expect(find.byKey(const Key('myPosition')), findsOneWidget);
+    await tester.tap(find.byKey(const Key('locateMe')));
+    await tester.pump();
   });
 }

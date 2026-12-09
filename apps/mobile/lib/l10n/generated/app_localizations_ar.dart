@@ -329,6 +329,15 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get nearYou => 'بالقرب منك';
+
+  @override
+  String get locationFinding => 'جارٍ تحديد موقعك…';
+
+  @override
+  String get locationOffTap => 'الموقع متوقف · اضغط للسماح';
+
+  @override
   String get diary => 'اليوميات';
 
   @override
@@ -554,6 +563,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get mapSpotSaved => 'تم حفظ الموقع.';
+
+  @override
+  String get mapMyLocation => 'موقعي';
 
   @override
   String get mapSpotNotSaved => 'تعذّر حفظ الموقع. حاول مجددًا عند الاتصال.';

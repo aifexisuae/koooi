@@ -681,6 +681,24 @@ abstract class AppLocalizations {
   /// **'Near {district}'**
   String nearDistrict(String district);
 
+  /// No description provided for @nearYou.
+  ///
+  /// In en, this message translates to:
+  /// **'Near you'**
+  String get nearYou;
+
+  /// No description provided for @locationFinding.
+  ///
+  /// In en, this message translates to:
+  /// **'Finding your location…'**
+  String get locationFinding;
+
+  /// No description provided for @locationOffTap.
+  ///
+  /// In en, this message translates to:
+  /// **'Location off · tap to allow'**
+  String get locationOffTap;
+
   /// No description provided for @diary.
   ///
   /// In en, this message translates to:
@@ -1112,6 +1130,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Spot saved.'**
   String get mapSpotSaved;
+
+  /// No description provided for @mapMyLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'My location'**
+  String get mapMyLocation;
 
   /// No description provided for @mapSpotNotSaved.
   ///

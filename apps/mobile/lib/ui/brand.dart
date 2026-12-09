@@ -246,8 +246,12 @@ class KoooiHeroScaffold extends StatelessWidget {
     this.overlap = 44,
     this.floatingActionButton,
     this.bottomPadding = KoooiTokens.space8,
+    this.onRefresh,
   });
   final Widget hero;
+
+  /// Pull down to refresh, when set.
+  final Future<void> Function()? onRefresh;
   final List<Widget> children;
   final double overlap;
   final Widget? floatingActionButton;
@@ -262,7 +266,10 @@ class KoooiHeroScaffold extends StatelessWidget {
       floatingActionButton: floatingActionButton,
       body: Stack(
         children: [
-          _scroll(),
+          if (onRefresh == null)
+            _scroll()
+          else
+            RefreshIndicator(onRefresh: onRefresh!, child: _scroll()),
           PositionedDirectional(
             top: 0,
             start: 0,
@@ -280,6 +287,7 @@ class KoooiHeroScaffold extends StatelessWidget {
 
   // One column, so the cards paint above the hero they overlap.
   Widget _scroll() => SingleChildScrollView(
+    physics: onRefresh == null ? null : const AlwaysScrollableScrollPhysics(),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [

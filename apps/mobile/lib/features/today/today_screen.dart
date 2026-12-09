@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import '../../app/palette.dart';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -5,6 +7,8 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/providers.dart';
+import '../../data/data_providers.dart';
+import '../../data/device_location.dart';
 import '../../design/tokens.g.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../../prototype/moon.dart';
@@ -17,17 +21,55 @@ import 'live_conditions_card.dart';
 
 /// Today (FR-04, doc 04 §4): saved spots, dated lunar windows, separate
 /// weather and tide cards, an advisory banner and a quick log action.
-class TodayScreen extends ConsumerWidget {
+class TodayScreen extends ConsumerStatefulWidget {
   const TodayScreen({super.key});
 
+  /// How often live weather, tides and the phone's position refresh while
+  /// Today is open.
+  static const refreshEvery = Duration(minutes: 30);
+
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<TodayScreen> createState() => _TodayScreenState();
+}
+
+class _TodayScreenState extends ConsumerState<TodayScreen> {
+  Timer? _timer;
+  AppLifecycleListener? _lifecycle;
+
+  @override
+  void initState() {
+    super.initState();
+    _timer = Timer.periodic(TodayScreen.refreshEvery, (_) => _refresh());
+    _lifecycle = AppLifecycleListener(onResume: _refresh);
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    _lifecycle?.dispose();
+    super.dispose();
+  }
+
+  /// Reads the position again; district and forecast follow from it.
+  Future<void> _refresh() async {
+    ref.invalidate(devicePositionProvider);
+    ref.invalidate(liveConditionsProvider);
+    ref.invalidate(advisoriesProvider);
+    await ref
+        .read(liveConditionsProvider.future)
+        .then<void>((_) {}, onError: (_) {});
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final ref = this.ref;
     final l = AppLocalizations.of(context);
     final now = ref.watch(nowProvider);
-    final locale = Localizations.localeOf(context);
     final fmt = Fmt(context);
     final theme = Theme.of(context).textTheme;
+    final live = ref.watch(liveConditionsProvider).value != null;
     return KoooiHeroScaffold(
+      onRefresh: _refresh,
       hero: KoooiHero(
         leading: const KoooiLogo(),
         actions: [
@@ -53,9 +95,7 @@ class TodayScreen extends ConsumerWidget {
               style: theme.headlineMedium?.copyWith(color: Colors.white),
             ),
             const SizedBox(height: KoooiTokens.space3),
-            _LocationPill(
-              l.nearDistrict(SampleConditions.homeDistrict.of(locale)),
-            ),
+            const _HereLocationPill(),
           ],
         ),
       ),
@@ -65,8 +105,9 @@ class TodayScreen extends ConsumerWidget {
         const PrototypeBanner(),
         _AdvisoryBanner(now: now),
         _MoonCard(now: now),
-        const _WeatherCard(),
-        _TideCard(now: now),
+        // Sample cards only explain the screen until live data arrives.
+        if (!live) const _WeatherCard(),
+        if (!live) _TideCard(now: now),
         GroupLabel(l.savedSpots),
         GroupedList(
           children: [
@@ -79,12 +120,69 @@ class TodayScreen extends ConsumerWidget {
   }
 }
 
-class _LocationPill extends StatelessWidget {
-  const _LocationPill(this.text);
-  final String text;
+/// Where Today is for: the phone's district, "near you" abroad, or a
+/// tap-to-allow hint when location is off. Before any position, the
+/// prototype keeps its sample district.
+class _HereLocationPill extends ConsumerWidget {
+  const _HereLocationPill();
 
   @override
-  Widget build(BuildContext context) => Container(
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    final locale = Localizations.localeOf(context);
+    final fix = ref.watch(devicePositionProvider).value;
+    final district = ref.watch(locatedDistrictProvider).value;
+    if (fix == null) {
+      return _LocationPill(l.locationFinding);
+    }
+    final problem = fix.problem;
+    if (problem == LocationProblem.unavailable) {
+      return _LocationPill(
+        l.nearDistrict(SampleConditions.homeDistrict.of(locale)),
+      );
+    }
+    if (problem != null) {
+      return _LocationPill(
+        l.locationOffTap,
+        key: const Key('locationOff'),
+        onTap: () async {
+          if (problem == LocationProblem.denied) {
+            ref.invalidate(devicePositionProvider);
+          } else {
+            await ref.read(deviceLocationProvider).openSettings();
+          }
+        },
+      );
+    }
+    return _LocationPill(
+      district == null ? l.nearYou : l.nearDistrict(district.name),
+      key: const Key('locationHere'),
+      icon: Icons.my_location,
+    );
+  }
+}
+
+class _LocationPill extends StatelessWidget {
+  const _LocationPill(
+    this.text, {
+    super.key,
+    this.onTap,
+    this.icon = Icons.location_on,
+  });
+  final String text;
+  final VoidCallback? onTap;
+  final IconData icon;
+
+  @override
+  Widget build(BuildContext context) => onTap == null
+      ? _pill()
+      : InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(KoooiTokens.radiusPill),
+          child: _pill(),
+        );
+
+  Widget _pill() => Container(
     padding: const EdgeInsetsDirectional.fromSTEB(
       KoooiTokens.space2,
       KoooiTokens.space1,
@@ -98,7 +196,7 @@ class _LocationPill extends StatelessWidget {
     child: Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        const Icon(Icons.location_on, size: 16, color: Colors.white),
+        Icon(icon, size: 16, color: Colors.white),
         const SizedBox(width: KoooiTokens.space1),
         Flexible(
           child: Text(

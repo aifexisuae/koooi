@@ -336,6 +336,15 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
+  String get nearYou => 'आपके पास';
+
+  @override
+  String get locationFinding => 'आपकी जगह ढूँढ रहे हैं…';
+
+  @override
+  String get locationOffTap => 'लोकेशन बंद है · अनुमति देने के लिए टैप करें';
+
+  @override
   String get diary => 'डायरी';
 
   @override
@@ -562,6 +571,9 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get mapSpotSaved => 'जगह सेव हुई।';
+
+  @override
+  String get mapMyLocation => 'मेरी लोकेशन';
 
   @override
   String get mapSpotNotSaved =>

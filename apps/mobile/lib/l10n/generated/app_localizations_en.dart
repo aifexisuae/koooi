@@ -332,6 +332,15 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get nearYou => 'Near you';
+
+  @override
+  String get locationFinding => 'Finding your location…';
+
+  @override
+  String get locationOffTap => 'Location off · tap to allow';
+
+  @override
   String get diary => 'Diary';
 
   @override
@@ -558,6 +567,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mapSpotSaved => 'Spot saved.';
+
+  @override
+  String get mapMyLocation => 'My location';
 
   @override
   String get mapSpotNotSaved =>
