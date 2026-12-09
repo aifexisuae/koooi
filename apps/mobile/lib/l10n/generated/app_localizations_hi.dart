@@ -154,6 +154,13 @@ class AppLocalizationsHi extends AppLocalizations {
       'आपकी पकड़ डायरी निजी है और आपके खाते में सहेजी जाती है।';
 
   @override
+  String get signInToCommunity => 'समुदाय से जुड़ने के लिए साइन इन करें';
+
+  @override
+  String get signInToCommunityBody =>
+      'पास के मछुआरों की पोस्ट देखें, अपनी पकड़ साझा करें और दूसरों को फ़ॉलो करें।';
+
+  @override
   String get errorInvalidEmail => 'मान्य ईमेल पता दर्ज करें।';
 
   @override
@@ -334,6 +341,15 @@ class AppLocalizationsHi extends AppLocalizations {
   String nearDistrict(String district) {
     return '$district के पास';
   }
+
+  @override
+  String get nearYou => 'आपके पास';
+
+  @override
+  String get locationFinding => 'आपकी जगह ढूँढ रहे हैं…';
+
+  @override
+  String get locationOffTap => 'लोकेशन बंद है · अनुमति देने के लिए टैप करें';
 
   @override
   String get diary => 'डायरी';
@@ -562,6 +578,9 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get mapSpotSaved => 'जगह सेव हुई।';
+
+  @override
+  String get mapMyLocation => 'मेरी लोकेशन';
 
   @override
   String get mapSpotNotSaved =>

@@ -97,7 +97,7 @@ select set_eq(
   array['event_results', 'get_advisories', 'get_article', 'get_comments', 'get_config', 'get_feed',
         'get_flags', 'get_shared_catch', 'get_shop', 'get_species', 'list_articles', 'list_clubs',
         'list_events', 'list_offers', 'list_public_places', 'list_regions', 'list_shops',
-        'list_species', 'post_photo_readable', 'record_offer_click'],
+        'list_species', 'locate_district', 'post_photo_readable', 'record_offer_click'],
   'guests can call only the approved public functions');
 
 -- 9. Sequences are not usable by API roles.

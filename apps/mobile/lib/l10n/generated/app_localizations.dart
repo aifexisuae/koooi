@@ -363,6 +363,18 @@ abstract class AppLocalizations {
   /// **'Your catch diary is private and saved to your account.'**
   String get signInToLogBody;
 
+  /// No description provided for @signInToCommunity.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to join the community'**
+  String get signInToCommunity;
+
+  /// No description provided for @signInToCommunityBody.
+  ///
+  /// In en, this message translates to:
+  /// **'See posts from anglers near you, share your catches and follow others.'**
+  String get signInToCommunityBody;
+
   /// No description provided for @errorInvalidEmail.
   ///
   /// In en, this message translates to:
@@ -680,6 +692,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Near {district}'**
   String nearDistrict(String district);
+
+  /// No description provided for @nearYou.
+  ///
+  /// In en, this message translates to:
+  /// **'Near you'**
+  String get nearYou;
+
+  /// No description provided for @locationFinding.
+  ///
+  /// In en, this message translates to:
+  /// **'Finding your location…'**
+  String get locationFinding;
+
+  /// No description provided for @locationOffTap.
+  ///
+  /// In en, this message translates to:
+  /// **'Location off · tap to allow'**
+  String get locationOffTap;
 
   /// No description provided for @diary.
   ///
@@ -1112,6 +1142,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Spot saved.'**
   String get mapSpotSaved;
+
+  /// No description provided for @mapMyLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'My location'**
+  String get mapMyLocation;
 
   /// No description provided for @mapSpotNotSaved.
   ///

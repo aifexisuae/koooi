@@ -12,6 +12,7 @@ class LiveConditions {
     this.waveM,
     this.seaTempC,
     this.tides = const [],
+    this.fetchedAt,
   });
 
   factory LiveConditions.fromJson(Map<String, dynamic> j) {
@@ -69,6 +70,29 @@ class LiveConditions {
   final double? waveM;
   final double? seaTempC;
   final List<Tide> tides;
+
+  /// When the app received this forecast (for "updated … ago").
+  final DateTime? fetchedAt;
+
+  LiveConditions stamped(DateTime at) => LiveConditions(
+    attribution: attribution,
+    tempC: tempC,
+    windKmh: windKmh,
+    rainChancePct: rainChancePct,
+    sunrise: sunrise,
+    sunset: sunset,
+    waveM: waveM,
+    seaTempC: seaTempC,
+    tides: tides,
+    fetchedAt: at,
+  );
+}
+
+/// The district a position is in, in the app language.
+class LocatedDistrict {
+  const LocatedDistrict({required this.code, required this.name});
+  final String code;
+  final String name;
 }
 
 /// Modelled high or low water. Not an official tide table.
@@ -109,6 +133,14 @@ abstract class ConditionsApi {
   Future<Set<String>> enabledFlags();
   Future<LiveConditions?> conditions(double lat, double lng);
   Future<List<Advisory>> advisories(String locale);
+
+  /// District for a position; null outside known districts. The position
+  /// is used for this lookup only and not stored.
+  Future<LocatedDistrict?> locateDistrict(
+    double lat,
+    double lng,
+    String locale,
+  );
   Future<void> saveSpot({
     required String clientUuid,
     required String label,
@@ -150,6 +182,23 @@ class SupabaseConditionsApi implements ConditionsApi {
       params: {'p_locale': locale},
     ) as List).cast<Map<String, dynamic>>();
     return [for (final r in rows) Advisory.fromJson(r)];
+  }
+
+  @override
+  Future<LocatedDistrict?> locateDistrict(
+    double lat,
+    double lng,
+    String locale,
+  ) async {
+    final rows = (await _client.rpc(
+      'locate_district',
+      params: {'p_lat': lat, 'p_lng': lng, 'p_locale': locale},
+    ) as List).cast<Map<String, dynamic>>();
+    if (rows.isEmpty) return null;
+    return LocatedDistrict(
+      code: rows.first['code'] as String,
+      name: rows.first['name'] as String,
+    );
   }
 
   @override

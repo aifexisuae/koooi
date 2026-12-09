@@ -1435,6 +1435,11 @@ isOneToOne: false
               "common_name": string,"conservation": string,"habitat": string,"id": string,"malayalam_name": string,"origin": string,"release_advised": boolean,"scientific_name": string,"slug": string
             }[]
                            },
+"locate_district":
+{ Args: { "p_lat": number,"p_lng": number,"p_locale"?: string }; Returns: {
+              "code": string,"name": string,"time_zone": string
+            }[]
+                           },
 "mark_notifications_read":
 { Args: { "p_ids"?: (string)[] }; Returns: number
                            },

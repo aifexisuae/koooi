@@ -149,6 +149,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get signInToLogBody => 'مذكرات صيدك خاصة وتُحفظ في حسابك.';
 
   @override
+  String get signInToCommunity => 'سجّل الدخول للانضمام إلى المجتمع';
+
+  @override
+  String get signInToCommunityBody =>
+      'شاهد منشورات الصيادين القريبين منك، وشارك صيدك وتابع الآخرين.';
+
+  @override
   String get errorInvalidEmail => 'أدخل بريدًا إلكترونيًا صحيحًا.';
 
   @override
@@ -327,6 +334,15 @@ class AppLocalizationsAr extends AppLocalizations {
   String nearDistrict(String district) {
     return 'بالقرب من $district';
   }
+
+  @override
+  String get nearYou => 'بالقرب منك';
+
+  @override
+  String get locationFinding => 'جارٍ تحديد موقعك…';
+
+  @override
+  String get locationOffTap => 'الموقع متوقف · اضغط للسماح';
 
   @override
   String get diary => 'اليوميات';
@@ -554,6 +570,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get mapSpotSaved => 'تم حفظ الموقع.';
+
+  @override
+  String get mapMyLocation => 'موقعي';
 
   @override
   String get mapSpotNotSaved => 'تعذّر حفظ الموقع. حاول مجددًا عند الاتصال.';

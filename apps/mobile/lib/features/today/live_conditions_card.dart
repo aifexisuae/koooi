@@ -80,6 +80,14 @@ class LiveConditionsCard extends ConsumerWidget {
                 l.liveTideNote,
                 style: theme.bodySmall?.copyWith(color: KoooiTokens.textMuted),
               ),
+            if (c.fetchedAt != null)
+              Text(
+                l.updatedMinutesAgo(
+                  DateTime.now().difference(c.fetchedAt!).inMinutes,
+                ),
+                key: const Key('liveUpdated'),
+                style: theme.bodySmall?.copyWith(color: KoooiTokens.textMuted),
+              ),
             Text(
               c.attribution,
               style: theme.bodySmall?.copyWith(color: KoooiTokens.textMuted),

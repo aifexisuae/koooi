@@ -12,9 +12,19 @@ import 'account_providers.dart';
 /// The database enforces this too: guests cannot write anything.
 /// In prototype mode nothing is written to the backend, so guests pass.
 class SignInGate extends ConsumerWidget {
-  const SignInGate({super.key, required this.title, required this.child});
+  const SignInGate({
+    super.key,
+    required this.title,
+    required this.child,
+    this.promptTitle,
+    this.promptBody,
+  });
   final String title;
   final Widget child;
+
+  /// Prompt texts; default to the catch-diary wording.
+  final String Function(AppLocalizations l)? promptTitle;
+  final String Function(AppLocalizations l)? promptBody;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -29,8 +39,8 @@ class SignInGate extends ConsumerWidget {
         padding: const EdgeInsetsDirectional.all(KoooiTokens.space4),
         children: [
           EmptyState(
-            title: l.signInToLog,
-            body: l.signInToLogBody,
+            title: promptTitle?.call(l) ?? l.signInToLog,
+            body: promptBody?.call(l) ?? l.signInToLogBody,
             action: FilledButton(
               onPressed: () => context.push('/account'),
               child: Text(l.signInTitle),

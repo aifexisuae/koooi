@@ -1,6 +1,7 @@
 import '../core/env.dart';
 
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -17,6 +18,7 @@ import 'support_api.dart';
 import 'events_api.dart';
 import 'shops_api.dart';
 import 'conditions_api.dart';
+import 'device_location.dart';
 import 'diary_api.dart';
 import 'local_db.dart';
 
@@ -171,22 +173,93 @@ final enabledFlagsProvider = FutureProvider<Set<String>>((ref) async {
 bool flagOn(WidgetRef ref, String key) =>
     ref.watch(enabledFlagsProvider).value?.contains(key) ?? false;
 
-/// Kochi, used for the forecast until the angler has a saved spot.
+/// Kochi, used for the forecast when the phone's position is unknown and
+/// the angler has no saved spot.
 const defaultConditionsPoint = (lat: 9.93, lng: 76.26);
+
+/// Reads the phone's position (overridden in main.dart with GPS).
+final deviceLocationProvider = Provider<DeviceLocation>(
+  (ref) => const NoDeviceLocation(),
+);
+
+/// The phone's current position, or the reason it isn't available (never
+/// an error, so it isn't retried behind the angler's back). Invalidate to
+/// read it again (Today refreshes it on a timer and when the app comes back
+/// to the foreground).
+final devicePositionProvider = FutureProvider<DeviceFix>((ref) async {
+  try {
+    return DeviceFix.at(await ref.watch(deviceLocationProvider).current());
+  } on LocationException catch (e) {
+    return DeviceFix.none(e.problem);
+  } on Exception {
+    return const DeviceFix.none(LocationProblem.unavailable);
+  }
+});
+
+/// The district the phone is in, in the app language; null when the
+/// position or a backend is missing, or the phone is outside known districts.
+final locatedDistrictProvider = FutureProvider<LocatedDistrict?>((ref) async {
+  final api = ref.watch(conditionsApiProvider);
+  if (api == null) return null;
+  final at = (await ref.watch(devicePositionProvider.future)).position;
+  if (at == null) return null;
+  final locale = (await ref.watch(localeProvider.future)).languageCode;
+  try {
+    return await api.locateDistrict(at.lat, at.lng, locale);
+  } on Exception {
+    return null;
+  }
+});
+
+/// The angler's saved spot nearest the phone, within 3 km, to preselect
+/// when logging a catch; null without a position or a close spot.
+final nearestSpotIdProvider = Provider<String?>((ref) {
+  final here = ref.watch(devicePositionProvider).value?.position;
+  final spots = ref.watch(mySpotsProvider).value ?? const [];
+  if (here == null || spots.isEmpty) return null;
+  String? best;
+  var bestKm = 3.0;
+  for (final s in spots) {
+    final km = distanceKm(here.lat, here.lng, s.lat, s.lng);
+    if (km <= bestKm) {
+      bestKm = km;
+      best = s.id;
+    }
+  }
+  return best;
+});
+
+/// Great-circle distance in kilometres.
+double distanceKm(double lat1, double lng1, double lat2, double lng2) {
+  const r = 6371.0;
+  double rad(double d) => d * math.pi / 180;
+  final dLat = rad(lat2 - lat1);
+  final dLng = rad(lng2 - lng1);
+  final a =
+      math.pow(math.sin(dLat / 2), 2) +
+      math.cos(rad(lat1)) *
+          math.cos(rad(lat2)) *
+          math.pow(math.sin(dLng / 2), 2);
+  return 2 * r * math.asin(math.sqrt(a));
+}
 
 final liveConditionsProvider = FutureProvider<LiveConditions?>((ref) async {
   final api = ref.watch(conditionsApiProvider);
   final flags = await ref.watch(enabledFlagsProvider.future);
   if (api == null || !flags.contains('conditions.open_meteo')) return null;
-  // Only the first saved spot matters; other spot changes do not refetch.
-  final first = await ref.watch(
-    mySpotsProvider.selectAsync(
-      (s) => s.isEmpty ? null : (lat: s.first.lat, lng: s.first.lng),
-    ),
-  );
-  final at = first ?? defaultConditionsPoint;
+  final here = (await ref.watch(devicePositionProvider.future)).position;
+  // Without GPS, the first saved spot; other spot changes do not refetch.
+  final first = here != null
+      ? null
+      : await ref.watch(
+          mySpotsProvider.selectAsync(
+            (s) => s.isEmpty ? null : (lat: s.first.lat, lng: s.first.lng),
+          ),
+        );
+  final at = here ?? first ?? defaultConditionsPoint;
   try {
-    return await api.conditions(at.lat, at.lng);
+    final c = await api.conditions(at.lat, at.lng);
+    return c?.stamped(DateTime.now());
   } on Exception {
     return null;
   }

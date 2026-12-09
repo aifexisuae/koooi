@@ -66,6 +66,8 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Show weather, tides and your district for where you are. Your exact position is not stored.</string>
 	<key>NSCameraUsageDescription</key>
 	<string>Take a photo of your catch for your private diary.</string>
 	<key>NSPhotoLibraryUsageDescription</key>

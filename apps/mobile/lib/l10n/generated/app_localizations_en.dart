@@ -151,6 +151,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'Your catch diary is private and saved to your account.';
 
   @override
+  String get signInToCommunity => 'Sign in to join the community';
+
+  @override
+  String get signInToCommunityBody =>
+      'See posts from anglers near you, share your catches and follow others.';
+
+  @override
   String get errorInvalidEmail => 'Enter a valid email address.';
 
   @override
@@ -330,6 +337,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String nearDistrict(String district) {
     return 'Near $district';
   }
+
+  @override
+  String get nearYou => 'Near you';
+
+  @override
+  String get locationFinding => 'Finding your location…';
+
+  @override
+  String get locationOffTap => 'Location off · tap to allow';
 
   @override
   String get diary => 'Diary';
@@ -558,6 +574,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mapSpotSaved => 'Spot saved.';
+
+  @override
+  String get mapMyLocation => 'My location';
 
   @override
   String get mapSpotNotSaved =>

@@ -154,6 +154,13 @@ class AppLocalizationsMl extends AppLocalizations {
       'നിങ്ങളുടെ മീൻ ഡയറി സ്വകാര്യമാണ്, അത് നിങ്ങളുടെ അക്കൗണ്ടിൽ സൂക്ഷിക്കും.';
 
   @override
+  String get signInToCommunity => 'കമ്മ്യൂണിറ്റിയിൽ ചേരാൻ സൈൻ ഇൻ ചെയ്യുക';
+
+  @override
+  String get signInToCommunityBody =>
+      'അടുത്തുള്ള ചൂണ്ടക്കാരുടെ പോസ്റ്റുകൾ കാണുക, നിങ്ങളുടെ മീൻപിടിത്തം പങ്കിടുക, മറ്റുള്ളവരെ ഫോളോ ചെയ്യുക.';
+
+  @override
   String get errorInvalidEmail => 'ശരിയായ ഇമെയിൽ വിലാസം നൽകുക.';
 
   @override
@@ -336,6 +343,15 @@ class AppLocalizationsMl extends AppLocalizations {
   String nearDistrict(String district) {
     return '$district സമീപം';
   }
+
+  @override
+  String get nearYou => 'നിങ്ങളുടെ അടുത്ത്';
+
+  @override
+  String get locationFinding => 'നിങ്ങളുടെ സ്ഥലം കണ്ടെത്തുന്നു…';
+
+  @override
+  String get locationOffTap => 'ലൊക്കേഷൻ ഓഫാണ് · അനുവദിക്കാൻ ടാപ്പ് ചെയ്യുക';
 
   @override
   String get diary => 'ഡയറി';
@@ -568,6 +584,9 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get mapSpotSaved => 'സ്ഥലം സേവ് ചെയ്തു.';
+
+  @override
+  String get mapMyLocation => 'എന്റെ സ്ഥലം';
 
   @override
   String get mapSpotNotSaved =>

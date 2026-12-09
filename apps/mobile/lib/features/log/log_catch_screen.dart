@@ -111,11 +111,12 @@ class _LogCatchScreenState extends ConsumerState<LogCatchScreen> {
         : null;
   }
 
-  /// Guests start on a sample spot; signed-in anglers start with no spot.
+  /// Guests start on a sample spot; signed-in anglers start on their saved
+  /// spot nearest the phone (within 3 km), else no spot.
   String? get _effectiveSpot => _spotChosen
       ? _spotId
       : (ref.read(realDataProvider)
-            ? null
+            ? ref.read(nearestSpotIdProvider)
             : SampleConditions.savedSpotIds.first);
 
   Future<void> _save() async {
@@ -427,37 +428,43 @@ class _LogCatchScreenState extends ConsumerState<LogCatchScreen> {
               child: Text(l.logChange),
             ),
           ),
-          DropdownButtonFormField<String?>(
-            key: const Key('spot'),
-            initialValue: _effectiveSpot,
-            decoration: InputDecoration(
-              labelText: l.logWhere,
-              prefixIcon: const Icon(Icons.place_outlined),
+          // Rebuilt when the nearest spot becomes known (until the angler picks).
+          KeyedSubtree(
+            key: ValueKey(
+              _spotChosen ? 'chosen' : ref.watch(nearestSpotIdProvider),
             ),
-            isExpanded: true,
-            items: real
-                ? [
-                    DropdownMenuItem(value: null, child: Text(l.logNoSpot)),
-                    for (final s in mySpots)
-                      DropdownMenuItem(
-                        value: s.id,
-                        child: Text(s.label, overflow: TextOverflow.ellipsis),
-                      ),
-                  ]
-                : [
-                    for (final s in SampleData.spots)
-                      DropdownMenuItem(
-                        value: s.id,
-                        child: Text(
-                          s.name.of(locale),
-                          overflow: TextOverflow.ellipsis,
+            child: DropdownButtonFormField<String?>(
+              key: const Key('spot'),
+              initialValue: _effectiveSpot,
+              decoration: InputDecoration(
+                labelText: l.logWhere,
+                prefixIcon: const Icon(Icons.place_outlined),
+              ),
+              isExpanded: true,
+              items: real
+                  ? [
+                      DropdownMenuItem(value: null, child: Text(l.logNoSpot)),
+                      for (final s in mySpots)
+                        DropdownMenuItem(
+                          value: s.id,
+                          child: Text(s.label, overflow: TextOverflow.ellipsis),
                         ),
-                      ),
-                  ],
-            onChanged: (v) => setState(() {
-              _spotId = v;
-              _spotChosen = true;
-            }),
+                    ]
+                  : [
+                      for (final s in SampleData.spots)
+                        DropdownMenuItem(
+                          value: s.id,
+                          child: Text(
+                            s.name.of(locale),
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                    ],
+              onChanged: (v) => setState(() {
+                _spotId = v;
+                _spotChosen = true;
+              }),
+            ),
           ),
           const SizedBox(height: KoooiTokens.space3),
           Row(

@@ -58,6 +58,8 @@
   "privateProfileShort": "Private profile",
   "signInToLog": "Sign in to log your catches",
   "signInToLogBody": "Your catch diary is private and saved to your account.",
+  "signInToCommunity": "Sign in to join the community",
+  "signInToCommunityBody": "See posts from anglers near you, share your catches and follow others.",
   "errorInvalidEmail": "Enter a valid email address.",
   "errorInvalidCode": "That code is wrong or has expired. Check the latest email and try again.",
   "errorTooMany": "Too many attempts. Please wait a few minutes and try again.",
@@ -180,6 +182,9 @@
       }
     }
   },
+  "nearYou": "Near you",
+  "locationFinding": "Finding your location…",
+  "locationOffTap": "Location off · tap to allow",
   "diary": "Diary",
   "mapSearchHint": "Search places in Malayalam or English",
   "filterAll": "All",
@@ -269,6 +274,7 @@
   "mapSpotPrivateNote": "Private. Only you can see the exact place.",
   "mapSaveSpot": "Save spot",
   "mapSpotSaved": "Spot saved.",
+  "mapMyLocation": "My location",
   "mapSpotNotSaved": "Could not save the spot. Try again when online.",
   "mapSignInToSave": "Sign in to save your own spots.",
   "logSavedSyncing": "Saved. Your catch syncs to your account when you are online.",
