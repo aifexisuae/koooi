@@ -86,12 +86,14 @@ class FakeAuth implements AuthRepository {
     required String regionId,
     required String locale,
     required bool firstRun,
+    bool adultConfirmed = false,
   }) async {
     saved = {
       'displayName': displayName,
       'regionId': regionId,
       'locale': locale,
       'firstRun': firstRun,
+      'adultConfirmed': adultConfirmed,
     };
     _profile = Profile(
       displayName: displayName,
@@ -250,6 +252,7 @@ void main() {
       'regionId': 'd-tsr',
       'locale': 'ar',
       'firstRun': true,
+      'adultConfirmed': false,
     });
     expect(await db.readSetting('locale'), 'ar');
     // Saving moves on: the account screen closes and the app is in Arabic.
@@ -287,6 +290,12 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Please confirm you are 18 or older.'), findsOneWidget);
     expect(auth.saved, isNull);
+
+    await tapVisible(tester, find.byKey(const Key('adult')));
+    await tester.pumpAndSettle();
+    await tapVisible(tester, find.byKey(const Key('save')));
+    await tester.pumpAndSettle();
+    expect(auth.saved?['adultConfirmed'], true);
   });
 
   testWidgets('restored session adopts the language saved on the account', (
