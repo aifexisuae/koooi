@@ -12,3 +12,14 @@ export type FunctionReturns<F extends keyof PublicSchema["Functions"]> = PublicS
 
 export const SUPPORTED_LOCALES = ["ml", "en", "hi", "ar"] as const;
 export type SupportedLocale = (typeof SUPPORTED_LOCALES)[number];
+
+export type {
+  ConditionsCurrent,
+  ConditionsDay,
+  ConditionsHour,
+  ConditionsMarine,
+  ConditionsResponse,
+  ConditionsTide,
+  SwellData,
+} from "./conditions";
+export { FORECAST_DAYS } from "./conditions";

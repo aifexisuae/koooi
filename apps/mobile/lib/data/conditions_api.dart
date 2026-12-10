@@ -16,9 +16,14 @@ class LiveConditions {
     this.waveM,
     this.wavePeriodS,
     this.seaTempC,
+    this.waveDirDeg,
+    this.swellM,
+    this.swellPeriodS,
+    this.swellDirDeg,
     this.tides = const [],
     this.tideCurve = const [],
     this.days = const [],
+    this.hours = const [],
     this.sourceTime,
     this.fetchedAt,
   });
@@ -46,6 +51,10 @@ class LiveConditions {
       waveM: _n(marine?['wave_m']),
       wavePeriodS: _n(marine?['wave_period_s']),
       seaTempC: _n(marine?['sea_temp_c']),
+      waveDirDeg: _n(marine?['wave_direction_deg']),
+      swellM: _n(marine?['swell_wave_height_m']),
+      swellPeriodS: _n(marine?['swell_wave_period_s']),
+      swellDirDeg: _n(marine?['swell_wave_direction_deg']),
       tides: [
         for (final t in (j['tides'] as List?) ?? const [])
           if (t is Map &&
@@ -78,6 +87,26 @@ class LiveConditions {
               windMaxKmh: _n(d['wind_max_kmh']),
               windDirDeg: _n(d['wind_dir_deg']),
               weatherCode: _n(d['weather_code'])?.round(),
+              waveMaxM: _n(d['wave_height_max_m']),
+              swellMaxM: _n(d['swell_wave_height_max_m']),
+              swellPeriodMaxS: _n(d['swell_wave_period_max_s']),
+              swellDirDeg: _n(d['swell_wave_direction_deg']),
+            ),
+      ],
+      hours: [
+        for (final h in (j['hourly'] as List?) ?? const [])
+          if (h is Map && DateTime.tryParse('${h['time']}') != null)
+            HourForecast(
+              at: DateTime.parse('${h['time']}'),
+              tempC: _n(h['temp_c']),
+              windKmh: _n(h['wind_kmh']),
+              windDirDeg: _n(h['wind_dir_deg']),
+              rainChancePct: _n(h['rain_chance_pct']),
+              weatherCode: _n(h['weather_code'])?.round(),
+              waveM: _n(h['wave_height_m']),
+              swellM: _n(h['swell_wave_height_m']),
+              swellPeriodS: _n(h['swell_wave_period_s']),
+              swellDirDeg: _n(h['swell_wave_direction_deg']),
             ),
       ],
       sourceTime: DateTime.tryParse('${j['fetched_at']}')?.toLocal(),
@@ -127,13 +156,33 @@ class LiveConditions {
   final double? waveM;
   final double? wavePeriodS;
   final double? seaTempC;
+
+  /// Where the combined sea comes from, degrees clockwise from north.
+  final double? waveDirDeg;
+
+  /// Swell now: height, period and where it comes from.
+  final double? swellM;
+  final double? swellPeriodS;
+  final double? swellDirDeg;
   final List<Tide> tides;
 
   /// Hourly modelled sea level (wall-clock times), for the tide chart.
   final List<({DateTime at, double heightM})> tideCurve;
 
-  /// Today and the next days, in order.
+  /// Today and the next days (up to 16), in order.
   final List<DayForecast> days;
+
+  /// Every forecast hour from midnight today (wall-clock times), in order.
+  final List<HourForecast> hours;
+
+  /// Hours from the one that holds [now] onwards.
+  List<HourForecast> hoursFrom(DateTime now) {
+    final start = DateTime(now.year, now.month, now.day, now.hour);
+    return [
+      for (final h in hours)
+        if (!h.at.isBefore(start)) h,
+    ];
+  }
 
   /// When the provider's data was fetched (shared cache), if known.
   final DateTime? sourceTime;
@@ -153,9 +202,14 @@ class LiveConditions {
     waveM: waveM,
     wavePeriodS: wavePeriodS,
     seaTempC: seaTempC,
+    waveDirDeg: waveDirDeg,
+    swellM: swellM,
+    swellPeriodS: swellPeriodS,
+    swellDirDeg: swellDirDeg,
     tides: tides,
     tideCurve: tideCurve,
     days: days,
+    hours: hours,
     sourceTime: sourceTime,
     fetchedAt: at,
   );
@@ -173,6 +227,10 @@ class DayForecast {
     this.windMaxKmh,
     this.windDirDeg,
     this.weatherCode,
+    this.waveMaxM,
+    this.swellMaxM,
+    this.swellPeriodMaxS,
+    this.swellDirDeg,
   });
   final DateTime date;
   final double? tempMaxC;
@@ -181,6 +239,42 @@ class DayForecast {
   final double? windMaxKmh;
   final double? windDirDeg;
   final int? weatherCode;
+
+  /// Highest combined sea and swell of the day; null inland and past the
+  /// end of the wave model.
+  final double? waveMaxM;
+  final double? swellMaxM;
+  final double? swellPeriodMaxS;
+
+  /// Where the day's swell mostly comes from, degrees from north.
+  final double? swellDirDeg;
+}
+
+/// One hour of the forecast. Marine readings are null inland and past the
+/// end of the wave model.
+class HourForecast {
+  const HourForecast({
+    required this.at,
+    this.tempC,
+    this.windKmh,
+    this.windDirDeg,
+    this.rainChancePct,
+    this.weatherCode,
+    this.waveM,
+    this.swellM,
+    this.swellPeriodS,
+    this.swellDirDeg,
+  });
+  final DateTime at;
+  final double? tempC;
+  final double? windKmh;
+  final double? windDirDeg;
+  final double? rainChancePct;
+  final int? weatherCode;
+  final double? waveM;
+  final double? swellM;
+  final double? swellPeriodS;
+  final double? swellDirDeg;
 }
 
 /// A public place curated by the Koooi team (FR-02).

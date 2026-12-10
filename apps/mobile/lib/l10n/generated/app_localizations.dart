@@ -2673,6 +2673,48 @@ abstract class AppLocalizations {
   /// **'Sea level, next two days'**
   String get tideChartTitle;
 
+  /// No description provided for @hourlyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Hour by hour'**
+  String get hourlyTitle;
+
+  /// No description provided for @hourNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Now'**
+  String get hourNow;
+
+  /// No description provided for @swellTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Swell'**
+  String get swellTitle;
+
+  /// No description provided for @swellHeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Swell height'**
+  String get swellHeight;
+
+  /// No description provided for @swellPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Period'**
+  String get swellPeriod;
+
+  /// No description provided for @swellFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'From {degrees}°'**
+  String swellFrom(String degrees);
+
+  /// No description provided for @swellNoData.
+  ///
+  /// In en, this message translates to:
+  /// **'No swell forecast this far ahead'**
+  String get swellNoData;
+
   /// No description provided for @tideChartNow.
   ///
   /// In en, this message translates to:

@@ -2,7 +2,8 @@
 // caller (guest or signed in). The position is rounded to a 0.1 degree grid
 // cell before anything else; only the cell centre is sent to the provider,
 // and one cached forecast per cell is shared for conditions.cache_minutes.
-// Returns the normalised forecast, or 503 { error: "conditions_disabled" }
+// Returns the normalised 16-day forecast with hourly swell (contract:
+// ConditionsResponse in packages/contracts), or 503 { error: "conditions_disabled" }
 // while the conditions.open_meteo flag is off.
 import { createClient } from "npm:@supabase/supabase-js@2";
 

@@ -1421,6 +1421,29 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tideChartTitle => 'Sea level, next two days';
 
   @override
+  String get hourlyTitle => 'Hour by hour';
+
+  @override
+  String get hourNow => 'Now';
+
+  @override
+  String get swellTitle => 'Swell';
+
+  @override
+  String get swellHeight => 'Swell height';
+
+  @override
+  String get swellPeriod => 'Period';
+
+  @override
+  String swellFrom(String degrees) {
+    return 'From $degrees°';
+  }
+
+  @override
+  String get swellNoData => 'No swell forecast this far ahead';
+
+  @override
   String get tideChartNow => 'Now';
 
   @override

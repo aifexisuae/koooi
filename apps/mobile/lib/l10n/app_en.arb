@@ -689,6 +689,20 @@
     }
   },
   "tideChartTitle": "Sea level, next two days",
+  "hourlyTitle": "Hour by hour",
+  "hourNow": "Now",
+  "swellTitle": "Swell",
+  "swellHeight": "Swell height",
+  "swellPeriod": "Period",
+  "swellFrom": "From {degrees}°",
+  "swellNoData": "No swell forecast this far ahead",
+  "@swellFrom": {
+    "placeholders": {
+      "degrees": {
+        "type": "String"
+      }
+    }
+  },
   "tideChartNow": "Now",
   "dataTime": "Forecast data from {time}",
   "@dataTime": {
