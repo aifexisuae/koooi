@@ -129,6 +129,10 @@ class _EntryCard extends ConsumerWidget {
       if (entry.lengthCm != null)
         '${fmt.number(entry.lengthCm!, decimals: 0)} cm',
       if (entry.released) l.released,
+      if (entry.technique != null) l.technique(entry.technique!),
+      if (entry.bait != null) entry.bait!,
+      if (entry.depthM != null) '${fmt.number(entry.depthM!, decimals: 0)} m',
+      if (entry.tideState != null) l.tideState(entry.tideState!),
     ];
     return Card(
       child: Padding(

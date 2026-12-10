@@ -27,7 +27,17 @@ class DiaryEntry {
     this.released = false,
     this.draftId,
     this.photoPath,
+    this.bait,
+    this.technique,
+    this.depthM,
+    this.tideState,
   });
+
+  /// Catch details saved on the phone (schema 6).
+  final String? bait;
+  final String? technique;
+  final double? depthM;
+  final String? tideState;
   final String key;
   final String? speciesId;
 
@@ -82,6 +92,10 @@ final diaryProvider = Provider<List<DiaryEntry>>((ref) {
             released: d.released,
             draftId: d.id,
             photoPath: d.photoPath,
+            bait: d.bait,
+            technique: d.technique,
+            depthM: d.depthM,
+            tideState: d.tideState,
             source: d.syncState == 'synced'
                 ? EntrySource.synced
                 : EntrySource.waiting,
@@ -101,6 +115,10 @@ final diaryProvider = Provider<List<DiaryEntry>>((ref) {
           released: d.released,
           draftId: d.id,
           photoPath: d.photoPath,
+          bait: d.bait,
+          technique: d.technique,
+          depthM: d.depthM,
+          tideState: d.tideState,
           source: EntrySource.phone,
         ),
     for (final c in SampleData.catches)

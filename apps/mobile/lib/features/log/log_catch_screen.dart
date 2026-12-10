@@ -3,7 +3,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../app/palette.dart';
 import '../../app/providers.dart';
+import '../../data/conditions_api.dart';
+import '../conditions/conditions_panel.dart'
+    show weatherColour, weatherIconFilled;
 import '../../data/catch_photos.dart';
 import '../../data/catch_sync.dart';
 import '../../data/data_providers.dart';
@@ -49,11 +53,31 @@ class _LogCatchScreenState extends ConsumerState<LogCatchScreen> {
   final _length = TextEditingController();
   final _bait = TextEditingController();
   final _note = TextEditingController();
+  final _hook = TextEditingController();
+  final _depth = TextEditingController();
+  final _waterTemp = TextEditingController();
+  String? _technique;
+  String? _tide;
+
+  /// Weather when caught; filled from the live forecast once, then the
+  /// angler's to change or clear.
+  _Weather? _weather;
+  var _prefilled = false;
   final _form = GlobalKey<FormState>();
+
+  List<TextEditingController> get _texts => [
+    _weight,
+    _length,
+    _bait,
+    _note,
+    _hook,
+    _depth,
+    _waterTemp,
+  ];
 
   @override
   void dispose() {
-    for (final c in [_weight, _length, _bait, _note]) {
+    for (final c in _texts) {
       c.dispose();
     }
     super.dispose();
@@ -69,10 +93,31 @@ class _LogCatchScreenState extends ConsumerState<LogCatchScreen> {
     _private = true;
     _spotId = null;
     _spotChosen = false;
-    for (final c in [_weight, _length, _bait, _note]) {
+    _technique = null;
+    _tide = null;
+    _weather = null;
+    _prefilled = false;
+    for (final c in _texts) {
       c.clear();
     }
   });
+
+  /// Fills water temperature, tide and weather from the live forecast when
+  /// the catch is from the last few hours. Never overwrites the angler.
+  void _prefill() {
+    if (_prefilled) return;
+    _prefilled = true;
+    final c = ref.read(liveConditionsProvider).value;
+    if (c == null) return;
+    final now = ref.read(nowProvider);
+    final caught = _caughtAt ?? now;
+    if (now.difference(caught).inHours.abs() > 3) return;
+    if (_waterTemp.text.isEmpty && c.seaTempC != null) {
+      _waterTemp.text = c.seaTempC!.toStringAsFixed(1);
+    }
+    _tide ??= c.tideStateAt(caught);
+    _weather ??= _Weather.from(c);
+  }
 
   Future<void> _withPhoto(PhotoSource source) async {
     final String? path;
@@ -99,6 +144,7 @@ class _LogCatchScreenState extends ConsumerState<LogCatchScreen> {
   void _choose(String? speciesId) => setState(() {
     _speciesId = speciesId;
     _step = _Step.details;
+    _prefill();
   });
 
   double? _parse(String v) => double.tryParse(v.trim().replaceAll(',', '.'));
@@ -107,6 +153,14 @@ class _LogCatchScreenState extends ConsumerState<LogCatchScreen> {
     if (v == null || v.trim().isEmpty) return null;
     final n = _parse(v);
     return n == null || n <= 0 || n > 1000
+        ? AppLocalizations.of(context).logInvalidNumber
+        : null;
+  }
+
+  String? _validateTemp(String? v) {
+    if (v == null || v.trim().isEmpty) return null;
+    final n = _parse(v);
+    return n == null || n < -2 || n > 40
         ? AppLocalizations.of(context).logInvalidNumber
         : null;
   }
@@ -138,6 +192,16 @@ class _LogCatchScreenState extends ConsumerState<LogCatchScreen> {
             lengthCm: Value(_parse(_length.text)),
             bait: Value(text(_bait)),
             note: Value(text(_note)),
+            hookSize: Value(text(_hook)),
+            technique: Value(_technique),
+            depthM: Value(_parse(_depth.text)),
+            waterTempC: Value(_parse(_waterTemp.text)),
+            tideState: Value(_tide),
+            weatherCode: Value(_weather?.code),
+            airTempC: Value(_weather?.airTempC),
+            windKmh: Value(_weather?.windKmh),
+            windDirDeg: Value(_weather?.windDirDeg),
+            waveM: Value(_weather?.waveM),
             released: Value(_released),
             isPrivate: Value(_private),
             hasPhoto: Value(_hasPhoto),
@@ -378,155 +442,441 @@ class _LogCatchScreenState extends ConsumerState<LogCatchScreen> {
     final real = ref.watch(realDataProvider);
     final mySpots = ref.watch(mySpotsProvider).value ?? const [];
     final DateTime caught = _caughtAt ?? ref.watch(nowProvider);
+    // Every field stays built (not lazily like a list), so the whole form
+    // validates and tests can reach the save button.
     return Form(
       key: _form,
-      child: ListView(
+      child: SingleChildScrollView(
         padding: const EdgeInsetsDirectional.all(KoooiTokens.space4),
-        children: [
-          Text(l.logDetails, style: Theme.of(context).textTheme.titleLarge),
-          const SizedBox(height: KoooiTokens.space3),
-          Card(
-            child: ListTile(
-              leading: species == null
-                  ? const Icon(Icons.help_outline)
-                  : SpeciesAvatar(species: species, size: 40),
-              title: species == null
-                  ? Text(l.unknownSpecies)
-                  : SpeciesNames(species: species, dense: true),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(l.logDetails, style: Theme.of(context).textTheme.titleLarge),
+            const SizedBox(height: KoooiTokens.space3),
+            Card(
+              child: ListTile(
+                leading: species == null
+                    ? const Icon(Icons.help_outline)
+                    : SpeciesAvatar(species: species, size: 40),
+                title: species == null
+                    ? Text(l.unknownSpecies)
+                    : SpeciesNames(species: species, dense: true),
+                trailing: TextButton(
+                  onPressed: () => setState(() => _step = _Step.pick),
+                  child: Text(l.logChange),
+                ),
+              ),
+            ),
+            const SizedBox(height: KoooiTokens.space3),
+            ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: const Icon(Icons.schedule),
+              title: Text(l.logWhen),
+              subtitle: Text(fmt.dateTime(caught)),
               trailing: TextButton(
-                onPressed: () => setState(() => _step = _Step.pick),
+                onPressed: () async {
+                  final picked = await showDatePicker(
+                    context: context,
+                    initialDate: caught,
+                    firstDate: DateTime(2020),
+                    lastDate: caught,
+                  );
+                  if (picked != null) {
+                    setState(() {
+                      _caughtAt = DateTime(
+                        picked.year,
+                        picked.month,
+                        picked.day,
+                        caught.hour,
+                        caught.minute,
+                      );
+                      // The forecast only describes the last few hours.
+                      final now = ref.read(nowProvider);
+                      if (now.difference(_caughtAt!).inHours > 3) {
+                        _weather = null;
+                        _tide = null;
+                      }
+                    });
+                  }
+                },
                 child: Text(l.logChange),
               ),
             ),
-          ),
-          const SizedBox(height: KoooiTokens.space3),
-          ListTile(
-            contentPadding: EdgeInsets.zero,
-            leading: const Icon(Icons.schedule),
-            title: Text(l.logWhen),
-            subtitle: Text(fmt.dateTime(caught)),
-            trailing: TextButton(
-              onPressed: () async {
-                final picked = await showDatePicker(
-                  context: context,
-                  initialDate: caught,
-                  firstDate: DateTime(2020),
-                  lastDate: caught,
-                );
-                if (picked != null) {
-                  setState(
-                    () => _caughtAt = DateTime(
-                      picked.year,
-                      picked.month,
-                      picked.day,
-                      caught.hour,
-                      caught.minute,
-                    ),
-                  );
-                }
-              },
-              child: Text(l.logChange),
-            ),
-          ),
-          // Rebuilt when the nearest spot becomes known (until the angler picks).
-          KeyedSubtree(
-            key: ValueKey(
-              _spotChosen ? 'chosen' : ref.watch(nearestSpotIdProvider),
-            ),
-            child: DropdownButtonFormField<String?>(
-              key: const Key('spot'),
-              initialValue: _effectiveSpot,
-              decoration: InputDecoration(
-                labelText: l.logWhere,
-                prefixIcon: const Icon(Icons.place_outlined),
+            // Rebuilt when the nearest spot becomes known (until the angler picks).
+            KeyedSubtree(
+              key: ValueKey(
+                _spotChosen ? 'chosen' : ref.watch(nearestSpotIdProvider),
               ),
-              isExpanded: true,
-              items: real
-                  ? [
-                      DropdownMenuItem(value: null, child: Text(l.logNoSpot)),
-                      for (final s in mySpots)
-                        DropdownMenuItem(
-                          value: s.id,
-                          child: Text(s.label, overflow: TextOverflow.ellipsis),
-                        ),
-                    ]
-                  : [
-                      for (final s in SampleData.spots)
-                        DropdownMenuItem(
-                          value: s.id,
-                          child: Text(
-                            s.name.of(locale),
-                            overflow: TextOverflow.ellipsis,
+              child: DropdownButtonFormField<String?>(
+                key: const Key('spot'),
+                initialValue: _effectiveSpot,
+                decoration: InputDecoration(
+                  labelText: l.logWhere,
+                  prefixIcon: const Icon(Icons.place_outlined),
+                ),
+                isExpanded: true,
+                items: real
+                    ? [
+                        DropdownMenuItem(value: null, child: Text(l.logNoSpot)),
+                        for (final s in mySpots)
+                          DropdownMenuItem(
+                            value: s.id,
+                            child: Text(
+                              s.label,
+                              overflow: TextOverflow.ellipsis,
+                            ),
                           ),
-                        ),
-                    ],
-              onChanged: (v) => setState(() {
-                _spotId = v;
-                _spotChosen = true;
+                      ]
+                    : [
+                        for (final s in SampleData.spots)
+                          DropdownMenuItem(
+                            value: s.id,
+                            child: Text(
+                              s.name.of(locale),
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
+                      ],
+                onChanged: (v) => setState(() {
+                  _spotId = v;
+                  _spotChosen = true;
+                }),
+              ),
+            ),
+            const SizedBox(height: KoooiTokens.space5),
+            _Section(icon: Icons.straighten, title: l.logSectionCatch),
+            Row(
+              children: [
+                Expanded(
+                  child: TextFormField(
+                    key: const Key('weight'),
+                    controller: _weight,
+                    keyboardType: const TextInputType.numberWithOptions(
+                      decimal: true,
+                    ),
+                    decoration: InputDecoration(labelText: l.logWeightKg),
+                    validator: _validateNumber,
+                  ),
+                ),
+                const SizedBox(width: KoooiTokens.space3),
+                Expanded(
+                  child: TextFormField(
+                    key: const Key('length'),
+                    controller: _length,
+                    keyboardType: const TextInputType.numberWithOptions(
+                      decimal: true,
+                    ),
+                    decoration: InputDecoration(labelText: l.logLengthCm),
+                    validator: _validateNumber,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: KoooiTokens.space5),
+            _Section(icon: Icons.phishing, title: l.logSectionTackle),
+            TextFormField(
+              key: const Key('bait'),
+              controller: _bait,
+              maxLength: 80,
+              decoration: InputDecoration(labelText: l.logBaitLure),
+            ),
+            Wrap(
+              spacing: KoooiTokens.space2,
+              children: [
+                for (final b in _baitPresets)
+                  ActionChip(
+                    label: Text(l.baitPreset(b)),
+                    onPressed: () =>
+                        setState(() => _bait.text = l.baitPreset(b)),
+                  ),
+              ],
+            ),
+            const SizedBox(height: KoooiTokens.space3),
+            TextFormField(
+              key: const Key('hookSize'),
+              controller: _hook,
+              maxLength: 20,
+              decoration: InputDecoration(
+                labelText: l.logHookSize,
+                hintText: l.logHookHint,
+              ),
+            ),
+            Text(l.logTechnique, style: Theme.of(context).textTheme.labelLarge),
+            const SizedBox(height: KoooiTokens.space1),
+            Wrap(
+              spacing: KoooiTokens.space2,
+              runSpacing: KoooiTokens.space1,
+              children: [
+                for (final t in _techniques)
+                  ChoiceChip(
+                    key: Key('technique-$t'),
+                    label: Text(l.technique(t)),
+                    selected: _technique == t,
+                    onSelected: (on) =>
+                        setState(() => _technique = on ? t : null),
+                  ),
+              ],
+            ),
+            const SizedBox(height: KoooiTokens.space5),
+            _Section(icon: Icons.water, title: l.logSectionWater),
+            Row(
+              children: [
+                Expanded(
+                  child: TextFormField(
+                    key: const Key('depth'),
+                    controller: _depth,
+                    keyboardType: const TextInputType.numberWithOptions(
+                      decimal: true,
+                    ),
+                    decoration: InputDecoration(labelText: l.logDepthM),
+                    validator: _validateNumber,
+                  ),
+                ),
+                const SizedBox(width: KoooiTokens.space3),
+                Expanded(
+                  child: TextFormField(
+                    key: const Key('waterTemp'),
+                    controller: _waterTemp,
+                    keyboardType: const TextInputType.numberWithOptions(
+                      decimal: true,
+                    ),
+                    decoration: InputDecoration(labelText: l.logWaterTempC),
+                    validator: _validateTemp,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: KoooiTokens.space3),
+            Text(l.logTideState, style: Theme.of(context).textTheme.labelLarge),
+            const SizedBox(height: KoooiTokens.space1),
+            Wrap(
+              spacing: KoooiTokens.space2,
+              children: [
+                for (final t in const ['rising', 'high', 'falling', 'low'])
+                  ChoiceChip(
+                    key: Key('tide-$t'),
+                    label: Text(l.tideState(t)),
+                    selected: _tide == t,
+                    onSelected: (on) => setState(() => _tide = on ? t : null),
+                  ),
+              ],
+            ),
+            const SizedBox(height: KoooiTokens.space5),
+            _Section(icon: Icons.cloud_outlined, title: l.logSectionWeather),
+            _WeatherCard(
+              weather: _weather,
+              canFill: ref.watch(liveConditionsProvider).value != null,
+              onClear: () => setState(() => _weather = null),
+              onFill: () => setState(() {
+                final c = ref.read(liveConditionsProvider).value;
+                if (c != null) _weather = _Weather.from(c);
               }),
             ),
-          ),
-          const SizedBox(height: KoooiTokens.space3),
+            const SizedBox(height: KoooiTokens.space5),
+            _Section(icon: Icons.edit_note, title: l.logNote),
+            TextFormField(
+              key: const Key('note'),
+              controller: _note,
+              maxLines: 4,
+              maxLength: 2000,
+              decoration: InputDecoration(labelText: l.logNote),
+            ),
+            SwitchListTile(
+              contentPadding: EdgeInsets.zero,
+              title: Text(l.logReleased),
+              value: _released,
+              onChanged: (v) => setState(() => _released = v),
+            ),
+            SwitchListTile(
+              contentPadding: EdgeInsets.zero,
+              title: Text(l.logKeepPrivate),
+              subtitle: Text(l.logKeepPrivateHelp),
+              value: _private,
+              onChanged: (v) => setState(() => _private = v),
+            ),
+            const SizedBox(height: KoooiTokens.space4),
+            SizedBox(
+              height: 56,
+              child: FilledButton.icon(
+                key: const Key('saveCatch'),
+                onPressed: _save,
+                icon: const Icon(Icons.save_outlined),
+                label: Text(real ? l.logSaveCatch : l.logSaveDraft),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+const _baitPresets = [
+  'liveBait',
+  'squid',
+  'sardine',
+  'prawn',
+  'jig',
+  'popper',
+  'softPlastic',
+  'spoon',
+  'trolling',
+];
+
+const _techniques = [
+  'trolling',
+  'jigging',
+  'bottom',
+  'popping',
+  'casting',
+  'liveBait',
+  'handline',
+  'spinning',
+  'fly',
+  'other',
+];
+
+/// The weather saved with a catch.
+class _Weather {
+  const _Weather({
+    this.code,
+    this.airTempC,
+    this.windKmh,
+    this.windDirDeg,
+    this.waveM,
+  });
+
+  factory _Weather.from(LiveConditions c) => _Weather(
+    code: c.weatherCode,
+    airTempC: c.tempC,
+    windKmh: c.windKmh,
+    windDirDeg: c.windDirDeg,
+    waveM: c.waveM,
+  );
+
+  final int? code;
+  final double? airTempC;
+  final double? windKmh;
+  final double? windDirDeg;
+  final double? waveM;
+}
+
+class _Section extends StatelessWidget {
+  const _Section({required this.icon, required this.title});
+  final IconData icon;
+  final String title;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsetsDirectional.only(bottom: KoooiTokens.space2),
+    child: Row(
+      children: [
+        Icon(icon, size: 20, color: context.palette.primary),
+        const SizedBox(width: KoooiTokens.space2),
+        Text(
+          title,
+          style: Theme.of(context).textTheme.titleMedium
+              ?.copyWith(fontWeight: FontWeight.w700),
+        ),
+      ],
+    ),
+  );
+}
+
+class _WeatherCard extends StatelessWidget {
+  const _WeatherCard({
+    required this.weather,
+    required this.canFill,
+    required this.onClear,
+    required this.onFill,
+  });
+  final _Weather? weather;
+  final bool canFill;
+  final VoidCallback onClear;
+  final VoidCallback onFill;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final fmt = Fmt(context);
+    final p = context.palette;
+    final w = weather;
+    String n(double v, [int d = 0]) => fmt.number(v, decimals: d);
+    if (w == null) {
+      return Container(
+        key: const Key('weatherEmpty'),
+        padding: const EdgeInsetsDirectional.all(KoooiTokens.space3),
+        decoration: BoxDecoration(
+          color: p.blue50,
+          borderRadius: BorderRadius.circular(KoooiTokens.radiusLg),
+        ),
+        child: Row(
+          children: [
+            Expanded(child: Text(l.logWeatherNone)),
+            if (canFill)
+              TextButton(onPressed: onFill, child: Text(l.logWeatherFill)),
+          ],
+        ),
+      );
+    }
+    final facts = <(IconData, String)>[
+      if (w.airTempC != null) (Icons.thermostat, '${n(w.airTempC!)} °C'),
+      if (w.windKmh != null) (Icons.air, '${n(w.windKmh!)} km/h'),
+      if (w.waveM != null) (Icons.waves, '${n(w.waveM!, 1)} m'),
+    ];
+    return Container(
+      key: const Key('weatherAuto'),
+      padding: const EdgeInsetsDirectional.all(KoooiTokens.space3),
+      decoration: BoxDecoration(
+        color: p.blue50,
+        borderRadius: BorderRadius.circular(KoooiTokens.radiusLg),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
           Row(
             children: [
-              Expanded(
-                child: TextFormField(
-                  key: const Key('weight'),
-                  controller: _weight,
-                  keyboardType: const TextInputType.numberWithOptions(
-                    decimal: true,
-                  ),
-                  decoration: InputDecoration(labelText: l.logWeightKg),
-                  validator: _validateNumber,
+              if (w.code != null) ...[
+                Icon(
+                  weatherIconFilled(w.code!),
+                  color: weatherColour(w.code!),
+                  size: 32,
                 ),
-              ),
-              const SizedBox(width: KoooiTokens.space3),
-              Expanded(
-                child: TextFormField(
-                  key: const Key('length'),
-                  controller: _length,
-                  keyboardType: const TextInputType.numberWithOptions(
-                    decimal: true,
+                const SizedBox(width: KoooiTokens.space2),
+                Expanded(
+                  child: Text(
+                    l.weather(w.code!),
+                    style: const TextStyle(fontWeight: FontWeight.w700),
                   ),
-                  decoration: InputDecoration(labelText: l.logLengthCm),
-                  validator: _validateNumber,
                 ),
+              ] else
+                const Spacer(),
+              IconButton(
+                tooltip: l.logWeatherClear,
+                icon: const Icon(Icons.close),
+                onPressed: onClear,
               ),
             ],
           ),
-          const SizedBox(height: KoooiTokens.space3),
-          TextFormField(
-            controller: _bait,
-            decoration: InputDecoration(labelText: l.logBait),
+          Wrap(
+            spacing: KoooiTokens.space4,
+            children: [
+              for (final (icon, text) in facts)
+                Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(icon, size: 18, color: p.primary),
+                    const SizedBox(width: KoooiTokens.space1),
+                    Text(text, textDirection: TextDirection.ltr),
+                  ],
+                ),
+            ],
           ),
-          const SizedBox(height: KoooiTokens.space3),
-          TextFormField(
-            controller: _note,
-            maxLines: 3,
-            decoration: InputDecoration(labelText: l.logNote),
-          ),
-          SwitchListTile(
-            contentPadding: EdgeInsets.zero,
-            title: Text(l.logReleased),
-            value: _released,
-            onChanged: (v) => setState(() => _released = v),
-          ),
-          SwitchListTile(
-            contentPadding: EdgeInsets.zero,
-            title: Text(l.logKeepPrivate),
-            subtitle: Text(l.logKeepPrivateHelp),
-            value: _private,
-            onChanged: (v) => setState(() => _private = v),
-          ),
-          const SizedBox(height: KoooiTokens.space4),
-          SizedBox(
-            height: 56,
-            child: FilledButton.icon(
-              key: const Key('saveCatch'),
-              onPressed: _save,
-              icon: const Icon(Icons.save_outlined),
-              label: Text(real ? l.logSaveCatch : l.logSaveDraft),
-            ),
+          const SizedBox(height: KoooiTokens.space1),
+          Text(
+            l.logWeatherAuto,
+            style: Theme.of(context).textTheme.bodySmall
+                ?.copyWith(color: KoooiTokens.textMuted),
           ),
         ],
       ),

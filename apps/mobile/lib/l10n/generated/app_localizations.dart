@@ -3284,6 +3284,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Trip'**
   String get trackDistance;
+
+  /// No description provided for @logSectionCatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Catch'**
+  String get logSectionCatch;
+
+  /// No description provided for @logSectionTackle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tackle and method'**
+  String get logSectionTackle;
+
+  /// No description provided for @logSectionWater.
+  ///
+  /// In en, this message translates to:
+  /// **'Water'**
+  String get logSectionWater;
+
+  /// No description provided for @logSectionWeather.
+  ///
+  /// In en, this message translates to:
+  /// **'Weather when caught'**
+  String get logSectionWeather;
+
+  /// No description provided for @logBaitLure.
+  ///
+  /// In en, this message translates to:
+  /// **'Bait or lure'**
+  String get logBaitLure;
+
+  /// No description provided for @baitPreset.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, liveBait{Live bait} squid{Squid} sardine{Sardine} prawn{Prawn} jig{Jig} popper{Popper} softPlastic{Soft plastic} spoon{Spoon} other{Trolling lure}}'**
+  String baitPreset(String kind);
+
+  /// No description provided for @logHookSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Hook size'**
+  String get logHookSize;
+
+  /// No description provided for @logHookHint.
+  ///
+  /// In en, this message translates to:
+  /// **'For example 4/0'**
+  String get logHookHint;
+
+  /// No description provided for @logTechnique.
+  ///
+  /// In en, this message translates to:
+  /// **'Technique'**
+  String get logTechnique;
+
+  /// No description provided for @technique.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, trolling{Trolling} jigging{Jigging} bottom{Bottom fishing} popping{Popping} casting{Casting} liveBait{Live baiting} handline{Handline} spinning{Spinning} fly{Fly} other{Other}}'**
+  String technique(String kind);
+
+  /// No description provided for @logDepthM.
+  ///
+  /// In en, this message translates to:
+  /// **'Water depth (m)'**
+  String get logDepthM;
+
+  /// No description provided for @logWaterTempC.
+  ///
+  /// In en, this message translates to:
+  /// **'Water temperature (°C)'**
+  String get logWaterTempC;
+
+  /// No description provided for @logTideState.
+  ///
+  /// In en, this message translates to:
+  /// **'Tide'**
+  String get logTideState;
+
+  /// No description provided for @tideState.
+  ///
+  /// In en, this message translates to:
+  /// **'{state, select, rising{Rising} falling{Falling} high{High} other{Low}}'**
+  String tideState(String state);
+
+  /// No description provided for @logWeatherAuto.
+  ///
+  /// In en, this message translates to:
+  /// **'Filled in from the live forecast. Change anything that is wrong.'**
+  String get logWeatherAuto;
+
+  /// No description provided for @logWeatherNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No live forecast for this time. Fill in what you remember.'**
+  String get logWeatherNone;
+
+  /// No description provided for @logWeatherClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear weather'**
+  String get logWeatherClear;
+
+  /// No description provided for @logWeatherFill.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill from forecast'**
+  String get logWeatherFill;
 }
 
 class _AppLocalizationsDelegate

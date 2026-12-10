@@ -96,6 +96,22 @@ class LiveConditions {
     return (high: pick(true), low: pick(false));
   }
 
+  /// The tide at [t] from the modelled turns: high or low within 45
+  /// minutes of a turn, else rising (heading to a high) or falling. Null
+  /// outside the modelled period.
+  String? tideStateAt(DateTime t) {
+    if (tides.isEmpty) return null;
+    for (final tide in tides) {
+      if (tide.at.difference(t).inMinutes.abs() <= 45) {
+        return tide.high ? 'high' : 'low';
+      }
+    }
+    final next = tides.where((x) => x.at.isAfter(t)).firstOrNull;
+    final prev = tides.where((x) => !x.at.isAfter(t)).lastOrNull;
+    if (next == null || prev == null) return null;
+    return next.high ? 'rising' : 'falling';
+  }
+
   final String attribution;
   final double? tempC;
   final double? windKmh;

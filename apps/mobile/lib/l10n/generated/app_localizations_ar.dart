@@ -1761,4 +1761,95 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get trackDistance => 'الرحلة';
+
+  @override
+  String get logSectionCatch => 'الصيد';
+
+  @override
+  String get logSectionTackle => 'العدة والطريقة';
+
+  @override
+  String get logSectionWater => 'الماء';
+
+  @override
+  String get logSectionWeather => 'الطقس وقت الصيد';
+
+  @override
+  String get logBaitLure => 'الطُعم أو الطُعم الصناعي';
+
+  @override
+  String baitPreset(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'liveBait': 'طُعم حي',
+      'squid': 'حبار',
+      'sardine': 'سردين',
+      'prawn': 'روبيان',
+      'jig': 'جيغ',
+      'popper': 'بوبر',
+      'softPlastic': 'طُعم بلاستيكي',
+      'spoon': 'ملعقة',
+      'other': 'طُعم جر',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get logHookSize => 'مقاس الخطاف';
+
+  @override
+  String get logHookHint => 'مثلًا 4/0';
+
+  @override
+  String get logTechnique => 'الأسلوب';
+
+  @override
+  String technique(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'trolling': 'الجر',
+      'jigging': 'الجيغ',
+      'bottom': 'صيد القاع',
+      'popping': 'البوبنغ',
+      'casting': 'الرمي',
+      'liveBait': 'الطُعم الحي',
+      'handline': 'الخيط اليدوي',
+      'spinning': 'السبننغ',
+      'fly': 'الذبابة',
+      'other': 'أخرى',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get logDepthM => 'عمق الماء (م)';
+
+  @override
+  String get logWaterTempC => 'حرارة الماء (°م)';
+
+  @override
+  String get logTideState => 'المد والجزر';
+
+  @override
+  String tideState(String state) {
+    String _temp0 = intl.Intl.selectLogic(state, {
+      'rising': 'مدّ صاعد',
+      'falling': 'جزر نازل',
+      'high': 'مدّ عالٍ',
+      'other': 'جزر منخفض',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get logWeatherAuto =>
+      'مُعبأ من التوقعات المباشرة. غيّر ما هو غير صحيح.';
+
+  @override
+  String get logWeatherNone =>
+      'لا توجد توقعات مباشرة لهذا الوقت. املأ ما تتذكره.';
+
+  @override
+  String get logWeatherClear => 'مسح الطقس';
+
+  @override
+  String get logWeatherFill => 'املأ من التوقعات';
 }
