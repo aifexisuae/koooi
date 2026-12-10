@@ -147,7 +147,7 @@ class _OffshorePanelState extends ConsumerState<OffshorePanel> {
                 ),
                 if (rec != null)
                   stat(
-                    l.trackStart,
+                    l.trackDistance,
                     '${(rec.distanceM / metresPerNm).toStringAsFixed(1)} nm',
                     key: const Key('trackDistance'),
                   ),

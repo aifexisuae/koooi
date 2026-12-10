@@ -1758,4 +1758,30 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get sosNoPosition =>
       'स्थिति अभी पता नहीं। लोकेशन चालू करें और GPS की प्रतीक्षा करें।';
+
+  @override
+  String get seaStateTitle => 'समुद्र';
+
+  @override
+  String seaState(String state) {
+    String _temp0 = intl.Intl.selectLogic(state, {
+      'calm': 'शांत',
+      'smooth': 'सौम्य',
+      'slight': 'हल्की लहरें',
+      'moderate': 'मध्यम',
+      'rough': 'उग्र',
+      'veryRough': 'बहुत उग्र',
+      'other': 'अत्यधिक',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get tideRising => 'चढ़ रहा है';
+
+  @override
+  String get tideFalling => 'उतर रहा है';
+
+  @override
+  String get trackDistance => 'यात्रा';
 }

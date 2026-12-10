@@ -212,7 +212,13 @@ void main() {
     expect(find.textContaining('Open-Meteo'), findsOneWidget);
     // Next tides after the fixed 06:30 clock.
     expect(find.text('15:00'), findsOneWidget);
-    expect(find.text('09:00'), findsOneWidget);
+    // The next low is both a reading and the tide's next turn.
+    expect(find.text('09:00'), findsNWidgets(2));
+    expect(find.byKey(const Key('tideNow')), findsOneWidget);
+    expect(find.text('Falling'), findsOneWidget);
+    // Sea state from 1.2 m waves.
+    expect(find.text('Sea: Slight'), findsOneWidget);
+    expect(find.text('6 kn'), findsOneWidget);
     expect(find.textContaining('not an official tide table'), findsOneWidget);
     // Guests get the default point; never a device position.
     expect(on.asked.single, (9.93, 76.26));

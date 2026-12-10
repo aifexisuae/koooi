@@ -1769,4 +1769,30 @@ class AppLocalizationsMl extends AppLocalizations {
   @override
   String get sosNoPosition =>
       'സ്ഥാനം ഇതുവരെ അറിയില്ല. ലൊക്കേഷൻ ഓണാക്കി GPS-നായി കാത്തിരിക്കുക.';
+
+  @override
+  String get seaStateTitle => 'കടൽ';
+
+  @override
+  String seaState(String state) {
+    String _temp0 = intl.Intl.selectLogic(state, {
+      'calm': 'ശാന്തം',
+      'smooth': 'മിനുസം',
+      'slight': 'നേരിയ തിര',
+      'moderate': 'ഇടത്തരം',
+      'rough': 'പ്രക്ഷുബ്ധം',
+      'veryRough': 'വളരെ പ്രക്ഷുബ്ധം',
+      'other': 'അതിശക്തം',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get tideRising => 'വേലിയേറ്റം';
+
+  @override
+  String get tideFalling => 'വേലിയിറക്കം';
+
+  @override
+  String get trackDistance => 'യാത്ര';
 }

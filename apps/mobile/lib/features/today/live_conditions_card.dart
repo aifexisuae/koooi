@@ -32,21 +32,29 @@ class LiveConditionsCard extends ConsumerWidget {
 
   Widget _conditions(BuildContext context, WidgetRef ref, LiveConditions c) {
     final l = AppLocalizations.of(context);
-    return Card(
+    // No card around it: the "now" block is its own gradient card, like
+    // the top of a weather app.
+    return Padding(
       key: const Key('liveConditions'),
-      child: Padding(
-        padding: const EdgeInsetsDirectional.all(KoooiTokens.space4),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              l.liveConditionsTitle,
-              style: Theme.of(context).textTheme.titleMedium,
+      padding: const EdgeInsetsDirectional.symmetric(
+        vertical: KoooiTokens.space2,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Padding(
+            padding: const EdgeInsetsDirectional.only(
+              start: KoooiTokens.space1,
+              bottom: KoooiTokens.space2,
             ),
-            const SizedBox(height: KoooiTokens.space2),
-            ConditionsPanel(c: c, now: ref.watch(nowProvider)),
-          ],
-        ),
+            child: Text(
+              l.liveConditionsTitle,
+              style: Theme.of(context).textTheme.titleMedium
+                  ?.copyWith(fontWeight: FontWeight.w700),
+            ),
+          ),
+          ConditionsPanel(c: c, now: ref.watch(nowProvider)),
+        ],
       ),
     );
   }

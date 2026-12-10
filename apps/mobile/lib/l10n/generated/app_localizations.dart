@@ -3254,6 +3254,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Position not known yet. Turn on location and wait for GPS.'**
   String get sosNoPosition;
+
+  /// No description provided for @seaStateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sea'**
+  String get seaStateTitle;
+
+  /// No description provided for @seaState.
+  ///
+  /// In en, this message translates to:
+  /// **'{state, select, calm{Calm} smooth{Smooth} slight{Slight} moderate{Moderate} rough{Rough} veryRough{Very rough} other{High}}'**
+  String seaState(String state);
+
+  /// No description provided for @tideRising.
+  ///
+  /// In en, this message translates to:
+  /// **'Rising'**
+  String get tideRising;
+
+  /// No description provided for @tideFalling.
+  ///
+  /// In en, this message translates to:
+  /// **'Falling'**
+  String get tideFalling;
+
+  /// No description provided for @trackDistance.
+  ///
+  /// In en, this message translates to:
+  /// **'Trip'**
+  String get trackDistance;
 }
 
 class _AppLocalizationsDelegate
