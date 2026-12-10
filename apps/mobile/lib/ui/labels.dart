@@ -72,6 +72,7 @@ class Fmt {
   String _f(DateFormat f, DateTime d) => (f..useNativeDigits = false).format(d);
 
   String date(DateTime d) => _f(DateFormat.MMMd(_locale), d);
+  String weekday(DateTime d) => _f(DateFormat.E(_locale), d);
   String dateLong(DateTime d) => _f(DateFormat.yMMMEd(_locale), d);
   String time(DateTime d) => _f(DateFormat.jm(_locale), d);
   String dateTime(DateTime d) => '${date(d)}, ${time(d)}';
