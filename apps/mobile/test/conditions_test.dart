@@ -456,7 +456,8 @@ void main() {
       ],
     );
     expect(find.byKey(const Key('forecastStrip')), findsOneWidget);
-    expect(find.text('32° / 24°'), findsOneWidget);
+    expect(find.text('32°'), findsWidgets);
+    expect(find.text('24°'), findsWidgets);
     expect(find.byKey(const Key('tideChart')), findsOneWidget);
     expect(find.byKey(const Key('windArrow')), findsOneWidget);
     expect(find.byKey(const Key('dataTime')), findsOneWidget);
@@ -618,23 +619,9 @@ void main() {
     );
     expect(find.byKey(const Key('hour-377')), findsOneWidget);
 
-    // All 16 days, scrolled sideways.
+    // Swell below the tide chart.
     await tester.scrollUntilVisible(
-      find.byKey(const Key('forecastStrip')),
-      200,
-      scrollable: scroll,
-    );
-    expect(find.byKey(const Key('forecastDay-0')), findsOneWidget);
-    await tester.dragUntilVisible(
-      find.byKey(const Key('forecastDay-15')),
-      find.byKey(const Key('forecastStrip')),
-      const Offset(-300, 0),
-    );
-    expect(find.byKey(const Key('forecastDay-15')), findsOneWidget);
-
-    // Swell below the tide chart: now, then each day.
-    await tester.scrollUntilVisible(
-      find.byKey(const Key('swellStrip')),
+      find.byKey(const Key('swellPanel')),
       200,
       scrollable: scroll,
     );
@@ -646,25 +633,42 @@ void main() {
     expect(find.text('9 s'), findsOneWidget);
     expect(find.byKey(const Key('swellArrow')), findsOneWidget);
     expect(find.text('NW'), findsWidgets);
+
+    // All 16 days, each with its highest swell.
+    await tester.scrollUntilVisible(
+      find.byKey(const Key('forecastDay-0')),
+      200,
+      scrollable: scroll,
+    );
     // Day 9 is the last the wave model reaches; day 13 has no swell.
+    await tester.scrollUntilVisible(
+      find.byKey(const Key('forecastDay-8')),
+      200,
+      scrollable: scroll,
+    );
     expect(
       find.descendant(
-        of: find.byKey(const Key('swellDay-8')),
+        of: find.byKey(const Key('forecastDay-8')),
         matching: find.text('1.7 m'),
       ),
       findsOneWidget,
     );
+    await tester.scrollUntilVisible(
+      find.byKey(const Key('forecastDay-15')),
+      200,
+      scrollable: scroll,
+    );
     expect(
       find.descendant(
-        of: find.byKey(const Key('swellDay-12')),
+        of: find.byKey(const Key('forecastDay-12')),
         matching: find.text('–'),
       ),
       findsOneWidget,
     );
-    await tester.dragUntilVisible(
-      find.byKey(const Key('swellDay-15')),
-      find.byKey(const Key('swellStrip')),
-      const Offset(-300, 0),
+    await tester.scrollUntilVisible(
+      find.byKey(const Key('swellNoData')),
+      200,
+      scrollable: scroll,
     );
     // Past the wave model the day says so instead of guessing.
     expect(find.byKey(const Key('swellNoData')), findsOneWidget);
@@ -687,7 +691,7 @@ void main() {
         ],
       );
       await tester.scrollUntilVisible(
-        find.byKey(const Key('swellStrip')),
+        find.byKey(const Key('swellPanel')),
         200,
         scrollable: find.byType(Scrollable).first,
       );

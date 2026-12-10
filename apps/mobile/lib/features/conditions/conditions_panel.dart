@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/palette.dart';
+import '../../core/astronomy.dart';
 import '../../data/conditions_api.dart';
 import '../../data/data_providers.dart';
 import '../../design/tokens.g.dart';
@@ -62,10 +63,100 @@ IconData weatherIconFilled(int code) => switch (code) {
   _ => Icons.cloud_rounded,
 };
 
+/// Part of the day, for the colours of the sky behind the "now" block.
+enum SkyPhase { dawn, day, dusk, night }
+
+/// Minutes after midnight from a local "HH:mm" time.
+int? _minutesOf(String? hhmm) {
+  if (hhmm == null) return null;
+  final m = RegExp(r'^(\d{1,2}):(\d{2})').firstMatch(hhmm);
+  if (m == null) return null;
+  return int.parse(m[1]!) * 60 + int.parse(m[2]!);
+}
+
+/// Dawn and dusk run from a little before to a little after sunrise and
+/// sunset; without times, 06:00 and 18:00 stand in.
+SkyPhase skyPhaseAt(DateTime t, {String? sunrise, String? sunset}) {
+  final rise = _minutesOf(sunrise) ?? 6 * 60;
+  final set = _minutesOf(sunset) ?? 18 * 60;
+  final m = t.hour * 60 + t.minute;
+  if (m >= rise - 50 && m < rise + 40) return SkyPhase.dawn;
+  if (m >= set - 40 && m < set + 50) return SkyPhase.dusk;
+  if (m >= rise + 40 && m < set - 40) return SkyPhase.day;
+  return SkyPhase.night;
+}
+
+/// Whether an hour falls between sunset and sunrise.
+bool _isNight(DateTime t, String? sunrise, String? sunset) {
+  final rise = _minutesOf(sunrise) ?? 6 * 60;
+  final set = _minutesOf(sunset) ?? 18 * 60;
+  final m = t.hour * 60 + t.minute;
+  return m < rise || m >= set;
+}
+
+/// Sky colours, top to bottom: deep ocean blue, teal and sky by day, warm
+/// at dawn and dusk, and night at sea after dark.
+List<Color> skyColours(SkyPhase phase, KoooiPalette p) => switch (phase) {
+  SkyPhase.dawn => const [
+    Color(0xFF1B2A5C),
+    Color(0xFF5B62A8),
+    Color(0xFFF2A07E),
+  ],
+  SkyPhase.day => [p.blue900, p.blue700, p.aqua500],
+  SkyPhase.dusk => const [
+    Color(0xFF151A42),
+    Color(0xFF6A3F86),
+    Color(0xFFE8775A),
+  ],
+  SkyPhase.night => [
+    const Color(0xFF020713),
+    const Color(0xFF0A1730),
+    p.blue900,
+  ],
+};
+
+/// The sky icon, with a moon for clear nights.
+IconData _skyIcon(int code, bool night) => switch (code) {
+  0 || 1 when night => Icons.nightlight_round,
+  2 when night => Icons.nights_stay_rounded,
+  _ => weatherIconFilled(code),
+};
+
+/// Moonlight
+const _moonlight = Color(0xFFF3EFD9);
+
+Color _skyIconColour(int code, bool night) =>
+    code <= 2 ? (night ? _moonlight : KoooiTokens.colorSun400) : Colors.white;
+
+/// One-shot entrance animations, off when the system asks for less motion.
+Duration _motion(BuildContext context, int ms) =>
+    MediaQuery.maybeDisableAnimationsOf(context) ?? false
+    ? Duration.zero
+    : Duration(milliseconds: ms);
+
+const _tabular = [FontFeature.tabularFigures()];
+
+/// Raised white card used by the sections below the sky.
+BoxDecoration _cardDecoration(BuildContext context, {double radius = 24}) {
+  final p = context.palette;
+  return BoxDecoration(
+    color: Theme.of(context).colorScheme.surfaceContainerLowest,
+    borderRadius: BorderRadius.circular(radius),
+    border: Border.all(color: p.blue100.withValues(alpha: 0.7)),
+    boxShadow: [
+      BoxShadow(
+        color: p.blue900.withValues(alpha: 0.06),
+        blurRadius: 18,
+        offset: const Offset(0, 6),
+      ),
+    ],
+  );
+}
+
 /// Live weather now, the marine readings, the next days and the modelled
 /// tide curve, with the source and data time always visible (FR-04,
-/// doc 06). Laid out like a premium weather app: one big "now" block,
-/// a grid of readings, day cards and a tide chart.
+/// doc 06). Laid out like a premium weather app: a sky block with the
+/// hours, a grid of readings, the tide, the swell and the days ahead.
 class ConditionsPanel extends StatelessWidget {
   const ConditionsPanel({super.key, required this.c, required this.now});
   final LiveConditions c;
@@ -80,6 +171,8 @@ class ConditionsPanel extends StatelessWidget {
     final tides = c.nextTides(now);
     String n(double v, [int d = 0]) => fmt.number(v, decimals: d);
     final today = c.days.isEmpty ? null : c.days.first;
+    final hasSwell =
+        c.swellM != null || c.swellPeriodS != null || c.swellDirDeg != null;
 
     final tiles = <Widget>[
       if (c.windKmh != null)
@@ -109,12 +202,6 @@ class ConditionsPanel extends StatelessWidget {
           icon: Icons.water,
           label: l.liveSea,
           value: '${n(c.seaTempC!)} °C',
-        ),
-      if (c.rainChancePct != null)
-        _Metric(
-          icon: Icons.umbrella,
-          label: l.liveRain,
-          value: '${n(c.rainChancePct!)}%',
         ),
       if (tides.high != null)
         _Metric(
@@ -147,16 +234,17 @@ class ConditionsPanel extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _NowHero(
+        _SkyHero(
           c: c,
           today: today,
+          now: now,
           seaState: c.waveM == null ? null : seaStateKey(c.waveM!),
         ),
         if (tiles.isNotEmpty) ...[
           const SizedBox(height: KoooiTokens.space3),
           LayoutBuilder(
             builder: (context, box) {
-              const gap = KoooiTokens.space2;
+              const gap = 10.0;
               final cols = box.maxWidth > 520 ? 4 : 2;
               final w = (box.maxWidth - gap * (cols - 1)) / cols;
               return Wrap(
@@ -167,31 +255,34 @@ class ConditionsPanel extends StatelessWidget {
             },
           ),
         ],
-        if (c.hoursFrom(now).length > 1) ...[
-          const SizedBox(height: KoooiTokens.space4),
-          _SectionTitle(Icons.schedule_rounded, l.hourlyTitle),
-          const SizedBox(height: KoooiTokens.space2),
-          HourlyStrip(hours: c.hoursFrom(now), now: now),
-        ],
-        if (c.days.length > 1) ...[
-          const SizedBox(height: KoooiTokens.space4),
-          _SectionTitle(Icons.calendar_today_rounded, l.forecastTitle),
-          const SizedBox(height: KoooiTokens.space2),
-          ForecastStrip(days: c.days, now: now),
-        ],
         if (c.tideCurve.length > 2) ...[
-          const SizedBox(height: KoooiTokens.space4),
-          _SectionTitle(Icons.show_chart_rounded, l.tideChartTitle),
-          const SizedBox(height: KoooiTokens.space1),
-          _TideNow(c: c, now: now),
-          const SizedBox(height: KoooiTokens.space2),
-          TideChart(curve: c.tideCurve, tides: c.tides, now: now),
+          const SizedBox(height: KoooiTokens.space5),
+          Container(
+            padding: const EdgeInsetsDirectional.fromSTEB(16, 16, 16, 12),
+            decoration: _cardDecoration(context),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                _SectionTitle(Icons.show_chart_rounded, l.tideChartTitle),
+                const SizedBox(height: KoooiTokens.space2),
+                _TideNow(c: c, now: now),
+                const SizedBox(height: KoooiTokens.space3),
+                TideChart(curve: c.tideCurve, tides: c.tides, now: now),
+              ],
+            ),
+          ),
         ],
-        if (c.swellM != null || c.days.any((d) => d.swellMaxM != null)) ...[
-          const SizedBox(height: KoooiTokens.space4),
+        if (hasSwell) ...[
+          const SizedBox(height: KoooiTokens.space5),
           _SectionTitle(Icons.surfing_rounded, l.swellTitle),
           const SizedBox(height: KoooiTokens.space2),
           SwellPanel(c: c, now: now),
+        ],
+        if (c.days.length > 1) ...[
+          const SizedBox(height: KoooiTokens.space5),
+          _SectionTitle(Icons.calendar_today_rounded, l.forecastTitle),
+          const SizedBox(height: KoooiTokens.space2),
+          ForecastStrip(days: c.days, now: now),
         ],
         const SizedBox(height: KoooiTokens.space3),
         if (c.tides.isNotEmpty) Text(l.liveTideNote, style: muted),
@@ -218,12 +309,19 @@ class ConditionsPanel extends StatelessWidget {
 String _hm(DateTime t) =>
     '${t.hour.toString().padLeft(2, '0')}:${t.minute.toString().padLeft(2, '0')}';
 
-/// The big "now" block: temperature, sky, today's high and low, wind and
-/// the sea state, on the brand gradient.
-class _NowHero extends StatelessWidget {
-  const _NowHero({required this.c, required this.today, this.seaState});
+/// The big "now" block on a sky that follows the time of day: temperature,
+/// sky, today's high and low, wind, rain and the sea state, then the hours
+/// ahead on glass pills.
+class _SkyHero extends StatelessWidget {
+  const _SkyHero({
+    required this.c,
+    required this.today,
+    required this.now,
+    this.seaState,
+  });
   final LiveConditions c;
   final DayForecast? today;
+  final DateTime now;
   final String? seaState;
 
   @override
@@ -233,130 +331,308 @@ class _NowHero extends StatelessWidget {
     final p = context.palette;
     String n(double v) => fmt.number(v, decimals: 0);
     const white = Colors.white;
-    final soft = Colors.white.withValues(alpha: 0.85);
+    final soft = Colors.white.withValues(alpha: 0.82);
     final code = c.weatherCode;
+    final phase = skyPhaseAt(now, sunrise: c.sunrise, sunset: c.sunset);
+    final night = phase == SkyPhase.night;
+    final colours = skyColours(phase, p);
+    final hours = c.hoursFrom(now);
+    final rtl = Directionality.of(context) == TextDirection.rtl;
     return Container(
       key: const Key('nowHero'),
-      padding: const EdgeInsetsDirectional.all(KoooiTokens.space4),
+      clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(KoooiTokens.radiusXl),
+        borderRadius: BorderRadius.circular(28),
         gradient: LinearGradient(
-          begin: AlignmentDirectional.topStart,
-          end: AlignmentDirectional.bottomEnd,
-          colors: [p.blue700, p.aqua500],
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: colours,
         ),
         boxShadow: [
           BoxShadow(
-            color: p.blue700.withValues(alpha: 0.25),
-            blurRadius: 16,
-            offset: const Offset(0, 6),
+            color: colours[1].withValues(alpha: 0.35),
+            blurRadius: 24,
+            offset: const Offset(0, 10),
           ),
         ],
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+      child: Stack(
         children: [
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Expanded(
-                child: Column(
+          Positioned.fill(
+            child: IgnorePointer(
+              child: CustomPaint(
+                painter: _SkyDecorPainter(phase: phase, rtl: rtl),
+              ),
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsetsDirectional.fromSTEB(20, 18, 20, 16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    if (c.tempC != null)
-                      Text(
-                        '${n(c.tempC!)} °C',
-                        textDirection: _ltr,
-                        style: const TextStyle(
-                          color: white,
-                          fontSize: 56,
-                          height: 1.05,
-                          fontWeight: FontWeight.w300,
-                          letterSpacing: -2,
-                        ),
-                      ),
-                    if (code != null)
-                      Text(
-                        l.weather(code),
-                        style: const TextStyle(
-                          color: white,
-                          fontSize: 18,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    if (today?.tempMaxC != null && today?.tempMinC != null)
-                      Row(
-                        mainAxisSize: MainAxisSize.min,
-                        textDirection: _ltr,
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Icon(
-                            Icons.arrow_upward_rounded,
-                            size: 16,
-                            color: soft,
-                          ),
-                          Text(
-                            '${n(today!.tempMaxC!)}°',
-                            style: TextStyle(color: soft, fontSize: 15),
-                          ),
-                          const SizedBox(width: KoooiTokens.space3),
-                          Icon(
-                            Icons.arrow_downward_rounded,
-                            size: 16,
-                            color: soft,
-                          ),
-                          Text(
-                            '${n(today!.tempMinC!)}°',
-                            style: TextStyle(color: soft, fontSize: 15),
-                          ),
+                          if (c.tempC != null)
+                            Text.rich(
+                              TextSpan(
+                                children: [
+                                  TextSpan(
+                                    text: n(c.tempC!),
+                                    style: const TextStyle(
+                                      fontSize: 76,
+                                      height: 1.0,
+                                      letterSpacing: -3,
+                                    ),
+                                  ),
+                                  TextSpan(
+                                    text: ' °C',
+                                    style: TextStyle(fontSize: 26, color: soft),
+                                  ),
+                                ],
+                              ),
+                              textDirection: _ltr,
+                              style: const TextStyle(
+                                color: white,
+                                fontFeatures: _tabular,
+                              ),
+                            ),
+                          if (code != null)
+                            Text(
+                              l.weather(code),
+                              style: const TextStyle(
+                                color: white,
+                                fontSize: 18,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                          if (today?.tempMaxC != null &&
+                              today?.tempMinC != null)
+                            Padding(
+                              padding: const EdgeInsets.only(top: 2),
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                textDirection: _ltr,
+                                children: [
+                                  Icon(
+                                    Icons.arrow_upward_rounded,
+                                    size: 15,
+                                    color: soft,
+                                  ),
+                                  Text(
+                                    '${n(today!.tempMaxC!)}°',
+                                    style: TextStyle(
+                                      color: soft,
+                                      fontSize: 15,
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                                  ),
+                                  const SizedBox(width: KoooiTokens.space3),
+                                  Icon(
+                                    Icons.arrow_downward_rounded,
+                                    size: 15,
+                                    color: soft,
+                                  ),
+                                  Text(
+                                    '${n(today!.tempMinC!)}°',
+                                    style: TextStyle(
+                                      color: soft,
+                                      fontSize: 15,
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
                         ],
                       ),
+                    ),
+                    if (code != null) _SkyIcon(code: code, night: night),
                   ],
                 ),
-              ),
-              if (code != null)
-                Container(
-                  width: 76,
-                  height: 76,
-                  decoration: BoxDecoration(
-                    color: Colors.white.withValues(alpha: 0.18),
-                    shape: BoxShape.circle,
+                if (c.windKmh != null ||
+                    c.rainChancePct != null ||
+                    seaState != null) ...[
+                  const SizedBox(height: KoooiTokens.space4),
+                  Wrap(
+                    spacing: KoooiTokens.space2,
+                    runSpacing: KoooiTokens.space2,
+                    children: [
+                      if (c.windKmh != null)
+                        _HeroChip(
+                          ltr: true,
+                          icon: Icons.air,
+                          text:
+                              '${n(c.windKmh!)} km/h'
+                              '${c.windDirDeg == null ? '' : ' ${_compass(c.windDirDeg!)}'}',
+                        ),
+                      if (c.rainChancePct != null)
+                        _HeroChip(
+                          key: const Key('heroRain'),
+                          icon: Icons.umbrella_rounded,
+                          text: '${l.liveRain} ${n(c.rainChancePct!)}%',
+                        ),
+                      if (seaState != null)
+                        _HeroChip(
+                          key: const Key('seaState'),
+                          icon: Icons.sailing,
+                          text: '${l.seaStateTitle}: ${l.seaState(seaState!)}',
+                          dot: seaStateColour(seaState!),
+                        ),
+                    ],
                   ),
-                  child: Icon(
-                    weatherIconFilled(code),
-                    size: 48,
-                    color: code <= 2 ? KoooiTokens.colorSun400 : white,
+                ],
+                if (hours.length > 1) ...[
+                  const SizedBox(height: KoooiTokens.space4),
+                  Container(
+                    height: 1,
+                    color: Colors.white.withValues(alpha: 0.16),
                   ),
-                ),
-            ],
-          ),
-          if (c.windKmh != null || seaState != null) ...[
-            const SizedBox(height: KoooiTokens.space3),
-            Wrap(
-              spacing: KoooiTokens.space2,
-              runSpacing: KoooiTokens.space2,
-              children: [
-                if (c.windKmh != null)
-                  _HeroChip(
-                    ltr: true,
-                    icon: Icons.air,
-                    text:
-                        '${n(c.windKmh!)} km/h · ${n(c.windKmh! * _kmhToKn)} kn'
-                        '${c.windDirDeg == null ? '' : ' ${_compass(c.windDirDeg!)}'}',
+                  const SizedBox(height: KoooiTokens.space3),
+                  Row(
+                    children: [
+                      Icon(Icons.schedule_rounded, size: 16, color: soft),
+                      const SizedBox(width: 6),
+                      Text(
+                        l.hourlyTitle,
+                        style: TextStyle(
+                          color: soft,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ],
                   ),
-                if (seaState != null)
-                  _HeroChip(
-                    key: const Key('seaState'),
-                    icon: Icons.sailing,
-                    text: '${l.seaStateTitle}: ${l.seaState(seaState!)}',
-                    dot: seaStateColour(seaState!),
+                  const SizedBox(height: 10),
+                  HourlyStrip(
+                    hours: hours,
+                    now: now,
+                    sunrise: c.sunrise,
+                    sunset: c.sunset,
                   ),
+                ],
               ],
             ),
-          ],
+          ),
         ],
       ),
     );
   }
+}
+
+/// The weather icon in a soft glow, easing in when the screen opens.
+class _SkyIcon extends StatelessWidget {
+  const _SkyIcon({required this.code, required this.night});
+  final int code;
+  final bool night;
+
+  @override
+  Widget build(BuildContext context) {
+    final colour = _skyIconColour(code, night);
+    final sunny = code <= 2;
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0, end: 1),
+      duration: _motion(context, 900),
+      curve: Curves.easeOutBack,
+      builder: (context, t, child) => Opacity(
+        opacity: t.clamp(0.0, 1.0),
+        child: Transform.translate(
+          offset: Offset(0, (1 - t) * 10),
+          child: Transform.rotate(
+            angle: sunny ? (1 - t) * -0.6 : 0,
+            child: Transform.scale(scale: 0.7 + 0.3 * t, child: child),
+          ),
+        ),
+      ),
+      child: Container(
+        width: 92,
+        height: 92,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          gradient: RadialGradient(
+            colors: [
+              colour.withValues(alpha: sunny ? 0.38 : 0.18),
+              colour.withValues(alpha: 0),
+            ],
+          ),
+        ),
+        child: Icon(
+          _skyIcon(code, night),
+          size: 58,
+          color: colour,
+          shadows: [
+            Shadow(color: colour.withValues(alpha: 0.6), blurRadius: 18),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// A glow where the sun or moon sits, stars after dark and a low swell
+/// along the bottom of the sky block.
+class _SkyDecorPainter extends CustomPainter {
+  _SkyDecorPainter({required this.phase, required this.rtl});
+  final SkyPhase phase;
+  final bool rtl;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final glow = switch (phase) {
+      SkyPhase.day => KoooiTokens.colorSun400.withValues(alpha: 0.28),
+      SkyPhase.dawn ||
+      SkyPhase.dusk => const Color(0xFFFFB27A).withValues(alpha: 0.32),
+      SkyPhase.night => _moonlight.withValues(alpha: 0.12),
+    };
+    final centre = Offset(size.width * (rtl ? 0.12 : 0.88), 60);
+    canvas.drawCircle(
+      centre,
+      150,
+      Paint()
+        ..shader = RadialGradient(colors: [glow, glow.withValues(alpha: 0)])
+            .createShader(Rect.fromCircle(center: centre, radius: 150)),
+    );
+
+    if (phase == SkyPhase.night) {
+      final r = math.Random(7);
+      final star = Paint();
+      for (var i = 0; i < 46; i++) {
+        final at = Offset(
+          r.nextDouble() * size.width,
+          r.nextDouble() * size.height * 0.5,
+        );
+        star.color = Colors.white.withValues(
+          alpha: 0.25 + r.nextDouble() * 0.6,
+        );
+        canvas.drawCircle(at, 0.5 + r.nextDouble() * 1.1, star);
+      }
+    }
+
+    // Two low swells along the bottom edge.
+    for (final (lift, alpha, phaseShift) in [
+      (34.0, 0.05, 0.0),
+      (20.0, 0.07, 1.6),
+    ]) {
+      final path = Path()..moveTo(0, size.height);
+      for (var x = 0.0; x <= size.width; x += 6) {
+        path.lineTo(x, size.height - lift + math.sin(x / 38 + phaseShift) * 5);
+      }
+      path
+        ..lineTo(size.width, size.height)
+        ..close();
+      canvas.drawPath(
+        path,
+        Paint()..color = Colors.white.withValues(alpha: alpha),
+      );
+    }
+  }
+
+  @override
+  bool shouldRepaint(_SkyDecorPainter old) =>
+      old.phase != phase || old.rtl != rtl;
 }
 
 String _compass(double deg) {
@@ -364,6 +640,7 @@ String _compass(double deg) {
   return points[((deg % 360) / 45).round() % 8];
 }
 
+/// A glass chip on the sky.
 class _HeroChip extends StatelessWidget {
   const _HeroChip({
     super.key,
@@ -379,28 +656,28 @@ class _HeroChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
-    padding: const EdgeInsetsDirectional.fromSTEB(
-      KoooiTokens.space2,
-      KoooiTokens.space1,
-      KoooiTokens.space3,
-      KoooiTokens.space1,
-    ),
+    padding: const EdgeInsetsDirectional.fromSTEB(10, 6, 12, 6),
     decoration: BoxDecoration(
-      color: Colors.white.withValues(alpha: 0.18),
+      color: Colors.white.withValues(alpha: 0.14),
       borderRadius: BorderRadius.circular(KoooiTokens.radiusPill),
+      border: Border.all(color: Colors.white.withValues(alpha: 0.22)),
     ),
     child: Row(
       mainAxisSize: MainAxisSize.min,
       children: [
         Icon(icon, size: 16, color: Colors.white),
-        const SizedBox(width: KoooiTokens.space1),
+        const SizedBox(width: 6),
         if (dot != null) ...[
           Container(
             width: 8,
             height: 8,
-            decoration: BoxDecoration(color: dot, shape: BoxShape.circle),
+            decoration: BoxDecoration(
+              color: dot,
+              shape: BoxShape.circle,
+              border: Border.all(color: Colors.white, width: 1),
+            ),
           ),
-          const SizedBox(width: KoooiTokens.space1),
+          const SizedBox(width: 6),
         ],
         Flexible(
           child: Text(
@@ -409,6 +686,7 @@ class _HeroChip extends StatelessWidget {
             style: const TextStyle(
               color: Colors.white,
               fontWeight: FontWeight.w600,
+              fontFeatures: _tabular,
             ),
           ),
         ),
@@ -423,19 +701,30 @@ class _SectionTitle extends StatelessWidget {
   final String text;
 
   @override
-  Widget build(BuildContext context) => Row(
-    children: [
-      Icon(icon, size: 18, color: context.palette.primary),
-      const SizedBox(width: KoooiTokens.space2),
-      Expanded(
-        child: Text(
-          text,
-          style: Theme.of(context).textTheme.titleSmall
-              ?.copyWith(fontWeight: FontWeight.w700),
+  Widget build(BuildContext context) {
+    final p = context.palette;
+    return Row(
+      children: [
+        Container(
+          width: 28,
+          height: 28,
+          decoration: BoxDecoration(
+            color: p.blue50,
+            borderRadius: BorderRadius.circular(9),
+          ),
+          child: Icon(icon, size: 16, color: p.primary),
         ),
-      ),
-    ],
-  );
+        const SizedBox(width: 10),
+        Expanded(
+          child: Text(
+            text,
+            style: Theme.of(context).textTheme.titleMedium
+                ?.copyWith(fontWeight: FontWeight.w800, letterSpacing: -0.2),
+          ),
+        ),
+      ],
+    );
+  }
 }
 
 /// One reading: a small label, a big number and an optional detail.
@@ -463,11 +752,8 @@ class _Metric extends StatelessWidget {
     final p = context.palette;
     final theme = Theme.of(context).textTheme;
     return Container(
-      padding: const EdgeInsetsDirectional.all(KoooiTokens.space3),
-      decoration: BoxDecoration(
-        color: p.blue50,
-        borderRadius: BorderRadius.circular(KoooiTokens.radiusLg),
-      ),
+      padding: const EdgeInsetsDirectional.all(14),
+      decoration: _cardDecoration(context, radius: 20),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -477,8 +763,16 @@ class _Metric extends StatelessWidget {
               children: [
                 Row(
                   children: [
-                    Icon(icon, size: 16, color: p.primary),
-                    const SizedBox(width: KoooiTokens.space1),
+                    Container(
+                      width: 24,
+                      height: 24,
+                      decoration: BoxDecoration(
+                        color: p.blue50,
+                        shape: BoxShape.circle,
+                      ),
+                      child: Icon(icon, size: 14, color: p.primary),
+                    ),
+                    const SizedBox(width: 6),
                     Flexible(
                       child: Text(
                         label,
@@ -486,18 +780,21 @@ class _Metric extends StatelessWidget {
                         overflow: TextOverflow.ellipsis,
                         style: theme.labelMedium?.copyWith(
                           color: KoooiTokens.textMuted,
+                          fontWeight: FontWeight.w600,
                         ),
                       ),
                     ),
                   ],
                 ),
-                const SizedBox(height: KoooiTokens.space1),
+                const SizedBox(height: KoooiTokens.space2),
                 Text(
                   value,
                   textDirection: _ltr,
-                  style: theme.titleLarge?.copyWith(
+                  style: theme.headlineSmall?.copyWith(
                     fontWeight: FontWeight.w800,
-                    fontFeatures: const [FontFeature.tabularFigures()],
+                    letterSpacing: -0.5,
+                    height: 1.1,
+                    fontFeatures: _tabular,
                   ),
                 ),
                 if (detail != null)
@@ -508,6 +805,7 @@ class _Metric extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                     style: theme.bodySmall?.copyWith(
                       color: KoooiTokens.textMuted,
+                      fontFeatures: _tabular,
                     ),
                   ),
               ],
@@ -559,8 +857,10 @@ class WindArrow extends StatelessWidget {
   }
 }
 
-/// One card per forecast day: weather, high and low on a shared scale,
-/// rain and wind.
+/// The days ahead, one card each: day, moon phase, sky, low and high on a
+/// shared scale, and the day's highest swell. The coloured edge is the
+/// sea state from the day's highest waves (green calm, amber moderate, red
+/// rough); days past the wave model have a plain edge.
 class ForecastStrip extends StatelessWidget {
   const ForecastStrip({super.key, required this.days, required this.now});
   final List<DayForecast> days;
@@ -569,102 +869,316 @@ class ForecastStrip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final fmt = Fmt(context);
-    final p = context.palette;
     final theme = Theme.of(context).textTheme;
-    String n(double? v) => v == null ? '–' : fmt.number(v, decimals: 0);
     final today = DateTime(now.year, now.month, now.day);
-    final shown = days;
     // One temperature scale for all days, so the bars compare.
     final temps = [
-      for (final d in shown) ...[?d.tempMinC, ?d.tempMaxC],
+      for (final d in days) ...[?d.tempMinC, ?d.tempMaxC],
     ];
     final lo = temps.isEmpty ? 0.0 : temps.reduce(math.min);
     final hi = temps.isEmpty ? 1.0 : temps.reduce(math.max);
-    return SingleChildScrollView(
+    final upcoming = days.where((d) => !d.date.isBefore(today));
+    final gap =
+        upcoming.any((d) => d.swellMaxM != null) &&
+        upcoming.any((d) => d.swellMaxM == null);
+    return Column(
       key: const Key('forecastStrip'),
-      scrollDirection: Axis.horizontal,
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          for (final (i, d) in shown.indexed)
-            SizedBox(
-              key: Key('forecastDay-$i'),
-              width: _dayCardWidth,
-              child: Container(
-                margin: EdgeInsetsDirectional.only(
-                  end: i == shown.length - 1 ? 0 : KoooiTokens.space2,
-                ),
-                padding: const EdgeInsetsDirectional.symmetric(
-                  horizontal: KoooiTokens.space2,
-                  vertical: KoooiTokens.space3,
-                ),
-                decoration: BoxDecoration(
-                  color: DateUtils.isSameDay(d.date, today)
-                      ? p.blue100
-                      : p.blue50,
-                  borderRadius: BorderRadius.circular(KoooiTokens.radiusLg),
-                ),
-                child: Column(
-                  children: [
-                    Text(
-                      DateUtils.isSameDay(d.date, today)
-                          ? l.forecastToday
-                          : fmt.date(d.date),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(fontWeight: FontWeight.w700),
-                    ),
-                    const SizedBox(height: KoooiTokens.space1),
-                    if (d.weatherCode != null)
-                      Tooltip(
-                        message: l.weather(d.weatherCode!),
-                        child: Icon(
-                          weatherIconFilled(d.weatherCode!),
-                          size: 34,
-                          color: weatherColour(d.weatherCode!),
-                        ),
-                      ),
-                    const SizedBox(height: KoooiTokens.space1),
-                    Text(
-                      '${n(d.tempMaxC)}° / ${n(d.tempMinC)}°',
-                      textDirection: _ltr,
-                      style: theme.titleSmall?.copyWith(
-                        fontWeight: FontWeight.w800,
-                      ),
-                    ),
-                    if (d.tempMinC != null && d.tempMaxC != null)
-                      _RangeBar(
-                        from: (d.tempMinC! - lo) / (hi - lo == 0 ? 1 : hi - lo),
-                        to: (d.tempMaxC! - lo) / (hi - lo == 0 ? 1 : hi - lo),
-                      ),
-                    const SizedBox(height: KoooiTokens.space1),
-                    if (d.rainChancePct != null)
-                      _DayLine(
-                        Icons.umbrella,
-                        '${n(d.rainChancePct)}%',
-                        colour: (d.rainChancePct ?? 0) >= 50
-                            ? const Color(0xFF1E88E5)
-                            : null,
-                      ),
-                    if (d.windMaxKmh != null)
-                      _DayLine(
-                        Icons.air,
-                        '${n(d.windMaxKmh)} km/h',
-                        turn: d.windDirDeg,
-                      ),
-                  ],
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        for (final (i, d) in days.indexed)
+          _DayCard(
+            key: Key('forecastDay-$i'),
+            day: d,
+            today: DateUtils.isSameDay(d.date, today),
+            lo: lo,
+            hi: hi,
+          ),
+        Padding(
+          padding: const EdgeInsetsDirectional.only(start: 4, top: 2),
+          child: Wrap(
+            spacing: KoooiTokens.space3,
+            runSpacing: KoooiTokens.space1,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              Text(
+                l.seaStateTitle,
+                style: theme.bodySmall?.copyWith(
+                  color: KoooiTokens.textMuted,
+                  fontWeight: FontWeight.w700,
                 ),
               ),
+              for (final k in ['calm', 'moderate', 'rough'])
+                Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Container(
+                      width: 10,
+                      height: 10,
+                      decoration: BoxDecoration(
+                        color: seaStateColour(k),
+                        borderRadius: BorderRadius.circular(3),
+                      ),
+                    ),
+                    const SizedBox(width: 4),
+                    Text(
+                      l.seaState(k),
+                      style: theme.bodySmall?.copyWith(
+                        color: KoooiTokens.textMuted,
+                      ),
+                    ),
+                  ],
+                ),
+            ],
+          ),
+        ),
+        if (gap) ...[
+          const SizedBox(height: KoooiTokens.space1),
+          Padding(
+            padding: const EdgeInsetsDirectional.only(start: 4),
+            child: Text(
+              l.swellNoData,
+              key: const Key('swellNoData'),
+              style: theme.bodySmall?.copyWith(color: KoooiTokens.textMuted),
             ),
+          ),
         ],
+      ],
+    );
+  }
+}
+
+class _DayCard extends StatelessWidget {
+  const _DayCard({
+    super.key,
+    required this.day,
+    required this.today,
+    required this.lo,
+    required this.hi,
+  });
+  final DayForecast day;
+  final bool today;
+  final double lo;
+  final double hi;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final fmt = Fmt(context);
+    final p = context.palette;
+    final d = day;
+    String n(double? v, [int dp = 0]) =>
+        v == null ? '–' : fmt.number(v, decimals: dp);
+    final seaM = d.waveMaxM ?? d.swellMaxM;
+    final sea = seaM == null ? null : seaStateKey(seaM);
+    final edge = sea == null
+        ? KoooiTokens.colorNeutral300
+        : seaStateColour(sea);
+    final span = hi - lo == 0 ? 1 : hi - lo;
+    final moonAt = DateTime(d.date.year, d.date.month, d.date.day, 21);
+    final moon = moonIlluminationAt(moonAt);
+    const numbers = TextStyle(fontFeatures: _tabular);
+    return Semantics(
+      container: true,
+      label: sea == null ? null : '${l.seaStateTitle}: ${l.seaState(sea)}',
+      child: Container(
+        height: 68,
+        margin: const EdgeInsets.only(bottom: KoooiTokens.space2),
+        clipBehavior: Clip.antiAlias,
+        decoration: _cardDecoration(
+          context,
+          radius: 18,
+        ).copyWith(color: today ? p.blue50 : null),
+        child: Row(
+          children: [
+            Container(width: 5, color: edge),
+            const SizedBox(width: 12),
+            SizedBox(
+              width: 64,
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    today ? l.forecastToday : fmt.weekday(d.date),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      fontSize: 15,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                  Text(
+                    fmt.date(d.date),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      fontSize: 12,
+                      color: KoooiTokens.textMuted,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            Tooltip(
+              message: l.moon(moonPhaseAt(moonAt)),
+              child: MoonDisc(phase: moon.phase, size: 18),
+            ),
+            const SizedBox(width: 10),
+            SizedBox(
+              width: 36,
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  if (d.weatherCode != null)
+                    Tooltip(
+                      message: l.weather(d.weatherCode!),
+                      child: Icon(
+                        weatherIconFilled(d.weatherCode!),
+                        size: 26,
+                        color: weatherColour(d.weatherCode!),
+                      ),
+                    ),
+                  if ((d.rainChancePct ?? 0) >= 30)
+                    Text(
+                      '${n(d.rainChancePct)}%',
+                      textDirection: _ltr,
+                      style: const TextStyle(
+                        fontSize: 10,
+                        fontWeight: FontWeight.w800,
+                        color: Color(0xFF1E88E5),
+                      ),
+                    ),
+                ],
+              ),
+            ),
+            const SizedBox(width: 8),
+            Expanded(
+              child: Row(
+                textDirection: _ltr,
+                children: [
+                  Text(
+                    '${n(d.tempMinC)}°',
+                    style: numbers.copyWith(
+                      color: KoooiTokens.textMuted,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  const SizedBox(width: 6),
+                  Expanded(
+                    child: d.tempMinC == null || d.tempMaxC == null
+                        ? const SizedBox.shrink()
+                        : _RangeBar(
+                            from: (d.tempMinC! - lo) / span,
+                            to: (d.tempMaxC! - lo) / span,
+                          ),
+                  ),
+                  const SizedBox(width: 6),
+                  Text(
+                    '${n(d.tempMaxC)}°',
+                    style: numbers.copyWith(fontWeight: FontWeight.w800),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(width: 10),
+            SizedBox(
+              width: 54,
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    textDirection: _ltr,
+                    children: [
+                      Icon(Icons.waves, size: 12, color: p.aqua700),
+                      const SizedBox(width: 3),
+                      Flexible(
+                        child: Text(
+                          d.swellMaxM == null ? '–' : '${n(d.swellMaxM, 1)} m',
+                          maxLines: 1,
+                          style: numbers.copyWith(
+                            fontSize: 13,
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                  if (d.swellPeriodMaxS != null)
+                    Text(
+                      '${n(d.swellPeriodMaxS)} s',
+                      textDirection: _ltr,
+                      style: numbers.copyWith(
+                        fontSize: 11,
+                        color: KoooiTokens.textMuted,
+                      ),
+                    ),
+                ],
+              ),
+            ),
+            const SizedBox(width: 12),
+          ],
+        ),
       ),
     );
   }
 }
 
-/// Width of one day card in the scrolling day strips.
-const _dayCardWidth = 104.0;
+/// The moon as seen that night: [phase] 0 new, 0.25 first quarter, 0.5
+/// full, 0.75 last quarter.
+class MoonDisc extends StatelessWidget {
+  const MoonDisc({super.key, required this.phase, this.size = 18});
+  final double phase;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) => SizedBox(
+    width: size,
+    height: size,
+    child: CustomPaint(painter: _MoonPainter(phase)),
+  );
+}
+
+class _MoonPainter extends CustomPainter {
+  _MoonPainter(this.phase);
+  final double phase;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final r = size.shortestSide / 2;
+    final c = Offset(size.width / 2, size.height / 2);
+    final disc = Rect.fromCircle(center: c, radius: r);
+    canvas.drawCircle(c, r, Paint()..color = const Color(0xFF3A4763));
+    // Lit half (right while waxing), widened or narrowed by the terminator.
+    final waxing = phase < 0.5;
+    final half = Path()
+      ..addArc(disc, waxing ? -math.pi / 2 : math.pi / 2, math.pi)
+      ..close();
+    final k = math.cos(2 * math.pi * phase);
+    final terminator = Path()
+      ..addOval(
+        Rect.fromCenter(center: c, width: 2 * r * k.abs(), height: 2 * r),
+      );
+    final lit = Path.combine(
+      k > 0 ? PathOperation.difference : PathOperation.union,
+      half,
+      terminator,
+    );
+    canvas.drawPath(lit, Paint()..color = const Color(0xFFFFEBB0));
+    canvas.drawCircle(
+      c,
+      r - 0.5,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1
+        ..color = KoooiTokens.colorNeutral300,
+    );
+  }
+
+  @override
+  bool shouldRepaint(_MoonPainter old) => old.phase != phase;
+}
 
 /// Arrow showing where wind or swell goes, from the bearing it comes from.
 Widget _towards(double fromDeg, {double size = 13, Color? colour}) =>
@@ -678,12 +1192,24 @@ Widget _towards(double fromDeg, {double size = 13, Color? colour}) =>
       ),
     );
 
-/// Hour by hour from now to the end of the forecast, scrolled sideways:
-/// sky, temperature, wind and swell. A date marks each midnight.
+/// Shrinks a small reading to fit a pill (long numbers, large text).
+Widget _fit(Widget child) => FittedBox(fit: BoxFit.scaleDown, child: child);
+
+/// Hour by hour from now to the end of the forecast, scrolled sideways on
+/// glass pills: sky, temperature, wind and swell. The current hour is lit
+/// in the accent colour; a date marks each midnight.
 class HourlyStrip extends StatelessWidget {
-  const HourlyStrip({super.key, required this.hours, required this.now});
+  const HourlyStrip({
+    super.key,
+    required this.hours,
+    required this.now,
+    this.sunrise,
+    this.sunset,
+  });
   final List<HourForecast> hours;
   final DateTime now;
+  final String? sunrise;
+  final String? sunset;
 
   @override
   Widget build(BuildContext context) {
@@ -693,7 +1219,7 @@ class HourlyStrip extends StatelessWidget {
     String n(double? v, [int d = 0]) =>
         v == null ? '–' : fmt.number(v, decimals: d);
     return SizedBox(
-      height: 158,
+      height: 156,
       child: ListView.separated(
         key: const Key('hourlyStrip'),
         scrollDirection: Axis.horizontal,
@@ -703,21 +1229,43 @@ class HourlyStrip extends StatelessWidget {
           final h = hours[i];
           final first = i == 0;
           final midnight = h.at.hour == 0;
+          final night = _isNight(h.at, sunrise, sunset);
+          final fg = first ? KoooiTokens.colorNeutral900 : Colors.white;
+          final soft = first
+              ? KoooiTokens.colorNeutral700
+              : Colors.white.withValues(alpha: 0.75);
+          final small = TextStyle(
+            fontSize: 11,
+            fontWeight: FontWeight.w600,
+            color: soft,
+            fontFeatures: _tabular,
+          );
           return Container(
             key: Key('hour-$i'),
-            width: 68,
+            width: 62,
             padding: const EdgeInsetsDirectional.symmetric(
-              horizontal: KoooiTokens.space1,
-              vertical: KoooiTokens.space2,
+              horizontal: 4,
+              vertical: 12,
             ),
             decoration: BoxDecoration(
-              color: first ? p.blue100 : p.blue50,
-              borderRadius: BorderRadius.circular(KoooiTokens.radiusLg),
-              border: midnight && !first
-                  ? Border.all(color: p.primary.withValues(alpha: 0.4))
+              color: first ? p.accent : Colors.white.withValues(alpha: 0.12),
+              borderRadius: BorderRadius.circular(30),
+              border: Border.all(
+                color: first
+                    ? p.accent
+                    : Colors.white.withValues(alpha: midnight ? 0.5 : 0.18),
+              ),
+              boxShadow: first
+                  ? [
+                      BoxShadow(
+                        color: p.accent.withValues(alpha: 0.45),
+                        blurRadius: 14,
+                      ),
+                    ]
                   : null,
             ),
             child: Column(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
                   first
@@ -731,34 +1279,59 @@ class HourlyStrip extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 12,
                     fontWeight: FontWeight.w700,
-                    color: midnight ? p.primary : null,
+                    color: fg,
+                    fontFeatures: _tabular,
                   ),
                 ),
-                const SizedBox(height: KoooiTokens.space1),
                 if (h.weatherCode != null)
                   Icon(
-                    weatherIconFilled(h.weatherCode!),
-                    size: 26,
-                    color: weatherColour(h.weatherCode!),
+                    _skyIcon(h.weatherCode!, night),
+                    size: 24,
+                    color: first
+                        ? KoooiTokens.colorNeutral900
+                        : _skyIconColour(h.weatherCode!, night),
                   )
                 else
-                  const SizedBox(height: 26),
-                const SizedBox(height: KoooiTokens.space1),
+                  const SizedBox(height: 24),
                 Text(
                   '${n(h.tempC)}°',
                   textDirection: _ltr,
-                  style: const TextStyle(fontWeight: FontWeight.w800),
+                  style: TextStyle(
+                    fontSize: 17,
+                    fontWeight: FontWeight.w800,
+                    color: fg,
+                    fontFeatures: _tabular,
+                  ),
                 ),
                 if (h.windKmh != null)
-                  _DayLine(Icons.air, n(h.windKmh), turn: h.windDirDeg),
-                if (h.rainChancePct != null && h.rainChancePct! >= 20)
-                  _DayLine(
-                    Icons.umbrella,
-                    '${n(h.rainChancePct)}%',
-                    colour: const Color(0xFF1E88E5),
+                  _fit(
+                    Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        if (h.windDirDeg != null)
+                          _towards(h.windDirDeg!, size: 11, colour: soft)
+                        else
+                          Icon(Icons.air, size: 11, color: soft),
+                        const SizedBox(width: 2),
+                        Text(n(h.windKmh), textDirection: _ltr, style: small),
+                      ],
+                    ),
                   ),
                 if (h.swellM != null)
-                  _DayLine(Icons.surfing_rounded, '${n(h.swellM, 1)} m'),
+                  _fit(
+                    Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(Icons.waves, size: 11, color: soft),
+                        const SizedBox(width: 2),
+                        Text(
+                          '${n(h.swellM, 1)} m',
+                          textDirection: _ltr,
+                          style: small,
+                        ),
+                      ],
+                    ),
+                  ),
               ],
             ),
           );
@@ -768,9 +1341,8 @@ class HourlyStrip extends StatelessWidget {
   }
 }
 
-/// Swell now (height, period, where it comes from), the combined sea, and
-/// the day's highest swell for every forecast day. Days past the end of
-/// the wave model say so instead of guessing.
+/// Swell now on a deep-water card: height as a bold number, period, and a
+/// compass rose whose needle swings to where the swell travels.
 class SwellPanel extends StatelessWidget {
   const SwellPanel({super.key, required this.c, required this.now});
   final LiveConditions c;
@@ -781,143 +1353,329 @@ class SwellPanel extends StatelessWidget {
     final l = AppLocalizations.of(context);
     final fmt = Fmt(context);
     final p = context.palette;
-    final theme = Theme.of(context).textTheme;
     String n(double? v, [int d = 0]) =>
         v == null ? '–' : fmt.number(v, decimals: d);
-    final today = DateTime(now.year, now.month, now.day);
-    final days = c.days.where((d) => !d.date.isBefore(today)).toList();
-    final gap = days.any((d) => d.swellMaxM == null);
-    final tiles = <Widget>[
-      if (c.swellM != null)
-        _Metric(
-          key: const Key('swellHeight'),
-          icon: Icons.surfing_rounded,
-          label: l.swellHeight,
-          value: '${n(c.swellM, 1)} m',
-          detail: c.waveM == null ? null : '${l.liveWaves} ${n(c.waveM, 1)} m',
-          detailIsNumber: false,
+    final soft = Colors.white.withValues(alpha: 0.78);
+    return Container(
+      key: const Key('swellPanel'),
+      clipBehavior: Clip.antiAlias,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(24),
+        gradient: LinearGradient(
+          begin: AlignmentDirectional.topStart,
+          end: AlignmentDirectional.bottomEnd,
+          colors: [p.blue900, p.blue700, p.aqua700],
         ),
-      if (c.swellPeriodS != null)
-        _Metric(
-          key: const Key('swellPeriod'),
-          icon: Icons.timer_outlined,
-          label: l.swellPeriod,
-          value: '${n(c.swellPeriodS)} s',
-        ),
-      if (c.swellDirDeg != null)
-        _Metric(
-          key: const Key('swellDirection'),
-          icon: Icons.explore_outlined,
-          label: l.swellFrom(c.swellDirDeg!.round().toString()),
-          value: _compass(c.swellDirDeg!),
-          trailing: Semantics(
-            label: l.swellFrom(c.swellDirDeg!.round().toString()),
-            excludeSemantics: true,
-            child: SizedBox(
-              key: const Key('swellArrow'),
-              child: _towards(c.swellDirDeg!, size: 26, colour: p.primary),
-            ),
+        boxShadow: [
+          BoxShadow(
+            color: p.blue900.withValues(alpha: 0.25),
+            blurRadius: 20,
+            offset: const Offset(0, 8),
           ),
-        ),
-    ];
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        if (tiles.isNotEmpty)
-          LayoutBuilder(
-            builder: (context, box) {
-              const space = KoooiTokens.space2;
-              final cols = box.maxWidth > 520 ? 3 : 2;
-              final w = (box.maxWidth - space * (cols - 1)) / cols;
-              return Wrap(
-                spacing: space,
-                runSpacing: space,
-                children: [for (final t in tiles) SizedBox(width: w, child: t)],
-              );
-            },
+        ],
+      ),
+      child: Stack(
+        children: [
+          Positioned.fill(
+            child: IgnorePointer(child: CustomPaint(painter: _WaveTexture())),
           ),
-        if (days.isNotEmpty) ...[
-          const SizedBox(height: KoooiTokens.space2),
-          SingleChildScrollView(
-            key: const Key('swellStrip'),
-            scrollDirection: Axis.horizontal,
+          Padding(
+            padding: const EdgeInsetsDirectional.all(18),
             child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                for (final (i, d) in days.indexed)
-                  Container(
-                    key: Key('swellDay-$i'),
-                    width: _dayCardWidth - 16,
-                    margin: EdgeInsetsDirectional.only(
-                      end: i == days.length - 1 ? 0 : KoooiTokens.space2,
-                    ),
-                    padding: const EdgeInsetsDirectional.symmetric(
-                      horizontal: KoooiTokens.space2,
-                      vertical: KoooiTokens.space3,
-                    ),
-                    decoration: BoxDecoration(
-                      color: DateUtils.isSameDay(d.date, today)
-                          ? p.blue100
-                          : p.blue50,
-                      borderRadius: BorderRadius.circular(KoooiTokens.radiusLg),
-                    ),
-                    child: Column(
-                      children: [
-                        Text(
-                          DateUtils.isSameDay(d.date, today)
-                              ? l.forecastToday
-                              : fmt.date(d.date),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(fontWeight: FontWeight.w700),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      if (c.swellM != null)
+                        Column(
+                          key: const Key('swellHeight'),
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Row(
+                              children: [
+                                Icon(Icons.waves, size: 18, color: p.aqua100),
+                                const SizedBox(width: 6),
+                                Flexible(
+                                  child: Text(
+                                    l.swellHeight,
+                                    style: TextStyle(
+                                      color: soft,
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                            Text.rich(
+                              TextSpan(
+                                children: [
+                                  TextSpan(
+                                    text: n(c.swellM, 1),
+                                    style: const TextStyle(
+                                      fontSize: 48,
+                                      height: 1.1,
+                                      fontWeight: FontWeight.w800,
+                                      letterSpacing: -1.5,
+                                    ),
+                                  ),
+                                  TextSpan(
+                                    text: ' m',
+                                    style: TextStyle(fontSize: 20, color: soft),
+                                  ),
+                                ],
+                              ),
+                              textDirection: _ltr,
+                              style: const TextStyle(
+                                color: Colors.white,
+                                fontFeatures: _tabular,
+                              ),
+                            ),
+                            if (c.waveM != null)
+                              Text(
+                                '${l.liveWaves} ${n(c.waveM, 1)} m',
+                                style: TextStyle(color: soft, fontSize: 12),
+                              ),
+                          ],
                         ),
-                        const SizedBox(height: KoooiTokens.space1),
-                        Text(
-                          d.swellMaxM == null ? '–' : '${n(d.swellMaxM, 1)} m',
-                          textDirection: _ltr,
-                          style: theme.titleSmall?.copyWith(
-                            fontWeight: FontWeight.w800,
+                      if (c.swellPeriodS != null) ...[
+                        const SizedBox(height: KoooiTokens.space3),
+                        Container(
+                          key: const Key('swellPeriod'),
+                          padding: const EdgeInsetsDirectional.fromSTEB(
+                            10,
+                            6,
+                            12,
+                            6,
                           ),
-                        ),
-                        if (d.swellPeriodMaxS != null)
-                          _DayLine(
-                            Icons.timer_outlined,
-                            '${n(d.swellPeriodMaxS)} s',
+                          decoration: BoxDecoration(
+                            color: Colors.white.withValues(alpha: 0.12),
+                            borderRadius: BorderRadius.circular(
+                              KoooiTokens.radiusPill,
+                            ),
                           ),
-                        if (d.swellDirDeg != null)
-                          Row(
+                          child: Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              _towards(d.swellDirDeg!),
-                              const SizedBox(width: 3),
+                              Icon(Icons.timer_outlined, size: 16, color: soft),
+                              const SizedBox(width: 6),
+                              Flexible(
+                                child: Text(
+                                  l.swellPeriod,
+                                  style: TextStyle(color: soft),
+                                ),
+                              ),
+                              const SizedBox(width: 8),
                               Text(
-                                _compass(d.swellDirDeg!),
+                                '${n(c.swellPeriodS)} s',
                                 textDirection: _ltr,
                                 style: const TextStyle(
-                                  fontSize: 12,
-                                  color: KoooiTokens.textMuted,
+                                  color: Colors.white,
+                                  fontWeight: FontWeight.w800,
+                                  fontSize: 16,
+                                  fontFeatures: _tabular,
                                 ),
                               ),
                             ],
                           ),
+                        ),
                       ],
-                    ),
+                    ],
                   ),
+                ),
+                if (c.swellDirDeg != null) ...[
+                  const SizedBox(width: KoooiTokens.space3),
+                  Column(
+                    key: const Key('swellDirection'),
+                    children: [
+                      Semantics(
+                        label: l.swellFrom(c.swellDirDeg!.round().toString()),
+                        excludeSemantics: true,
+                        child: CompassRose(
+                          key: const Key('swellArrow'),
+                          fromDeg: c.swellDirDeg!,
+                          size: 112,
+                          accent: p.accent,
+                        ),
+                      ),
+                      const SizedBox(height: 6),
+                      Text(
+                        _compass(c.swellDirDeg!),
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontWeight: FontWeight.w800,
+                          fontSize: 16,
+                        ),
+                      ),
+                      Text(
+                        l.swellFrom(c.swellDirDeg!.round().toString()),
+                        style: TextStyle(color: soft, fontSize: 12),
+                      ),
+                    ],
+                  ),
+                ],
               ],
             ),
           ),
-          if (gap) ...[
-            const SizedBox(height: KoooiTokens.space1),
-            Text(
-              l.swellNoData,
-              key: const Key('swellNoData'),
-              style: theme.bodySmall?.copyWith(color: KoooiTokens.textMuted),
-            ),
-          ],
         ],
-      ],
+      ),
     );
   }
+}
+
+/// Fine wave lines across the swell card.
+class _WaveTexture extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final line = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.2
+      ..color = Colors.white.withValues(alpha: 0.06);
+    for (var y = 14.0; y < size.height + 10; y += 16) {
+      final path = Path()..moveTo(0, y);
+      for (var x = 0.0; x <= size.width; x += 6) {
+        path.lineTo(x, y + math.sin(x / 22 + y / 30) * 3.5);
+      }
+      canvas.drawPath(path, line);
+    }
+  }
+
+  @override
+  bool shouldRepaint(_WaveTexture old) => false;
+}
+
+/// A compass rose with a needle pointing where something travels, given
+/// the bearing it comes from. The needle swings into place on first show.
+/// Never mirrored: north is always up.
+class CompassRose extends StatelessWidget {
+  const CompassRose({
+    super.key,
+    required this.fromDeg,
+    this.size = 112,
+    this.accent = KoooiTokens.colorSun400,
+  });
+  final double fromDeg;
+  final double size;
+  final Color accent;
+
+  @override
+  Widget build(BuildContext context) => TweenAnimationBuilder<double>(
+    tween: Tween(begin: fromDeg - 140, end: fromDeg),
+    duration: _motion(context, 1400),
+    curve: Curves.elasticOut,
+    builder: (context, deg, _) => SizedBox(
+      width: size,
+      height: size,
+      child: CustomPaint(
+        painter: _CompassPainter(
+          deg,
+          accent,
+          Theme.of(context).textTheme.labelSmall ?? const TextStyle(),
+        ),
+      ),
+    ),
+  );
+}
+
+class _CompassPainter extends CustomPainter {
+  _CompassPainter(this.fromDeg, this.accent, this.font);
+  final double fromDeg;
+  final Color accent;
+
+  /// The app's text style, so the letters use the app font.
+  final TextStyle font;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final r = size.shortestSide / 2;
+    final c = Offset(size.width / 2, size.height / 2);
+    canvas.drawCircle(
+      c,
+      r - 1,
+      Paint()..color = Colors.white.withValues(alpha: 0.07),
+    );
+    canvas.drawCircle(
+      c,
+      r - 1,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.5
+        ..color = Colors.white.withValues(alpha: 0.35),
+    );
+    canvas.drawCircle(
+      c,
+      r * 0.42,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1
+        ..color = Colors.white.withValues(alpha: 0.15),
+    );
+    // Ticks every 11.25°, longer at the cardinal points.
+    for (var i = 0; i < 32; i++) {
+      final a = i * math.pi / 16;
+      final major = i % 8 == 0;
+      final len = major ? 9.0 : (i.isEven ? 6.0 : 3.5);
+      final dir = Offset(math.sin(a), -math.cos(a));
+      canvas.drawLine(
+        c + dir * (r - 4),
+        c + dir * (r - 4 - len),
+        Paint()
+          ..strokeWidth = major ? 2 : 1
+          ..color = Colors.white.withValues(alpha: major ? 0.8 : 0.35),
+      );
+    }
+    for (final (label, a) in [
+      ('N', 0.0),
+      ('E', math.pi / 2),
+      ('S', math.pi),
+      ('W', 3 * math.pi / 2),
+    ]) {
+      final tp = TextPainter(
+        text: TextSpan(
+          text: label,
+          style: font.copyWith(
+            fontSize: 11,
+            fontWeight: FontWeight.w800,
+            color: label == 'N' ? accent : Colors.white.withValues(alpha: 0.85),
+          ),
+        ),
+        textDirection: TextDirection.ltr,
+      )..layout();
+      final at = c + Offset(math.sin(a), -math.cos(a)) * (r - 22);
+      tp.paint(canvas, at - Offset(tp.width / 2, tp.height / 2));
+    }
+
+    // Needle: the bright tip points where the swell travels.
+    final to = (fromDeg + 180) * math.pi / 180;
+    final dir = Offset(math.sin(to), -math.cos(to));
+    final side = Offset(-dir.dy, dir.dx);
+    final tip = c + dir * (r * 0.62);
+    final tail = c - dir * (r * 0.5);
+    final head = Path()
+      ..moveTo(tip.dx, tip.dy)
+      ..lineTo((c + side * 7).dx, (c + side * 7).dy)
+      ..lineTo((c - side * 7).dx, (c - side * 7).dy)
+      ..close();
+    final back = Path()
+      ..moveTo(tail.dx, tail.dy)
+      ..lineTo((c + side * 7).dx, (c + side * 7).dy)
+      ..lineTo((c - side * 7).dx, (c - side * 7).dy)
+      ..close();
+    canvas.drawPath(
+      head,
+      Paint()
+        ..color = accent.withValues(alpha: 0.5)
+        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 6),
+    );
+    canvas.drawPath(head, Paint()..color = accent);
+    canvas.drawPath(back, Paint()..color = Colors.white.withValues(alpha: 0.7));
+    canvas.drawCircle(c, 4.5, Paint()..color = Colors.white);
+    canvas.drawCircle(c, 2.5, Paint()..color = accent);
+  }
+
+  @override
+  bool shouldRepaint(_CompassPainter old) =>
+      old.fromDeg != fromDeg || old.accent != accent;
 }
 
 class _RangeBar extends StatelessWidget {
@@ -934,17 +1692,17 @@ class _RangeBar extends StatelessWidget {
         builder: (context, box) => Stack(
           children: [
             Container(
-              height: 5,
+              height: 6,
               decoration: BoxDecoration(
-                color: KoooiTokens.colorNeutral300.withValues(alpha: 0.6),
+                color: KoooiTokens.colorNeutral300.withValues(alpha: 0.45),
                 borderRadius: BorderRadius.circular(3),
               ),
             ),
             Positioned(
               left: box.maxWidth * from.clamp(0, 1),
-              width: math.max(6, box.maxWidth * (to - from).clamp(0, 1)),
+              width: math.max(8, box.maxWidth * (to - from).clamp(0, 1)),
               child: Container(
-                height: 5,
+                height: 6,
                 decoration: BoxDecoration(
                   gradient: const LinearGradient(
                     colors: [Color(0xFF29B6F6), Color(0xFFFFA726)],
@@ -957,40 +1715,6 @@ class _RangeBar extends StatelessWidget {
         ),
       ),
     ),
-  );
-}
-
-class _DayLine extends StatelessWidget {
-  const _DayLine(this.icon, this.text, {this.colour, this.turn});
-  final IconData icon;
-  final String text;
-  final Color? colour;
-
-  /// Wind from this bearing: the icon becomes an arrow showing where it blows.
-  final double? turn;
-
-  @override
-  Widget build(BuildContext context) => Row(
-    mainAxisSize: MainAxisSize.min,
-    children: [
-      if (turn != null)
-        _towards(turn!)
-      else
-        Icon(icon, size: 13, color: colour ?? KoooiTokens.textMuted),
-      const SizedBox(width: 3),
-      Flexible(
-        child: Text(
-          text,
-          textDirection: _ltr,
-          maxLines: 1,
-          style: TextStyle(
-            fontSize: 12,
-            color: colour ?? KoooiTokens.textMuted,
-            fontWeight: colour == null ? null : FontWeight.w700,
-          ),
-        ),
-      ),
-    ],
   );
 }
 
@@ -1007,37 +1731,50 @@ class _TideNow extends StatelessWidget {
     if (next == null) return const SizedBox.shrink();
     // Heading to a high means the water is rising now.
     final rising = next.high;
-    final colour = context.palette.primary;
-    return Wrap(
+    final p = context.palette;
+    final colour = p.primary;
+    return Container(
       key: const Key('tideNow'),
-      crossAxisAlignment: WrapCrossAlignment.center,
-      children: [
-        Icon(
-          rising ? Icons.trending_up_rounded : Icons.trending_down_rounded,
-          color: colour,
-        ),
-        const SizedBox(width: KoooiTokens.space1),
-        Text(
-          rising ? l.tideRising : l.tideFalling,
-          style: TextStyle(fontWeight: FontWeight.w700, color: colour),
-        ),
-        Text(
-          ' · ${next.high ? l.tideHigh : l.tideLow} ',
-          style: const TextStyle(color: KoooiTokens.textMuted),
-        ),
-        Text(
-          _hm(next.at),
-          textDirection: _ltr,
-          style: const TextStyle(fontWeight: FontWeight.w700),
-        ),
-      ],
+      padding: const EdgeInsetsDirectional.fromSTEB(8, 4, 12, 4),
+      decoration: BoxDecoration(
+        color: p.blue50,
+        borderRadius: BorderRadius.circular(KoooiTokens.radiusPill),
+      ),
+      child: Wrap(
+        crossAxisAlignment: WrapCrossAlignment.center,
+        children: [
+          Icon(
+            rising ? Icons.trending_up_rounded : Icons.trending_down_rounded,
+            color: colour,
+            size: 18,
+          ),
+          const SizedBox(width: KoooiTokens.space1),
+          Text(
+            rising ? l.tideRising : l.tideFalling,
+            style: TextStyle(fontWeight: FontWeight.w800, color: colour),
+          ),
+          Text(
+            ' · ${next.high ? l.tideHigh : l.tideLow} ',
+            style: const TextStyle(color: KoooiTokens.textMuted),
+          ),
+          Text(
+            _hm(next.at),
+            textDirection: _ltr,
+            style: const TextStyle(
+              fontWeight: FontWeight.w800,
+              fontFeatures: _tabular,
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
 
-/// The modelled sea level as a smooth curve, with high and low water
-/// marked and a line at now. Charts are never mirrored for right-to-left
-/// languages.
+/// The modelled sea level as a smooth curve over an ocean fill, with high
+/// and low water labelled on the curve and a glowing dot at now. The curve
+/// draws in from the left on first show. Charts are never mirrored for
+/// right-to-left languages.
 class TideChart extends StatelessWidget {
   const TideChart({
     super.key,
@@ -1048,6 +1785,9 @@ class TideChart extends StatelessWidget {
   final List<({DateTime at, double heightM})> curve;
   final List<Tide> tides;
   final DateTime now;
+
+  /// Coral for now: stands out from the blues without reading as danger.
+  static const nowColour = Color(0xFFFF7A45);
 
   @override
   Widget build(BuildContext context) {
@@ -1062,27 +1802,30 @@ class TideChart extends StatelessWidget {
       excludeSemantics: true,
       child: Directionality(
         textDirection: _ltr,
-        child: Container(
+        child: SizedBox(
           key: const Key('tideChart'),
-          height: 170,
+          height: 196,
           width: double.infinity,
-          padding: const EdgeInsets.fromLTRB(4, 8, 4, 0),
-          decoration: BoxDecoration(
-            color: p.blue50,
-            borderRadius: BorderRadius.circular(KoooiTokens.radiusLg),
-          ),
-          child: CustomPaint(
-            painter: _TidePainter(
-              curve: curve,
-              tides: tides,
-              now: now,
-              line: p.primary,
-              fillTop: p.aqua500.withValues(alpha: 0.45),
-              fillBottom: p.aqua100.withValues(alpha: 0.15),
-              nowColour: KoooiTokens.danger,
-              nowLabel: l.tideChartNow,
-              dayLabel: fmt.date,
-              text: Theme.of(context).textTheme.bodySmall!,
+          child: TweenAnimationBuilder<double>(
+            tween: Tween(begin: 0, end: 1),
+            duration: _motion(context, 1100),
+            curve: Curves.easeOutCubic,
+            builder: (context, reveal, _) => CustomPaint(
+              painter: _TidePainter(
+                curve: curve,
+                tides: tides,
+                now: now,
+                reveal: reveal,
+                lineStart: p.blue700,
+                lineEnd: p.aqua500,
+                fillTop: p.aqua500.withValues(alpha: 0.5),
+                fillBottom: p.blue50.withValues(alpha: 0.05),
+                nowColour: nowColour,
+                nowLabel: l.tideChartNow,
+                dayLabel: fmt.date,
+                heightLabel: (m) => '${fmt.number(m, decimals: 2)} m',
+                text: Theme.of(context).textTheme.bodySmall!,
+              ),
             ),
           ),
         ),
@@ -1096,29 +1839,35 @@ class _TidePainter extends CustomPainter {
     required this.curve,
     required this.tides,
     required this.now,
-    required this.line,
+    required this.reveal,
+    required this.lineStart,
+    required this.lineEnd,
     required this.fillTop,
     required this.fillBottom,
     required this.nowColour,
     required this.nowLabel,
     required this.dayLabel,
+    required this.heightLabel,
     required this.text,
   });
   final List<({DateTime at, double heightM})> curve;
   final List<Tide> tides;
   final DateTime now;
-  final Color line;
+  final double reveal;
+  final Color lineStart;
+  final Color lineEnd;
   final Color fillTop;
   final Color fillBottom;
   final Color nowColour;
   final String nowLabel;
   final String Function(DateTime) dayLabel;
+  final String Function(double) heightLabel;
   final TextStyle text;
 
   @override
   void paint(Canvas canvas, Size size) {
-    const top = 22.0;
-    const bottom = 20.0;
+    const top = 40.0;
+    const bottom = 40.0;
     final t0 = curve.first.at;
     final span = curve.last.at.difference(t0).inMinutes.toDouble();
     if (span <= 0) return;
@@ -1132,6 +1881,7 @@ class _TidePainter extends CustomPainter {
     double x(DateTime t) => size.width * t.difference(t0).inMinutes / span;
     double y(double m) => top + h * (1 - (m - lo) / (hi - lo));
     final pts = [for (final p in curve) Offset(x(p.at), y(p.heightM))];
+    final shown = size.width * reveal;
 
     // Smooth curve through the hourly points (Catmull-Rom as cubic Béziers).
     final path = Path()..moveTo(pts.first.dx, pts.first.dy);
@@ -1149,7 +1899,47 @@ class _TidePainter extends CustomPainter {
         p2.dy,
       );
     }
-    final base = size.height - bottom;
+    final base = size.height - bottom + 14;
+
+    // Day boundaries, with the day's date under the axis.
+    final grid = Paint()
+      ..color = KoooiTokens.colorNeutral300
+      ..strokeWidth = 1;
+    void label(
+      String s,
+      Offset at, {
+      Color? colour,
+      bool bold = false,
+      double fontSize = 11,
+    }) {
+      final tp = TextPainter(
+        text: TextSpan(
+          text: s,
+          style: text.copyWith(
+            color: colour ?? KoooiTokens.textMuted,
+            fontSize: fontSize,
+            fontWeight: bold ? FontWeight.w800 : FontWeight.w500,
+            fontFeatures: const [FontFeature.tabularFigures()],
+          ),
+        ),
+        textDirection: TextDirection.ltr,
+      )..layout();
+      final dx = (at.dx - tp.width / 2).clamp(0.0, size.width - tp.width);
+      tp.paint(canvas, Offset(dx, at.dy));
+    }
+
+    var midnight = DateTime(t0.year, t0.month, t0.day + 1);
+    while (midnight.isBefore(curve.last.at)) {
+      final mx = x(midnight);
+      for (var dy = top - 10; dy < base; dy += 6) {
+        canvas.drawLine(Offset(mx, dy), Offset(mx, dy + 3), grid);
+      }
+      label(dayLabel(midnight), Offset(mx + 26, base + 6));
+      midnight = DateTime(midnight.year, midnight.month, midnight.day + 1);
+    }
+
+    canvas.save();
+    canvas.clipRect(Rect.fromLTWH(0, 0, shown, size.height));
     final area = Path.from(path)
       ..lineTo(pts.last.dx, base)
       ..lineTo(pts.first.dx, base)
@@ -1161,87 +1951,71 @@ class _TidePainter extends CustomPainter {
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
           colors: [fillTop, fillBottom],
-        ).createShader(Rect.fromLTWH(0, top, size.width, h)),
+        ).createShader(Rect.fromLTWH(0, top, size.width, base - top)),
     );
     canvas.drawPath(
       path,
       Paint()
-        ..color = line
+        ..shader = LinearGradient(colors: [lineStart, lineEnd])
+            .createShader(Rect.fromLTWH(0, 0, size.width, size.height))
         ..style = PaintingStyle.stroke
-        ..strokeWidth = 2.5
+        ..strokeWidth = 3
         ..strokeCap = StrokeCap.round,
     );
+    canvas.restore();
 
-    void label(String s, Offset at, {Color? colour, bool bold = false}) {
-      final tp = TextPainter(
-        text: TextSpan(
-          text: s,
-          style: text.copyWith(
-            color: colour ?? text.color,
-            fontSize: 11,
-            fontWeight: bold ? FontWeight.w700 : null,
-          ),
-        ),
-        textDirection: TextDirection.ltr,
-      )..layout();
-      final dx = (at.dx - tp.width / 2).clamp(0.0, size.width - tp.width);
-      tp.paint(canvas, Offset(dx, at.dy));
-    }
-
-    // Day boundaries, with the day's date under the axis.
-    final grid = Paint()
-      ..color = KoooiTokens.colorNeutral300
-      ..strokeWidth = 1;
-    var midnight = DateTime(t0.year, t0.month, t0.day + 1);
-    while (midnight.isBefore(curve.last.at)) {
-      final mx = x(midnight);
-      for (var dy = top; dy < base; dy += 6) {
-        canvas.drawLine(Offset(mx, dy), Offset(mx, dy + 3), grid);
-      }
-      label(dayLabel(midnight), Offset(mx + 24, base + 4));
-      midnight = DateTime(midnight.year, midnight.month, midnight.day + 1);
-    }
-
+    // High and low water, labelled on the curve once it has drawn in.
     for (final t in tides) {
       if (t.at.isBefore(t0) || t.at.isAfter(curve.last.at)) continue;
       final at = Offset(x(t.at), y(t.heightM));
-      canvas.drawCircle(at, 5, Paint()..color = Colors.white);
-      canvas.drawCircle(at, 3.5, Paint()..color = line);
-      label(
-        _hm(t.at),
-        t.high ? Offset(at.dx, at.dy - 17) : Offset(at.dx, at.dy + 6),
-        bold: true,
-      );
+      if (at.dx > shown) continue;
+      canvas.drawCircle(at, 5.5, Paint()..color = Colors.white);
+      canvas.drawCircle(at, 3.5, Paint()..color = t.high ? lineStart : lineEnd);
+      final dy = t.high ? at.dy - 34 : at.dy + 8;
+      label(_hm(t.at), Offset(at.dx, dy), colour: text.color, bold: true);
+      label(heightLabel(t.heightM), Offset(at.dx, dy + 14), fontSize: 10);
     }
 
     if (!now.isBefore(t0) && !now.isAfter(curve.last.at)) {
       final nx = x(now);
-      canvas.drawLine(
-        Offset(nx, top - 6),
-        Offset(nx, base),
-        Paint()
-          ..color = nowColour
-          ..strokeWidth = 1.5,
-      );
-      // A dot where now meets the curve.
-      final i = curve.lastIndexWhere((p) => !p.at.isAfter(now));
-      if (i >= 0 && i < curve.length - 1) {
-        final a = curve[i];
-        final b = curve[i + 1];
-        final f =
-            now.difference(a.at).inMinutes /
-            math.max(1, b.at.difference(a.at).inMinutes);
-        final m = a.heightM + (b.heightM - a.heightM) * f;
-        canvas.drawCircle(Offset(nx, y(m)), 6, Paint()..color = Colors.white);
-        canvas.drawCircle(Offset(nx, y(m)), 4, Paint()..color = nowColour);
+      if (nx <= shown) {
+        final nowLine = Paint()
+          ..color = nowColour.withValues(alpha: 0.6)
+          ..strokeWidth = 1.5;
+        for (var dy = top - 14; dy < base; dy += 7) {
+          canvas.drawLine(Offset(nx, dy), Offset(nx, dy + 4), nowLine);
+        }
+        // A glowing dot where now meets the curve.
+        final i = curve.lastIndexWhere((p) => !p.at.isAfter(now));
+        if (i >= 0 && i < curve.length - 1) {
+          final a = curve[i];
+          final b = curve[i + 1];
+          final f =
+              now.difference(a.at).inMinutes /
+              math.max(1, b.at.difference(a.at).inMinutes);
+          final m = a.heightM + (b.heightM - a.heightM) * f;
+          final dot = Offset(nx, y(m));
+          canvas.drawCircle(
+            dot,
+            14,
+            Paint()
+              ..color = nowColour.withValues(alpha: 0.45)
+              ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 8),
+          );
+          canvas.drawCircle(dot, 7, Paint()..color = Colors.white);
+          canvas.drawCircle(dot, 4.5, Paint()..color = nowColour);
+        }
+        label(nowLabel, Offset(nx, base + 6), colour: nowColour, bold: true);
       }
-      label(nowLabel, Offset(nx, base + 4), colour: nowColour, bold: true);
     }
   }
 
   @override
   bool shouldRepaint(_TidePainter old) =>
-      old.curve != curve || old.now != now || old.line != line;
+      old.curve != curve ||
+      old.now != now ||
+      old.reveal != reveal ||
+      old.lineStart != lineStart;
 }
 
 /// A link to the official sea warnings, shown wherever conditions are.
