@@ -57,6 +57,24 @@ class CatchDrafts extends Table {
   TextColumn get photoClientUuid => text().nullable()();
   BoolColumn get photoUploaded =>
       boolean().withDefault(const Constant(false))();
+
+  // Catch details (schema 6): tackle, method, water and the weather when
+  // it was caught (filled from the live forecast; the angler can edit).
+  TextColumn get hookSize => text().nullable()();
+
+  /// trolling, jigging, bottom, popping, casting, liveBait, handline,
+  /// spinning, fly, other.
+  TextColumn get technique => text().nullable()();
+  RealColumn get depthM => real().nullable()();
+  RealColumn get waterTempC => real().nullable()();
+
+  /// rising, falling, high or low.
+  TextColumn get tideState => text().nullable()();
+  IntColumn get weatherCode => integer().nullable()();
+  RealColumn get airTempC => real().nullable()();
+  RealColumn get windKmh => real().nullable()();
+  RealColumn get windDirDeg => real().nullable()();
+  RealColumn get waveM => real().nullable()();
 }
 
 /// The signed-in angler's private spots, cached from `list_my_spots`.
@@ -133,7 +151,7 @@ class LocalDb extends _$LocalDb {
     : super(executor ?? driftDatabase(name: 'koooi_local'));
 
   @override
-  int get schemaVersion => 5;
+  int get schemaVersion => 6;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -165,6 +183,22 @@ class LocalDb extends _$LocalDb {
         await m.addColumn(catchDrafts, catchDrafts.photoPath);
         await m.addColumn(catchDrafts, catchDrafts.photoClientUuid);
         await m.addColumn(catchDrafts, catchDrafts.photoUploaded);
+      }
+      if (from >= 3 && from < 6) {
+        for (final c in [
+          catchDrafts.hookSize,
+          catchDrafts.technique,
+          catchDrafts.depthM,
+          catchDrafts.waterTempC,
+          catchDrafts.tideState,
+          catchDrafts.weatherCode,
+          catchDrafts.airTempC,
+          catchDrafts.windKmh,
+          catchDrafts.windDirDeg,
+          catchDrafts.waveM,
+        ]) {
+          await m.addColumn(catchDrafts, c);
+        }
       }
       if (from < 5) {
         await m.createTable(tracks);

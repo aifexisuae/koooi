@@ -900,5 +900,44 @@
   },
   "tideRising": "Rising",
   "tideFalling": "Falling",
-  "trackDistance": "Trip"
+  "trackDistance": "Trip",
+  "logSectionCatch": "Catch",
+  "logSectionTackle": "Tackle and method",
+  "logSectionWater": "Water",
+  "logSectionWeather": "Weather when caught",
+  "logBaitLure": "Bait or lure",
+  "baitPreset": "{kind, select, liveBait{Live bait} squid{Squid} sardine{Sardine} prawn{Prawn} jig{Jig} popper{Popper} softPlastic{Soft plastic} spoon{Spoon} other{Trolling lure}}",
+  "@baitPreset": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "logHookSize": "Hook size",
+  "logHookHint": "For example 4/0",
+  "logTechnique": "Technique",
+  "technique": "{kind, select, trolling{Trolling} jigging{Jigging} bottom{Bottom fishing} popping{Popping} casting{Casting} liveBait{Live baiting} handline{Handline} spinning{Spinning} fly{Fly} other{Other}}",
+  "@technique": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "logDepthM": "Water depth (m)",
+  "logWaterTempC": "Water temperature (°C)",
+  "logTideState": "Tide",
+  "tideState": "{state, select, rising{Rising} falling{Falling} high{High} other{Low}}",
+  "@tideState": {
+    "placeholders": {
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "logWeatherAuto": "Filled in from the live forecast. Change anything that is wrong.",
+  "logWeatherNone": "No live forecast for this time. Fill in what you remember.",
+  "logWeatherClear": "Clear weather",
+  "logWeatherFill": "Fill from forecast"
 }

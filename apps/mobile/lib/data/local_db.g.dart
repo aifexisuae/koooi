@@ -476,6 +476,112 @@ class $CatchDraftsTable extends CatchDrafts
     ),
     defaultValue: const Constant(false),
   );
+  static const VerificationMeta _hookSizeMeta = const VerificationMeta(
+    'hookSize',
+  );
+  @override
+  late final GeneratedColumn<String> hookSize = GeneratedColumn<String>(
+    'hook_size',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _techniqueMeta = const VerificationMeta(
+    'technique',
+  );
+  @override
+  late final GeneratedColumn<String> technique = GeneratedColumn<String>(
+    'technique',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _depthMMeta = const VerificationMeta('depthM');
+  @override
+  late final GeneratedColumn<double> depthM = GeneratedColumn<double>(
+    'depth_m',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _waterTempCMeta = const VerificationMeta(
+    'waterTempC',
+  );
+  @override
+  late final GeneratedColumn<double> waterTempC = GeneratedColumn<double>(
+    'water_temp_c',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _tideStateMeta = const VerificationMeta(
+    'tideState',
+  );
+  @override
+  late final GeneratedColumn<String> tideState = GeneratedColumn<String>(
+    'tide_state',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _weatherCodeMeta = const VerificationMeta(
+    'weatherCode',
+  );
+  @override
+  late final GeneratedColumn<int> weatherCode = GeneratedColumn<int>(
+    'weather_code',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _airTempCMeta = const VerificationMeta(
+    'airTempC',
+  );
+  @override
+  late final GeneratedColumn<double> airTempC = GeneratedColumn<double>(
+    'air_temp_c',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _windKmhMeta = const VerificationMeta(
+    'windKmh',
+  );
+  @override
+  late final GeneratedColumn<double> windKmh = GeneratedColumn<double>(
+    'wind_kmh',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _windDirDegMeta = const VerificationMeta(
+    'windDirDeg',
+  );
+  @override
+  late final GeneratedColumn<double> windDirDeg = GeneratedColumn<double>(
+    'wind_dir_deg',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _waveMMeta = const VerificationMeta('waveM');
+  @override
+  late final GeneratedColumn<double> waveM = GeneratedColumn<double>(
+    'wave_m',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -500,6 +606,16 @@ class $CatchDraftsTable extends CatchDrafts
     photoPath,
     photoClientUuid,
     photoUploaded,
+    hookSize,
+    technique,
+    depthM,
+    waterTempC,
+    tideState,
+    weatherCode,
+    airTempC,
+    windKmh,
+    windDirDeg,
+    waveM,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -661,6 +777,75 @@ class $CatchDraftsTable extends CatchDrafts
         ),
       );
     }
+    if (data.containsKey('hook_size')) {
+      context.handle(
+        _hookSizeMeta,
+        hookSize.isAcceptableOrUnknown(data['hook_size']!, _hookSizeMeta),
+      );
+    }
+    if (data.containsKey('technique')) {
+      context.handle(
+        _techniqueMeta,
+        technique.isAcceptableOrUnknown(data['technique']!, _techniqueMeta),
+      );
+    }
+    if (data.containsKey('depth_m')) {
+      context.handle(
+        _depthMMeta,
+        depthM.isAcceptableOrUnknown(data['depth_m']!, _depthMMeta),
+      );
+    }
+    if (data.containsKey('water_temp_c')) {
+      context.handle(
+        _waterTempCMeta,
+        waterTempC.isAcceptableOrUnknown(
+          data['water_temp_c']!,
+          _waterTempCMeta,
+        ),
+      );
+    }
+    if (data.containsKey('tide_state')) {
+      context.handle(
+        _tideStateMeta,
+        tideState.isAcceptableOrUnknown(data['tide_state']!, _tideStateMeta),
+      );
+    }
+    if (data.containsKey('weather_code')) {
+      context.handle(
+        _weatherCodeMeta,
+        weatherCode.isAcceptableOrUnknown(
+          data['weather_code']!,
+          _weatherCodeMeta,
+        ),
+      );
+    }
+    if (data.containsKey('air_temp_c')) {
+      context.handle(
+        _airTempCMeta,
+        airTempC.isAcceptableOrUnknown(data['air_temp_c']!, _airTempCMeta),
+      );
+    }
+    if (data.containsKey('wind_kmh')) {
+      context.handle(
+        _windKmhMeta,
+        windKmh.isAcceptableOrUnknown(data['wind_kmh']!, _windKmhMeta),
+      );
+    }
+    if (data.containsKey('wind_dir_deg')) {
+      context.handle(
+        _windDirDegMeta,
+        windDirDeg.isAcceptableOrUnknown(
+          data['wind_dir_deg']!,
+          _windDirDegMeta,
+        ),
+      );
+    }
+    if (data.containsKey('wave_m')) {
+      context.handle(
+        _waveMMeta,
+        waveM.isAcceptableOrUnknown(data['wave_m']!, _waveMMeta),
+      );
+    }
     return context;
   }
 
@@ -758,6 +943,46 @@ class $CatchDraftsTable extends CatchDrafts
         DriftSqlType.bool,
         data['${effectivePrefix}photo_uploaded'],
       )!,
+      hookSize: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}hook_size'],
+      ),
+      technique: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}technique'],
+      ),
+      depthM: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}depth_m'],
+      ),
+      waterTempC: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}water_temp_c'],
+      ),
+      tideState: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}tide_state'],
+      ),
+      weatherCode: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}weather_code'],
+      ),
+      airTempC: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}air_temp_c'],
+      ),
+      windKmh: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}wind_kmh'],
+      ),
+      windDirDeg: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}wind_dir_deg'],
+      ),
+      waveM: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}wave_m'],
+      ),
     );
   }
 
@@ -799,6 +1024,21 @@ class CatchDraft extends DataClass implements Insertable<CatchDraft> {
   final String? photoPath;
   final String? photoClientUuid;
   final bool photoUploaded;
+  final String? hookSize;
+
+  /// trolling, jigging, bottom, popping, casting, liveBait, handline,
+  /// spinning, fly, other.
+  final String? technique;
+  final double? depthM;
+  final double? waterTempC;
+
+  /// rising, falling, high or low.
+  final String? tideState;
+  final int? weatherCode;
+  final double? airTempC;
+  final double? windKmh;
+  final double? windDirDeg;
+  final double? waveM;
   const CatchDraft({
     required this.id,
     this.speciesId,
@@ -822,6 +1062,16 @@ class CatchDraft extends DataClass implements Insertable<CatchDraft> {
     this.photoPath,
     this.photoClientUuid,
     required this.photoUploaded,
+    this.hookSize,
+    this.technique,
+    this.depthM,
+    this.waterTempC,
+    this.tideState,
+    this.weatherCode,
+    this.airTempC,
+    this.windKmh,
+    this.windDirDeg,
+    this.waveM,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -874,6 +1124,36 @@ class CatchDraft extends DataClass implements Insertable<CatchDraft> {
       map['photo_client_uuid'] = Variable<String>(photoClientUuid);
     }
     map['photo_uploaded'] = Variable<bool>(photoUploaded);
+    if (!nullToAbsent || hookSize != null) {
+      map['hook_size'] = Variable<String>(hookSize);
+    }
+    if (!nullToAbsent || technique != null) {
+      map['technique'] = Variable<String>(technique);
+    }
+    if (!nullToAbsent || depthM != null) {
+      map['depth_m'] = Variable<double>(depthM);
+    }
+    if (!nullToAbsent || waterTempC != null) {
+      map['water_temp_c'] = Variable<double>(waterTempC);
+    }
+    if (!nullToAbsent || tideState != null) {
+      map['tide_state'] = Variable<String>(tideState);
+    }
+    if (!nullToAbsent || weatherCode != null) {
+      map['weather_code'] = Variable<int>(weatherCode);
+    }
+    if (!nullToAbsent || airTempC != null) {
+      map['air_temp_c'] = Variable<double>(airTempC);
+    }
+    if (!nullToAbsent || windKmh != null) {
+      map['wind_kmh'] = Variable<double>(windKmh);
+    }
+    if (!nullToAbsent || windDirDeg != null) {
+      map['wind_dir_deg'] = Variable<double>(windDirDeg);
+    }
+    if (!nullToAbsent || waveM != null) {
+      map['wave_m'] = Variable<double>(waveM);
+    }
     return map;
   }
 
@@ -923,6 +1203,36 @@ class CatchDraft extends DataClass implements Insertable<CatchDraft> {
           ? const Value.absent()
           : Value(photoClientUuid),
       photoUploaded: Value(photoUploaded),
+      hookSize: hookSize == null && nullToAbsent
+          ? const Value.absent()
+          : Value(hookSize),
+      technique: technique == null && nullToAbsent
+          ? const Value.absent()
+          : Value(technique),
+      depthM: depthM == null && nullToAbsent
+          ? const Value.absent()
+          : Value(depthM),
+      waterTempC: waterTempC == null && nullToAbsent
+          ? const Value.absent()
+          : Value(waterTempC),
+      tideState: tideState == null && nullToAbsent
+          ? const Value.absent()
+          : Value(tideState),
+      weatherCode: weatherCode == null && nullToAbsent
+          ? const Value.absent()
+          : Value(weatherCode),
+      airTempC: airTempC == null && nullToAbsent
+          ? const Value.absent()
+          : Value(airTempC),
+      windKmh: windKmh == null && nullToAbsent
+          ? const Value.absent()
+          : Value(windKmh),
+      windDirDeg: windDirDeg == null && nullToAbsent
+          ? const Value.absent()
+          : Value(windDirDeg),
+      waveM: waveM == null && nullToAbsent
+          ? const Value.absent()
+          : Value(waveM),
     );
   }
 
@@ -954,6 +1264,16 @@ class CatchDraft extends DataClass implements Insertable<CatchDraft> {
       photoPath: serializer.fromJson<String?>(json['photoPath']),
       photoClientUuid: serializer.fromJson<String?>(json['photoClientUuid']),
       photoUploaded: serializer.fromJson<bool>(json['photoUploaded']),
+      hookSize: serializer.fromJson<String?>(json['hookSize']),
+      technique: serializer.fromJson<String?>(json['technique']),
+      depthM: serializer.fromJson<double?>(json['depthM']),
+      waterTempC: serializer.fromJson<double?>(json['waterTempC']),
+      tideState: serializer.fromJson<String?>(json['tideState']),
+      weatherCode: serializer.fromJson<int?>(json['weatherCode']),
+      airTempC: serializer.fromJson<double?>(json['airTempC']),
+      windKmh: serializer.fromJson<double?>(json['windKmh']),
+      windDirDeg: serializer.fromJson<double?>(json['windDirDeg']),
+      waveM: serializer.fromJson<double?>(json['waveM']),
     );
   }
   @override
@@ -982,6 +1302,16 @@ class CatchDraft extends DataClass implements Insertable<CatchDraft> {
       'photoPath': serializer.toJson<String?>(photoPath),
       'photoClientUuid': serializer.toJson<String?>(photoClientUuid),
       'photoUploaded': serializer.toJson<bool>(photoUploaded),
+      'hookSize': serializer.toJson<String?>(hookSize),
+      'technique': serializer.toJson<String?>(technique),
+      'depthM': serializer.toJson<double?>(depthM),
+      'waterTempC': serializer.toJson<double?>(waterTempC),
+      'tideState': serializer.toJson<String?>(tideState),
+      'weatherCode': serializer.toJson<int?>(weatherCode),
+      'airTempC': serializer.toJson<double?>(airTempC),
+      'windKmh': serializer.toJson<double?>(windKmh),
+      'windDirDeg': serializer.toJson<double?>(windDirDeg),
+      'waveM': serializer.toJson<double?>(waveM),
     };
   }
 
@@ -1008,6 +1338,16 @@ class CatchDraft extends DataClass implements Insertable<CatchDraft> {
     Value<String?> photoPath = const Value.absent(),
     Value<String?> photoClientUuid = const Value.absent(),
     bool? photoUploaded,
+    Value<String?> hookSize = const Value.absent(),
+    Value<String?> technique = const Value.absent(),
+    Value<double?> depthM = const Value.absent(),
+    Value<double?> waterTempC = const Value.absent(),
+    Value<String?> tideState = const Value.absent(),
+    Value<int?> weatherCode = const Value.absent(),
+    Value<double?> airTempC = const Value.absent(),
+    Value<double?> windKmh = const Value.absent(),
+    Value<double?> windDirDeg = const Value.absent(),
+    Value<double?> waveM = const Value.absent(),
   }) => CatchDraft(
     id: id ?? this.id,
     speciesId: speciesId.present ? speciesId.value : this.speciesId,
@@ -1035,6 +1375,16 @@ class CatchDraft extends DataClass implements Insertable<CatchDraft> {
         ? photoClientUuid.value
         : this.photoClientUuid,
     photoUploaded: photoUploaded ?? this.photoUploaded,
+    hookSize: hookSize.present ? hookSize.value : this.hookSize,
+    technique: technique.present ? technique.value : this.technique,
+    depthM: depthM.present ? depthM.value : this.depthM,
+    waterTempC: waterTempC.present ? waterTempC.value : this.waterTempC,
+    tideState: tideState.present ? tideState.value : this.tideState,
+    weatherCode: weatherCode.present ? weatherCode.value : this.weatherCode,
+    airTempC: airTempC.present ? airTempC.value : this.airTempC,
+    windKmh: windKmh.present ? windKmh.value : this.windKmh,
+    windDirDeg: windDirDeg.present ? windDirDeg.value : this.windDirDeg,
+    waveM: waveM.present ? waveM.value : this.waveM,
   );
   CatchDraft copyWithCompanion(CatchDraftsCompanion data) {
     return CatchDraft(
@@ -1072,6 +1422,22 @@ class CatchDraft extends DataClass implements Insertable<CatchDraft> {
       photoUploaded: data.photoUploaded.present
           ? data.photoUploaded.value
           : this.photoUploaded,
+      hookSize: data.hookSize.present ? data.hookSize.value : this.hookSize,
+      technique: data.technique.present ? data.technique.value : this.technique,
+      depthM: data.depthM.present ? data.depthM.value : this.depthM,
+      waterTempC: data.waterTempC.present
+          ? data.waterTempC.value
+          : this.waterTempC,
+      tideState: data.tideState.present ? data.tideState.value : this.tideState,
+      weatherCode: data.weatherCode.present
+          ? data.weatherCode.value
+          : this.weatherCode,
+      airTempC: data.airTempC.present ? data.airTempC.value : this.airTempC,
+      windKmh: data.windKmh.present ? data.windKmh.value : this.windKmh,
+      windDirDeg: data.windDirDeg.present
+          ? data.windDirDeg.value
+          : this.windDirDeg,
+      waveM: data.waveM.present ? data.waveM.value : this.waveM,
     );
   }
 
@@ -1099,7 +1465,17 @@ class CatchDraft extends DataClass implements Insertable<CatchDraft> {
           ..write('speciesName: $speciesName, ')
           ..write('photoPath: $photoPath, ')
           ..write('photoClientUuid: $photoClientUuid, ')
-          ..write('photoUploaded: $photoUploaded')
+          ..write('photoUploaded: $photoUploaded, ')
+          ..write('hookSize: $hookSize, ')
+          ..write('technique: $technique, ')
+          ..write('depthM: $depthM, ')
+          ..write('waterTempC: $waterTempC, ')
+          ..write('tideState: $tideState, ')
+          ..write('weatherCode: $weatherCode, ')
+          ..write('airTempC: $airTempC, ')
+          ..write('windKmh: $windKmh, ')
+          ..write('windDirDeg: $windDirDeg, ')
+          ..write('waveM: $waveM')
           ..write(')'))
         .toString();
   }
@@ -1128,6 +1504,16 @@ class CatchDraft extends DataClass implements Insertable<CatchDraft> {
     photoPath,
     photoClientUuid,
     photoUploaded,
+    hookSize,
+    technique,
+    depthM,
+    waterTempC,
+    tideState,
+    weatherCode,
+    airTempC,
+    windKmh,
+    windDirDeg,
+    waveM,
   ]);
   @override
   bool operator ==(Object other) =>
@@ -1154,7 +1540,17 @@ class CatchDraft extends DataClass implements Insertable<CatchDraft> {
           other.speciesName == this.speciesName &&
           other.photoPath == this.photoPath &&
           other.photoClientUuid == this.photoClientUuid &&
-          other.photoUploaded == this.photoUploaded);
+          other.photoUploaded == this.photoUploaded &&
+          other.hookSize == this.hookSize &&
+          other.technique == this.technique &&
+          other.depthM == this.depthM &&
+          other.waterTempC == this.waterTempC &&
+          other.tideState == this.tideState &&
+          other.weatherCode == this.weatherCode &&
+          other.airTempC == this.airTempC &&
+          other.windKmh == this.windKmh &&
+          other.windDirDeg == this.windDirDeg &&
+          other.waveM == this.waveM);
 }
 
 class CatchDraftsCompanion extends UpdateCompanion<CatchDraft> {
@@ -1180,6 +1576,16 @@ class CatchDraftsCompanion extends UpdateCompanion<CatchDraft> {
   final Value<String?> photoPath;
   final Value<String?> photoClientUuid;
   final Value<bool> photoUploaded;
+  final Value<String?> hookSize;
+  final Value<String?> technique;
+  final Value<double?> depthM;
+  final Value<double?> waterTempC;
+  final Value<String?> tideState;
+  final Value<int?> weatherCode;
+  final Value<double?> airTempC;
+  final Value<double?> windKmh;
+  final Value<double?> windDirDeg;
+  final Value<double?> waveM;
   const CatchDraftsCompanion({
     this.id = const Value.absent(),
     this.speciesId = const Value.absent(),
@@ -1203,6 +1609,16 @@ class CatchDraftsCompanion extends UpdateCompanion<CatchDraft> {
     this.photoPath = const Value.absent(),
     this.photoClientUuid = const Value.absent(),
     this.photoUploaded = const Value.absent(),
+    this.hookSize = const Value.absent(),
+    this.technique = const Value.absent(),
+    this.depthM = const Value.absent(),
+    this.waterTempC = const Value.absent(),
+    this.tideState = const Value.absent(),
+    this.weatherCode = const Value.absent(),
+    this.airTempC = const Value.absent(),
+    this.windKmh = const Value.absent(),
+    this.windDirDeg = const Value.absent(),
+    this.waveM = const Value.absent(),
   });
   CatchDraftsCompanion.insert({
     this.id = const Value.absent(),
@@ -1227,6 +1643,16 @@ class CatchDraftsCompanion extends UpdateCompanion<CatchDraft> {
     this.photoPath = const Value.absent(),
     this.photoClientUuid = const Value.absent(),
     this.photoUploaded = const Value.absent(),
+    this.hookSize = const Value.absent(),
+    this.technique = const Value.absent(),
+    this.depthM = const Value.absent(),
+    this.waterTempC = const Value.absent(),
+    this.tideState = const Value.absent(),
+    this.weatherCode = const Value.absent(),
+    this.airTempC = const Value.absent(),
+    this.windKmh = const Value.absent(),
+    this.windDirDeg = const Value.absent(),
+    this.waveM = const Value.absent(),
   }) : caughtAt = Value(caughtAt),
        createdAt = Value(createdAt);
   static Insertable<CatchDraft> custom({
@@ -1252,6 +1678,16 @@ class CatchDraftsCompanion extends UpdateCompanion<CatchDraft> {
     Expression<String>? photoPath,
     Expression<String>? photoClientUuid,
     Expression<bool>? photoUploaded,
+    Expression<String>? hookSize,
+    Expression<String>? technique,
+    Expression<double>? depthM,
+    Expression<double>? waterTempC,
+    Expression<String>? tideState,
+    Expression<int>? weatherCode,
+    Expression<double>? airTempC,
+    Expression<double>? windKmh,
+    Expression<double>? windDirDeg,
+    Expression<double>? waveM,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
@@ -1276,6 +1712,16 @@ class CatchDraftsCompanion extends UpdateCompanion<CatchDraft> {
       if (photoPath != null) 'photo_path': photoPath,
       if (photoClientUuid != null) 'photo_client_uuid': photoClientUuid,
       if (photoUploaded != null) 'photo_uploaded': photoUploaded,
+      if (hookSize != null) 'hook_size': hookSize,
+      if (technique != null) 'technique': technique,
+      if (depthM != null) 'depth_m': depthM,
+      if (waterTempC != null) 'water_temp_c': waterTempC,
+      if (tideState != null) 'tide_state': tideState,
+      if (weatherCode != null) 'weather_code': weatherCode,
+      if (airTempC != null) 'air_temp_c': airTempC,
+      if (windKmh != null) 'wind_kmh': windKmh,
+      if (windDirDeg != null) 'wind_dir_deg': windDirDeg,
+      if (waveM != null) 'wave_m': waveM,
     });
   }
 
@@ -1302,6 +1748,16 @@ class CatchDraftsCompanion extends UpdateCompanion<CatchDraft> {
     Value<String?>? photoPath,
     Value<String?>? photoClientUuid,
     Value<bool>? photoUploaded,
+    Value<String?>? hookSize,
+    Value<String?>? technique,
+    Value<double?>? depthM,
+    Value<double?>? waterTempC,
+    Value<String?>? tideState,
+    Value<int?>? weatherCode,
+    Value<double?>? airTempC,
+    Value<double?>? windKmh,
+    Value<double?>? windDirDeg,
+    Value<double?>? waveM,
   }) {
     return CatchDraftsCompanion(
       id: id ?? this.id,
@@ -1326,6 +1782,16 @@ class CatchDraftsCompanion extends UpdateCompanion<CatchDraft> {
       photoPath: photoPath ?? this.photoPath,
       photoClientUuid: photoClientUuid ?? this.photoClientUuid,
       photoUploaded: photoUploaded ?? this.photoUploaded,
+      hookSize: hookSize ?? this.hookSize,
+      technique: technique ?? this.technique,
+      depthM: depthM ?? this.depthM,
+      waterTempC: waterTempC ?? this.waterTempC,
+      tideState: tideState ?? this.tideState,
+      weatherCode: weatherCode ?? this.weatherCode,
+      airTempC: airTempC ?? this.airTempC,
+      windKmh: windKmh ?? this.windKmh,
+      windDirDeg: windDirDeg ?? this.windDirDeg,
+      waveM: waveM ?? this.waveM,
     );
   }
 
@@ -1398,6 +1864,36 @@ class CatchDraftsCompanion extends UpdateCompanion<CatchDraft> {
     if (photoUploaded.present) {
       map['photo_uploaded'] = Variable<bool>(photoUploaded.value);
     }
+    if (hookSize.present) {
+      map['hook_size'] = Variable<String>(hookSize.value);
+    }
+    if (technique.present) {
+      map['technique'] = Variable<String>(technique.value);
+    }
+    if (depthM.present) {
+      map['depth_m'] = Variable<double>(depthM.value);
+    }
+    if (waterTempC.present) {
+      map['water_temp_c'] = Variable<double>(waterTempC.value);
+    }
+    if (tideState.present) {
+      map['tide_state'] = Variable<String>(tideState.value);
+    }
+    if (weatherCode.present) {
+      map['weather_code'] = Variable<int>(weatherCode.value);
+    }
+    if (airTempC.present) {
+      map['air_temp_c'] = Variable<double>(airTempC.value);
+    }
+    if (windKmh.present) {
+      map['wind_kmh'] = Variable<double>(windKmh.value);
+    }
+    if (windDirDeg.present) {
+      map['wind_dir_deg'] = Variable<double>(windDirDeg.value);
+    }
+    if (waveM.present) {
+      map['wave_m'] = Variable<double>(waveM.value);
+    }
     return map;
   }
 
@@ -1425,7 +1921,17 @@ class CatchDraftsCompanion extends UpdateCompanion<CatchDraft> {
           ..write('speciesName: $speciesName, ')
           ..write('photoPath: $photoPath, ')
           ..write('photoClientUuid: $photoClientUuid, ')
-          ..write('photoUploaded: $photoUploaded')
+          ..write('photoUploaded: $photoUploaded, ')
+          ..write('hookSize: $hookSize, ')
+          ..write('technique: $technique, ')
+          ..write('depthM: $depthM, ')
+          ..write('waterTempC: $waterTempC, ')
+          ..write('tideState: $tideState, ')
+          ..write('weatherCode: $weatherCode, ')
+          ..write('airTempC: $airTempC, ')
+          ..write('windKmh: $windKmh, ')
+          ..write('windDirDeg: $windDirDeg, ')
+          ..write('waveM: $waveM')
           ..write(')'))
         .toString();
   }
@@ -3643,6 +4149,16 @@ typedef $$CatchDraftsTableCreateCompanionBuilder =
       Value<String?> photoPath,
       Value<String?> photoClientUuid,
       Value<bool> photoUploaded,
+      Value<String?> hookSize,
+      Value<String?> technique,
+      Value<double?> depthM,
+      Value<double?> waterTempC,
+      Value<String?> tideState,
+      Value<int?> weatherCode,
+      Value<double?> airTempC,
+      Value<double?> windKmh,
+      Value<double?> windDirDeg,
+      Value<double?> waveM,
     });
 typedef $$CatchDraftsTableUpdateCompanionBuilder =
     CatchDraftsCompanion Function({
@@ -3668,6 +4184,16 @@ typedef $$CatchDraftsTableUpdateCompanionBuilder =
       Value<String?> photoPath,
       Value<String?> photoClientUuid,
       Value<bool> photoUploaded,
+      Value<String?> hookSize,
+      Value<String?> technique,
+      Value<double?> depthM,
+      Value<double?> waterTempC,
+      Value<String?> tideState,
+      Value<int?> weatherCode,
+      Value<double?> airTempC,
+      Value<double?> windKmh,
+      Value<double?> windDirDeg,
+      Value<double?> waveM,
     });
 
 class $$CatchDraftsTableFilterComposer
@@ -3786,6 +4312,56 @@ class $$CatchDraftsTableFilterComposer
 
   ColumnFilters<bool> get photoUploaded => $composableBuilder(
     column: $table.photoUploaded,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get hookSize => $composableBuilder(
+    column: $table.hookSize,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get technique => $composableBuilder(
+    column: $table.technique,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get depthM => $composableBuilder(
+    column: $table.depthM,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get waterTempC => $composableBuilder(
+    column: $table.waterTempC,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get tideState => $composableBuilder(
+    column: $table.tideState,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get weatherCode => $composableBuilder(
+    column: $table.weatherCode,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get airTempC => $composableBuilder(
+    column: $table.airTempC,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get windKmh => $composableBuilder(
+    column: $table.windKmh,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get windDirDeg => $composableBuilder(
+    column: $table.windDirDeg,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get waveM => $composableBuilder(
+    column: $table.waveM,
     builder: (column) => ColumnFilters(column),
   );
 }
@@ -3908,6 +4484,56 @@ class $$CatchDraftsTableOrderingComposer
     column: $table.photoUploaded,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<String> get hookSize => $composableBuilder(
+    column: $table.hookSize,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get technique => $composableBuilder(
+    column: $table.technique,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get depthM => $composableBuilder(
+    column: $table.depthM,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get waterTempC => $composableBuilder(
+    column: $table.waterTempC,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get tideState => $composableBuilder(
+    column: $table.tideState,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get weatherCode => $composableBuilder(
+    column: $table.weatherCode,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get airTempC => $composableBuilder(
+    column: $table.airTempC,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get windKmh => $composableBuilder(
+    column: $table.windKmh,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get windDirDeg => $composableBuilder(
+    column: $table.windDirDeg,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get waveM => $composableBuilder(
+    column: $table.waveM,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$CatchDraftsTableAnnotationComposer
@@ -3996,6 +4622,42 @@ class $$CatchDraftsTableAnnotationComposer
     column: $table.photoUploaded,
     builder: (column) => column,
   );
+
+  GeneratedColumn<String> get hookSize =>
+      $composableBuilder(column: $table.hookSize, builder: (column) => column);
+
+  GeneratedColumn<String> get technique =>
+      $composableBuilder(column: $table.technique, builder: (column) => column);
+
+  GeneratedColumn<double> get depthM =>
+      $composableBuilder(column: $table.depthM, builder: (column) => column);
+
+  GeneratedColumn<double> get waterTempC => $composableBuilder(
+    column: $table.waterTempC,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get tideState =>
+      $composableBuilder(column: $table.tideState, builder: (column) => column);
+
+  GeneratedColumn<int> get weatherCode => $composableBuilder(
+    column: $table.weatherCode,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<double> get airTempC =>
+      $composableBuilder(column: $table.airTempC, builder: (column) => column);
+
+  GeneratedColumn<double> get windKmh =>
+      $composableBuilder(column: $table.windKmh, builder: (column) => column);
+
+  GeneratedColumn<double> get windDirDeg => $composableBuilder(
+    column: $table.windDirDeg,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<double> get waveM =>
+      $composableBuilder(column: $table.waveM, builder: (column) => column);
 }
 
 class $$CatchDraftsTableTableManager
@@ -4051,6 +4713,16 @@ class $$CatchDraftsTableTableManager
                 Value<String?> photoPath = const Value.absent(),
                 Value<String?> photoClientUuid = const Value.absent(),
                 Value<bool> photoUploaded = const Value.absent(),
+                Value<String?> hookSize = const Value.absent(),
+                Value<String?> technique = const Value.absent(),
+                Value<double?> depthM = const Value.absent(),
+                Value<double?> waterTempC = const Value.absent(),
+                Value<String?> tideState = const Value.absent(),
+                Value<int?> weatherCode = const Value.absent(),
+                Value<double?> airTempC = const Value.absent(),
+                Value<double?> windKmh = const Value.absent(),
+                Value<double?> windDirDeg = const Value.absent(),
+                Value<double?> waveM = const Value.absent(),
               }) => CatchDraftsCompanion(
                 id: id,
                 speciesId: speciesId,
@@ -4074,6 +4746,16 @@ class $$CatchDraftsTableTableManager
                 photoPath: photoPath,
                 photoClientUuid: photoClientUuid,
                 photoUploaded: photoUploaded,
+                hookSize: hookSize,
+                technique: technique,
+                depthM: depthM,
+                waterTempC: waterTempC,
+                tideState: tideState,
+                weatherCode: weatherCode,
+                airTempC: airTempC,
+                windKmh: windKmh,
+                windDirDeg: windDirDeg,
+                waveM: waveM,
               ),
           createCompanionCallback:
               ({
@@ -4099,6 +4781,16 @@ class $$CatchDraftsTableTableManager
                 Value<String?> photoPath = const Value.absent(),
                 Value<String?> photoClientUuid = const Value.absent(),
                 Value<bool> photoUploaded = const Value.absent(),
+                Value<String?> hookSize = const Value.absent(),
+                Value<String?> technique = const Value.absent(),
+                Value<double?> depthM = const Value.absent(),
+                Value<double?> waterTempC = const Value.absent(),
+                Value<String?> tideState = const Value.absent(),
+                Value<int?> weatherCode = const Value.absent(),
+                Value<double?> airTempC = const Value.absent(),
+                Value<double?> windKmh = const Value.absent(),
+                Value<double?> windDirDeg = const Value.absent(),
+                Value<double?> waveM = const Value.absent(),
               }) => CatchDraftsCompanion.insert(
                 id: id,
                 speciesId: speciesId,
@@ -4122,6 +4814,16 @@ class $$CatchDraftsTableTableManager
                 photoPath: photoPath,
                 photoClientUuid: photoClientUuid,
                 photoUploaded: photoUploaded,
+                hookSize: hookSize,
+                technique: technique,
+                depthM: depthM,
+                waterTempC: waterTempC,
+                tideState: tideState,
+                weatherCode: weatherCode,
+                airTempC: airTempC,
+                windKmh: windKmh,
+                windDirDeg: windDirDeg,
+                waveM: waveM,
               ),
           withReferenceMapper: (p0) => p0
               .map(

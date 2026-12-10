@@ -1777,4 +1777,95 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get trackDistance => 'Trip';
+
+  @override
+  String get logSectionCatch => 'Catch';
+
+  @override
+  String get logSectionTackle => 'Tackle and method';
+
+  @override
+  String get logSectionWater => 'Water';
+
+  @override
+  String get logSectionWeather => 'Weather when caught';
+
+  @override
+  String get logBaitLure => 'Bait or lure';
+
+  @override
+  String baitPreset(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'liveBait': 'Live bait',
+      'squid': 'Squid',
+      'sardine': 'Sardine',
+      'prawn': 'Prawn',
+      'jig': 'Jig',
+      'popper': 'Popper',
+      'softPlastic': 'Soft plastic',
+      'spoon': 'Spoon',
+      'other': 'Trolling lure',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get logHookSize => 'Hook size';
+
+  @override
+  String get logHookHint => 'For example 4/0';
+
+  @override
+  String get logTechnique => 'Technique';
+
+  @override
+  String technique(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'trolling': 'Trolling',
+      'jigging': 'Jigging',
+      'bottom': 'Bottom fishing',
+      'popping': 'Popping',
+      'casting': 'Casting',
+      'liveBait': 'Live baiting',
+      'handline': 'Handline',
+      'spinning': 'Spinning',
+      'fly': 'Fly',
+      'other': 'Other',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get logDepthM => 'Water depth (m)';
+
+  @override
+  String get logWaterTempC => 'Water temperature (°C)';
+
+  @override
+  String get logTideState => 'Tide';
+
+  @override
+  String tideState(String state) {
+    String _temp0 = intl.Intl.selectLogic(state, {
+      'rising': 'Rising',
+      'falling': 'Falling',
+      'high': 'High',
+      'other': 'Low',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get logWeatherAuto =>
+      'Filled in from the live forecast. Change anything that is wrong.';
+
+  @override
+  String get logWeatherNone =>
+      'No live forecast for this time. Fill in what you remember.';
+
+  @override
+  String get logWeatherClear => 'Clear weather';
+
+  @override
+  String get logWeatherFill => 'Fill from forecast';
 }

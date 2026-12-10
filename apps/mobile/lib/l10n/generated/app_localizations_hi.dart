@@ -1784,4 +1784,95 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get trackDistance => 'यात्रा';
+
+  @override
+  String get logSectionCatch => 'पकड़';
+
+  @override
+  String get logSectionTackle => 'उपकरण और तरीका';
+
+  @override
+  String get logSectionWater => 'पानी';
+
+  @override
+  String get logSectionWeather => 'पकड़ते समय मौसम';
+
+  @override
+  String get logBaitLure => 'चारा या ल्योर';
+
+  @override
+  String baitPreset(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'liveBait': 'जीवित चारा',
+      'squid': 'स्क्विड',
+      'sardine': 'सार्डिन',
+      'prawn': 'झींगा',
+      'jig': 'जिग',
+      'popper': 'पॉपर',
+      'softPlastic': 'सॉफ्ट प्लास्टिक',
+      'spoon': 'स्पून',
+      'other': 'ट्रोलिंग ल्योर',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get logHookSize => 'हुक का आकार';
+
+  @override
+  String get logHookHint => 'जैसे 4/0';
+
+  @override
+  String get logTechnique => 'तकनीक';
+
+  @override
+  String technique(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'trolling': 'ट्रोलिंग',
+      'jigging': 'जिगिंग',
+      'bottom': 'तल पर मछली पकड़ना',
+      'popping': 'पॉपिंग',
+      'casting': 'कास्टिंग',
+      'liveBait': 'जीवित चारा',
+      'handline': 'हाथ की डोरी',
+      'spinning': 'स्पिनिंग',
+      'fly': 'फ्लाई',
+      'other': 'अन्य',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get logDepthM => 'पानी की गहराई (मी)';
+
+  @override
+  String get logWaterTempC => 'पानी का तापमान (°C)';
+
+  @override
+  String get logTideState => 'ज्वार';
+
+  @override
+  String tideState(String state) {
+    String _temp0 = intl.Intl.selectLogic(state, {
+      'rising': 'चढ़ता ज्वार',
+      'falling': 'उतरता ज्वार',
+      'high': 'उच्च ज्वार',
+      'other': 'निम्न ज्वार',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get logWeatherAuto =>
+      'लाइव पूर्वानुमान से भरा गया। जो गलत हो उसे बदलें।';
+
+  @override
+  String get logWeatherNone =>
+      'इस समय का लाइव पूर्वानुमान नहीं है। जो याद हो वह भरें।';
+
+  @override
+  String get logWeatherClear => 'मौसम हटाएँ';
+
+  @override
+  String get logWeatherFill => 'पूर्वानुमान से भरें';
 }

@@ -1795,4 +1795,95 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get trackDistance => 'യാത്ര';
+
+  @override
+  String get logSectionCatch => 'മീൻ';
+
+  @override
+  String get logSectionTackle => 'ചൂണ്ടയും രീതിയും';
+
+  @override
+  String get logSectionWater => 'വെള്ളം';
+
+  @override
+  String get logSectionWeather => 'പിടിച്ചപ്പോഴുള്ള കാലാവസ്ഥ';
+
+  @override
+  String get logBaitLure => 'ഇര അല്ലെങ്കിൽ ലൂർ';
+
+  @override
+  String baitPreset(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'liveBait': 'ജീവനുള്ള ഇര',
+      'squid': 'കണവ',
+      'sardine': 'മത്തി',
+      'prawn': 'ചെമ്മീൻ',
+      'jig': 'ജിഗ്',
+      'popper': 'പോപ്പർ',
+      'softPlastic': 'സോഫ്റ്റ് പ്ലാസ്റ്റിക്',
+      'spoon': 'സ്പൂൺ',
+      'other': 'ട്രോളിംഗ് ലൂർ',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get logHookSize => 'ചൂണ്ടയുടെ വലിപ്പം';
+
+  @override
+  String get logHookHint => 'ഉദാ: 4/0';
+
+  @override
+  String get logTechnique => 'രീതി';
+
+  @override
+  String technique(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'trolling': 'ട്രോളിംഗ്',
+      'jigging': 'ജിഗ്ഗിംഗ്',
+      'bottom': 'അടിത്തട്ട് ചൂണ്ട',
+      'popping': 'പോപ്പിംഗ്',
+      'casting': 'കാസ്റ്റിംഗ്',
+      'liveBait': 'ജീവനുള്ള ഇര',
+      'handline': 'കൈച്ചൂണ്ട',
+      'spinning': 'സ്പിന്നിംഗ്',
+      'fly': 'ഫ്ലൈ',
+      'other': 'മറ്റുള്ളവ',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get logDepthM => 'വെള്ളത്തിന്റെ ആഴം (മീ)';
+
+  @override
+  String get logWaterTempC => 'വെള്ളത്തിന്റെ താപനില (°C)';
+
+  @override
+  String get logTideState => 'വേലി';
+
+  @override
+  String tideState(String state) {
+    String _temp0 = intl.Intl.selectLogic(state, {
+      'rising': 'വേലിയേറ്റം',
+      'falling': 'വേലിയിറക്കം',
+      'high': 'പൂർണ്ണ വേലി',
+      'other': 'താഴ്ന്ന വേലി',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get logWeatherAuto =>
+      'തത്സമയ പ്രവചനത്തിൽ നിന്ന് പൂരിപ്പിച്ചു. തെറ്റുള്ളത് മാറ്റുക.';
+
+  @override
+  String get logWeatherNone =>
+      'ഈ സമയത്തിന് തത്സമയ പ്രവചനമില്ല. ഓർമ്മയുള്ളത് പൂരിപ്പിക്കുക.';
+
+  @override
+  String get logWeatherClear => 'കാലാവസ്ഥ മായ്ക്കുക';
+
+  @override
+  String get logWeatherFill => 'പ്രവചനത്തിൽ നിന്ന് പൂരിപ്പിക്കുക';
 }
