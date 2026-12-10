@@ -1735,4 +1735,30 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get sosNoPosition => 'الموقع غير معروف بعد. شغّل الموقع وانتظر GPS.';
+
+  @override
+  String get seaStateTitle => 'البحر';
+
+  @override
+  String seaState(String state) {
+    String _temp0 = intl.Intl.selectLogic(state, {
+      'calm': 'هادئ',
+      'smooth': 'ناعم',
+      'slight': 'خفيف الموج',
+      'moderate': 'معتدل',
+      'rough': 'مضطرب',
+      'veryRough': 'مضطرب جدًا',
+      'other': 'هائج',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get tideRising => 'مدّ صاعد';
+
+  @override
+  String get tideFalling => 'جزر نازل';
+
+  @override
+  String get trackDistance => 'الرحلة';
 }

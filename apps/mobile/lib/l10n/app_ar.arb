@@ -525,5 +525,10 @@
   "sosNationalGuard": "الحرس الوطني للإنقاذ البحري",
   "sosVhf": "لا توجد إشارة هاتف في البحر؟ استخدم قناة VHF رقم 16: قل MAYDAY ثلاث مرات، واسم قاربك، وهذا الموقع.",
   "sosMessage": "أحتاج إلى مساعدة في البحر. موقعي: {position} {link}",
-  "sosNoPosition": "الموقع غير معروف بعد. شغّل الموقع وانتظر GPS."
+  "sosNoPosition": "الموقع غير معروف بعد. شغّل الموقع وانتظر GPS.",
+  "seaStateTitle": "البحر",
+  "seaState": "{state, select, calm{هادئ} smooth{ناعم} slight{خفيف الموج} moderate{معتدل} rough{مضطرب} veryRough{مضطرب جدًا} other{هائج}}",
+  "tideRising": "مدّ صاعد",
+  "tideFalling": "جزر نازل",
+  "trackDistance": "الرحلة"
 }

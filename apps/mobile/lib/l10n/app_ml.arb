@@ -525,5 +525,10 @@
   "sosNationalGuard": "നാഷണൽ ഗാർഡ് കടൽ രക്ഷാപ്രവർത്തനം",
   "sosVhf": "കടലിൽ ഫോൺ സിഗ്നൽ ഇല്ലേ? VHF ചാനൽ 16 ഉപയോഗിക്കുക: MAYDAY മൂന്ന് തവണ, ബോട്ടിന്റെ പേര്, ഈ സ്ഥാനം എന്നിവ പറയുക.",
   "sosMessage": "കടലിൽ എനിക്ക് സഹായം വേണം. എന്റെ സ്ഥാനം: {position} {link}",
-  "sosNoPosition": "സ്ഥാനം ഇതുവരെ അറിയില്ല. ലൊക്കേഷൻ ഓണാക്കി GPS-നായി കാത്തിരിക്കുക."
+  "sosNoPosition": "സ്ഥാനം ഇതുവരെ അറിയില്ല. ലൊക്കേഷൻ ഓണാക്കി GPS-നായി കാത്തിരിക്കുക.",
+  "seaStateTitle": "കടൽ",
+  "seaState": "{state, select, calm{ശാന്തം} smooth{മിനുസം} slight{നേരിയ തിര} moderate{ഇടത്തരം} rough{പ്രക്ഷുബ്ധം} veryRough{വളരെ പ്രക്ഷുബ്ധം} other{അതിശക്തം}}",
+  "tideRising": "വേലിയേറ്റം",
+  "tideFalling": "വേലിയിറക്കം",
+  "trackDistance": "യാത്ര"
 }

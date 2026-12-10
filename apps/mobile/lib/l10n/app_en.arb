@@ -888,5 +888,17 @@
       }
     }
   },
-  "sosNoPosition": "Position not known yet. Turn on location and wait for GPS."
+  "sosNoPosition": "Position not known yet. Turn on location and wait for GPS.",
+  "seaStateTitle": "Sea",
+  "seaState": "{state, select, calm{Calm} smooth{Smooth} slight{Slight} moderate{Moderate} rough{Rough} veryRough{Very rough} other{High}}",
+  "@seaState": {
+    "placeholders": {
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "tideRising": "Rising",
+  "tideFalling": "Falling",
+  "trackDistance": "Trip"
 }

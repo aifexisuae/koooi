@@ -1751,4 +1751,30 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get sosNoPosition =>
       'Position not known yet. Turn on location and wait for GPS.';
+
+  @override
+  String get seaStateTitle => 'Sea';
+
+  @override
+  String seaState(String state) {
+    String _temp0 = intl.Intl.selectLogic(state, {
+      'calm': 'Calm',
+      'smooth': 'Smooth',
+      'slight': 'Slight',
+      'moderate': 'Moderate',
+      'rough': 'Rough',
+      'veryRough': 'Very rough',
+      'other': 'High',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get tideRising => 'Rising';
+
+  @override
+  String get tideFalling => 'Falling';
+
+  @override
+  String get trackDistance => 'Trip';
 }
