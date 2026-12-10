@@ -2774,6 +2774,150 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not delete. Try again when online.'**
   String get spotDeleteFailed;
+
+  /// No description provided for @ordersProducts.
+  ///
+  /// In en, this message translates to:
+  /// **'Products'**
+  String get ordersProducts;
+
+  /// No description provided for @ordersMine.
+  ///
+  /// In en, this message translates to:
+  /// **'My orders'**
+  String get ordersMine;
+
+  /// No description provided for @ordersNoProducts.
+  ///
+  /// In en, this message translates to:
+  /// **'No products to reserve yet.'**
+  String get ordersNoProducts;
+
+  /// No description provided for @ordersPayAtShop.
+  ///
+  /// In en, this message translates to:
+  /// **'Reserve now, pay at the shop when you collect. No payment in the app.'**
+  String get ordersPayAtShop;
+
+  /// No description provided for @ordersReserve.
+  ///
+  /// In en, this message translates to:
+  /// **'Reserve'**
+  String get ordersReserve;
+
+  /// No description provided for @ordersOutOfStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Out of stock'**
+  String get ordersOutOfStock;
+
+  /// No description provided for @ordersQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity'**
+  String get ordersQuantity;
+
+  /// No description provided for @ordersConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reserve at {shop}?'**
+  String ordersConfirmTitle(String shop);
+
+  /// No description provided for @ordersConfirmTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total to pay at the shop: {amount}'**
+  String ordersConfirmTotal(String amount);
+
+  /// No description provided for @ordersConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Reserve'**
+  String get ordersConfirm;
+
+  /// No description provided for @ordersBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get ordersBack;
+
+  /// No description provided for @ordersPlaced.
+  ///
+  /// In en, this message translates to:
+  /// **'Reserved. Show {ref} at the shop.'**
+  String ordersPlaced(String ref);
+
+  /// No description provided for @ordersSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to reserve.'**
+  String get ordersSignIn;
+
+  /// No description provided for @ordersSoldOutNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Sorry, that just sold out.'**
+  String get ordersSoldOutNow;
+
+  /// No description provided for @ordersEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'You haven\'t reserved anything yet.'**
+  String get ordersEmpty;
+
+  /// No description provided for @ordersCollectBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Collect by {date}'**
+  String ordersCollectBy(String date);
+
+  /// No description provided for @ordersCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel reservation'**
+  String get ordersCancel;
+
+  /// No description provided for @ordersStatePlaced.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for the shop'**
+  String get ordersStatePlaced;
+
+  /// No description provided for @ordersStateAccepted.
+  ///
+  /// In en, this message translates to:
+  /// **'Accepted by the shop'**
+  String get ordersStateAccepted;
+
+  /// No description provided for @ordersStateReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready to collect'**
+  String get ordersStateReady;
+
+  /// No description provided for @ordersStateCollected.
+  ///
+  /// In en, this message translates to:
+  /// **'Collected'**
+  String get ordersStateCollected;
+
+  /// No description provided for @ordersStateDeclined.
+  ///
+  /// In en, this message translates to:
+  /// **'Declined by the shop'**
+  String get ordersStateDeclined;
+
+  /// No description provided for @ordersStateCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get ordersStateCancelled;
+
+  /// No description provided for @ordersStateExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Not collected in time'**
+  String get ordersStateExpired;
 }
 
 class _AppLocalizationsDelegate

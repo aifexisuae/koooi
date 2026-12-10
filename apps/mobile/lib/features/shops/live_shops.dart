@@ -12,6 +12,7 @@ import '../../ui/brand.dart';
 import '../../ui/labels.dart';
 import '../../ui/widgets.dart';
 import '../common/app_bar_actions.dart';
+import 'live_products.dart';
 
 /// Live shops and offers (FR-10/11) once the shops.offers flag is on.
 /// Anyone can browse; claiming needs sign-in. Codes are shown once, as a
@@ -28,6 +29,7 @@ class _LiveShopsScreenState extends ConsumerState<LiveShopsScreen> {
   List<LiveShop>? _shops;
   List<MyClaim>? _claims;
   bool _failed = false;
+  final _ordersKey = GlobalKey<MyOrdersTabState>();
 
   ShopsApi get _api => ref.read(shopsApiProvider)!;
   String get _locale => Localizations.localeOf(context).languageCode;
@@ -130,19 +132,26 @@ class _LiveShopsScreenState extends ConsumerState<LiveShopsScreen> {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final signedIn = ref.watch(signedInUidProvider) != null;
+    final orders = ref.watch(liveOrdersProvider);
     return DefaultTabController(
-      length: signedIn ? 3 : 2,
+      length:
+          2 +
+          (signedIn ? 1 : 0) +
+          (orders ? 1 : 0) +
+          (orders && signedIn ? 1 : 0),
       child: Scaffold(
         appBar: AppBar(
           flexibleSpace: const HeroGradient(),
           title: Text(l.tabShops),
           actions: commonAppBarActions(context),
           bottom: TabBar(
-            isScrollable: signedIn,
+            isScrollable: signedIn || orders,
             tabs: [
               Tab(text: l.shopsOffers),
+              if (orders) Tab(text: l.ordersProducts),
               Tab(text: l.shopsList),
               if (signedIn) Tab(text: l.myOffersTitle),
+              if (orders && signedIn) Tab(text: l.ordersMine),
             ],
           ),
         ),
@@ -158,8 +167,13 @@ class _LiveShopsScreenState extends ConsumerState<LiveShopsScreen> {
             : TabBarView(
                 children: [
                   _offersTab(l),
+                  if (orders)
+                    ProductsTab(
+                      onReserved: () => _ordersKey.currentState?.reload(),
+                    ),
                   _shopsTab(l),
                   if (signedIn) _claimsTab(l),
+                  if (orders && signedIn) MyOrdersTab(key: _ordersKey),
                 ],
               ),
       ),

@@ -1482,4 +1482,85 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get spotDeleteFailed =>
       'हटाया नहीं जा सका। ऑनलाइन होने पर फिर कोशिश करें।';
+
+  @override
+  String get ordersProducts => 'सामान';
+
+  @override
+  String get ordersMine => 'मेरे ऑर्डर';
+
+  @override
+  String get ordersNoProducts => 'अभी रिज़र्व करने के लिए कोई सामान नहीं।';
+
+  @override
+  String get ordersPayAtShop =>
+      'अभी रिज़र्व करें, लेते समय दुकान पर भुगतान करें। ऐप में कोई भुगतान नहीं।';
+
+  @override
+  String get ordersReserve => 'रिज़र्व करें';
+
+  @override
+  String get ordersOutOfStock => 'स्टॉक में नहीं';
+
+  @override
+  String get ordersQuantity => 'मात्रा';
+
+  @override
+  String ordersConfirmTitle(String shop) {
+    return '$shop पर रिज़र्व करें?';
+  }
+
+  @override
+  String ordersConfirmTotal(String amount) {
+    return 'दुकान पर देने की कुल राशि: $amount';
+  }
+
+  @override
+  String get ordersConfirm => 'रिज़र्व करें';
+
+  @override
+  String get ordersBack => 'अभी नहीं';
+
+  @override
+  String ordersPlaced(String ref) {
+    return 'रिज़र्व हो गया। दुकान पर $ref दिखाएँ।';
+  }
+
+  @override
+  String get ordersSignIn => 'रिज़र्व करने के लिए साइन इन करें।';
+
+  @override
+  String get ordersSoldOutNow => 'माफ़ करें, यह अभी खत्म हो गया।';
+
+  @override
+  String get ordersEmpty => 'आपने अभी कुछ रिज़र्व नहीं किया है।';
+
+  @override
+  String ordersCollectBy(String date) {
+    return '$date तक लें';
+  }
+
+  @override
+  String get ordersCancel => 'रिज़र्वेशन रद्द करें';
+
+  @override
+  String get ordersStatePlaced => 'दुकान के जवाब का इंतज़ार';
+
+  @override
+  String get ordersStateAccepted => 'दुकान ने स्वीकार किया';
+
+  @override
+  String get ordersStateReady => 'लेने के लिए तैयार';
+
+  @override
+  String get ordersStateCollected => 'ले लिया';
+
+  @override
+  String get ordersStateDeclined => 'दुकान ने अस्वीकार किया';
+
+  @override
+  String get ordersStateCancelled => 'रद्द';
+
+  @override
+  String get ordersStateExpired => 'समय पर नहीं लिया';
 }
