@@ -12,8 +12,11 @@ import 'package:material_ui/material_ui.dart';
 import 'test_app.dart';
 
 class FakeConditionsApi implements ConditionsApi {
-  FakeConditionsApi(this.flags, {this.notices = const []});
+  FakeConditionsApi(this.flags, {this.notices = const [], this.payload});
   final Set<String> flags;
+
+  /// The forecast to return; [sample] when null.
+  final Map<String, dynamic>? payload;
   final List<Advisory> notices;
   final asked = <(double, double)>[];
 
@@ -23,7 +26,7 @@ class FakeConditionsApi implements ConditionsApi {
   @override
   Future<LiveConditions?> conditions(double lat, double lng) async {
     asked.add((lat, lng));
-    return LiveConditions.fromJson(sample);
+    return LiveConditions.fromJson(payload ?? sample);
   }
 
   @override
@@ -168,6 +171,57 @@ const sample = {
     {'time': '2026-12-07T15:00', 'kind': 'high', 'height_m': 0.36},
   ],
 };
+
+/// [sample] stretched to 16 days with hourly readings and swell, the way
+/// get-conditions returns it now. The wave model ends after 9 days.
+Map<String, dynamic> sixteenDays() {
+  final start = DateTime(2026, 12, 7);
+  String d(DateTime t) => t.toIso8601String().substring(0, 10);
+  String h(DateTime t) => t.toIso8601String().substring(0, 16);
+  return {
+    ...sample,
+    'marine': {
+      ...sample['marine']! as Map,
+      'wave_direction_deg': 300,
+      'swell_wave_height_m': 0.8,
+      'swell_wave_period_s': 9.2,
+      'swell_wave_direction_deg': 315,
+    },
+    'daily': [
+      for (var i = 0; i < 16; i++)
+        {
+          'date': d(start.add(Duration(days: i))),
+          'sunrise': '${d(start.add(Duration(days: i)))}T06:31',
+          'sunset': '${d(start.add(Duration(days: i)))}T18:02',
+          'rain_chance_pct': 10,
+          'temp_max_c': 31.0,
+          'temp_min_c': 24.0,
+          'wind_max_kmh': 15.0,
+          'wind_dir_deg': 250,
+          'weather_code': 1,
+          'wave_height_max_m': i < 9 ? 1.4 : null,
+          'swell_wave_height_max_m': i < 9 ? 0.9 + i / 10 : null,
+          'swell_wave_period_max_s': i < 9 ? 10.0 : null,
+          'swell_wave_direction_deg': i < 9 ? 315 : null,
+        },
+    ],
+    'hourly': [
+      for (var i = 0; i < 16 * 24; i++)
+        {
+          'time': h(start.add(Duration(hours: i))),
+          'temp_c': 27.0,
+          'wind_kmh': 12.0,
+          'wind_dir_deg': 250,
+          'rain_chance_pct': 30,
+          'weather_code': 2,
+          'wave_height_m': i < 9 * 24 ? 1.2 : null,
+          'swell_wave_height_m': i < 9 * 24 ? 0.8 : null,
+          'swell_wave_period_s': i < 9 * 24 ? 9.0 : null,
+          'swell_wave_direction_deg': i < 9 * 24 ? 315 : null,
+        },
+    ],
+  };
+}
 
 void main() {
   test('parses the normalised forecast', () {
@@ -506,6 +560,138 @@ void main() {
       expect(find.byKey(const Key('tideChart')), findsOneWidget);
       final chart = tester.element(find.byKey(const Key('tideChart')));
       expect(Directionality.of(chart), TextDirection.ltr);
+      expect(tester.takeException(), isNull);
+    }
+  });
+
+  test('parses 16 days, hourly readings and swell', () {
+    final c = LiveConditions.fromJson(sixteenDays());
+    expect(c.days, hasLength(16));
+    expect(c.hours, hasLength(384));
+    expect(c.swellM, 0.8);
+    expect(c.swellPeriodS, 9.2);
+    expect(c.swellDirDeg, 315);
+    expect(c.waveDirDeg, 300);
+    expect(c.days[2].swellMaxM, closeTo(1.1, 0.001));
+    expect(c.days[12].swellMaxM, isNull);
+    expect(c.hours.first.swellDirDeg, 315);
+    // From the hour that holds now, to the end of the window.
+    final from = c.hoursFrom(DateTime(2026, 12, 7, 6, 30));
+    expect(from.first.at, DateTime(2026, 12, 7, 6));
+    expect(from, hasLength(384 - 6));
+    // Payloads cached before swell and hours still read.
+    final old = LiveConditions.fromJson(sample);
+    expect(old.hours, isEmpty);
+    expect(old.swellM, isNull);
+    expect(old.days.first.swellMaxM, isNull);
+  });
+
+  testWidgets('Today scrolls 16 days, every hour and the swell', (
+    tester,
+  ) async {
+    await pumpKoooi(
+      tester,
+      overrides: [
+        conditionsApiProvider.overrideWithValue(
+          FakeConditionsApi({'conditions.open_meteo'}, payload: sixteenDays()),
+        ),
+      ],
+    );
+    final scroll = find.byType(Scrollable).first;
+
+    // Hour by hour, from now to the last hour of day 16.
+    await tester.scrollUntilVisible(
+      find.byKey(const Key('hourlyStrip')),
+      200,
+      scrollable: scroll,
+    );
+    expect(find.byKey(const Key('hour-0')), findsOneWidget);
+    expect(find.text('Now'), findsWidgets);
+    final hourList = find.descendant(
+      of: find.byKey(const Key('hourlyStrip')),
+      matching: find.byType(Scrollable),
+    );
+    await tester.scrollUntilVisible(
+      find.byKey(const Key('hour-377')),
+      2000,
+      scrollable: hourList,
+    );
+    expect(find.byKey(const Key('hour-377')), findsOneWidget);
+
+    // All 16 days, scrolled sideways.
+    await tester.scrollUntilVisible(
+      find.byKey(const Key('forecastStrip')),
+      200,
+      scrollable: scroll,
+    );
+    expect(find.byKey(const Key('forecastDay-0')), findsOneWidget);
+    await tester.dragUntilVisible(
+      find.byKey(const Key('forecastDay-15')),
+      find.byKey(const Key('forecastStrip')),
+      const Offset(-300, 0),
+    );
+    expect(find.byKey(const Key('forecastDay-15')), findsOneWidget);
+
+    // Swell below the tide chart: now, then each day.
+    await tester.scrollUntilVisible(
+      find.byKey(const Key('swellStrip')),
+      200,
+      scrollable: scroll,
+    );
+    expect(
+      tester.getTopLeft(find.byKey(const Key('swellHeight'))).dy,
+      greaterThan(tester.getTopLeft(find.byKey(const Key('tideChart'))).dy),
+    );
+    expect(find.text('0.8 m'), findsWidgets);
+    expect(find.text('9 s'), findsOneWidget);
+    expect(find.byKey(const Key('swellArrow')), findsOneWidget);
+    expect(find.text('NW'), findsWidgets);
+    // Day 9 is the last the wave model reaches; day 13 has no swell.
+    expect(
+      find.descendant(
+        of: find.byKey(const Key('swellDay-8')),
+        matching: find.text('1.7 m'),
+      ),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(
+        of: find.byKey(const Key('swellDay-12')),
+        matching: find.text('–'),
+      ),
+      findsOneWidget,
+    );
+    await tester.dragUntilVisible(
+      find.byKey(const Key('swellDay-15')),
+      find.byKey(const Key('swellStrip')),
+      const Offset(-300, 0),
+    );
+    // Past the wave model the day says so instead of guessing.
+    expect(find.byKey(const Key('swellNoData')), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('swell panel stays readable in Malayalam and Arabic', (
+    tester,
+  ) async {
+    for (final locale in ['ml', 'ar', 'hi']) {
+      await pumpKoooi(
+        tester,
+        locale: locale,
+        overrides: [
+          conditionsApiProvider.overrideWithValue(
+            FakeConditionsApi({
+              'conditions.open_meteo',
+            }, payload: sixteenDays()),
+          ),
+        ],
+      );
+      await tester.scrollUntilVisible(
+        find.byKey(const Key('swellStrip')),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
+      expect(find.byKey(const Key('hourlyStrip')), findsOneWidget);
       expect(tester.takeException(), isNull);
     }
   });

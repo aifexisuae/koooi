@@ -167,6 +167,12 @@ class ConditionsPanel extends StatelessWidget {
             },
           ),
         ],
+        if (c.hoursFrom(now).length > 1) ...[
+          const SizedBox(height: KoooiTokens.space4),
+          _SectionTitle(Icons.schedule_rounded, l.hourlyTitle),
+          const SizedBox(height: KoooiTokens.space2),
+          HourlyStrip(hours: c.hoursFrom(now), now: now),
+        ],
         if (c.days.length > 1) ...[
           const SizedBox(height: KoooiTokens.space4),
           _SectionTitle(Icons.calendar_today_rounded, l.forecastTitle),
@@ -180,6 +186,12 @@ class ConditionsPanel extends StatelessWidget {
           _TideNow(c: c, now: now),
           const SizedBox(height: KoooiTokens.space2),
           TideChart(curve: c.tideCurve, tides: c.tides, now: now),
+        ],
+        if (c.swellM != null || c.days.any((d) => d.swellMaxM != null)) ...[
+          const SizedBox(height: KoooiTokens.space4),
+          _SectionTitle(Icons.surfing_rounded, l.swellTitle),
+          const SizedBox(height: KoooiTokens.space2),
+          SwellPanel(c: c, now: now),
         ],
         const SizedBox(height: KoooiTokens.space3),
         if (c.tides.isNotEmpty) Text(l.liveTideNote, style: muted),
@@ -562,85 +574,347 @@ class ForecastStrip extends StatelessWidget {
     final theme = Theme.of(context).textTheme;
     String n(double? v) => v == null ? '–' : fmt.number(v, decimals: 0);
     final today = DateTime(now.year, now.month, now.day);
-    final shown = days.take(3).toList();
+    final shown = days;
     // One temperature scale for all days, so the bars compare.
     final temps = [
       for (final d in shown) ...[?d.tempMinC, ?d.tempMaxC],
     ];
     final lo = temps.isEmpty ? 0.0 : temps.reduce(math.min);
     final hi = temps.isEmpty ? 1.0 : temps.reduce(math.max);
-    return Row(
+    return SingleChildScrollView(
       key: const Key('forecastStrip'),
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        for (final (i, d) in shown.indexed)
-          Expanded(
-            child: Container(
-              margin: EdgeInsetsDirectional.only(
-                end: i == shown.length - 1 ? 0 : KoooiTokens.space2,
-              ),
-              padding: const EdgeInsetsDirectional.symmetric(
-                horizontal: KoooiTokens.space2,
-                vertical: KoooiTokens.space3,
-              ),
-              decoration: BoxDecoration(
-                color: DateUtils.isSameDay(d.date, today)
-                    ? p.blue100
-                    : p.blue50,
-                borderRadius: BorderRadius.circular(KoooiTokens.radiusLg),
-              ),
-              child: Column(
-                children: [
-                  Text(
-                    DateUtils.isSameDay(d.date, today)
-                        ? l.forecastToday
-                        : fmt.date(d.date),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(fontWeight: FontWeight.w700),
-                  ),
-                  const SizedBox(height: KoooiTokens.space1),
-                  if (d.weatherCode != null)
-                    Tooltip(
-                      message: l.weather(d.weatherCode!),
-                      child: Icon(
-                        weatherIconFilled(d.weatherCode!),
-                        size: 34,
-                        color: weatherColour(d.weatherCode!),
+      scrollDirection: Axis.horizontal,
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          for (final (i, d) in shown.indexed)
+            SizedBox(
+              key: Key('forecastDay-$i'),
+              width: _dayCardWidth,
+              child: Container(
+                margin: EdgeInsetsDirectional.only(
+                  end: i == shown.length - 1 ? 0 : KoooiTokens.space2,
+                ),
+                padding: const EdgeInsetsDirectional.symmetric(
+                  horizontal: KoooiTokens.space2,
+                  vertical: KoooiTokens.space3,
+                ),
+                decoration: BoxDecoration(
+                  color: DateUtils.isSameDay(d.date, today)
+                      ? p.blue100
+                      : p.blue50,
+                  borderRadius: BorderRadius.circular(KoooiTokens.radiusLg),
+                ),
+                child: Column(
+                  children: [
+                    Text(
+                      DateUtils.isSameDay(d.date, today)
+                          ? l.forecastToday
+                          : fmt.date(d.date),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(fontWeight: FontWeight.w700),
+                    ),
+                    const SizedBox(height: KoooiTokens.space1),
+                    if (d.weatherCode != null)
+                      Tooltip(
+                        message: l.weather(d.weatherCode!),
+                        child: Icon(
+                          weatherIconFilled(d.weatherCode!),
+                          size: 34,
+                          color: weatherColour(d.weatherCode!),
+                        ),
+                      ),
+                    const SizedBox(height: KoooiTokens.space1),
+                    Text(
+                      '${n(d.tempMaxC)}° / ${n(d.tempMinC)}°',
+                      textDirection: _ltr,
+                      style: theme.titleSmall?.copyWith(
+                        fontWeight: FontWeight.w800,
                       ),
                     ),
-                  const SizedBox(height: KoooiTokens.space1),
-                  Text(
-                    '${n(d.tempMaxC)}° / ${n(d.tempMinC)}°',
-                    textDirection: _ltr,
-                    style: theme.titleSmall?.copyWith(
-                      fontWeight: FontWeight.w800,
-                    ),
-                  ),
-                  if (d.tempMinC != null && d.tempMaxC != null)
-                    _RangeBar(
-                      from: (d.tempMinC! - lo) / (hi - lo == 0 ? 1 : hi - lo),
-                      to: (d.tempMaxC! - lo) / (hi - lo == 0 ? 1 : hi - lo),
-                    ),
-                  const SizedBox(height: KoooiTokens.space1),
-                  if (d.rainChancePct != null)
-                    _DayLine(
-                      Icons.umbrella,
-                      '${n(d.rainChancePct)}%',
-                      colour: (d.rainChancePct ?? 0) >= 50
-                          ? const Color(0xFF1E88E5)
-                          : null,
-                    ),
-                  if (d.windMaxKmh != null)
-                    _DayLine(
-                      Icons.air,
-                      '${n(d.windMaxKmh)} km/h',
-                      turn: d.windDirDeg,
-                    ),
-                ],
+                    if (d.tempMinC != null && d.tempMaxC != null)
+                      _RangeBar(
+                        from: (d.tempMinC! - lo) / (hi - lo == 0 ? 1 : hi - lo),
+                        to: (d.tempMaxC! - lo) / (hi - lo == 0 ? 1 : hi - lo),
+                      ),
+                    const SizedBox(height: KoooiTokens.space1),
+                    if (d.rainChancePct != null)
+                      _DayLine(
+                        Icons.umbrella,
+                        '${n(d.rainChancePct)}%',
+                        colour: (d.rainChancePct ?? 0) >= 50
+                            ? const Color(0xFF1E88E5)
+                            : null,
+                      ),
+                    if (d.windMaxKmh != null)
+                      _DayLine(
+                        Icons.air,
+                        '${n(d.windMaxKmh)} km/h',
+                        turn: d.windDirDeg,
+                      ),
+                  ],
+                ),
               ),
             ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Width of one day card in the scrolling day strips.
+const _dayCardWidth = 104.0;
+
+/// Arrow showing where wind or swell goes, from the bearing it comes from.
+Widget _towards(double fromDeg, {double size = 13, Color? colour}) =>
+    Transform.rotate(
+      // Icons.navigation points north; something from N travels south.
+      angle: (fromDeg + 180) * math.pi / 180,
+      child: Icon(
+        Icons.navigation_rounded,
+        size: size,
+        color: colour ?? KoooiTokens.textMuted,
+      ),
+    );
+
+/// Hour by hour from now to the end of the forecast, scrolled sideways:
+/// sky, temperature, wind and swell. A date marks each midnight.
+class HourlyStrip extends StatelessWidget {
+  const HourlyStrip({super.key, required this.hours, required this.now});
+  final List<HourForecast> hours;
+  final DateTime now;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final fmt = Fmt(context);
+    final p = context.palette;
+    String n(double? v, [int d = 0]) =>
+        v == null ? '–' : fmt.number(v, decimals: d);
+    return SizedBox(
+      height: 158,
+      child: ListView.separated(
+        key: const Key('hourlyStrip'),
+        scrollDirection: Axis.horizontal,
+        itemCount: hours.length,
+        separatorBuilder: (_, _) => const SizedBox(width: KoooiTokens.space2),
+        itemBuilder: (context, i) {
+          final h = hours[i];
+          final first = i == 0;
+          final midnight = h.at.hour == 0;
+          return Container(
+            key: Key('hour-$i'),
+            width: 68,
+            padding: const EdgeInsetsDirectional.symmetric(
+              horizontal: KoooiTokens.space1,
+              vertical: KoooiTokens.space2,
+            ),
+            decoration: BoxDecoration(
+              color: first ? p.blue100 : p.blue50,
+              borderRadius: BorderRadius.circular(KoooiTokens.radiusLg),
+              border: midnight && !first
+                  ? Border.all(color: p.primary.withValues(alpha: 0.4))
+                  : null,
+            ),
+            child: Column(
+              children: [
+                Text(
+                  first
+                      ? l.hourNow
+                      : midnight
+                      ? fmt.date(h.at)
+                      : _hm(h.at),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  textDirection: first || midnight ? null : _ltr,
+                  style: TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w700,
+                    color: midnight ? p.primary : null,
+                  ),
+                ),
+                const SizedBox(height: KoooiTokens.space1),
+                if (h.weatherCode != null)
+                  Icon(
+                    weatherIconFilled(h.weatherCode!),
+                    size: 26,
+                    color: weatherColour(h.weatherCode!),
+                  )
+                else
+                  const SizedBox(height: 26),
+                const SizedBox(height: KoooiTokens.space1),
+                Text(
+                  '${n(h.tempC)}°',
+                  textDirection: _ltr,
+                  style: const TextStyle(fontWeight: FontWeight.w800),
+                ),
+                if (h.windKmh != null)
+                  _DayLine(Icons.air, n(h.windKmh), turn: h.windDirDeg),
+                if (h.rainChancePct != null && h.rainChancePct! >= 20)
+                  _DayLine(
+                    Icons.umbrella,
+                    '${n(h.rainChancePct)}%',
+                    colour: const Color(0xFF1E88E5),
+                  ),
+                if (h.swellM != null)
+                  _DayLine(Icons.surfing_rounded, '${n(h.swellM, 1)} m'),
+              ],
+            ),
+          );
+        },
+      ),
+    );
+  }
+}
+
+/// Swell now (height, period, where it comes from), the combined sea, and
+/// the day's highest swell for every forecast day. Days past the end of
+/// the wave model say so instead of guessing.
+class SwellPanel extends StatelessWidget {
+  const SwellPanel({super.key, required this.c, required this.now});
+  final LiveConditions c;
+  final DateTime now;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final fmt = Fmt(context);
+    final p = context.palette;
+    final theme = Theme.of(context).textTheme;
+    String n(double? v, [int d = 0]) =>
+        v == null ? '–' : fmt.number(v, decimals: d);
+    final today = DateTime(now.year, now.month, now.day);
+    final days = c.days.where((d) => !d.date.isBefore(today)).toList();
+    final gap = days.any((d) => d.swellMaxM == null);
+    final tiles = <Widget>[
+      if (c.swellM != null)
+        _Metric(
+          key: const Key('swellHeight'),
+          icon: Icons.surfing_rounded,
+          label: l.swellHeight,
+          value: '${n(c.swellM, 1)} m',
+          detail: c.waveM == null ? null : '${l.liveWaves} ${n(c.waveM, 1)} m',
+          detailIsNumber: false,
+        ),
+      if (c.swellPeriodS != null)
+        _Metric(
+          key: const Key('swellPeriod'),
+          icon: Icons.timer_outlined,
+          label: l.swellPeriod,
+          value: '${n(c.swellPeriodS)} s',
+        ),
+      if (c.swellDirDeg != null)
+        _Metric(
+          key: const Key('swellDirection'),
+          icon: Icons.explore_outlined,
+          label: l.swellFrom(c.swellDirDeg!.round().toString()),
+          value: _compass(c.swellDirDeg!),
+          trailing: Semantics(
+            label: l.swellFrom(c.swellDirDeg!.round().toString()),
+            excludeSemantics: true,
+            child: SizedBox(
+              key: const Key('swellArrow'),
+              child: _towards(c.swellDirDeg!, size: 26, colour: p.primary),
+            ),
           ),
+        ),
+    ];
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (tiles.isNotEmpty)
+          LayoutBuilder(
+            builder: (context, box) {
+              const space = KoooiTokens.space2;
+              final cols = box.maxWidth > 520 ? 3 : 2;
+              final w = (box.maxWidth - space * (cols - 1)) / cols;
+              return Wrap(
+                spacing: space,
+                runSpacing: space,
+                children: [for (final t in tiles) SizedBox(width: w, child: t)],
+              );
+            },
+          ),
+        if (days.isNotEmpty) ...[
+          const SizedBox(height: KoooiTokens.space2),
+          SingleChildScrollView(
+            key: const Key('swellStrip'),
+            scrollDirection: Axis.horizontal,
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                for (final (i, d) in days.indexed)
+                  Container(
+                    key: Key('swellDay-$i'),
+                    width: _dayCardWidth - 16,
+                    margin: EdgeInsetsDirectional.only(
+                      end: i == days.length - 1 ? 0 : KoooiTokens.space2,
+                    ),
+                    padding: const EdgeInsetsDirectional.symmetric(
+                      horizontal: KoooiTokens.space2,
+                      vertical: KoooiTokens.space3,
+                    ),
+                    decoration: BoxDecoration(
+                      color: DateUtils.isSameDay(d.date, today)
+                          ? p.blue100
+                          : p.blue50,
+                      borderRadius: BorderRadius.circular(KoooiTokens.radiusLg),
+                    ),
+                    child: Column(
+                      children: [
+                        Text(
+                          DateUtils.isSameDay(d.date, today)
+                              ? l.forecastToday
+                              : fmt.date(d.date),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(fontWeight: FontWeight.w700),
+                        ),
+                        const SizedBox(height: KoooiTokens.space1),
+                        Text(
+                          d.swellMaxM == null ? '–' : '${n(d.swellMaxM, 1)} m',
+                          textDirection: _ltr,
+                          style: theme.titleSmall?.copyWith(
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
+                        if (d.swellPeriodMaxS != null)
+                          _DayLine(
+                            Icons.timer_outlined,
+                            '${n(d.swellPeriodMaxS)} s',
+                          ),
+                        if (d.swellDirDeg != null)
+                          Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              _towards(d.swellDirDeg!),
+                              const SizedBox(width: 3),
+                              Text(
+                                _compass(d.swellDirDeg!),
+                                textDirection: _ltr,
+                                style: const TextStyle(
+                                  fontSize: 12,
+                                  color: KoooiTokens.textMuted,
+                                ),
+                              ),
+                            ],
+                          ),
+                      ],
+                    ),
+                  ),
+              ],
+            ),
+          ),
+          if (gap) ...[
+            const SizedBox(height: KoooiTokens.space1),
+            Text(
+              l.swellNoData,
+              key: const Key('swellNoData'),
+              style: theme.bodySmall?.copyWith(color: KoooiTokens.textMuted),
+            ),
+          ],
+        ],
       ],
     );
   }
@@ -700,14 +974,7 @@ class _DayLine extends StatelessWidget {
     mainAxisSize: MainAxisSize.min,
     children: [
       if (turn != null)
-        Transform.rotate(
-          angle: (turn! + 180) * math.pi / 180,
-          child: const Icon(
-            Icons.navigation_rounded,
-            size: 13,
-            color: KoooiTokens.textMuted,
-          ),
-        )
+        _towards(turn!)
       else
         Icon(icon, size: 13, color: colour ?? KoooiTokens.textMuted),
       const SizedBox(width: 3),

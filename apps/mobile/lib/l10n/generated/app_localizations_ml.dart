@@ -1439,6 +1439,29 @@ class AppLocalizationsMl extends AppLocalizations {
   String get tideChartTitle => 'കടൽനിരപ്പ്, അടുത്ത രണ്ട് ദിവസം';
 
   @override
+  String get hourlyTitle => 'മണിക്കൂർ തോറും';
+
+  @override
+  String get hourNow => 'ഇപ്പോൾ';
+
+  @override
+  String get swellTitle => 'സ്വെൽ (ദൂരെനിന്നുള്ള തിര)';
+
+  @override
+  String get swellHeight => 'സ്വെൽ ഉയരം';
+
+  @override
+  String get swellPeriod => 'ഇടവേള';
+
+  @override
+  String swellFrom(String degrees) {
+    return 'ദിശ $degrees°';
+  }
+
+  @override
+  String get swellNoData => 'ഇത്ര ദൂരേക്ക് സ്വെൽ പ്രവചനമില്ല';
+
+  @override
   String get tideChartNow => 'ഇപ്പോൾ';
 
   @override

@@ -1409,6 +1409,29 @@ class AppLocalizationsAr extends AppLocalizations {
   String get tideChartTitle => 'مستوى البحر، اليومان القادمان';
 
   @override
+  String get hourlyTitle => 'ساعة بساعة';
+
+  @override
+  String get hourNow => 'الآن';
+
+  @override
+  String get swellTitle => 'الموج المتضخم';
+
+  @override
+  String get swellHeight => 'ارتفاع الموج المتضخم';
+
+  @override
+  String get swellPeriod => 'الفترة';
+
+  @override
+  String swellFrom(String degrees) {
+    return 'من $degrees°';
+  }
+
+  @override
+  String get swellNoData => 'لا توجد توقعات للموج المتضخم لهذه المدة';
+
+  @override
   String get tideChartNow => 'الآن';
 
   @override
