@@ -1556,4 +1556,199 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ordersStateExpired => 'Not collected in time';
+
+  @override
+  String get trackRecordingNotice => 'Recording your track';
+
+  @override
+  String get mapLayers => 'Map layers';
+
+  @override
+  String get mapLayerDepth => 'Depth shading (GEBCO)';
+
+  @override
+  String get mapLayerDepthNote =>
+      'Seabed depth from a global model. Not for navigation: check your sounder.';
+
+  @override
+  String get mapLayerSeamarks => 'Sea marks and buoys (OpenSeaMap)';
+
+  @override
+  String get mapOffline => 'Offline map';
+
+  @override
+  String get mapOfflineTitle => 'Save this area for offline use';
+
+  @override
+  String get mapOfflineHint =>
+      'Move and zoom the map to the area you will fish, then download it. Repeat for more areas.';
+
+  @override
+  String mapOfflineInfo(String tiles, String zoom) {
+    return '$tiles map tiles, detail up to zoom $zoom';
+  }
+
+  @override
+  String get mapOfflineTooBig =>
+      'This area is too large for one download. Zoom in and save it in parts.';
+
+  @override
+  String get mapOfflineDownload => 'Download area';
+
+  @override
+  String mapOfflineProgress(String done, String total) {
+    return 'Downloading $done of $total';
+  }
+
+  @override
+  String get mapOfflineDone =>
+      'Area saved. The map works here without a connection.';
+
+  @override
+  String get mapOfflineFailed =>
+      'Some map tiles could not be downloaded. Try again with a connection.';
+
+  @override
+  String mapOfflineAreas(String count) {
+    return 'Areas saved on this phone: $count';
+  }
+
+  @override
+  String get mapOfflineDelete => 'Delete offline maps';
+
+  @override
+  String get mapOfflineUnavailable =>
+      'Offline maps need the new map. Open the map once with a connection.';
+
+  @override
+  String get navSpeed => 'Speed';
+
+  @override
+  String get navCourse => 'Course';
+
+  @override
+  String get navPosition => 'Position';
+
+  @override
+  String get navNoFix => 'Waiting for GPS…';
+
+  @override
+  String navTo(String name) {
+    return 'To $name';
+  }
+
+  @override
+  String get navNavigateHere => 'Navigate here';
+
+  @override
+  String get navStop => 'Stop navigating';
+
+  @override
+  String get navTripStart => 'Trip start';
+
+  @override
+  String get navBackToStart => 'Back to start';
+
+  @override
+  String get trackStart => 'Record track';
+
+  @override
+  String get trackStop => 'Stop recording';
+
+  @override
+  String get trackSaved => 'Track saved on this phone';
+
+  @override
+  String get tracksTitle => 'Tracks and marks';
+
+  @override
+  String get tracksPrivateNote =>
+      'Tracks and marks stay on this phone. Nobody else sees them unless you share them.';
+
+  @override
+  String get tracksEmpty =>
+      'No tracks yet. Tap Record track on the map when you head out.';
+
+  @override
+  String get trackShow => 'Show on map';
+
+  @override
+  String get trackExport => 'Export GPX';
+
+  @override
+  String get trackDelete => 'Delete';
+
+  @override
+  String get trackUnfinished => 'Not finished';
+
+  @override
+  String get waypointMark => 'Mark spot';
+
+  @override
+  String get waypointMarked => 'Spot marked on this phone';
+
+  @override
+  String waypointDefaultName(String number) {
+    return 'Mark $number';
+  }
+
+  @override
+  String get waypointsTitle => 'Marks';
+
+  @override
+  String get waypointsEmpty =>
+      'No marks yet. Tap Mark spot on the map to save where you are, even without signal.';
+
+  @override
+  String get copiedToClipboard => 'Copied';
+
+  @override
+  String get sosButton => 'SOS';
+
+  @override
+  String get sosTitle => 'Share my location';
+
+  @override
+  String sosPositionAt(String time) {
+    return 'Position at $time';
+  }
+
+  @override
+  String get sosShare => 'Share location';
+
+  @override
+  String get sosSms => 'Send by SMS';
+
+  @override
+  String get sosWhatsApp => 'Send on WhatsApp';
+
+  @override
+  String sosCall(String number, String service) {
+    return 'Call $number · $service';
+  }
+
+  @override
+  String get sosPolice => 'Police';
+
+  @override
+  String get sosCoastGuard => 'Coast Guard';
+
+  @override
+  String get sosEmergency => 'Emergency';
+
+  @override
+  String get sosNationalGuard => 'National Guard sea rescue';
+
+  @override
+  String get sosVhf =>
+      'No phone signal offshore? Use VHF channel 16: say MAYDAY three times, your boat\'s name, and this position.';
+
+  @override
+  String sosMessage(String position, String link) {
+    return 'I need help at sea. My position: $position $link';
+  }
+
+  @override
+  String get sosNoPosition =>
+      'Position not known yet. Turn on location and wait for GPS.';
 }

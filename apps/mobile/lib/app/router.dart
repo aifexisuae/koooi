@@ -1,6 +1,7 @@
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../features/map/tracks_screen.dart';
 import '../features/account/account_screen.dart';
 import '../features/account/sign_in_gate.dart';
 import '../features/community/community_screen.dart';
@@ -48,6 +49,7 @@ GoRouter buildRouter() => GoRouter(
       builder: (context, state) => const SettingsScreen(),
     ),
     GoRoute(path: '/diary', builder: (context, state) => const DiaryScreen()),
+    GoRoute(path: '/tracks', builder: (context, state) => const TracksScreen()),
     GoRoute(path: '/events', builder: (context, state) => const EventsScreen()),
     GoRoute(path: '/learn', builder: (context, state) => const LearnScreen()),
     GoRoute(

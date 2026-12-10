@@ -138,36 +138,28 @@ class _MapScreenState extends ConsumerState<MapScreen> {
                 : _list
                 ? _SpotList(spots: spots)
                 : flagOn(ref, 'map.osm_tiles')
-                ? Stack(
-                    children: [
-                      TileMapView(
-                        pins: [
-                          for (final s in spots)
-                            MapPin(
-                              id: s.id,
-                              lat: s.lat,
-                              lng: s.lng,
-                              label: s.name.of(Localizations.localeOf(context)),
-                              waterType: s.water.name,
-                              private: s.private,
-                              route: '/spot/${s.id}',
-                            ),
-                        ],
-                        selectedId: _selected?.id,
-                        onSelect: (p) => setState(
-                          () => _selected = spots
-                              .where((s) => s.id == p?.id)
-                              .firstOrNull,
-                        ),
-                      ),
-                      if (_selected != null)
-                        PositionedDirectional(
-                          start: KoooiTokens.space4,
-                          end: KoooiTokens.space4,
-                          bottom: KoooiTokens.space4,
-                          child: _SpotCard(spot: _selected!),
+                ? TileMapView(
+                    pins: [
+                      for (final s in spots)
+                        MapPin(
+                          id: s.id,
+                          lat: s.lat,
+                          lng: s.lng,
+                          label: s.name.of(Localizations.localeOf(context)),
+                          waterType: s.water.name,
+                          private: s.private,
+                          route: '/spot/${s.id}',
                         ),
                     ],
+                    selectedId: _selected?.id,
+                    onSelect: (p) => setState(
+                      () => _selected = spots
+                          .where((s) => s.id == p?.id)
+                          .firstOrNull,
+                    ),
+                    selectedCard: _selected == null
+                        ? null
+                        : _SpotCard(spot: _selected!),
                   )
                 : _MapView(
                     spots: spots,

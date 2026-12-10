@@ -1563,4 +1563,199 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get ordersStateExpired => 'समय पर नहीं लिया';
+
+  @override
+  String get trackRecordingNotice => 'आपका रास्ता रिकॉर्ड हो रहा है';
+
+  @override
+  String get mapLayers => 'मानचित्र परतें';
+
+  @override
+  String get mapLayerDepth => 'गहराई छायांकन (GEBCO)';
+
+  @override
+  String get mapLayerDepthNote =>
+      'वैश्विक मॉडल से समुद्र तल की गहराई। नेविगेशन के लिए नहीं: अपना साउंडर देखें।';
+
+  @override
+  String get mapLayerSeamarks => 'समुद्री चिह्न और बोया (OpenSeaMap)';
+
+  @override
+  String get mapOffline => 'ऑफ़लाइन मानचित्र';
+
+  @override
+  String get mapOfflineTitle => 'इस क्षेत्र को ऑफ़लाइन उपयोग के लिए सहेजें';
+
+  @override
+  String get mapOfflineHint =>
+      'मानचित्र को उस क्षेत्र पर ले जाएँ और ज़ूम करें जहाँ आप मछली पकड़ेंगे, फिर डाउनलोड करें। और क्षेत्रों के लिए दोहराएँ।';
+
+  @override
+  String mapOfflineInfo(String tiles, String zoom) {
+    return '$tiles मानचित्र टाइलें, ज़ूम $zoom तक विवरण';
+  }
+
+  @override
+  String get mapOfflineTooBig =>
+      'यह क्षेत्र एक डाउनलोड के लिए बहुत बड़ा है। ज़ूम करें और हिस्सों में सहेजें।';
+
+  @override
+  String get mapOfflineDownload => 'क्षेत्र डाउनलोड करें';
+
+  @override
+  String mapOfflineProgress(String done, String total) {
+    return '$total में से $done डाउनलोड हो रहे हैं';
+  }
+
+  @override
+  String get mapOfflineDone =>
+      'क्षेत्र सहेजा गया। यहाँ मानचित्र बिना कनेक्शन के काम करेगा।';
+
+  @override
+  String get mapOfflineFailed =>
+      'कुछ मानचित्र टाइलें डाउनलोड नहीं हो सकीं। कनेक्शन के साथ फिर से कोशिश करें।';
+
+  @override
+  String mapOfflineAreas(String count) {
+    return 'इस फ़ोन पर सहेजे गए क्षेत्र: $count';
+  }
+
+  @override
+  String get mapOfflineDelete => 'ऑफ़लाइन मानचित्र हटाएँ';
+
+  @override
+  String get mapOfflineUnavailable =>
+      'ऑफ़लाइन मानचित्र के लिए नया मानचित्र चाहिए। कनेक्शन के साथ एक बार मानचित्र खोलें।';
+
+  @override
+  String get navSpeed => 'गति';
+
+  @override
+  String get navCourse => 'दिशा';
+
+  @override
+  String get navPosition => 'स्थिति';
+
+  @override
+  String get navNoFix => 'GPS की प्रतीक्षा…';
+
+  @override
+  String navTo(String name) {
+    return '$name तक';
+  }
+
+  @override
+  String get navNavigateHere => 'यहाँ तक रास्ता';
+
+  @override
+  String get navStop => 'रास्ता दिखाना बंद करें';
+
+  @override
+  String get navTripStart => 'यात्रा की शुरुआत';
+
+  @override
+  String get navBackToStart => 'शुरुआत पर वापस';
+
+  @override
+  String get trackStart => 'रास्ता रिकॉर्ड करें';
+
+  @override
+  String get trackStop => 'रिकॉर्डिंग रोकें';
+
+  @override
+  String get trackSaved => 'रास्ता इस फ़ोन पर सहेजा गया';
+
+  @override
+  String get tracksTitle => 'रास्ते और निशान';
+
+  @override
+  String get tracksPrivateNote =>
+      'रास्ते और निशान इसी फ़ोन पर रहते हैं। आपके साझा किए बिना कोई और उन्हें नहीं देखता।';
+
+  @override
+  String get tracksEmpty =>
+      'अभी कोई रास्ता नहीं। निकलते समय मानचित्र पर \'रास्ता रिकॉर्ड करें\' दबाएँ।';
+
+  @override
+  String get trackShow => 'मानचित्र पर दिखाएँ';
+
+  @override
+  String get trackExport => 'GPX निर्यात करें';
+
+  @override
+  String get trackDelete => 'हटाएँ';
+
+  @override
+  String get trackUnfinished => 'अधूरा';
+
+  @override
+  String get waypointMark => 'जगह चिह्नित करें';
+
+  @override
+  String get waypointMarked => 'जगह इस फ़ोन पर चिह्नित की गई';
+
+  @override
+  String waypointDefaultName(String number) {
+    return 'निशान $number';
+  }
+
+  @override
+  String get waypointsTitle => 'निशान';
+
+  @override
+  String get waypointsEmpty =>
+      'अभी कोई निशान नहीं। जहाँ हैं वह जगह सहेजने के लिए मानचित्र पर \'जगह चिह्नित करें\' दबाएँ, सिग्नल न हो तब भी।';
+
+  @override
+  String get copiedToClipboard => 'कॉपी किया गया';
+
+  @override
+  String get sosButton => 'SOS';
+
+  @override
+  String get sosTitle => 'मेरी लोकेशन साझा करें';
+
+  @override
+  String sosPositionAt(String time) {
+    return '$time पर स्थिति';
+  }
+
+  @override
+  String get sosShare => 'लोकेशन साझा करें';
+
+  @override
+  String get sosSms => 'SMS से भेजें';
+
+  @override
+  String get sosWhatsApp => 'WhatsApp पर भेजें';
+
+  @override
+  String sosCall(String number, String service) {
+    return '$number पर कॉल करें · $service';
+  }
+
+  @override
+  String get sosPolice => 'पुलिस';
+
+  @override
+  String get sosCoastGuard => 'तटरक्षक बल';
+
+  @override
+  String get sosEmergency => 'आपातकालीन सेवा';
+
+  @override
+  String get sosNationalGuard => 'नेशनल गार्ड समुद्री बचाव';
+
+  @override
+  String get sosVhf =>
+      'समुद्र में फ़ोन सिग्नल नहीं? VHF चैनल 16 का उपयोग करें: तीन बार MAYDAY, अपनी नाव का नाम और यह स्थिति बोलें।';
+
+  @override
+  String sosMessage(String position, String link) {
+    return 'मुझे समुद्र में मदद चाहिए। मेरी स्थिति: $position $link';
+  }
+
+  @override
+  String get sosNoPosition =>
+      'स्थिति अभी पता नहीं। लोकेशन चालू करें और GPS की प्रतीक्षा करें।';
 }

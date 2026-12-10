@@ -13,6 +13,8 @@ import 'data/data_providers.dart';
 import 'data/device_location.dart';
 import 'data/diary_api.dart';
 import 'data/local_db.dart';
+import 'data/map_tiles.dart';
+import 'data/nav_providers.dart';
 import 'data/notifications_api.dart';
 import 'data/support_api.dart';
 import 'data/events_api.dart';
@@ -53,6 +55,9 @@ Future<void> main() async {
     events = SupabaseEventsApi(Supabase.instance.client);
   }
 
+  // Vector map with labels in the app language and offline areas.
+  final tiles = OfflineTileStore(OfflineTileStore.defaultRoot);
+
   runApp(
     ProviderScope(
       overrides: [
@@ -73,6 +78,10 @@ Future<void> main() async {
         shopsApiProvider.overrideWithValue(shops),
         ordersApiProvider.overrideWithValue(orders),
         eventsApiProvider.overrideWithValue(events),
+        offlineTileStoreProvider.overrideWithValue(tiles),
+        mapStyleLoaderProvider.overrideWithValue(
+          OpenFreeMapStyleLoader(tiles, KoooiMapClient(tiles)),
+        ),
       ],
       child: const KoooiApp(),
     ),

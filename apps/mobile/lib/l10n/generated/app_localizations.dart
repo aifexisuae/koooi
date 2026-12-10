@@ -2918,6 +2918,342 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Not collected in time'**
   String get ordersStateExpired;
+
+  /// No description provided for @trackRecordingNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Recording your track'**
+  String get trackRecordingNotice;
+
+  /// No description provided for @mapLayers.
+  ///
+  /// In en, this message translates to:
+  /// **'Map layers'**
+  String get mapLayers;
+
+  /// No description provided for @mapLayerDepth.
+  ///
+  /// In en, this message translates to:
+  /// **'Depth shading (GEBCO)'**
+  String get mapLayerDepth;
+
+  /// No description provided for @mapLayerDepthNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Seabed depth from a global model. Not for navigation: check your sounder.'**
+  String get mapLayerDepthNote;
+
+  /// No description provided for @mapLayerSeamarks.
+  ///
+  /// In en, this message translates to:
+  /// **'Sea marks and buoys (OpenSeaMap)'**
+  String get mapLayerSeamarks;
+
+  /// No description provided for @mapOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline map'**
+  String get mapOffline;
+
+  /// No description provided for @mapOfflineTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Save this area for offline use'**
+  String get mapOfflineTitle;
+
+  /// No description provided for @mapOfflineHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Move and zoom the map to the area you will fish, then download it. Repeat for more areas.'**
+  String get mapOfflineHint;
+
+  /// No description provided for @mapOfflineInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'{tiles} map tiles, detail up to zoom {zoom}'**
+  String mapOfflineInfo(String tiles, String zoom);
+
+  /// No description provided for @mapOfflineTooBig.
+  ///
+  /// In en, this message translates to:
+  /// **'This area is too large for one download. Zoom in and save it in parts.'**
+  String get mapOfflineTooBig;
+
+  /// No description provided for @mapOfflineDownload.
+  ///
+  /// In en, this message translates to:
+  /// **'Download area'**
+  String get mapOfflineDownload;
+
+  /// No description provided for @mapOfflineProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloading {done} of {total}'**
+  String mapOfflineProgress(String done, String total);
+
+  /// No description provided for @mapOfflineDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Area saved. The map works here without a connection.'**
+  String get mapOfflineDone;
+
+  /// No description provided for @mapOfflineFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Some map tiles could not be downloaded. Try again with a connection.'**
+  String get mapOfflineFailed;
+
+  /// No description provided for @mapOfflineAreas.
+  ///
+  /// In en, this message translates to:
+  /// **'Areas saved on this phone: {count}'**
+  String mapOfflineAreas(String count);
+
+  /// No description provided for @mapOfflineDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete offline maps'**
+  String get mapOfflineDelete;
+
+  /// No description provided for @mapOfflineUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline maps need the new map. Open the map once with a connection.'**
+  String get mapOfflineUnavailable;
+
+  /// No description provided for @navSpeed.
+  ///
+  /// In en, this message translates to:
+  /// **'Speed'**
+  String get navSpeed;
+
+  /// No description provided for @navCourse.
+  ///
+  /// In en, this message translates to:
+  /// **'Course'**
+  String get navCourse;
+
+  /// No description provided for @navPosition.
+  ///
+  /// In en, this message translates to:
+  /// **'Position'**
+  String get navPosition;
+
+  /// No description provided for @navNoFix.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for GPS…'**
+  String get navNoFix;
+
+  /// No description provided for @navTo.
+  ///
+  /// In en, this message translates to:
+  /// **'To {name}'**
+  String navTo(String name);
+
+  /// No description provided for @navNavigateHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Navigate here'**
+  String get navNavigateHere;
+
+  /// No description provided for @navStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop navigating'**
+  String get navStop;
+
+  /// No description provided for @navTripStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Trip start'**
+  String get navTripStart;
+
+  /// No description provided for @navBackToStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to start'**
+  String get navBackToStart;
+
+  /// No description provided for @trackStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Record track'**
+  String get trackStart;
+
+  /// No description provided for @trackStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop recording'**
+  String get trackStop;
+
+  /// No description provided for @trackSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Track saved on this phone'**
+  String get trackSaved;
+
+  /// No description provided for @tracksTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tracks and marks'**
+  String get tracksTitle;
+
+  /// No description provided for @tracksPrivateNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Tracks and marks stay on this phone. Nobody else sees them unless you share them.'**
+  String get tracksPrivateNote;
+
+  /// No description provided for @tracksEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No tracks yet. Tap Record track on the map when you head out.'**
+  String get tracksEmpty;
+
+  /// No description provided for @trackShow.
+  ///
+  /// In en, this message translates to:
+  /// **'Show on map'**
+  String get trackShow;
+
+  /// No description provided for @trackExport.
+  ///
+  /// In en, this message translates to:
+  /// **'Export GPX'**
+  String get trackExport;
+
+  /// No description provided for @trackDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get trackDelete;
+
+  /// No description provided for @trackUnfinished.
+  ///
+  /// In en, this message translates to:
+  /// **'Not finished'**
+  String get trackUnfinished;
+
+  /// No description provided for @waypointMark.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark spot'**
+  String get waypointMark;
+
+  /// No description provided for @waypointMarked.
+  ///
+  /// In en, this message translates to:
+  /// **'Spot marked on this phone'**
+  String get waypointMarked;
+
+  /// No description provided for @waypointDefaultName.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark {number}'**
+  String waypointDefaultName(String number);
+
+  /// No description provided for @waypointsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Marks'**
+  String get waypointsTitle;
+
+  /// No description provided for @waypointsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No marks yet. Tap Mark spot on the map to save where you are, even without signal.'**
+  String get waypointsEmpty;
+
+  /// No description provided for @copiedToClipboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied'**
+  String get copiedToClipboard;
+
+  /// No description provided for @sosButton.
+  ///
+  /// In en, this message translates to:
+  /// **'SOS'**
+  String get sosButton;
+
+  /// No description provided for @sosTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Share my location'**
+  String get sosTitle;
+
+  /// No description provided for @sosPositionAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Position at {time}'**
+  String sosPositionAt(String time);
+
+  /// No description provided for @sosShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Share location'**
+  String get sosShare;
+
+  /// No description provided for @sosSms.
+  ///
+  /// In en, this message translates to:
+  /// **'Send by SMS'**
+  String get sosSms;
+
+  /// No description provided for @sosWhatsApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Send on WhatsApp'**
+  String get sosWhatsApp;
+
+  /// No description provided for @sosCall.
+  ///
+  /// In en, this message translates to:
+  /// **'Call {number} · {service}'**
+  String sosCall(String number, String service);
+
+  /// No description provided for @sosPolice.
+  ///
+  /// In en, this message translates to:
+  /// **'Police'**
+  String get sosPolice;
+
+  /// No description provided for @sosCoastGuard.
+  ///
+  /// In en, this message translates to:
+  /// **'Coast Guard'**
+  String get sosCoastGuard;
+
+  /// No description provided for @sosEmergency.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency'**
+  String get sosEmergency;
+
+  /// No description provided for @sosNationalGuard.
+  ///
+  /// In en, this message translates to:
+  /// **'National Guard sea rescue'**
+  String get sosNationalGuard;
+
+  /// No description provided for @sosVhf.
+  ///
+  /// In en, this message translates to:
+  /// **'No phone signal offshore? Use VHF channel 16: say MAYDAY three times, your boat\'s name, and this position.'**
+  String get sosVhf;
+
+  /// No description provided for @sosMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'I need help at sea. My position: {position} {link}'**
+  String sosMessage(String position, String link);
+
+  /// No description provided for @sosNoPosition.
+  ///
+  /// In en, this message translates to:
+  /// **'Position not known yet. Turn on location and wait for GPS.'**
+  String get sosNoPosition;
 }
 
 class _AppLocalizationsDelegate

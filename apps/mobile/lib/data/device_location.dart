@@ -1,6 +1,8 @@
 import 'package:flutter/foundation.dart';
 import 'package:geolocator/geolocator.dart';
 
+import 'nav.dart';
+
 /// A position from the phone, used only on the device and for one-off
 /// lookups (district name, forecast). Never stored on the server.
 typedef DevicePosition = ({double lat, double lng});
@@ -28,6 +30,12 @@ abstract class DeviceLocation {
 
   /// Opens the phone's settings for this app (to allow location).
   Future<void> openSettings();
+
+  /// Live high-accuracy positions while listened to (map, track
+  /// recording). With [background], updates continue with the screen
+  /// locked: [backgroundNotice] shows in a notification on Android, and
+  /// iOS shows its blue location pill.
+  Stream<NavFix> watch({bool background = false, String backgroundNotice = ''});
 }
 
 /// No location (tests, platforms without GPS).
@@ -38,6 +46,11 @@ class NoDeviceLocation implements DeviceLocation {
       throw const LocationException(LocationProblem.unavailable);
   @override
   Future<void> openSettings() async {}
+  @override
+  Stream<NavFix> watch({
+    bool background = false,
+    String backgroundNotice = '',
+  }) => const Stream.empty();
 }
 
 class GeolocatorDeviceLocation implements DeviceLocation {
@@ -85,5 +98,53 @@ class GeolocatorDeviceLocation implements DeviceLocation {
   @override
   Future<void> openSettings() async {
     await Geolocator.openAppSettings();
+  }
+
+  @override
+  Stream<NavFix> watch({
+    bool background = false,
+    String backgroundNotice = '',
+  }) async* {
+    // Asks for permission the same way as a one-off read.
+    await current();
+    final settings = switch (defaultTargetPlatform) {
+      TargetPlatform.android => AndroidSettings(
+        accuracy: LocationAccuracy.bestForNavigation,
+        distanceFilter: 5,
+        intervalDuration: const Duration(seconds: 2),
+        foregroundNotificationConfig: background
+            ? ForegroundNotificationConfig(
+                notificationTitle: 'Koooi',
+                notificationText: backgroundNotice,
+                setOngoing: true,
+                enableWakeLock: true,
+              )
+            : null,
+      ),
+      TargetPlatform.iOS => AppleSettings(
+        accuracy: LocationAccuracy.bestForNavigation,
+        activityType: ActivityType.otherNavigation,
+        distanceFilter: 5,
+        pauseLocationUpdatesAutomatically: false,
+        allowBackgroundLocationUpdates: background,
+        showBackgroundLocationIndicator: background,
+      ),
+      _ => const LocationSettings(
+        accuracy: LocationAccuracy.best,
+        distanceFilter: 5,
+      ),
+    };
+    yield* Geolocator.getPositionStream(locationSettings: settings).map(
+      (p) => NavFix(
+        lat: p.latitude,
+        lng: p.longitude,
+        at: p.timestamp,
+        accuracyM: p.accuracy > 0 ? p.accuracy : null,
+        speedMs: p.speed >= 0 && p.speedAccuracy >= 0 ? p.speed : null,
+        // Course is only meaningful while moving (about 1 knot or more).
+        courseDeg: p.heading >= 0 && p.speed > 0.5 ? p.heading : null,
+        altitudeM: p.altitude,
+      ),
+    );
   }
 }
