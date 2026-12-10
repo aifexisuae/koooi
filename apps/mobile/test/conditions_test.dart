@@ -40,13 +40,48 @@ class FakeConditionsApi implements ConditionsApi {
         : null;
   }
 
+  final saved = <(String, String)>[];
+  final deleted = <String>[];
+
   @override
   Future<void> saveSpot({
     required String clientUuid,
     required String label,
     required double lat,
     required double lng,
-  }) async {}
+    required String waterType,
+  }) async => saved.add((label, waterType));
+
+  @override
+  Future<void> deleteSpot(String id) async => deleted.add(id);
+
+  @override
+  Future<List<PublicPlace>> publicPlaces(String locale) async => [
+    PublicPlace.fromJson({
+      'id': 'p1',
+      'slug': 'fort-kochi',
+      'name': locale == 'ml'
+          ? 'ഫോർട്ട് കൊച്ചി പുലിമുട്ട്'
+          : 'Fort Kochi breakwater',
+      'access_note': 'Public, busy at weekends',
+      'water_type': 'sea',
+      'access_status': 'open',
+      'lat': 9.97,
+      'lng': 76.24,
+      'district_code': 'IN-KL-EKM',
+      'district_name': 'Ernakulam',
+    }),
+    PublicPlace.fromJson({
+      'id': 'p2',
+      'slug': 'neyyar',
+      'name': 'Neyyar reservoir',
+      'water_type': 'reservoir',
+      'access_status': 'permit',
+      'lat': 8.53,
+      'lng': 77.15,
+      'district_name': 'Thiruvananthapuram',
+    }),
+  ];
 }
 
 class FakeDeviceLocation implements DeviceLocation {
@@ -70,14 +105,45 @@ class FakeDeviceLocation implements DeviceLocation {
 const sample = {
   'source': 'open-meteo',
   'attribution': 'Weather data by Open-Meteo.com (CC BY 4.0)',
-  'current': {'temp_c': 29.4, 'wind_kmh': 12.0, 'precip_mm': 0},
+  'fetched_at': '2026-12-07T00:45:00Z',
+  'current': {
+    'temp_c': 29.4,
+    'wind_kmh': 12.0,
+    'wind_dir_deg': 250,
+    'precip_mm': 0,
+    'weather_code': 2,
+  },
   'daily': [
     {
       'date': '2026-12-07',
       'sunrise': '2026-12-07T06:31',
       'sunset': '2026-12-07T18:02',
       'rain_chance_pct': 40,
+      'temp_max_c': 31.6,
+      'temp_min_c': 24.0,
+      'wind_max_kmh': 14.7,
+      'wind_dir_deg': 252,
+      'weather_code': 2,
     },
+    {
+      'date': '2026-12-08',
+      'sunrise': '2026-12-08T06:31',
+      'sunset': '2026-12-08T18:03',
+      'rain_chance_pct': 70,
+      'temp_max_c': 30.2,
+      'temp_min_c': 23.8,
+      'wind_max_kmh': 18.0,
+      'wind_dir_deg': 260,
+      'weather_code': 63,
+    },
+  ],
+  'tide_curve': [
+    {'time': '2026-12-07T00:00', 'height_m': 0.1},
+    {'time': '2026-12-07T03:00', 'height_m': 0.41},
+    {'time': '2026-12-07T06:00', 'height_m': 0.0},
+    {'time': '2026-12-07T09:00', 'height_m': -0.38},
+    {'time': '2026-12-07T12:00', 'height_m': 0.0},
+    {'time': '2026-12-07T15:00', 'height_m': 0.36},
   ],
   'marine': {'wave_m': 1.2, 'wave_period_s': 7.5, 'sea_temp_c': 28.1},
   'tides': [
@@ -282,5 +348,143 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('realMap')), findsOneWidget);
     expect(find.byKey(const Key('mapSearch')), findsNothing);
+  });
+
+  test('parses the forecast days, tide curve and data time', () {
+    final c = LiveConditions.fromJson(sample);
+    expect(c.days, hasLength(2));
+    expect(c.days[1].weatherCode, 63);
+    expect(c.days.first.tempMaxC, 31.6);
+    expect(c.windDirDeg, 250);
+    expect(c.wavePeriodS, 7.5);
+    expect(c.tideCurve, hasLength(6));
+    expect(c.sourceTime, isNotNull);
+    // An older cached payload without the new fields still reads.
+    final old = LiveConditions.fromJson(
+      {...sample}
+        ..removeWhere((k, _) => k == 'tide_curve' || k == 'fetched_at'),
+    );
+    expect(old.tideCurve, isEmpty);
+    expect(old.sourceTime, isNull);
+  });
+
+  testWidgets('Today shows the forecast, tide chart and official link', (
+    tester,
+  ) async {
+    await pumpKoooi(
+      tester,
+      overrides: [
+        conditionsApiProvider.overrideWithValue(
+          FakeConditionsApi({'conditions.open_meteo'}),
+        ),
+      ],
+    );
+    expect(find.byKey(const Key('forecastStrip')), findsOneWidget);
+    expect(find.text('32° / 24°'), findsOneWidget);
+    expect(find.byKey(const Key('tideChart')), findsOneWidget);
+    expect(find.byKey(const Key('windArrow')), findsOneWidget);
+    expect(find.byKey(const Key('dataTime')), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.byKey(const Key('officialAdvisories')),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    expect(find.textContaining('INCOIS'), findsOneWidget);
+  });
+
+  testWidgets('Today moon card gives rise and set times for the place', (
+    tester,
+  ) async {
+    await pumpKoooi(tester);
+    await tester.scrollUntilVisible(
+      find.byKey(const Key('skyCard')),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    expect(find.textContaining('Moonrise'), findsWidgets);
+    expect(find.textContaining('Moon overhead'), findsWidgets);
+  });
+
+  testWidgets('real map shows public places and opens their page', (
+    tester,
+  ) async {
+    final api = FakeConditionsApi({'map.osm_tiles', 'conditions.open_meteo'});
+    await pumpKoooi(
+      tester,
+      route: '/map',
+      overrides: [
+        prototypeModeProvider.overrideWithValue(false),
+        conditionsApiProvider.overrideWithValue(api),
+      ],
+    );
+    expect(find.byKey(const Key('tilePin-place-fort-kochi')), findsOneWidget);
+    expect(find.byKey(const Key('tilePin-place-neyyar')), findsOneWidget);
+
+    // Water filter.
+    await tester.ensureVisible(find.widgetWithText(FilterChip, 'Sea'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(FilterChip, 'Sea'));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('tilePin-place-neyyar')), findsNothing);
+    expect(find.byKey(const Key('tilePin-place-fort-kochi')), findsOneWidget);
+    // Tapping the chip again clears the filter.
+    await tester.tap(find.widgetWithText(FilterChip, 'Sea'));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('tilePin-place-neyyar')), findsOneWidget);
+
+    // Search.
+    await tester.enterText(find.byKey(const Key('liveMapSearch')), 'ernak');
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('tilePin-place-neyyar')), findsNothing);
+
+    await tester.tap(find.byKey(const Key('tilePin-place-fort-kochi')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('pinCard-place-fort-kochi')), findsOneWidget);
+    await tester.tap(find.text('Open place'));
+    await tester.pumpAndSettle();
+    expect(find.text('Public, busy at weekends'), findsOneWidget);
+    expect(find.byKey(const Key('conditionsHere')), findsOneWidget);
+    expect(find.byKey(const Key('placeDirections')), findsOneWidget);
+    // The forecast is asked for the place, not the phone.
+    expect(api.asked.last, (9.97, 76.24));
+  });
+
+  testWidgets('saving a public place needs sign-in', (tester) async {
+    final api = FakeConditionsApi({'map.osm_tiles'});
+    await pumpKoooi(
+      tester,
+      route: '/place/fort-kochi',
+      overrides: [conditionsApiProvider.overrideWithValue(api)],
+    );
+    await tester.tap(find.byKey(const Key('placeSave')));
+    await tester.pumpAndSettle();
+    expect(find.text('Sign in to save your own spots.'), findsOneWidget);
+    expect(api.saved, isEmpty);
+    // Without the forecast flag the page says so instead of guessing.
+    expect(
+      find.text('Live conditions are not available right now.'),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('place page stays readable in Malayalam and Arabic', (
+    tester,
+  ) async {
+    for (final locale in ['ml', 'ar', 'hi']) {
+      await pumpKoooi(
+        tester,
+        locale: locale,
+        route: '/place/fort-kochi',
+        overrides: [
+          conditionsApiProvider.overrideWithValue(
+            FakeConditionsApi({'conditions.open_meteo'}),
+          ),
+        ],
+      );
+      expect(find.byKey(const Key('tideChart')), findsOneWidget);
+      final chart = tester.element(find.byKey(const Key('tideChart')));
+      expect(Directionality.of(chart), TextDirection.ltr);
+      expect(tester.takeException(), isNull);
+    }
   });
 }

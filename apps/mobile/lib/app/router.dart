@@ -10,6 +10,7 @@ import '../features/diary/share_screen.dart';
 import '../features/learn/learn_screen.dart';
 import '../features/log/log_catch_screen.dart';
 import '../features/map/map_screen.dart';
+import '../features/map/place_screens.dart';
 import '../features/map/spot_screen.dart';
 import '../features/notifications/inbox_screen.dart';
 import '../features/settings/settings_screen.dart';
@@ -86,6 +87,16 @@ GoRouter buildRouter() => GoRouter(
       path: '/spot/:id',
       builder: (context, state) =>
           SpotScreen(spotId: state.pathParameters['id']!),
+    ),
+    GoRoute(
+      path: '/place/:slug',
+      builder: (context, state) =>
+          PublicPlaceScreen(slug: state.pathParameters['slug']!),
+    ),
+    GoRoute(
+      path: '/my-spot/:id',
+      builder: (context, state) =>
+          MySpotScreen(id: state.pathParameters['id']!),
     ),
   ],
 );

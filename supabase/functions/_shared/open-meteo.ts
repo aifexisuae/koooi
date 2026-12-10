@@ -14,12 +14,25 @@ export type Conditions = {
     wind_dir_deg: number | null;
     precip_mm: number | null;
     cloud_pct: number | null;
+    weather_code: number | null;
   };
-  daily: { date: string; sunrise: string; sunset: string; rain_chance_pct: number | null }[];
+  daily: {
+    date: string;
+    sunrise: string;
+    sunset: string;
+    rain_chance_pct: number | null;
+    temp_max_c: number | null;
+    temp_min_c: number | null;
+    wind_max_kmh: number | null;
+    wind_dir_deg: number | null;
+    weather_code: number | null;
+  }[];
   marine: { wave_m: number | null; wave_period_s: number | null; sea_temp_c: number | null } | null;
   // Turning points of the modelled sea level over the next two days, local
   // wall-clock times. A model, not an official tide table.
   tides: Tide[];
+  // The hourly modelled sea level behind those turning points, for a chart.
+  tide_curve: { time: string; height_m: number }[];
 };
 
 export type Tide = { time: string; kind: "high" | "low"; height_m: number };
@@ -40,6 +53,17 @@ export function tideTurns(times: unknown[], levels: unknown[]): Tide[] {
   return out;
 }
 
+// Hourly sea level as chart points, skipping hours the model left empty.
+export function tideCurve(times: unknown[], levels: unknown[]): { time: string; height_m: number }[] {
+  const out: { time: string; height_m: number }[] = [];
+  for (let i = 0; i < levels.length; i++) {
+    const h = num(levels[i]);
+    if (h === null || typeof times[i] !== "string") continue;
+    out.push({ time: times[i] as string, height_m: Math.round(h * 100) / 100 });
+  }
+  return out;
+}
+
 type Json = Record<string, unknown>;
 const num = (v: unknown) => (typeof v === "number" && Number.isFinite(v) ? v : null);
 const arr = (v: unknown) => (Array.isArray(v) ? v : []);
@@ -54,8 +78,9 @@ export async function fetchConditions(lat: number, lng: number, timeoutMs = 6000
   const at = `latitude=${lat}&longitude=${lng}&timezone=auto`;
   const forecast = await getJson(
     `https://api.open-meteo.com/v1/forecast?${at}&forecast_days=3` +
-      "&current=temperature_2m,wind_speed_10m,wind_direction_10m,precipitation,cloud_cover" +
-      "&daily=sunrise,sunset,precipitation_probability_max",
+      "&current=temperature_2m,wind_speed_10m,wind_direction_10m,precipitation,cloud_cover,weather_code" +
+      "&daily=sunrise,sunset,precipitation_probability_max,temperature_2m_max,temperature_2m_min" +
+      ",wind_speed_10m_max,wind_direction_10m_dominant,weather_code",
     timeoutMs,
   );
   // Inland cells have no marine data; the forecast still counts.
@@ -81,17 +106,24 @@ export async function fetchConditions(lat: number, lng: number, timeoutMs = 6000
       wind_dir_deg: num(cur.wind_direction_10m),
       precip_mm: num(cur.precipitation),
       cloud_pct: num(cur.cloud_cover),
+      weather_code: num(cur.weather_code),
     },
     daily: arr(daily.time).map((d, i) => ({
       date: String(d),
       sunrise: String(arr(daily.sunrise)[i] ?? ""),
       sunset: String(arr(daily.sunset)[i] ?? ""),
       rain_chance_pct: num(arr(daily.precipitation_probability_max)[i]),
+      temp_max_c: num(arr(daily.temperature_2m_max)[i]),
+      temp_min_c: num(arr(daily.temperature_2m_min)[i]),
+      wind_max_kmh: num(arr(daily.wind_speed_10m_max)[i]),
+      wind_dir_deg: num(arr(daily.wind_direction_10m_dominant)[i]),
+      weather_code: num(arr(daily.weather_code)[i]),
     })),
     marine:
       mcur && wave !== null
         ? { wave_m: wave, wave_period_s: num(mcur.wave_period), sea_temp_c: num(mcur.sea_surface_temperature) }
         : null,
     tides: tideTurns(arr(hourly.time), arr(hourly.sea_level_height_msl)),
+    tide_curve: tideCurve(arr(hourly.time), arr(hourly.sea_level_height_msl)),
   };
 }

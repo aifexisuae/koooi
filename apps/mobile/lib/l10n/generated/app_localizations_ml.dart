@@ -285,7 +285,8 @@ class AppLocalizationsMl extends AppLocalizations {
   }
 
   @override
-  String get moonApproximate => 'ഏകദേശ സമയം, നിങ്ങളുടെ ഫോണിൽ കണക്കാക്കിയത്.';
+  String get moonApproximate =>
+      'നിങ്ങളുടെ സ്ഥലത്തേക്കുള്ള സമയം, ഫോണിൽ തന്നെ കണക്കാക്കിയത്. ആസൂത്രണത്തിനുള്ള സൂചന മാത്രം, മീൻ കിട്ടുമെന്ന പ്രവചനമല്ല.';
 
   @override
   String get weatherCardTitle => 'കാലാവസ്ഥ';
@@ -1380,6 +1381,118 @@ class AppLocalizationsMl extends AppLocalizations {
   String eventMm(int value) {
     return '$value മി.മീ.';
   }
+
+  @override
+  String get skyMoonrise => 'ചന്ദ്രോദയം';
+
+  @override
+  String get skyMoonset => 'ചന്ദ്രാസ്തമയം';
+
+  @override
+  String get skyNone => 'ഇന്നില്ല';
+
+  @override
+  String get windowOverhead => 'ചന്ദ്രൻ നേരെ മുകളിൽ';
+
+  @override
+  String get windowUnderfoot => 'ചന്ദ്രൻ നേരെ താഴെ';
+
+  @override
+  String get windowRise => 'ചന്ദ്രോദയം';
+
+  @override
+  String get windowSet => 'ചന്ദ്രാസ്തമയം';
+
+  @override
+  String get forecastTitle => 'അടുത്ത ദിവസങ്ങൾ';
+
+  @override
+  String get forecastToday => 'ഇന്ന്';
+
+  @override
+  String get weatherClear => 'തെളിഞ്ഞ ആകാശം';
+
+  @override
+  String get weatherCloudy => 'മേഘാവൃതം';
+
+  @override
+  String get weatherFog => 'മൂടൽമഞ്ഞ്';
+
+  @override
+  String get weatherDrizzle => 'ചാറ്റൽമഴ';
+
+  @override
+  String get weatherRainy => 'മഴ';
+
+  @override
+  String get weatherStorm => 'ഇടിമിന്നലോടെ മഴ';
+
+  @override
+  String get liveWavePeriod => 'തിരയുടെ ഇടവേള';
+
+  @override
+  String liveWindFrom(String degrees) {
+    return 'കാറ്റിന്റെ ദിശ $degrees°';
+  }
+
+  @override
+  String get tideChartTitle => 'കടൽനിരപ്പ്, അടുത്ത രണ്ട് ദിവസം';
+
+  @override
+  String get tideChartNow => 'ഇപ്പോൾ';
+
+  @override
+  String dataTime(String time) {
+    return '$time-ലെ പ്രവചന വിവരം';
+  }
+
+  @override
+  String get officialAdvisories => 'ഔദ്യോഗിക കടൽ മുന്നറിയിപ്പുകൾ (INCOIS)';
+
+  @override
+  String get officialAdvisoriesNote =>
+      'പുറപ്പെടുംമുമ്പ് ഔദ്യോഗിക മുന്നറിയിപ്പുകൾ എപ്പോഴും നോക്കുക. എപ്പോൾ സുരക്ഷിതമാണെന്ന് Koooi പറയുന്നില്ല.';
+
+  @override
+  String get accessOpen => 'എല്ലാവർക്കും പ്രവേശനം';
+
+  @override
+  String get accessPermit => 'അനുമതി വേണം';
+
+  @override
+  String get accessRestricted => 'നിയന്ത്രിതം';
+
+  @override
+  String get accessClosed => 'അടച്ചിരിക്കുന്നു';
+
+  @override
+  String get placeDirections => 'വഴി';
+
+  @override
+  String get publicPlace => 'പൊതു സ്ഥലം';
+
+  @override
+  String get mapWaterType => 'ജലാശയ തരം';
+
+  @override
+  String get conditionsHere => 'ഇവിടത്തെ സാഹചര്യം';
+
+  @override
+  String get conditionsUnavailable => 'തത്സമയ സാഹചര്യം ഇപ്പോൾ ലഭ്യമല്ല.';
+
+  @override
+  String get spotDeleteTitle => 'ഈ സ്ഥലം നീക്കണോ?';
+
+  @override
+  String get spotDeleteBody =>
+      'നിങ്ങളുടെ എല്ലാ ഉപകരണങ്ങളിലെയും മാപ്പിൽ നിന്ന് ഇത് മാറും.';
+
+  @override
+  String get spotDeleted => 'സ്ഥലം നീക്കി.';
+
+  @override
+  String get spotDeleteFailed =>
+      'നീക്കാനായില്ല. ഓൺലൈനാകുമ്പോൾ വീണ്ടും ശ്രമിക്കുക.';
 
   @override
   String get ordersProducts => 'ഉൽപ്പന്നങ്ങൾ';

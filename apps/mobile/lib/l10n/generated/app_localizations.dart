@@ -600,7 +600,7 @@ abstract class AppLocalizations {
   /// No description provided for @moonApproximate.
   ///
   /// In en, this message translates to:
-  /// **'Approximate times, worked out on your phone.'**
+  /// **'Times for your location, worked out on your phone. A planning guide, not a catch forecast.'**
   String get moonApproximate;
 
   /// No description provided for @weatherCardTitle.
@@ -2564,6 +2564,216 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{value} mm'**
   String eventMm(int value);
+
+  /// No description provided for @skyMoonrise.
+  ///
+  /// In en, this message translates to:
+  /// **'Moonrise'**
+  String get skyMoonrise;
+
+  /// No description provided for @skyMoonset.
+  ///
+  /// In en, this message translates to:
+  /// **'Moonset'**
+  String get skyMoonset;
+
+  /// No description provided for @skyNone.
+  ///
+  /// In en, this message translates to:
+  /// **'None today'**
+  String get skyNone;
+
+  /// No description provided for @windowOverhead.
+  ///
+  /// In en, this message translates to:
+  /// **'Moon overhead'**
+  String get windowOverhead;
+
+  /// No description provided for @windowUnderfoot.
+  ///
+  /// In en, this message translates to:
+  /// **'Moon underfoot'**
+  String get windowUnderfoot;
+
+  /// No description provided for @windowRise.
+  ///
+  /// In en, this message translates to:
+  /// **'Moonrise'**
+  String get windowRise;
+
+  /// No description provided for @windowSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Moonset'**
+  String get windowSet;
+
+  /// No description provided for @forecastTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Next days'**
+  String get forecastTitle;
+
+  /// No description provided for @forecastToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get forecastToday;
+
+  /// No description provided for @weatherClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get weatherClear;
+
+  /// No description provided for @weatherCloudy.
+  ///
+  /// In en, this message translates to:
+  /// **'Cloudy'**
+  String get weatherCloudy;
+
+  /// No description provided for @weatherFog.
+  ///
+  /// In en, this message translates to:
+  /// **'Fog'**
+  String get weatherFog;
+
+  /// No description provided for @weatherDrizzle.
+  ///
+  /// In en, this message translates to:
+  /// **'Drizzle'**
+  String get weatherDrizzle;
+
+  /// No description provided for @weatherRainy.
+  ///
+  /// In en, this message translates to:
+  /// **'Rain'**
+  String get weatherRainy;
+
+  /// No description provided for @weatherStorm.
+  ///
+  /// In en, this message translates to:
+  /// **'Thunderstorm'**
+  String get weatherStorm;
+
+  /// No description provided for @liveWavePeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Wave period'**
+  String get liveWavePeriod;
+
+  /// No description provided for @liveWindFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Wind from {degrees}°'**
+  String liveWindFrom(String degrees);
+
+  /// No description provided for @tideChartTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sea level, next two days'**
+  String get tideChartTitle;
+
+  /// No description provided for @tideChartNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Now'**
+  String get tideChartNow;
+
+  /// No description provided for @dataTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Forecast data from {time}'**
+  String dataTime(String time);
+
+  /// No description provided for @officialAdvisories.
+  ///
+  /// In en, this message translates to:
+  /// **'Official sea warnings (INCOIS)'**
+  String get officialAdvisories;
+
+  /// No description provided for @officialAdvisoriesNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Always check official warnings before going out. Koooi does not say when it is safe.'**
+  String get officialAdvisoriesNote;
+
+  /// No description provided for @accessOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open access'**
+  String get accessOpen;
+
+  /// No description provided for @accessPermit.
+  ///
+  /// In en, this message translates to:
+  /// **'Permit needed'**
+  String get accessPermit;
+
+  /// No description provided for @accessRestricted.
+  ///
+  /// In en, this message translates to:
+  /// **'Restricted'**
+  String get accessRestricted;
+
+  /// No description provided for @accessClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed'**
+  String get accessClosed;
+
+  /// No description provided for @placeDirections.
+  ///
+  /// In en, this message translates to:
+  /// **'Directions'**
+  String get placeDirections;
+
+  /// No description provided for @publicPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Public place'**
+  String get publicPlace;
+
+  /// No description provided for @mapWaterType.
+  ///
+  /// In en, this message translates to:
+  /// **'Water type'**
+  String get mapWaterType;
+
+  /// No description provided for @conditionsHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Conditions here'**
+  String get conditionsHere;
+
+  /// No description provided for @conditionsUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Live conditions are not available right now.'**
+  String get conditionsUnavailable;
+
+  /// No description provided for @spotDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this spot?'**
+  String get spotDeleteTitle;
+
+  /// No description provided for @spotDeleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'It disappears from your map on all your devices.'**
+  String get spotDeleteBody;
+
+  /// No description provided for @spotDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Spot deleted.'**
+  String get spotDeleted;
+
+  /// No description provided for @spotDeleteFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not delete. Try again when online.'**
+  String get spotDeleteFailed;
 
   /// No description provided for @ordersProducts.
   ///

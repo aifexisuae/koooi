@@ -14,6 +14,7 @@ import '../../app/providers.dart';
 import '../../data/data_providers.dart';
 import '../../ui/brand.dart';
 import 'kerala_outline.dart';
+import 'live_map.dart';
 import 'tile_map_view.dart';
 
 /// Map (FR-02, FR-03): search in Malayalam or English, water-type filter,
@@ -47,21 +48,22 @@ class _MapScreenState extends ConsumerState<MapScreen> {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     if (!ref.watch(prototypeModeProvider) && flagOn(ref, 'map.osm_tiles')) {
-      // Real builds: the live map with the angler's own spots and position.
-      // Sample places stay in the prototype; curated public places come
-      // from the backend once they are published.
+      // Real builds: curated public places and the angler's own spots on
+      // live tiles. Sample places stay in the prototype.
       return Scaffold(
         appBar: AppBar(
           flexibleSpace: const HeroGradient(),
           title: Text(l.tabMap),
-          actions: commonAppBarActions(context),
+          actions: [
+            IconButton(
+              tooltip: _list ? l.mapShowMap : l.mapShowList,
+              icon: Icon(_list ? Icons.map_outlined : Icons.view_list),
+              onPressed: () => setState(() => _list = !_list),
+            ),
+            ...commonAppBarActions(context),
+          ],
         ),
-        body: TileMapView(
-          key: const Key('realMap'),
-          spots: const [],
-          selected: null,
-          onSelect: (_) {},
-        ),
+        body: LiveMap(showList: _list),
       );
     }
     final spots = _visible;
@@ -139,9 +141,24 @@ class _MapScreenState extends ConsumerState<MapScreen> {
                 ? Stack(
                     children: [
                       TileMapView(
-                        spots: spots,
-                        selected: _selected,
-                        onSelect: (s) => setState(() => _selected = s),
+                        pins: [
+                          for (final s in spots)
+                            MapPin(
+                              id: s.id,
+                              lat: s.lat,
+                              lng: s.lng,
+                              label: s.name.of(Localizations.localeOf(context)),
+                              waterType: s.water.name,
+                              private: s.private,
+                              route: '/spot/${s.id}',
+                            ),
+                        ],
+                        selectedId: _selected?.id,
+                        onSelect: (p) => setState(
+                          () => _selected = spots
+                              .where((s) => s.id == p?.id)
+                              .firstOrNull,
+                        ),
                       ),
                       if (_selected != null)
                         PositionedDirectional(

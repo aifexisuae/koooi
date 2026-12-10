@@ -1,85 +1,53 @@
-import 'dart:math' as math;
+import '../core/astronomy.dart';
 
-/// Approximate lunar phase and feeding windows, computed on the device with
-/// no network. Accuracy is within a few hours, which is enough for the
-/// prototype; Phase 3 replaces this with an astronomy library or provider
-/// (doc 06) and shows dated windows per spot.
+export '../core/astronomy.dart' show MoonPhase;
 
-const double synodicMonthDays = 29.530588853;
-
-/// A reference new moon: 6 Jan 2000 18:14 UTC.
-final DateTime _referenceNewMoon = DateTime.utc(2000, 1, 6, 18, 14);
-
-enum MoonPhase {
-  newMoon,
-  waxingCrescent,
-  firstQuarter,
-  waxingGibbous,
-  fullMoon,
-  waningGibbous,
-  lastQuarter,
-  waningCrescent,
-}
-
-/// Moon age in days since the last new moon (0 to 29.53).
-double moonAgeDays(DateTime when) {
-  final days = when.toUtc().difference(_referenceNewMoon).inSeconds / 86400.0;
-  final age = days % synodicMonthDays;
-  return age < 0 ? age + synodicMonthDays : age;
-}
+/// Moon phase and suggested fishing windows (FR-04, doc 05 §6), worked out
+/// on the phone from the astronomy in core/astronomy.dart (no network).
 
 /// Fraction of the disc lit, 0 (new) to 1 (full).
-double moonIllumination(DateTime when) {
-  final angle = 2 * math.pi * moonAgeDays(when) / synodicMonthDays;
-  return (1 - math.cos(angle)) / 2;
-}
+double moonIllumination(DateTime when) => moonIlluminationAt(when).fraction;
 
-MoonPhase moonPhase(DateTime when) {
-  final index = ((moonAgeDays(when) / synodicMonthDays) * 8 + 0.5).floor() % 8;
-  return MoonPhase.values[index];
-}
+MoonPhase moonPhase(DateTime when) => moonPhaseAt(when);
 
 enum WindowKind { major, minor }
 
+/// What a window is centred on.
+enum WindowAnchor { moonOverhead, moonUnderfoot, moonrise, moonset }
+
 class FeedingWindow {
-  const FeedingWindow(this.kind, this.start, this.end);
+  const FeedingWindow(this.kind, this.start, this.end, {this.anchor});
   final WindowKind kind;
   final DateTime start;
   final DateTime end;
+  final WindowAnchor? anchor;
 }
 
-/// Solunar-style windows for the local calendar day of [day].
-///
-/// Major windows (2 h) centre on moon transit and the opposite transit;
-/// minor windows (1 h) centre on approximate moonrise and moonset. Moon
-/// transit is roughly local noon at new moon and moves about 50 minutes
-/// later each day.
-List<FeedingWindow> feedingWindows(DateTime day) {
-  final midnight = DateTime(day.year, day.month, day.day);
-  final noon = midnight.add(const Duration(hours: 12));
-  final age = moonAgeDays(noon);
-  final lunarDayMinutes = 24 * 60 * synodicMonthDays / (synodicMonthDays - 1);
-  final transitMinutes =
-      (12 * 60 + age * (lunarDayMinutes - 24 * 60)) % (24 * 60);
-  final halfLunarDay = lunarDayMinutes / 2;
-  final quarterLunarDay = lunarDayMinutes / 4;
-
-  final centres = <(WindowKind, double)>[
-    (WindowKind.major, transitMinutes),
-    (WindowKind.major, transitMinutes + halfLunarDay),
-    (WindowKind.minor, transitMinutes - quarterLunarDay),
-    (WindowKind.minor, transitMinutes + quarterLunarDay),
-  ];
-
-  final windows = <FeedingWindow>[];
-  for (final (kind, centre) in centres) {
-    final c = centre % (24 * 60);
-    final half = kind == WindowKind.major ? 60 : 30;
-    final start = midnight.add(Duration(minutes: (c - half).round()));
-    windows.add(
-      FeedingWindow(kind, start, start.add(Duration(minutes: half * 2))),
-    );
+/// Suggested windows for the local calendar day of [day] at a place: two
+/// hours centred on each moon transit (major) and one hour centred on
+/// moonrise and moonset (minor). A window centred near midnight may start
+/// the day before or end the day after; a day without a moonrise or moonset
+/// has no window for it. A planning suggestion, never a catch probability.
+List<FeedingWindow> feedingWindows(
+  DateTime day, {
+  double lat = 9.93,
+  double lng = 76.26,
+  Duration utcOffset = kolkataOffset,
+}) {
+  final sky = skyDay(day, lat, lng, utcOffset: utcOffset);
+  FeedingWindow around(DateTime c, WindowKind kind, WindowAnchor anchor) {
+    final half = Duration(minutes: kind == WindowKind.major ? 60 : 30);
+    return FeedingWindow(kind, c.subtract(half), c.add(half), anchor: anchor);
   }
-  windows.sort((a, b) => a.start.compareTo(b.start));
-  return windows;
+
+  return [
+    for (final t in sky.upperTransits)
+      around(t, WindowKind.major, WindowAnchor.moonOverhead),
+    for (final t in sky.lowerTransits)
+      around(t, WindowKind.major, WindowAnchor.moonUnderfoot),
+    if (sky.moonrise != null)
+      around(sky.moonrise!, WindowKind.minor, WindowAnchor.moonrise),
+    if (sky.moonset != null)
+      around(sky.moonset!, WindowKind.minor, WindowAnchor.moonset),
+  ]..sort((a, b) => a.start.compareTo(b.start));
 }

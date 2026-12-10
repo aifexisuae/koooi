@@ -1,0 +1,240 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../app/palette.dart';
+import '../../data/data_providers.dart';
+import '../../design/tokens.g.dart';
+import '../../l10n/generated/app_localizations.dart';
+import '../../ui/labels.dart';
+import '../../ui/brand.dart';
+import 'tile_map_view.dart';
+
+/// Pins for the real map: published public places, then the angler's own
+/// private spots (only they ever receive these).
+final livePinsProvider = Provider<List<MapPin>>((ref) {
+  final places = ref.watch(publicPlacesProvider).value ?? const [];
+  final mine = ref.watch(realDataProvider)
+      ? ref.watch(mySpotsProvider).value ?? const []
+      : const [];
+  return [
+    for (final p in places)
+      MapPin(
+        id: 'place-${p.slug}',
+        lat: p.lat,
+        lng: p.lng,
+        label: p.name,
+        waterType: p.waterType,
+        subtitle: p.districtName,
+        route: '/place/${p.slug}',
+      ),
+    for (final s in mine)
+      MapPin(
+        id: 'mine-${s.id}',
+        lat: s.lat,
+        lng: s.lng,
+        label: s.label,
+        waterType: s.waterType ?? 'backwater',
+        private: true,
+        route: '/my-spot/${s.id}',
+      ),
+  ];
+});
+
+/// Water types offered as filters, in display order.
+const _filters = ['backwater', 'river', 'sea', 'reservoir', 'lake'];
+
+bool _matchesWater(String filter, String water) =>
+    filter == water || (filter == 'backwater' && water == 'canal');
+
+/// The live map (FR-02): search, water-type filter, public places and the
+/// angler's private spots on real tiles, a list view, and a card per pin.
+class LiveMap extends ConsumerStatefulWidget {
+  const LiveMap({super.key, required this.showList});
+  final bool showList;
+
+  @override
+  ConsumerState<LiveMap> createState() => _LiveMapState();
+}
+
+class _LiveMapState extends ConsumerState<LiveMap> {
+  String _query = '';
+  String? _water;
+  String? _selectedId;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final all = ref.watch(livePinsProvider);
+    final q = _query.toLowerCase();
+    final pins = [
+      for (final p in all)
+        if ((_water == null || _matchesWater(_water!, p.waterType)) &&
+            (q.isEmpty ||
+                p.label.toLowerCase().contains(q) ||
+                (p.subtitle?.toLowerCase().contains(q) ?? false)))
+          p,
+    ];
+    final selected = pins.where((p) => p.id == _selectedId).firstOrNull;
+    return Column(
+      children: [
+        Padding(
+          padding: const EdgeInsetsDirectional.fromSTEB(
+            KoooiTokens.space4,
+            KoooiTokens.space2,
+            KoooiTokens.space4,
+            0,
+          ),
+          child: TextField(
+            key: const Key('liveMapSearch'),
+            decoration: InputDecoration(
+              prefixIcon: const Icon(Icons.search),
+              hintText: l.mapSearchHint,
+            ),
+            onChanged: (v) => setState(() {
+              _query = v.trim();
+              _selectedId = null;
+            }),
+          ),
+        ),
+        SizedBox(
+          height: 56,
+          child: ListView(
+            scrollDirection: Axis.horizontal,
+            padding: const EdgeInsetsDirectional.symmetric(
+              horizontal: KoooiTokens.space4,
+              vertical: KoooiTokens.space2,
+            ),
+            children: [
+              _chip(l.filterAll, _water == null, () => _water = null),
+              for (final w in _filters)
+                _chip(
+                  l.waterKey(w),
+                  _water == w,
+                  () => _water = _water == w ? null : w,
+                ),
+            ],
+          ),
+        ),
+        Expanded(
+          child: widget.showList
+              ? (pins.isEmpty
+                    ? ListView(
+                        padding: const EdgeInsetsDirectional.all(
+                          KoooiTokens.space4,
+                        ),
+                        children: [EmptyState(title: l.mapNoResults)],
+                      )
+                    : _PinList(pins: pins))
+              : Stack(
+                  children: [
+                    TileMapView(
+                      key: const Key('realMap'),
+                      pins: pins,
+                      selectedId: _selectedId,
+                      onSelect: (p) => setState(() => _selectedId = p?.id),
+                    ),
+                    if (selected != null)
+                      PositionedDirectional(
+                        start: KoooiTokens.space4,
+                        end: KoooiTokens.space4,
+                        bottom: KoooiTokens.space8,
+                        child: PinCard(pin: selected),
+                      ),
+                  ],
+                ),
+        ),
+      ],
+    );
+  }
+
+  Widget _chip(String label, bool selected, VoidCallback onTap) => Padding(
+    padding: const EdgeInsetsDirectional.only(end: KoooiTokens.space2),
+    child: FilterChip(
+      label: Text(label),
+      selected: selected,
+      onSelected: (_) => setState(() {
+        onTap();
+        _selectedId = null;
+      }),
+    ),
+  );
+}
+
+/// The card shown above the map for the tapped pin.
+class PinCard extends StatelessWidget {
+  const PinCard({super.key, required this.pin});
+  final MapPin pin;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    return Card(
+      key: Key('pinCard-${pin.id}'),
+      elevation: 3,
+      color: KoooiTokens.colorWhite,
+      child: Padding(
+        padding: const EdgeInsetsDirectional.all(KoooiTokens.space4),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(pin.label, style: Theme.of(context).textTheme.titleMedium),
+            Text(
+              [
+                if (pin.subtitle != null) pin.subtitle!,
+                l.waterKey(pin.waterType),
+                pin.private ? l.privateSpot : l.publicPlace,
+              ].join(' · '),
+            ),
+            if (pin.route != null) ...[
+              const SizedBox(height: KoooiTokens.space2),
+              Align(
+                alignment: AlignmentDirectional.centerEnd,
+                child: FilledButton(
+                  onPressed: () => context.push(pin.route!),
+                  child: Text(l.openSpot),
+                ),
+              ),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _PinList extends StatelessWidget {
+  const _PinList({required this.pins});
+  final List<MapPin> pins;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    return ListView.separated(
+      padding: const EdgeInsetsDirectional.all(KoooiTokens.space4),
+      itemCount: pins.length,
+      separatorBuilder: (_, _) => const SizedBox(height: KoooiTokens.space2),
+      itemBuilder: (context, i) {
+        final p = pins[i];
+        return Card(
+          child: ListTile(
+            leading: Icon(
+              p.private ? Icons.lock_outline : Icons.place_outlined,
+              color: context.palette.primary,
+            ),
+            title: Text(p.label),
+            subtitle: Text(
+              [
+                if (p.subtitle != null) p.subtitle!,
+                l.waterKey(p.waterType),
+              ].join(' · '),
+            ),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: p.route == null ? null : () => context.push(p.route!),
+          ),
+        );
+      },
+    );
+  }
+}

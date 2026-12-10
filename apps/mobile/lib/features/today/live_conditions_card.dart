@@ -6,7 +6,7 @@ import '../../data/conditions_api.dart';
 import '../../data/data_providers.dart';
 import '../../design/tokens.g.dart';
 import '../../l10n/generated/app_localizations.dart';
-import '../../ui/labels.dart';
+import '../conditions/conditions_panel.dart';
 
 /// Live forecast (FR-04) when the conditions.open_meteo flag is on. Shows
 /// nothing when the flag is off, offline or without a backend, so the
@@ -23,31 +23,15 @@ class LiveConditionsCard extends ConsumerWidget {
       children: [
         for (final a in notices) _AdvisoryCard(a),
         if (c != null) _conditions(context, ref, c),
+        // Real builds always point to the official warnings.
+        if (c != null || !ref.watch(prototypeModeProvider))
+          const OfficialAdvisoriesLink(),
       ],
     );
   }
 
   Widget _conditions(BuildContext context, WidgetRef ref, LiveConditions c) {
     final l = AppLocalizations.of(context);
-    final tides = c.nextTides(ref.watch(nowProvider));
-    final fmt = Fmt(context);
-    final theme = Theme.of(context).textTheme;
-    String n(double v, [int d = 0]) => fmt.number(v, decimals: d);
-    final facts = <(IconData, String, String)>[
-      if (c.tempC != null) (Icons.thermostat, l.liveAir, '${n(c.tempC!)} °C'),
-      if (c.windKmh != null) (Icons.air, l.liveWind, '${n(c.windKmh!)} km/h'),
-      if (c.rainChancePct != null)
-        (Icons.umbrella_outlined, l.liveRain, '${n(c.rainChancePct!)}%'),
-      if (c.waveM != null) (Icons.waves, l.liveWaves, '${n(c.waveM!, 1)} m'),
-      if (c.seaTempC != null) (Icons.water, l.liveSea, '${n(c.seaTempC!)} °C'),
-      if (tides.high != null)
-        (Icons.arrow_upward, l.liveHighTide, _hm(tides.high!.at)),
-      if (tides.low != null)
-        (Icons.arrow_downward, l.liveLowTide, _hm(tides.low!.at)),
-      if (c.sunrise != null) (Icons.wb_twilight, l.liveSunrise, c.sunrise!),
-      if (c.sunset != null)
-        (Icons.nights_stay_outlined, l.liveSunset, c.sunset!),
-    ];
     return Card(
       key: const Key('liveConditions'),
       child: Padding(
@@ -55,52 +39,18 @@ class LiveConditionsCard extends ConsumerWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(l.liveConditionsTitle, style: theme.titleMedium),
-            const SizedBox(height: KoooiTokens.space2),
-            Wrap(
-              spacing: KoooiTokens.space4,
-              runSpacing: KoooiTokens.space2,
-              children: [
-                for (final (icon, label, value) in facts)
-                  Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(icon, size: 20),
-                      const SizedBox(width: KoooiTokens.space1),
-                      Text('$label: '),
-                      // Numbers and units stay left to right in Arabic.
-                      Text(value, textDirection: TextDirection.ltr),
-                    ],
-                  ),
-              ],
-            ),
-            const SizedBox(height: KoooiTokens.space2),
-            if (c.tides.isNotEmpty)
-              Text(
-                l.liveTideNote,
-                style: theme.bodySmall?.copyWith(color: KoooiTokens.textMuted),
-              ),
-            if (c.fetchedAt != null)
-              Text(
-                l.updatedMinutesAgo(
-                  DateTime.now().difference(c.fetchedAt!).inMinutes,
-                ),
-                key: const Key('liveUpdated'),
-                style: theme.bodySmall?.copyWith(color: KoooiTokens.textMuted),
-              ),
             Text(
-              c.attribution,
-              style: theme.bodySmall?.copyWith(color: KoooiTokens.textMuted),
+              l.liveConditionsTitle,
+              style: Theme.of(context).textTheme.titleMedium,
             ),
+            const SizedBox(height: KoooiTokens.space2),
+            ConditionsPanel(c: c, now: ref.watch(nowProvider)),
           ],
         ),
       ),
     );
   }
 }
-
-String _hm(DateTime t) =>
-    '${t.hour.toString().padLeft(2, '0')}:${t.minute.toString().padLeft(2, '0')}';
 
 /// One safety notice. Danger notices use the error colour.
 class _AdvisoryCard extends StatelessWidget {

@@ -9,21 +9,57 @@ import '../../data/data_providers.dart';
 import '../../data/device_location.dart';
 import '../../design/tokens.g.dart';
 import '../../l10n/generated/app_localizations.dart';
-import '../../prototype/models.dart';
+import '../../ui/labels.dart';
+
+/// One marker on the real map: a public place or one of the angler's own
+/// private spots (shown only to them).
+class MapPin {
+  const MapPin({
+    required this.id,
+    required this.lat,
+    required this.lng,
+    required this.label,
+    required this.waterType,
+    this.private = false,
+    this.subtitle,
+    this.route,
+  });
+  final String id;
+  final double lat;
+  final double lng;
+  final String label;
+  final String waterType;
+  final bool private;
+  final String? subtitle;
+
+  /// Details page to open from the pin's card.
+  final String? route;
+}
+
+/// Water types a spot can be saved as, as the server names them.
+const spotWaterTypes = [
+  'backwater',
+  'river',
+  'sea',
+  'reservoir',
+  'lake',
+  'pond',
+  'canal',
+];
 
 /// Real map (FR-02) with OpenStreetMap tiles, shown when the map.osm_tiles
-/// flag is on. Signed-in anglers see their private spots (only they can)
-/// and long-press to save a new one; the server derives the public locality.
+/// flag is on. Long-press saves a private spot; the server derives the
+/// public locality.
 class TileMapView extends ConsumerStatefulWidget {
   const TileMapView({
     super.key,
-    required this.spots,
-    required this.selected,
+    required this.pins,
+    required this.selectedId,
     required this.onSelect,
   });
-  final List<Spot> spots;
-  final Spot? selected;
-  final ValueChanged<Spot?> onSelect;
+  final List<MapPin> pins;
+  final String? selectedId;
+  final ValueChanged<MapPin?> onSelect;
 
   @override
   ConsumerState<TileMapView> createState() => _TileMapViewState();
@@ -56,23 +92,37 @@ class _TileMapViewState extends ConsumerState<TileMapView> {
       return;
     }
     final label = TextEditingController();
+    var water = 'backwater';
     final ok = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
         title: Text(l.mapSaveSpotTitle),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            TextField(
-              key: const Key('spotLabel'),
-              controller: label,
-              autofocus: true,
-              maxLength: 60,
-              decoration: InputDecoration(labelText: l.mapSpotName),
-            ),
-            Text(l.mapSpotPrivateNote),
-          ],
+        content: StatefulBuilder(
+          builder: (context, setState) => Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              TextField(
+                key: const Key('spotLabel'),
+                controller: label,
+                autofocus: true,
+                maxLength: 60,
+                decoration: InputDecoration(labelText: l.mapSpotName),
+              ),
+              DropdownButtonFormField<String>(
+                key: const Key('spotWater'),
+                initialValue: water,
+                decoration: InputDecoration(labelText: l.mapWaterType),
+                items: [
+                  for (final w in spotWaterTypes)
+                    DropdownMenuItem(value: w, child: Text(l.waterKey(w))),
+                ],
+                onChanged: (w) => setState(() => water = w ?? water),
+              ),
+              const SizedBox(height: KoooiTokens.space2),
+              Text(l.mapSpotPrivateNote),
+            ],
+          ),
         ),
         actions: [
           TextButton(
@@ -96,6 +146,7 @@ class _TileMapViewState extends ConsumerState<TileMapView> {
         label: name,
         lat: at.latitude,
         lng: at.longitude,
+        waterType: water,
       );
       await ref.read(syncControllerProvider.notifier).sync();
       messenger.showSnackBar(SnackBar(content: Text(l.mapSpotSaved)));
@@ -107,10 +158,8 @@ class _TileMapViewState extends ConsumerState<TileMapView> {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final spots = widget.spots;
-    final selected = widget.selected;
+    final pins = widget.pins;
     final onSelect = widget.onSelect;
-    final mine = ref.watch(mySpotsProvider).value ?? const [];
     final me = ref.watch(devicePositionProvider).value?.position;
     if (me != null && !_centredOnMe && _ready) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -144,33 +193,28 @@ class _TileMapViewState extends ConsumerState<TileMapView> {
           ),
           MarkerLayer(
             markers: [
-              for (final s in spots)
-                Marker(
-                  point: LatLng(s.lat, s.lng),
-                  width: KoooiTokens.touchTargetMin,
-                  height: KoooiTokens.touchTargetMin,
-                  alignment: Alignment.topCenter,
-                  child: GestureDetector(
-                    key: Key('tilePin-${s.id}'),
-                    onTap: () => onSelect(s),
-                    child: Icon(
-                      Icons.location_on,
-                      size: s == selected ? 40 : 32,
-                      color: s == selected
-                          ? KoooiTokens.danger
-                          : palette.primary,
-                    ),
-                  ),
-                ),
-              for (final p in mine)
+              for (final p in pins)
                 Marker(
                   point: LatLng(p.lat, p.lng),
                   width: KoooiTokens.touchTargetMin,
                   height: KoooiTokens.touchTargetMin,
                   alignment: Alignment.topCenter,
-                  child: Tooltip(
-                    message: p.label,
-                    child: Icon(Icons.lock, size: 28, color: palette.secondary),
+                  child: Semantics(
+                    button: true,
+                    label: p.label,
+                    child: GestureDetector(
+                      key: Key('tilePin-${p.id}'),
+                      onTap: () => onSelect(p),
+                      child: Icon(
+                        p.private ? Icons.lock : Icons.location_on,
+                        size: p.id == widget.selectedId ? 40 : 32,
+                        color: p.id == widget.selectedId
+                            ? KoooiTokens.danger
+                            : p.private
+                            ? palette.secondary
+                            : palette.primary,
+                      ),
+                    ),
                   ),
                 ),
               if (me != null)
