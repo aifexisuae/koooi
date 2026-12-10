@@ -499,6 +499,46 @@ isOneToOne: false
       referencedColumns: ["key"]
     }
                   ]
+                },"inventory": {
+                  Row: {
+                    "on_hand": number,"reserved": number,"updated_at": string,"variant_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "on_hand"?: number,"reserved"?: number,"updated_at"?: string,"variant_id": string
+                  }
+                  Update: {
+                    "on_hand"?: number,"reserved"?: number,"updated_at"?: string,"variant_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "inventory_variant_id_fkey"
+      columns: ["variant_id"]
+isOneToOne: true
+      referencedRelation: "product_variants"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"inventory_movements": {
+                  Row: {
+                    "at": string,"by_user": string | null,"delta": number,"id": number,"kind": string,"note": string | null,"ref_id": string | null,"variant_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "at"?: string,"by_user"?: string | null,"delta": number,"id"?: never,"kind": string,"note"?: string | null,"ref_id"?: string | null,"variant_id": string
+                  }
+                  Update: {
+                    "at"?: string,"by_user"?: string | null,"delta"?: number,"id"?: never,"kind"?: string,"note"?: string | null,"ref_id"?: string | null,"variant_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "inventory_movements_variant_id_fkey"
+      columns: ["variant_id"]
+isOneToOne: false
+      referencedRelation: "product_variants"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"moderation_actions": {
                   Row: {
                     "author_id": string | null,"created_at": string,"decision": string,"id": string,"moderator_id": string | null,"reason": string,"target_id": string,"target_kind": string
@@ -639,6 +679,72 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"order_events": {
+                  Row: {
+                    "actor": string,"at": string,"by_user": string | null,"from_state": string | null,"id": number,"note": string | null,"order_id": string,"to_state": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "actor": string,"at"?: string,"by_user"?: string | null,"from_state"?: string | null,"id"?: never,"note"?: string | null,"order_id": string,"to_state": string
+                  }
+                  Update: {
+                    "actor"?: string,"at"?: string,"by_user"?: string | null,"from_state"?: string | null,"id"?: never,"note"?: string | null,"order_id"?: string,"to_state"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "order_events_order_id_fkey"
+      columns: ["order_id"]
+isOneToOne: false
+      referencedRelation: "orders"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"order_items": {
+                  Row: {
+                    "id": string,"line_minor": number,"order_id": string,"product_name": string,"qty": number,"unit_price_minor": number,"variant_id": string | null,"variant_label": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "id"?: string,"line_minor": number,"order_id": string,"product_name": string,"qty": number,"unit_price_minor": number,"variant_id"?: string | null,"variant_label": string
+                  }
+                  Update: {
+                    "id"?: string,"line_minor"?: number,"order_id"?: string,"product_name"?: string,"qty"?: number,"unit_price_minor"?: number,"variant_id"?: string | null,"variant_label"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "order_items_order_id_fkey"
+      columns: ["order_id"]
+isOneToOne: false
+      referencedRelation: "orders"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "order_items_variant_id_fkey"
+      columns: ["variant_id"]
+isOneToOne: false
+      referencedRelation: "product_variants"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"orders": {
+                  Row: {
+                    "buyer_id": string | null,"client_key": string,"closed_at": string | null,"created_at": string,"currency": string,"discount_minor": number,"expires_at": string,"fulfilment": string,"id": string,"ready_at": string | null,"ref": string,"shipping_minor": number,"shop_id": string,"state": string,"subtotal_minor": number,"total_minor": number,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "buyer_id"?: string | null,"client_key": string,"closed_at"?: string | null,"created_at"?: string,"currency": string,"discount_minor"?: number,"expires_at": string,"fulfilment"?: string,"id"?: string,"ready_at"?: string | null,"ref": string,"shipping_minor"?: number,"shop_id": string,"state"?: string,"subtotal_minor": number,"total_minor": number,"updated_at"?: string
+                  }
+                  Update: {
+                    "buyer_id"?: string | null,"client_key"?: string,"closed_at"?: string | null,"created_at"?: string,"currency"?: string,"discount_minor"?: number,"expires_at"?: string,"fulfilment"?: string,"id"?: string,"ready_at"?: string | null,"ref"?: string,"shipping_minor"?: number,"shop_id"?: string,"state"?: string,"subtotal_minor"?: number,"total_minor"?: number,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "orders_shop_id_fkey"
+      columns: ["shop_id"]
+isOneToOne: false
+      referencedRelation: "shops"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"platform_roles": {
                   Row: {
                     "created_at": string,"description": string,"key": string,"requires_mfa": boolean
@@ -765,6 +871,66 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"product_translations": {
+                  Row: {
+                    "description": string | null,"locale": string,"name": string,"product_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "description"?: string | null,"locale": string,"name": string,"product_id": string
+                  }
+                  Update: {
+                    "description"?: string | null,"locale"?: string,"name"?: string,"product_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "product_translations_product_id_fkey"
+      columns: ["product_id"]
+isOneToOne: false
+      referencedRelation: "products"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"product_variants": {
+                  Row: {
+                    "active": boolean,"created_at": string,"currency": string,"id": string,"label": string,"price_minor": number,"product_id": string,"sku": string | null,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "active"?: boolean,"created_at"?: string,"currency"?: string,"id"?: string,"label": string,"price_minor": number,"product_id": string,"sku"?: string | null,"updated_at"?: string
+                  }
+                  Update: {
+                    "active"?: boolean,"created_at"?: string,"currency"?: string,"id"?: string,"label"?: string,"price_minor"?: number,"product_id"?: string,"sku"?: string | null,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "product_variants_product_id_fkey"
+      columns: ["product_id"]
+isOneToOne: false
+      referencedRelation: "products"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"products": {
+                  Row: {
+                    "created_at": string,"created_by": string | null,"delivery": boolean,"id": string,"pickup": boolean,"published_at": string | null,"shop_id": string,"state": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"created_by"?: string | null,"delivery"?: boolean,"id"?: string,"pickup"?: boolean,"published_at"?: string | null,"shop_id": string,"state"?: string,"updated_at"?: string
+                  }
+                  Update: {
+                    "created_at"?: string,"created_by"?: string | null,"delivery"?: boolean,"id"?: string,"pickup"?: boolean,"published_at"?: string | null,"shop_id"?: string,"state"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "products_shop_id_fkey"
+      columns: ["shop_id"]
+isOneToOne: false
+      referencedRelation: "shops"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"profiles": {
                   Row: {
                     "created_at": string,"display_name": string | null,"id": string,"locale": string,"region_id": string | null,"units": string,"updated_at": string,"version": number,"visibility": string
@@ -878,6 +1044,32 @@ isOneToOne: false
                   }
                   Relationships: [
                     
+                  ]
+                },"reservations": {
+                  Row: {
+                    "closed_at": string | null,"expires_at": string,"order_id": string,"qty": number,"state": string,"variant_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "closed_at"?: string | null,"expires_at": string,"order_id": string,"qty": number,"state"?: string,"variant_id": string
+                  }
+                  Update: {
+                    "closed_at"?: string | null,"expires_at"?: string,"order_id"?: string,"qty"?: number,"state"?: string,"variant_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "reservations_order_id_fkey"
+      columns: ["order_id"]
+isOneToOne: false
+      referencedRelation: "orders"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "reservations_variant_id_fkey"
+      columns: ["variant_id"]
+isOneToOne: false
+      referencedRelation: "product_variants"
+      referencedColumns: ["id"]
+    }
                   ]
                 },"role_grants": {
                   Row: {
@@ -1128,6 +1320,9 @@ isOneToOne: false
 "add_comment":
 { Args: { "p_body": string,"p_post_id": string }; Returns: string
                            },
+"adjust_stock":
+{ Args: { "p_delta": number,"p_note"?: string,"p_variant": string }; Returns: number
+                           },
 "admin_answer_ticket":
 { Args: { "p_body": string,"p_close": boolean,"p_reason": string,"p_ticket_id": string }; Returns: undefined
                            },
@@ -1173,6 +1368,16 @@ isOneToOne: false
 "admin_moderation_queue":
 { Args: { "p_reason"?: string }; Returns: {
               "author_name": string,"body": string,"district_name": string,"first_reported_at": string,"moderation_state": string,"open_reports": number,"post_id": string,"reasons": (string)[],"target_id": string,"target_kind": string
+            }[]
+                           },
+"admin_order_summary":
+{ Args: { "p_from": string,"p_reason": string,"p_to": string }; Returns: {
+              "currency": string,"orders": number,"shop_id": string,"shop_name": string,"state": string,"value_minor": number
+            }[]
+                           },
+"admin_orders":
+{ Args: { "p_reason": string,"p_shop": string,"p_state": string }; Returns: {
+              "closed_at": string,"created_at": string,"currency": string,"detail": Json,"id": string,"ref": string,"shop_name": string,"state": string,"total_minor": number
             }[]
                            },
 "admin_post_advisory":
@@ -1253,6 +1458,9 @@ isOneToOne: false
 "cancel_claim":
 { Args: { "p_claim": string }; Returns: undefined
                            },
+"cancel_order":
+{ Args: { "p_order": string }; Returns: undefined
+                           },
 "claim_offer":
 { Args: { "p_offer": string }; Returns: {
               "claim_id": string,"code": string,"expires_at": string
@@ -1319,6 +1527,9 @@ isOneToOne: false
 { Args: { "p_event": string }; Returns: {
               "caught_at": string,"entrant_name": string,"flag_duplicate": boolean,"flag_late_log": boolean,"flag_outside": boolean,"id": string,"is_mine": boolean,"length_mm": number,"photos": number,"review_reason": string,"review_state": string,"species_name": string,"submitted_at": string,"weight_g": number
             }[]
+                           },
+"expire_orders":
+{ Args: { "p_limit"?: number }; Returns: number
                            },
 "export_my_data":
 { Args: Record<PropertyKey, never>; Returns: Json
@@ -1415,6 +1626,11 @@ isOneToOne: false
               "details": string,"district_code": string,"district_name": string,"ends_at": string,"fulfilment": string,"id": string,"original_price": number,"price": number,"shop_name": string,"shop_slug": string,"sold_out": boolean,"sponsored": boolean,"starts_at": string,"stock": string,"terms": string,"text_locale": string,"title": string
             }[]
                            },
+"list_products":
+{ Args: { "p_locale"?: string,"p_product_id"?: string,"p_shop_slug"?: string }; Returns: {
+              "delivery": boolean,"description": string,"id": string,"name": string,"pickup": boolean,"shop_id": string,"shop_name": string,"shop_slug": string,"text_locale": string,"variants": Json
+            }[]
+                           },
 "list_public_places":
 { Args: { "p_locale"?: string,"p_water_type"?: string }; Returns: {
               "access_note": string,"access_status": string,"district_code": string,"district_name": string,"id": string,"lat": number,"lng": number,"name": string,"slug": string,"water_type": string
@@ -1486,6 +1702,9 @@ isOneToOne: false
               "category": string,"count": number,"created_at": string,"id": string,"kind": string,"post_id": string,"read": boolean,"ticket_id": string
             }[]
                            },
+"my_orders":
+{ Args: { "p_order"?: string }; Returns: Json[]
+                           },
 "my_post_photo_paths":
 { Args: Record<PropertyKey, never>; Returns: (string)[]
                            },
@@ -1511,6 +1730,11 @@ isOneToOne: false
                            },
 "open_ticket":
 { Args: { "p_body": string,"p_category": string,"p_subject": string }; Returns: string
+                           },
+"place_order":
+{ Args: { "p_client_key": string,"p_items": Json,"p_shop": string }; Returns: {
+              "currency": string,"expires_at": string,"order_id": string,"ref": string,"total_minor": number
+            }[]
                            },
 "post_photo_readable":
 { Args: { "p_path": string }; Returns: boolean
@@ -1597,10 +1821,16 @@ isOneToOne: false
               "id": string,"public_locality_id": string,"version": number
             }[]
                            },
+"save_product":
+{ Args: { "p_delivery"?: boolean,"p_pickup"?: boolean,"p_product": string,"p_shop": string,"p_texts": Json }; Returns: string
+                           },
 "save_trip":
 { Args: { "p_base_version"?: number,"p_client_uuid": string,"p_ended_at"?: string,"p_notes"?: string,"p_spot_id"?: string,"p_started_at": string,"p_zero_catch"?: boolean }; Returns: {
               "id": string,"version": number
             }[]
+                           },
+"save_variant":
+{ Args: { "p_active"?: boolean,"p_label": string,"p_price_minor": number,"p_product": string,"p_sku"?: string,"p_variant": string }; Returns: string
                            },
 "set_ai_provider":
 { Args: { "p_day_limit_minor": number,"p_enabled": boolean,"p_key": string,"p_month_limit_minor": number,"p_reason": string }; Returns: undefined
@@ -1623,8 +1853,14 @@ isOneToOne: false
 "set_offer_state":
 { Args: { "p_offer": string,"p_state": string }; Returns: undefined
                            },
+"set_order_state":
+{ Args: { "p_note"?: string,"p_order": string,"p_state": string }; Returns: undefined
+                           },
 "set_place_state":
 { Args: { "p_reason": string,"p_slug": string,"p_state": string }; Returns: undefined
+                           },
+"set_product_state":
+{ Args: { "p_product": string,"p_state": string }; Returns: undefined
                            },
 "set_reaction":
 { Args: { "p_on": boolean,"p_post_id": string }; Returns: undefined
@@ -1654,6 +1890,16 @@ isOneToOne: false
 "shop_offers":
 { Args: { "p_shop": string }; Returns: {
               "claim_days": number,"claims": number,"ends_at": string,"fulfilment": string,"id": string,"max_claims": number,"original_price": number,"price": number,"redemptions": number,"sponsored": boolean,"starts_at": string,"state": string,"stock": string,"texts": Json,"title": string
+            }[]
+                           },
+"shop_orders":
+{ Args: { "p_shop": string,"p_state"?: string }; Returns: {
+              "buyer_name": string,"created_at": string,"currency": string,"detail": Json,"expires_at": string,"id": string,"item_count": number,"ref": string,"state": string,"total_minor": number
+            }[]
+                           },
+"shop_products":
+{ Args: { "p_shop": string }; Returns: {
+              "delivery": boolean,"id": string,"name": string,"pickup": boolean,"state": string,"texts": Json,"updated_at": string,"variants": Json
             }[]
                            },
 "shop_redemptions":

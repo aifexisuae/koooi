@@ -919,5 +919,72 @@
         }
       ]
     }
+  },
+  "merchantShop": {
+    "section": "Online orders",
+    "sectionIntro": "Anglers reserve products online and pay you when they collect. No payments go through KOOOI.",
+    "products": "Products",
+    "orders": "Orders",
+    "noProducts": "No products yet.",
+    "newProduct": "New product",
+    "editProduct": "Edit product",
+    "nameIn": "Name ({lang})",
+    "descriptionIn": "Description ({lang})",
+    "publishNeeds": "To sell, add the name in Malayalam and English and at least one price. Hindi and Arabic are optional.",
+    "pickupOnly": "Orders are collected at the shop for now.",
+    "options": "Sizes and prices",
+    "noOptions": "Add a size or pack with its price.",
+    "optionLabel": "Size or pack",
+    "sku": "Your code (optional)",
+    "price": "Price (₹)",
+    "active": "On sale",
+    "addOption": "Add",
+    "saveOption": "Save",
+    "stock": "In stock",
+    "held": "Held for checkouts",
+    "stockChange": "Add or remove (use − to remove)",
+    "stockNote": "Note (optional)",
+    "updateStock": "Update stock",
+    "stockError": "Stock can't go below what's held for open checkouts.",
+    "save": "Save",
+    "sell": "Start selling",
+    "archive": "Stop selling",
+    "productStates": {
+      "draft": "Draft",
+      "active": "On sale",
+      "archived": "Stopped"
+    },
+    "formError": "Please check the form and try again.",
+    "sellError": "Couldn't start selling. Check the Malayalam and English names, add a price and make sure the shop is verified.",
+    "noOrders": "No orders here.",
+    "filters": {
+      "all": "All",
+      "placed": "New",
+      "accepted": "Accepted",
+      "ready": "Ready",
+      "collected": "Collected",
+      "closed": "Closed"
+    },
+    "orderStates": {
+      "placed": "New",
+      "accepted": "Accepted",
+      "ready": "Ready for pickup",
+      "collected": "Collected and paid",
+      "declined": "Declined",
+      "cancelled": "Cancelled by customer",
+      "expired": "Not collected"
+    },
+    "buyer": "Customer",
+    "total": "Total",
+    "accept": "Accept",
+    "markReady": "Ready for pickup",
+    "markCollected": "Collected and paid",
+    "stateError": "That order has already moved on. Refresh and try again.",
+    "payNote": "Customers pay at the shop when they collect. No payments go through KOOOI.",
+    "decline": "Decline",
+    "declineReason": "Reason for the customer",
+    "declineSend": "Decline order",
+    "collectBy": "Collect by {date}",
+    "declineError": "Give the customer a reason (at least 3 characters)."
   }
 }

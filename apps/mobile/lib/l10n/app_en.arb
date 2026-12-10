@@ -663,5 +663,57 @@
         "type": "int"
       }
     }
-  }
+  },
+  "ordersProducts": "Products",
+  "ordersMine": "My orders",
+  "ordersNoProducts": "No products to reserve yet.",
+  "ordersPayAtShop": "Reserve now, pay at the shop when you collect. No payment in the app.",
+  "ordersReserve": "Reserve",
+  "ordersOutOfStock": "Out of stock",
+  "ordersQuantity": "Quantity",
+  "ordersConfirmTitle": "Reserve at {shop}?",
+  "@ordersConfirmTitle": {
+    "placeholders": {
+      "shop": {
+        "type": "String"
+      }
+    }
+  },
+  "ordersConfirmTotal": "Total to pay at the shop: {amount}",
+  "@ordersConfirmTotal": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "ordersConfirm": "Reserve",
+  "ordersBack": "Not now",
+  "ordersPlaced": "Reserved. Show {ref} at the shop.",
+  "@ordersPlaced": {
+    "placeholders": {
+      "ref": {
+        "type": "String"
+      }
+    }
+  },
+  "ordersSignIn": "Sign in to reserve.",
+  "ordersSoldOutNow": "Sorry, that just sold out.",
+  "ordersEmpty": "You haven't reserved anything yet.",
+  "ordersCollectBy": "Collect by {date}",
+  "@ordersCollectBy": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "ordersCancel": "Cancel reservation",
+  "ordersStatePlaced": "Waiting for the shop",
+  "ordersStateAccepted": "Accepted by the shop",
+  "ordersStateReady": "Ready to collect",
+  "ordersStateCollected": "Collected",
+  "ordersStateDeclined": "Declined by the shop",
+  "ordersStateCancelled": "Cancelled",
+  "ordersStateExpired": "Not collected in time"
 }
