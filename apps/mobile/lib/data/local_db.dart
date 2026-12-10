@@ -87,13 +87,53 @@ class CatalogueSpecies extends Table {
   Set<Column<Object>> get primaryKey => {slug, locale};
 }
 
-@DriftDatabase(tables: [LocalSettings, CatchDrafts, MySpots, CatalogueSpecies])
+/// A route recorded at sea (schema 5). Kept on the phone only: private GPS
+/// is never sent to the server; the angler may export it as GPX.
+class Tracks extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  TextColumn get name => text()();
+  DateTimeColumn get startedAt => dateTime()();
+  DateTimeColumn get endedAt => dateTime().nullable()();
+  RealColumn get distanceM => real().withDefault(const Constant(0))();
+}
+
+class TrackPoints extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  IntColumn get trackId => integer().references(Tracks, #id)();
+  DateTimeColumn get at => dateTime()();
+  RealColumn get lat => real()();
+  RealColumn get lng => real()();
+  RealColumn get speedMs => real().nullable()();
+  RealColumn get courseDeg => real().nullable()();
+}
+
+/// Marks dropped at sea (fish spots, a reef, the marina), on the phone
+/// only; they work without a connection (schema 5).
+class Waypoints extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  TextColumn get name => text()();
+  RealColumn get lat => real()();
+  RealColumn get lng => real()();
+  DateTimeColumn get createdAt => dateTime()();
+}
+
+@DriftDatabase(
+  tables: [
+    LocalSettings,
+    CatchDrafts,
+    MySpots,
+    CatalogueSpecies,
+    Tracks,
+    TrackPoints,
+    Waypoints,
+  ],
+)
 class LocalDb extends _$LocalDb {
   LocalDb([QueryExecutor? executor])
     : super(executor ?? driftDatabase(name: 'koooi_local'));
 
   @override
-  int get schemaVersion => 4;
+  int get schemaVersion => 5;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -125,6 +165,11 @@ class LocalDb extends _$LocalDb {
         await m.addColumn(catchDrafts, catchDrafts.photoPath);
         await m.addColumn(catchDrafts, catchDrafts.photoClientUuid);
         await m.addColumn(catchDrafts, catchDrafts.photoUploaded);
+      }
+      if (from < 5) {
+        await m.createTable(tracks);
+        await m.createTable(trackPoints);
+        await m.createTable(waypoints);
       }
     },
   );
@@ -196,6 +241,43 @@ class LocalDb extends _$LocalDb {
     )..where((t) => t.locale.equals(locale))).go();
     await batch((b) => b.insertAll(catalogueSpecies, rows));
   });
+
+  // Tracks and waypoints (on the phone only).
+
+  Future<int> startTrack(String name, DateTime at) =>
+      into(tracks).insert(TracksCompanion.insert(name: name, startedAt: at));
+
+  Future<void> addTrackPoint(TrackPointsCompanion p) =>
+      into(trackPoints).insert(p);
+
+  Future<void> finishTrack(int id, DateTime at, double distanceM) =>
+      (update(tracks)..where((t) => t.id.equals(id))).write(
+        TracksCompanion(endedAt: Value(at), distanceM: Value(distanceM)),
+      );
+
+  Stream<List<Track>> watchTracks() => (select(
+    tracks,
+  )..orderBy([(t) => OrderingTerm.desc(t.startedAt)])).watch();
+
+  Future<List<TrackPoint>> pointsOf(int trackId) =>
+      (select(trackPoints)
+            ..where((t) => t.trackId.equals(trackId))
+            ..orderBy([(t) => OrderingTerm.asc(t.at)]))
+          .get();
+
+  Future<void> deleteTrack(int id) => transaction(() async {
+    await (delete(trackPoints)..where((t) => t.trackId.equals(id))).go();
+    await (delete(tracks)..where((t) => t.id.equals(id))).go();
+  });
+
+  Stream<List<Waypoint>> watchWaypoints() => (select(
+    waypoints,
+  )..orderBy([(t) => OrderingTerm.desc(t.createdAt)])).watch();
+
+  Future<int> addWaypoint(WaypointsCompanion w) => into(waypoints).insert(w);
+
+  Future<void> deleteWaypoint(int id) =>
+      (delete(waypoints)..where((t) => t.id.equals(id))).go();
 
   Future<String?> readSetting(String key) async {
     final row = await (select(

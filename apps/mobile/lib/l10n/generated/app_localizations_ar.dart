@@ -1542,4 +1542,197 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get ordersStateExpired => 'لم يُستلم في الوقت';
+
+  @override
+  String get trackRecordingNotice => 'يتم تسجيل مسارك';
+
+  @override
+  String get mapLayers => 'طبقات الخريطة';
+
+  @override
+  String get mapLayerDepth => 'تظليل العمق (GEBCO)';
+
+  @override
+  String get mapLayerDepthNote =>
+      'عمق قاع البحر من نموذج عالمي. ليس للملاحة: راجع جهاز قياس العمق.';
+
+  @override
+  String get mapLayerSeamarks => 'العلامات البحرية والعوامات (OpenSeaMap)';
+
+  @override
+  String get mapOffline => 'خريطة دون اتصال';
+
+  @override
+  String get mapOfflineTitle => 'احفظ هذه المنطقة للاستخدام دون اتصال';
+
+  @override
+  String get mapOfflineHint =>
+      'حرّك الخريطة وكبّرها إلى منطقة الصيد ثم نزّلها. كرّر ذلك لمناطق أخرى.';
+
+  @override
+  String mapOfflineInfo(String tiles, String zoom) {
+    return '$tiles مربعات خريطة، بتفاصيل حتى التكبير $zoom';
+  }
+
+  @override
+  String get mapOfflineTooBig =>
+      'هذه المنطقة كبيرة جدًا لتنزيل واحد. كبّر الخريطة واحفظها على أجزاء.';
+
+  @override
+  String get mapOfflineDownload => 'تنزيل المنطقة';
+
+  @override
+  String mapOfflineProgress(String done, String total) {
+    return 'جارٍ تنزيل $done من $total';
+  }
+
+  @override
+  String get mapOfflineDone => 'تم حفظ المنطقة. تعمل الخريطة هنا دون اتصال.';
+
+  @override
+  String get mapOfflineFailed =>
+      'تعذّر تنزيل بعض مربعات الخريطة. حاول مجددًا مع اتصال.';
+
+  @override
+  String mapOfflineAreas(String count) {
+    return 'المناطق المحفوظة على هذا الهاتف: $count';
+  }
+
+  @override
+  String get mapOfflineDelete => 'حذف الخرائط دون اتصال';
+
+  @override
+  String get mapOfflineUnavailable =>
+      'تحتاج الخرائط دون اتصال إلى الخريطة الجديدة. افتح الخريطة مرة مع اتصال.';
+
+  @override
+  String get navSpeed => 'السرعة';
+
+  @override
+  String get navCourse => 'الاتجاه';
+
+  @override
+  String get navPosition => 'الموقع';
+
+  @override
+  String get navNoFix => 'في انتظار GPS…';
+
+  @override
+  String navTo(String name) {
+    return 'إلى $name';
+  }
+
+  @override
+  String get navNavigateHere => 'انتقل إلى هنا';
+
+  @override
+  String get navStop => 'إيقاف التوجيه';
+
+  @override
+  String get navTripStart => 'بداية الرحلة';
+
+  @override
+  String get navBackToStart => 'العودة إلى البداية';
+
+  @override
+  String get trackStart => 'سجّل المسار';
+
+  @override
+  String get trackStop => 'أوقف التسجيل';
+
+  @override
+  String get trackSaved => 'تم حفظ المسار على هذا الهاتف';
+
+  @override
+  String get tracksTitle => 'المسارات والعلامات';
+
+  @override
+  String get tracksPrivateNote =>
+      'تبقى المسارات والعلامات على هذا الهاتف. لا يراها أحد ما لم تشاركها.';
+
+  @override
+  String get tracksEmpty =>
+      'لا مسارات بعد. اضغط «سجّل المسار» على الخريطة عند الانطلاق.';
+
+  @override
+  String get trackShow => 'اعرض على الخريطة';
+
+  @override
+  String get trackExport => 'تصدير GPX';
+
+  @override
+  String get trackDelete => 'حذف';
+
+  @override
+  String get trackUnfinished => 'غير مكتمل';
+
+  @override
+  String get waypointMark => 'علّم المكان';
+
+  @override
+  String get waypointMarked => 'تم تعليم المكان على هذا الهاتف';
+
+  @override
+  String waypointDefaultName(String number) {
+    return 'علامة $number';
+  }
+
+  @override
+  String get waypointsTitle => 'العلامات';
+
+  @override
+  String get waypointsEmpty =>
+      'لا علامات بعد. اضغط «علّم المكان» على الخريطة لحفظ موقعك، حتى دون إشارة.';
+
+  @override
+  String get copiedToClipboard => 'تم النسخ';
+
+  @override
+  String get sosButton => 'SOS';
+
+  @override
+  String get sosTitle => 'شارك موقعي';
+
+  @override
+  String sosPositionAt(String time) {
+    return 'الموقع عند $time';
+  }
+
+  @override
+  String get sosShare => 'مشاركة الموقع';
+
+  @override
+  String get sosSms => 'إرسال برسالة نصية';
+
+  @override
+  String get sosWhatsApp => 'إرسال عبر واتساب';
+
+  @override
+  String sosCall(String number, String service) {
+    return 'اتصل بـ $number · $service';
+  }
+
+  @override
+  String get sosPolice => 'الشرطة';
+
+  @override
+  String get sosCoastGuard => 'خفر السواحل';
+
+  @override
+  String get sosEmergency => 'الطوارئ';
+
+  @override
+  String get sosNationalGuard => 'الحرس الوطني للإنقاذ البحري';
+
+  @override
+  String get sosVhf =>
+      'لا توجد إشارة هاتف في البحر؟ استخدم قناة VHF رقم 16: قل MAYDAY ثلاث مرات، واسم قاربك، وهذا الموقع.';
+
+  @override
+  String sosMessage(String position, String link) {
+    return 'أحتاج إلى مساعدة في البحر. موقعي: $position $link';
+  }
+
+  @override
+  String get sosNoPosition => 'الموقع غير معروف بعد. شغّل الموقع وانتظر GPS.';
 }

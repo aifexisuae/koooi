@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../app/palette.dart';
 import '../../data/data_providers.dart';
+import '../../data/nav_providers.dart';
 import '../../design/tokens.g.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../../ui/labels.dart';
@@ -126,22 +127,14 @@ class _LiveMapState extends ConsumerState<LiveMap> {
                         children: [EmptyState(title: l.mapNoResults)],
                       )
                     : _PinList(pins: pins))
-              : Stack(
-                  children: [
-                    TileMapView(
-                      key: const Key('realMap'),
-                      pins: pins,
-                      selectedId: _selectedId,
-                      onSelect: (p) => setState(() => _selectedId = p?.id),
-                    ),
-                    if (selected != null)
-                      PositionedDirectional(
-                        start: KoooiTokens.space4,
-                        end: KoooiTokens.space4,
-                        bottom: KoooiTokens.space8,
-                        child: PinCard(pin: selected),
-                      ),
-                  ],
+              : TileMapView(
+                  key: const Key('realMap'),
+                  pins: pins,
+                  selectedId: _selectedId,
+                  onSelect: (p) => setState(() => _selectedId = p?.id),
+                  selectedCard: selected == null
+                      ? null
+                      : PinCard(pin: selected),
                 ),
         ),
       ],
@@ -162,12 +155,12 @@ class _LiveMapState extends ConsumerState<LiveMap> {
 }
 
 /// The card shown above the map for the tapped pin.
-class PinCard extends StatelessWidget {
+class PinCard extends ConsumerWidget {
   const PinCard({super.key, required this.pin});
   final MapPin pin;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
     return Card(
       key: Key('pinCard-${pin.id}'),
@@ -187,16 +180,28 @@ class PinCard extends StatelessWidget {
                 pin.private ? l.privateSpot : l.publicPlace,
               ].join(' · '),
             ),
-            if (pin.route != null) ...[
-              const SizedBox(height: KoooiTokens.space2),
-              Align(
-                alignment: AlignmentDirectional.centerEnd,
-                child: FilledButton(
-                  onPressed: () => context.push(pin.route!),
-                  child: Text(l.openSpot),
+            const SizedBox(height: KoooiTokens.space2),
+            Wrap(
+              alignment: WrapAlignment.end,
+              spacing: KoooiTokens.space2,
+              children: [
+                OutlinedButton.icon(
+                  key: Key('navigate-${pin.id}'),
+                  onPressed: () => ref.read(navTargetProvider.notifier).set((
+                    name: pin.label,
+                    lat: pin.lat,
+                    lng: pin.lng,
+                  )),
+                  icon: const Icon(Icons.navigation_outlined),
+                  label: Text(l.navNavigateHere),
                 ),
-              ),
-            ],
+                if (pin.route != null)
+                  FilledButton(
+                    onPressed: () => context.push(pin.route!),
+                    child: Text(l.openSpot),
+                  ),
+              ],
+            ),
           ],
         ),
       ),

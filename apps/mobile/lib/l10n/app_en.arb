@@ -764,5 +764,129 @@
   "ordersStateCollected": "Collected",
   "ordersStateDeclined": "Declined by the shop",
   "ordersStateCancelled": "Cancelled",
-  "ordersStateExpired": "Not collected in time"
+  "ordersStateExpired": "Not collected in time",
+  "trackRecordingNotice": "Recording your track",
+  "mapLayers": "Map layers",
+  "mapLayerDepth": "Depth shading (GEBCO)",
+  "mapLayerDepthNote": "Seabed depth from a global model. Not for navigation: check your sounder.",
+  "mapLayerSeamarks": "Sea marks and buoys (OpenSeaMap)",
+  "mapOffline": "Offline map",
+  "mapOfflineTitle": "Save this area for offline use",
+  "mapOfflineHint": "Move and zoom the map to the area you will fish, then download it. Repeat for more areas.",
+  "mapOfflineInfo": "{tiles} map tiles, detail up to zoom {zoom}",
+  "@mapOfflineInfo": {
+    "placeholders": {
+      "tiles": {
+        "type": "String"
+      },
+      "zoom": {
+        "type": "String"
+      }
+    }
+  },
+  "mapOfflineTooBig": "This area is too large for one download. Zoom in and save it in parts.",
+  "mapOfflineDownload": "Download area",
+  "mapOfflineProgress": "Downloading {done} of {total}",
+  "@mapOfflineProgress": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "mapOfflineDone": "Area saved. The map works here without a connection.",
+  "mapOfflineFailed": "Some map tiles could not be downloaded. Try again with a connection.",
+  "mapOfflineAreas": "Areas saved on this phone: {count}",
+  "@mapOfflineAreas": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "mapOfflineDelete": "Delete offline maps",
+  "mapOfflineUnavailable": "Offline maps need the new map. Open the map once with a connection.",
+  "navSpeed": "Speed",
+  "navCourse": "Course",
+  "navPosition": "Position",
+  "navNoFix": "Waiting for GPS…",
+  "navTo": "To {name}",
+  "@navTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "navNavigateHere": "Navigate here",
+  "navStop": "Stop navigating",
+  "navTripStart": "Trip start",
+  "navBackToStart": "Back to start",
+  "trackStart": "Record track",
+  "trackStop": "Stop recording",
+  "trackSaved": "Track saved on this phone",
+  "tracksTitle": "Tracks and marks",
+  "tracksPrivateNote": "Tracks and marks stay on this phone. Nobody else sees them unless you share them.",
+  "tracksEmpty": "No tracks yet. Tap Record track on the map when you head out.",
+  "trackShow": "Show on map",
+  "trackExport": "Export GPX",
+  "trackDelete": "Delete",
+  "trackUnfinished": "Not finished",
+  "waypointMark": "Mark spot",
+  "waypointMarked": "Spot marked on this phone",
+  "waypointDefaultName": "Mark {number}",
+  "@waypointDefaultName": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "waypointsTitle": "Marks",
+  "waypointsEmpty": "No marks yet. Tap Mark spot on the map to save where you are, even without signal.",
+  "copiedToClipboard": "Copied",
+  "sosButton": "SOS",
+  "sosTitle": "Share my location",
+  "sosPositionAt": "Position at {time}",
+  "@sosPositionAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "sosShare": "Share location",
+  "sosSms": "Send by SMS",
+  "sosWhatsApp": "Send on WhatsApp",
+  "sosCall": "Call {number} · {service}",
+  "@sosCall": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "service": {
+        "type": "String"
+      }
+    }
+  },
+  "sosPolice": "Police",
+  "sosCoastGuard": "Coast Guard",
+  "sosEmergency": "Emergency",
+  "sosNationalGuard": "National Guard sea rescue",
+  "sosVhf": "No phone signal offshore? Use VHF channel 16: say MAYDAY three times, your boat's name, and this position.",
+  "sosMessage": "I need help at sea. My position: {position} {link}",
+  "@sosMessage": {
+    "placeholders": {
+      "position": {
+        "type": "String"
+      },
+      "link": {
+        "type": "String"
+      }
+    }
+  },
+  "sosNoPosition": "Position not known yet. Turn on location and wait for GPS."
 }

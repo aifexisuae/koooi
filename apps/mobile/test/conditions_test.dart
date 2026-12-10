@@ -1,4 +1,7 @@
+import 'dart:async';
+
 import 'package:koooi/data/device_location.dart';
+import 'package:koooi/data/nav.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:koooi/app/providers.dart';
 import 'package:koooi/data/conditions_api.dart';
@@ -100,6 +103,19 @@ class FakeDeviceLocation implements DeviceLocation {
 
   @override
   Future<void> openSettings() async => settingsOpened++;
+
+  /// Live fixes for the map; tests add to it.
+  final fixes = StreamController<NavFix>.broadcast();
+  var backgroundRequested = false;
+
+  @override
+  Stream<NavFix> watch({
+    bool background = false,
+    String backgroundNotice = '',
+  }) {
+    backgroundRequested = background;
+    return fixes.stream;
+  }
 }
 
 const sample = {
