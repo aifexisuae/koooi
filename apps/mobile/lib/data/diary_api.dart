@@ -135,6 +135,72 @@ class CatchUpload {
   final int? baseVersion;
 }
 
+/// Tackle, water and weather details of a catch. Owner-only on the server;
+/// synced only while the diary.catch_details flag is on.
+class CatchDetails {
+  const CatchDetails({
+    this.hookSize,
+    this.technique,
+    this.depthM,
+    this.waterTempC,
+    this.tideState,
+    this.weatherCode,
+    this.airTempC,
+    this.windKmh,
+    this.windDirDeg,
+    this.waveM,
+  });
+
+  factory CatchDetails.fromJson(Map<String, dynamic> j) => CatchDetails(
+    hookSize: j['hook_size'] as String?,
+    technique: j['technique'] as String?,
+    depthM: (j['depth_m'] as num?)?.toDouble(),
+    waterTempC: (j['water_temp_c'] as num?)?.toDouble(),
+    tideState: j['tide_state'] as String?,
+    weatherCode: (j['weather_code'] as num?)?.toInt(),
+    airTempC: (j['air_temp_c'] as num?)?.toDouble(),
+    windKmh: (j['wind_kmh'] as num?)?.toDouble(),
+    windDirDeg: (j['wind_dir_deg'] as num?)?.toDouble(),
+    waveM: (j['wave_m'] as num?)?.toDouble(),
+  );
+
+  final String? hookSize;
+  final String? technique;
+  final double? depthM;
+  final double? waterTempC;
+  final String? tideState;
+  final int? weatherCode;
+  final double? airTempC;
+  final double? windKmh;
+  final double? windDirDeg;
+  final double? waveM;
+
+  Map<String, dynamic> toParams() => {
+    'p_hook_size': hookSize,
+    'p_technique': technique,
+    'p_depth_m': depthM,
+    'p_water_temp_c': waterTempC,
+    'p_tide_state': tideState,
+    'p_weather_code': weatherCode,
+    'p_air_temp_c': airTempC,
+    'p_wind_kmh': windKmh,
+    'p_wind_dir_deg': windDirDeg?.round(),
+    'p_wave_m': waveM,
+  };
+}
+
+/// Details of one of my catches, as the server holds them.
+typedef RemoteCatchDetails = ({
+  String clientUuid,
+  CatchDetails details,
+  int version,
+});
+
+/// Catch details sync is switched off on the server (diary.catch_details).
+class DetailsOff implements Exception {
+  const DetailsOff();
+}
+
 /// The server refused an edit because the row changed elsewhere.
 class SyncConflict implements Exception {
   const SyncConflict();
@@ -148,6 +214,13 @@ abstract class DiaryApi {
   Future<void> deleteCatch(String id);
   Future<List<RemoteCatch>> listMyCatches(String locale, DateTime? since);
   Future<List<RemoteSpot>> listMySpots(DateTime? since);
+
+  /// Replaces the details of a synced catch; returns its new version.
+  /// Throws [DetailsOff] while the server flag is off.
+  Future<int> saveCatchDetails(String id, int version, CatchDetails details);
+
+  /// Details of my catches changed since a time. Throws [DetailsOff].
+  Future<List<RemoteCatchDetails>> listMyCatchDetails(DateTime? since);
 
   /// Public link token for one of my synced catches (FR-07).
   Future<String> shareCatch(String id);
@@ -228,6 +301,50 @@ class SupabaseDiaryApi implements DiaryApi {
       return (id: row['id'] as String, version: row['version'] as int);
     } on PostgrestException catch (e) {
       if (e.code == '40001') throw const SyncConflict();
+      rethrow;
+    }
+  }
+
+  @override
+  Future<int> saveCatchDetails(
+    String id,
+    int version,
+    CatchDetails details,
+  ) async {
+    try {
+      return await _client.rpc(
+        'save_catch_details',
+        params: {
+          'p_catch_id': id,
+          'p_base_version': version,
+          ...details.toParams(),
+        },
+      ) as int;
+    } on PostgrestException catch (e) {
+      if (e.code == '40001') throw const SyncConflict();
+      if (e.code == '55000') throw const DetailsOff();
+      rethrow;
+    }
+  }
+
+  @override
+  Future<List<RemoteCatchDetails>> listMyCatchDetails(DateTime? since) async {
+    try {
+      return [
+        for (final r in _rows(
+          await _client.rpc(
+            'list_my_catch_details',
+            params: {'p_since': since?.toUtc().toIso8601String()},
+          ),
+        ))
+          (
+            clientUuid: r['client_uuid'] as String,
+            details: CatchDetails.fromJson(r),
+            version: r['version'] as int,
+          ),
+      ];
+    } on PostgrestException catch (e) {
+      if (e.code == '55000') throw const DetailsOff();
       rethrow;
     }
   }

@@ -203,14 +203,14 @@ isOneToOne: false
                   ]
                 },"catches": {
                   Row: {
-                    "bait": string | null,"caught_at": string,"client_uuid": string,"created_at": string,"deleted_at": string | null,"id": string,"length_mm": number | null,"owner_id": string,"private_point": unknown,"public_locality_id": string | null,"released": boolean,"species_id": string | null,"species_note": string | null,"spot_id": string | null,"story": string | null,"trip_id": string | null,"updated_at": string,"version": number,"water_type": string | null,"weight_g": number | null
+                    "air_temp_c": number | null,"bait": string | null,"caught_at": string,"client_uuid": string,"created_at": string,"deleted_at": string | null,"depth_m": number | null,"hook_size": string | null,"id": string,"length_mm": number | null,"owner_id": string,"private_point": unknown,"public_locality_id": string | null,"released": boolean,"species_id": string | null,"species_note": string | null,"spot_id": string | null,"story": string | null,"technique": string | null,"tide_state": string | null,"trip_id": string | null,"updated_at": string,"version": number,"water_temp_c": number | null,"water_type": string | null,"wave_m": number | null,"weather_code": number | null,"weight_g": number | null,"wind_dir_deg": number | null,"wind_kmh": number | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "bait"?: string | null,"caught_at": string,"client_uuid": string,"created_at"?: string,"deleted_at"?: string | null,"id"?: string,"length_mm"?: number | null,"owner_id"?: string,"private_point"?: unknown,"public_locality_id"?: string | null,"released"?: boolean,"species_id"?: string | null,"species_note"?: string | null,"spot_id"?: string | null,"story"?: string | null,"trip_id"?: string | null,"updated_at"?: string,"version"?: number,"water_type"?: string | null,"weight_g"?: number | null
+                    "air_temp_c"?: number | null,"bait"?: string | null,"caught_at": string,"client_uuid": string,"created_at"?: string,"deleted_at"?: string | null,"depth_m"?: number | null,"hook_size"?: string | null,"id"?: string,"length_mm"?: number | null,"owner_id"?: string,"private_point"?: unknown,"public_locality_id"?: string | null,"released"?: boolean,"species_id"?: string | null,"species_note"?: string | null,"spot_id"?: string | null,"story"?: string | null,"technique"?: string | null,"tide_state"?: string | null,"trip_id"?: string | null,"updated_at"?: string,"version"?: number,"water_temp_c"?: number | null,"water_type"?: string | null,"wave_m"?: number | null,"weather_code"?: number | null,"weight_g"?: number | null,"wind_dir_deg"?: number | null,"wind_kmh"?: number | null
                   }
                   Update: {
-                    "bait"?: string | null,"caught_at"?: string,"client_uuid"?: string,"created_at"?: string,"deleted_at"?: string | null,"id"?: string,"length_mm"?: number | null,"owner_id"?: string,"private_point"?: unknown,"public_locality_id"?: string | null,"released"?: boolean,"species_id"?: string | null,"species_note"?: string | null,"spot_id"?: string | null,"story"?: string | null,"trip_id"?: string | null,"updated_at"?: string,"version"?: number,"water_type"?: string | null,"weight_g"?: number | null
+                    "air_temp_c"?: number | null,"bait"?: string | null,"caught_at"?: string,"client_uuid"?: string,"created_at"?: string,"deleted_at"?: string | null,"depth_m"?: number | null,"hook_size"?: string | null,"id"?: string,"length_mm"?: number | null,"owner_id"?: string,"private_point"?: unknown,"public_locality_id"?: string | null,"released"?: boolean,"species_id"?: string | null,"species_note"?: string | null,"spot_id"?: string | null,"story"?: string | null,"technique"?: string | null,"tide_state"?: string | null,"trip_id"?: string | null,"updated_at"?: string,"version"?: number,"water_temp_c"?: number | null,"water_type"?: string | null,"wave_m"?: number | null,"weather_code"?: number | null,"weight_g"?: number | null,"wind_dir_deg"?: number | null,"wind_kmh"?: number | null
                   }
                   Relationships: [
                     {
@@ -1606,6 +1606,11 @@ isOneToOne: false
               "club_name": string,"club_slug": string,"district_code": string,"district_name": string,"ends_at": string,"id": string,"max_entries": number,"members_only": boolean,"registered": boolean,"registrations": number,"rules": string,"scoring": string,"species_names": (string)[],"sponsor_name": string,"starts_at": string,"state": string,"submit_until": string,"text_locale": string,"title": string,"water_types": (string)[]
             }[]
                            },
+"list_my_catch_details":
+{ Args: { "p_since"?: string }; Returns: {
+              "air_temp_c": number,"client_uuid": string,"depth_m": number,"hook_size": string,"technique": string,"tide_state": string,"version": number,"water_temp_c": number,"wave_m": number,"weather_code": number,"wind_dir_deg": number,"wind_kmh": number
+            }[]
+                           },
 "list_my_catches":
 { Args: { "p_locale"?: string,"p_since"?: string }; Returns: {
               "bait": string,"caught_at": string,"client_uuid": string,"deleted": boolean,"id": string,"lat": number,"length_mm": number,"lng": number,"locality_code": string,"photo_count": number,"released": boolean,"species_name": string,"species_note": string,"species_slug": string,"spot_id": string,"story": string,"trip_id": string,"updated_at": string,"version": number,"water_type": string,"weight_g": number
@@ -1809,6 +1814,9 @@ isOneToOne: false
 { Args: { "p_bait"?: string,"p_base_version"?: number,"p_caught_at": string,"p_client_uuid": string,"p_lat"?: number,"p_length_mm"?: number,"p_lng"?: number,"p_released"?: boolean,"p_species_note"?: string,"p_species_slug"?: string,"p_spot_id"?: string,"p_story"?: string,"p_trip_id"?: string,"p_water_type"?: string,"p_weight_g"?: number }; Returns: {
               "id": string,"public_locality_id": string,"version": number
             }[]
+                           },
+"save_catch_details":
+{ Args: { "p_air_temp_c"?: number,"p_base_version": number,"p_catch_id": string,"p_depth_m"?: number,"p_hook_size"?: string,"p_technique"?: string,"p_tide_state"?: string,"p_water_temp_c"?: number,"p_wave_m"?: number,"p_weather_code"?: number,"p_wind_dir_deg"?: number,"p_wind_kmh"?: number }; Returns: number
                            },
 "save_event":
 { Args: { "p_club": string,"p_ends_at": string,"p_event": string,"p_max_entries": number,"p_members_only": boolean,"p_region_code": string,"p_scoring": string,"p_species_slugs": (string)[],"p_sponsor_name": string,"p_starts_at": string,"p_texts": Json,"p_water_types": (string)[] }; Returns: string
