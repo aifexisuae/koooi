@@ -427,10 +427,10 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('tilePin-place-neyyar')), findsNothing);
     expect(find.byKey(const Key('tilePin-place-fort-kochi')), findsOneWidget);
-    await tester.ensureVisible(find.widgetWithText(FilterChip, 'All'));
+    // Tapping the chip again clears the filter.
+    await tester.tap(find.widgetWithText(FilterChip, 'Sea'));
     await tester.pumpAndSettle();
-    await tester.tap(find.widgetWithText(FilterChip, 'All'));
-    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('tilePin-place-neyyar')), findsOneWidget);
 
     // Search.
     await tester.enterText(find.byKey(const Key('liveMapSearch')), 'ernak');

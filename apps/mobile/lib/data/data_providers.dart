@@ -270,7 +270,10 @@ final liveConditionsProvider = FutureProvider<LiveConditions?>((ref) async {
 final skyPointProvider = Provider<({double lat, double lng})>((ref) {
   final here = ref.watch(devicePositionProvider).value?.position;
   if (here != null) return (lat: here.lat, lng: here.lng);
-  final spots = ref.watch(mySpotsProvider).value ?? const [];
+  // Own spots only with real data, as on Today (no idle stream otherwise).
+  final spots = ref.watch(realDataProvider) && !ref.watch(prototypeModeProvider)
+      ? ref.watch(mySpotsProvider).value ?? const <MySpot>[]
+      : const <MySpot>[];
   if (spots.isNotEmpty) return (lat: spots.first.lat, lng: spots.first.lng);
   return defaultConditionsPoint;
 });
