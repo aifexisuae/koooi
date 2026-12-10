@@ -144,6 +144,51 @@ class FakeDiaryApi implements DiaryApi {
     photos[clientUuid] = (catchId: catchId, checksum: checksum, mime: mimeType);
   }
 
+  /// Server flag diary.catch_details; off like on the real server.
+  bool detailsOn = false;
+  var detailCalls = 0;
+  final details = <String, CatchDetails>{};
+
+  @override
+  Future<int> saveCatchDetails(String id, int version, CatchDetails d) async {
+    _check();
+    detailCalls++;
+    if (!detailsOn) throw const DetailsOff();
+    final key = catches.entries.firstWhere((e) => e.value.id == id).key;
+    final c = catches[key]!;
+    if (c.version != version) throw const SyncConflict();
+    clock = clock.add(const Duration(minutes: 1));
+    catches[key] = RemoteCatch(
+      id: c.id,
+      clientUuid: c.clientUuid,
+      caughtAt: c.caughtAt,
+      version: c.version + 1,
+      deleted: false,
+      updatedAt: clock,
+      speciesSlug: c.speciesSlug,
+      weightG: c.weightG,
+      lengthMm: c.lengthMm,
+      bait: c.bait,
+      story: c.story,
+      released: c.released,
+      spotId: c.spotId,
+    );
+    details[key] = d;
+    return c.version + 1;
+  }
+
+  @override
+  Future<List<RemoteCatchDetails>> listMyCatchDetails(DateTime? since) async {
+    _check();
+    detailCalls++;
+    if (!detailsOn) throw const DetailsOff();
+    return [
+      for (final MapEntry(:key, :value) in details.entries)
+        if (since == null || catches[key]!.updatedAt.isAfter(since))
+          (clientUuid: key, details: value, version: catches[key]!.version),
+    ];
+  }
+
   @override
   Future<List<RemoteSpot>> listMySpots(DateTime? since) async {
     _check();
@@ -222,6 +267,67 @@ void main() {
         expect((await db.draftById(id))!.syncState, 'synced');
       },
     );
+
+    test(
+      'catch details stay on the phone while the server flag is off',
+      () async {
+        final id = await queue(db);
+        await db.updateDraft(
+          id,
+          const CatchDraftsCompanion(technique: Value('jigging')),
+        );
+        expect(await sync.run(), SyncOutcome.synced);
+        expect(api.details, isEmpty);
+        expect(api.detailCalls, 1, reason: 'stops asking after the first no');
+        final row = (await db.draftById(id))!;
+        expect(row.syncState, 'synced');
+        expect(row.serverVersion, 1);
+        expect(row.technique, 'jigging', reason: 'kept on the phone');
+      },
+    );
+
+    test('catch details sync both ways while the flag is on', () async {
+      api.detailsOn = true;
+      final id = await queue(db);
+      await db.updateDraft(
+        id,
+        const CatchDraftsCompanion(
+          technique: Value('trolling'),
+          depthM: Value(42),
+          tideState: Value('rising'),
+          weatherCode: Value(2),
+          windDirDeg: Value(250),
+        ),
+      );
+      expect(await sync.run(), SyncOutcome.synced);
+      final sent = api.details.values.single;
+      expect(sent.technique, 'trolling');
+      expect(sent.depthM, 42);
+      expect(sent.toParams()['p_wind_dir_deg'], 250);
+      expect((await db.draftById(id))!.serverVersion, 2);
+
+      // Editing again pushes with the version the details call returned.
+      await db.updateDraft(
+        id,
+        const CatchDraftsCompanion(
+          technique: Value('jigging'),
+          syncState: Value('pending'),
+        ),
+      );
+      expect(await sync.run(), SyncOutcome.synced);
+      expect(api.details.values.single.technique, 'jigging');
+      expect((await db.draftById(id))!.syncState, 'synced');
+
+      // A second phone gets the details on its first pull.
+      final other = memoryDb();
+      addTearDown(other.close);
+      await CatchSync(db: other, api: api, ownerId: 'u1', locale: 'en').run();
+      final copy = (await other.watchDrafts().first).single;
+      expect(copy.technique, 'jigging');
+      expect(copy.depthM, 42);
+      expect(copy.tideState, 'rising');
+      expect(copy.serverVersion, api.catches.values.single.version);
+    });
 
     test('uploads the photo once the catch is on the server', () async {
       final id = await queue(db);

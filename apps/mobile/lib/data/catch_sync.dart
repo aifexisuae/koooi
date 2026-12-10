@@ -26,6 +26,19 @@ int? mmFromCm(double? cm) => cm == null ? null : (cm * 10).round();
 
 enum SyncOutcome { synced, offline }
 
+CatchDetails detailsOf(CatchDraft row) => CatchDetails(
+  hookSize: row.hookSize,
+  technique: row.technique,
+  depthM: row.depthM,
+  waterTempC: row.waterTempC,
+  tideState: row.tideState,
+  weatherCode: row.weatherCode,
+  airTempC: row.airTempC,
+  windKmh: row.windKmh,
+  windDirDeg: row.windDirDeg,
+  waveM: row.waveM,
+);
+
 /// Reads a photo kept on the phone; null when it was removed.
 typedef PhotoReader = Future<List<int>?> Function(String path);
 
@@ -49,7 +62,8 @@ String photoMimeType(String path) {
 /// 2. Pull changes since the last pull (`list_my_catches`, `list_my_spots`).
 ///
 /// The server decides; on a version conflict the server copy wins and is
-/// pulled back.
+/// pulled back. Catch details (tackle, water, weather) ride along while the
+/// server's diary.catch_details flag is on; otherwise they stay on the phone.
 class CatchSync {
   CatchSync({
     required this.db,
@@ -68,6 +82,9 @@ class CatchSync {
   String get _catchesKey => 'sync.catches.$ownerId';
   String get _spotsKey => 'sync.spots.$ownerId';
 
+  /// Set once the server says details sync is off, for the rest of the run.
+  bool _detailsOff = false;
+
   Future<SyncOutcome> run() async {
     var fullPull = false;
     try {
@@ -75,7 +92,9 @@ class CatchSync {
         fullPull = await _push(row) || fullPull;
       }
       await _pushPhotos();
-      await _pullCatches(full: fullPull);
+      final since = fullPull ? null : await _since(_catchesKey);
+      await _pullCatches(since);
+      await _pullDetails(since);
       await _pullSpots();
       return SyncOutcome.synced;
     } on Exception {
@@ -105,11 +124,12 @@ class CatchSync {
           baseVersion: row.serverVersion,
         ),
       );
+      final version = await _pushDetails(row, saved.id, saved.version);
       await db.updateDraft(
         row.id,
         CatchDraftsCompanion(
           serverId: Value(saved.id),
-          serverVersion: Value(saved.version),
+          serverVersion: Value(version),
           syncState: const Value('synced'),
         ),
       );
@@ -126,6 +146,49 @@ class CatchSync {
         const CatchDraftsCompanion(syncState: Value('failed')),
       );
       rethrow;
+    }
+  }
+
+  /// Sends the catch's details; returns the version the server now has.
+  Future<int> _pushDetails(CatchDraft row, String id, int version) async {
+    if (_detailsOff) return version;
+    try {
+      return await api.saveCatchDetails(id, version, detailsOf(row));
+    } on DetailsOff {
+      _detailsOff = true;
+      return version;
+    }
+  }
+
+  Future<void> _pullDetails(DateTime? since) async {
+    if (_detailsOff) return;
+    final List<RemoteCatchDetails> rows;
+    try {
+      rows = await api.listMyCatchDetails(since);
+    } on DetailsOff {
+      _detailsOff = true;
+      return;
+    }
+    for (final r in rows) {
+      final local = await db.draftByClientUuid(ownerId, r.clientUuid);
+      if (local == null || local.syncState != 'synced') continue;
+      final d = r.details;
+      await db.updateDraft(
+        local.id,
+        CatchDraftsCompanion(
+          hookSize: Value(d.hookSize),
+          technique: Value(d.technique),
+          depthM: Value(d.depthM),
+          waterTempC: Value(d.waterTempC),
+          tideState: Value(d.tideState),
+          weatherCode: Value(d.weatherCode),
+          airTempC: Value(d.airTempC),
+          windKmh: Value(d.windKmh),
+          windDirDeg: Value(d.windDirDeg),
+          waveM: Value(d.waveM),
+          serverVersion: Value(r.version),
+        ),
+      );
     }
   }
 
@@ -165,8 +228,7 @@ class CatchSync {
     return v == null ? null : DateTime.tryParse(v);
   }
 
-  Future<void> _pullCatches({required bool full}) async {
-    final since = full ? null : await _since(_catchesKey);
+  Future<void> _pullCatches(DateTime? since) async {
     final rows = await api.listMyCatches(locale, since);
     DateTime? latest = since;
     for (final r in rows) {
