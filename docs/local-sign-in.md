@@ -39,4 +39,4 @@ Sign out and in again to see `app_roles` in the token. Changing flags, config or
 
 ## What is not set up yet
 - The hosted dev project has none of these migrations, templates or auth settings. Each of those is a separate owner approval.
-- Google sign-in needs a Google OAuth client (separate approval). Until then the `auth.google_web` flag stays off.
+- Google sign-in needs a Google OAuth client (separate approval). Until then the `auth.google_web` and `auth.google_mobile` flags stay off. See [Google sign-in setup](google-sign-in.md).
