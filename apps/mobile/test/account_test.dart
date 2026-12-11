@@ -54,6 +54,26 @@ class FakeAuth implements AuthRepository {
     _changes.add(_user);
   }
 
+  int googleStarts = 0;
+  bool googleOpens = true;
+  final _googleFailures = StreamController<void>.broadcast();
+
+  @override
+  Stream<void> get googleFailures => _googleFailures.stream;
+
+  @override
+  Future<void> signInWithGoogle() async {
+    googleStarts++;
+    if (!googleOpens) throw const SignInException(AuthFailure.google);
+  }
+
+  /// The browser returns from Google, with or without a session.
+  void googleReturns({AuthUser? user}) {
+    if (user == null) return _googleFailures.add(null);
+    _user = user;
+    _changes.add(user);
+  }
+
   @override
   Future<void> signOut() async {
     _user = null;
@@ -272,6 +292,63 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('save')), findsNothing);
     expect(auth.saved?['firstRun'], false);
+  });
+
+  final googleOn = enabledFlagsProvider.overrideWith(
+    (ref) async => {'auth.google_mobile'},
+  );
+
+  testWidgets('Google sign-in stays hidden while its flag is off', (
+    tester,
+  ) async {
+    final db = await pumpApp(tester, FakeAuth(), locale: 'en');
+    addTearDown(db.close);
+    await openAccount(tester);
+    expect(find.byKey(const Key('email')), findsOneWidget);
+    expect(find.byKey(const Key('google')), findsNothing);
+  });
+
+  testWidgets('Google sign-in can be retried, then leads to first-run setup', (
+    tester,
+  ) async {
+    final auth = FakeAuth()..googleOpens = false;
+    final db = await pumpApp(tester, auth, locale: 'en', overrides: [googleOn]);
+    addTearDown(db.close);
+    await openAccount(tester);
+    const failed = 'Google sign-in did not finish. Please try again.';
+
+    // The browser did not open.
+    expect(find.text('Continue with Google'), findsOneWidget);
+    await tapVisible(tester, find.byKey(const Key('google')));
+    await tester.pumpAndSettle();
+    expect(find.text(failed), findsOneWidget);
+
+    // Opened, then cancelled: the form stays and the message comes back.
+    auth.googleOpens = true;
+    await tapVisible(tester, find.byKey(const Key('google')));
+    await tester.pumpAndSettle();
+    expect(find.text(failed), findsNothing);
+    auth.googleReturns();
+    await tester.pumpAndSettle();
+    expect(find.text(failed), findsOneWidget);
+    expect(find.byKey(const Key('email')), findsOneWidget);
+
+    await tapVisible(tester, find.byKey(const Key('google')));
+    await tester.pumpAndSettle();
+    auth.googleReturns(
+      user: const AuthUser(id: 'u1', email: 'g@example.test'),
+    );
+    await tester.pumpAndSettle();
+    expect(auth.googleStarts, 3);
+    expect(find.text('Set up your profile'), findsOneWidget);
+    // The new account defaults to Malayalam; setup offers the app language.
+    expect(
+      find.descendant(
+        of: find.byKey(const Key('language')),
+        matching: find.text('English'),
+      ),
+      findsOneWidget,
+    );
   });
 
   testWidgets('18+ confirmation is required when the server asks for it', (

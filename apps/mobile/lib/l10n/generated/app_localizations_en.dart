@@ -86,6 +86,15 @@ class AppLocalizationsEn extends AppLocalizations {
       'Sign-in is not available yet. We are still setting up accounts.';
 
   @override
+  String get continueWithGoogle => 'Continue with Google';
+
+  @override
+  String get signInOr => 'or';
+
+  @override
+  String get errorGoogle => 'Google sign-in did not finish. Please try again.';
+
+  @override
   String get setupTitle => 'Set up your profile';
 
   @override

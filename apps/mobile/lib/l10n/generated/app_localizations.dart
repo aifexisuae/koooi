@@ -243,6 +243,24 @@ abstract class AppLocalizations {
   /// **'Sign-in is not available yet. We are still setting up accounts.'**
   String get signInUnavailable;
 
+  /// No description provided for @continueWithGoogle.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with Google'**
+  String get continueWithGoogle;
+
+  /// No description provided for @signInOr.
+  ///
+  /// In en, this message translates to:
+  /// **'or'**
+  String get signInOr;
+
+  /// No description provided for @errorGoogle.
+  ///
+  /// In en, this message translates to:
+  /// **'Google sign-in did not finish. Please try again.'**
+  String get errorGoogle;
+
   /// No description provided for @setupTitle.
   ///
   /// In en, this message translates to:
