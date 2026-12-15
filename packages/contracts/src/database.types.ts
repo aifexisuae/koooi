@@ -327,6 +327,20 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
+                },"device_tokens": {
+                  Row: {
+                    "created_at": string,"id": string,"platform": string,"token": string,"updated_at": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"id"?: string,"platform": string,"token": string,"updated_at"?: string,"user_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"id"?: string,"platform"?: string,"token"?: string,"updated_at"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"event_entries": {
                   Row: {
                     "catch_id": string,"caught_at": string,"event_id": string,"flag_duplicate": boolean,"flag_late_log": boolean,"flag_outside": boolean,"id": string,"length_mm": number | null,"review_reason": string | null,"review_state": string,"reviewed_at": string | null,"reviewed_by": string | null,"species_id": string | null,"submitted_at": string,"user_id": string,"weight_g": number | null
@@ -649,17 +663,29 @@ isOneToOne: false
                   ]
                 },"notifications": {
                   Row: {
-                    "category": string,"count": number,"created_at": string,"id": string,"kind": string,"post_id": string | null,"read_at": string | null,"ticket_id": string | null,"user_id": string
+                    "advisory_id": string | null,"category": string,"count": number,"created_at": string,"dedupe_key": string | null,"event_id": string | null,"id": string,"kind": string,"payload": NonNullable<Json>,"post_id": string | null,"push_attempts": number,"push_claimed_at": string | null,"push_state": string,"pushed_at": string | null,"read_at": string | null,"ticket_id": string | null,"user_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "category": string,"count"?: number,"created_at"?: string,"id"?: string,"kind": string,"post_id"?: string | null,"read_at"?: string | null,"ticket_id"?: string | null,"user_id": string
+                    "advisory_id"?: string | null,"category": string,"count"?: number,"created_at"?: string,"dedupe_key"?: string | null,"event_id"?: string | null,"id"?: string,"kind": string,"payload"?: NonNullable<Json>,"post_id"?: string | null,"push_attempts"?: number,"push_claimed_at"?: string | null,"push_state"?: string,"pushed_at"?: string | null,"read_at"?: string | null,"ticket_id"?: string | null,"user_id": string
                   }
                   Update: {
-                    "category"?: string,"count"?: number,"created_at"?: string,"id"?: string,"kind"?: string,"post_id"?: string | null,"read_at"?: string | null,"ticket_id"?: string | null,"user_id"?: string
+                    "advisory_id"?: string | null,"category"?: string,"count"?: number,"created_at"?: string,"dedupe_key"?: string | null,"event_id"?: string | null,"id"?: string,"kind"?: string,"payload"?: NonNullable<Json>,"post_id"?: string | null,"push_attempts"?: number,"push_claimed_at"?: string | null,"push_state"?: string,"pushed_at"?: string | null,"read_at"?: string | null,"ticket_id"?: string | null,"user_id"?: string
                   }
                   Relationships: [
                     {
+      foreignKeyName: "notifications_advisory_id_fkey"
+      columns: ["advisory_id"]
+isOneToOne: false
+      referencedRelation: "advisories"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "notifications_event_id_fkey"
+      columns: ["event_id"]
+isOneToOne: false
+      referencedRelation: "events"
+      referencedColumns: ["id"]
+    },{
       foreignKeyName: "notifications_post_id_fkey"
       columns: ["post_id"]
 isOneToOne: false
@@ -1551,6 +1577,11 @@ isOneToOne: false
               "claim_id": string,"code": string,"expires_at": string
             }[]
                            },
+"claim_push_batch":
+{ Args: { "p_limit"?: number }; Returns: {
+              "category": string,"count": number,"id": string,"kind": string,"locale": string,"payload": Json,"subject": string,"tokens": Json
+            }[]
+                           },
 "close_ticket":
 { Args: { "p_ticket_id": string }; Returns: undefined
                            },
@@ -1630,6 +1661,9 @@ isOneToOne: false
                            },
 "finish_identification":
 { Args: { "p_candidates"?: Json,"p_error_code"?: string,"p_latency_ms"?: number,"p_run_id": string,"p_status": string }; Returns: undefined
+                           },
+"finish_push":
+{ Args: { "p_dead_tokens": (string)[],"p_failed": (string)[],"p_sent": (string)[] }; Returns: undefined
                            },
 "follow_author":
 { Args: { "p_on": boolean,"p_post_id": string }; Returns: undefined
@@ -1814,7 +1848,7 @@ isOneToOne: false
                            },
 "my_notifications":
 { Args: { "p_limit"?: number }; Returns: {
-              "category": string,"count": number,"created_at": string,"id": string,"kind": string,"post_id": string,"read": boolean,"ticket_id": string
+              "category": string,"count": number,"created_at": string,"event_id": string,"id": string,"kind": string,"payload": Json,"post_id": string,"read": boolean,"subject": string,"ticket_id": string
             }[]
                            },
 "my_orders":
@@ -1871,6 +1905,15 @@ isOneToOne: false
 "publish_story":
 { Args: { "p_body": string,"p_locale"?: string,"p_region_code": string,"p_species_slug"?: string,"p_water_type"?: string }; Returns: string
                            },
+"queue_event_reminders":
+{ Args: { "p_now"?: string }; Returns: number
+                           },
+"queue_gear_reminders":
+{ Args: Record<PropertyKey, never>; Returns: number
+                           },
+"queue_tide_alerts":
+{ Args: { "p_day": string,"p_end": string,"p_region": string,"p_start": string }; Returns: number
+                           },
 "record_consent":
 { Args: { "p_type": string,"p_version": string }; Returns: {
               "consent_type": string,
@@ -1898,6 +1941,9 @@ isOneToOne: false
 { Args: { "p_byte_size"?: number,"p_catch_id": string,"p_checksum"?: string,"p_client_uuid": string,"p_mime_type": string }; Returns: {
               "id": string,"object_path": string,"upload_state": string
             }[]
+                           },
+"register_device_token":
+{ Args: { "p_platform": string,"p_token": string }; Returns: undefined
                            },
 "register_event":
 { Args: { "p_event": string }; Returns: undefined
@@ -2045,11 +2091,19 @@ isOneToOne: false
 "suggest_species":
 { Args: { "p_locale": string,"p_name": string,"p_note"?: string,"p_scientific"?: string }; Returns: string
                            },
+"tide_alert_regions":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "code": string,"lat": number,"lng": number,"region_id": string,"time_zone": string
+            }[]
+                           },
 "unblock":
 { Args: { "p_block_id": string }; Returns: undefined
                            },
 "unread_notifications":
 { Args: Record<PropertyKey, never>; Returns: number
+                           },
+"unregister_device_token":
+{ Args: { "p_token": string }; Returns: undefined
                            },
 "unshare_catch":
 { Args: { "p_catch_id": string }; Returns: undefined
