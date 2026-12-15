@@ -1104,5 +1104,231 @@
   "regulationsSeeAll": "Tap to see the rules",
   "regulationsGotIt": "Got it",
   "regulationsSeen": "Seen",
-  "regulationsDisclaimer": "A guide only, not legal advice. Rules change: the official notice from the fisheries department always wins."
+  "regulationsDisclaimer": "A guide only, not legal advice. Rules change: the official notice from the fisheries department always wins.",
+  "gearTitle": "My gear",
+  "gearTileSubtitle": "Tackle, line and upkeep",
+  "gearTabGear": "Gear",
+  "gearTabUpkeep": "Upkeep",
+  "gearBoxCount": "{count, plural, =1{My tackle box · 1 item} other{My tackle box · {count} items}}",
+  "@gearBoxCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "gearScan": "Scan gear",
+  "gearAdd": "Add gear",
+  "gearEmptyTitle": "Your tackle box is empty",
+  "gearEmptyBody": "Add a reel, rod or lure to keep track of its line and upkeep.",
+  "gearUnavailable": "Keeping a gear list needs an account and a connection.",
+  "gearLoadFailed": "Could not load your gear. Pull down to try again.",
+  "gearCatReel": "Reels",
+  "gearCatRod": "Rods",
+  "gearCatLure": "Lures",
+  "gearCatLine": "Line",
+  "gearCatHook": "Hooks",
+  "gearCatNet": "Nets",
+  "gearCatBoat": "Boats",
+  "gearCatOther": "Other",
+  "gearOneReel": "Reel",
+  "gearOneRod": "Rod",
+  "gearOneLure": "Lure",
+  "gearOneLine": "Line",
+  "gearOneHook": "Hooks",
+  "gearOneNet": "Net",
+  "gearOneBoat": "Boat",
+  "gearOneOther": "Other gear",
+  "gearStatusOverdue": "Overdue",
+  "gearStatusSoon": "Due soon",
+  "gearStatusOk": "Good",
+  "gearLineOverdue": "Replace line",
+  "gearLineSoon": "Line due soon",
+  "gearLineOk": "Line OK",
+  "gearName": "Name",
+  "gearCategory": "Type",
+  "gearBrand": "Brand",
+  "gearModel": "Model",
+  "gearSeries": "Size / series",
+  "gearPurchased": "Purchase date",
+  "gearPricePaid": "Price paid",
+  "gearNotes": "Notes",
+  "gearSpecs": "Specs",
+  "gearAddSpec": "Add spec",
+  "gearSpecName": "Spec",
+  "gearSpecValue": "Value",
+  "gearSpecRemove": "Remove",
+  "specGearRatio": "Gear ratio",
+  "specLineCapacity": "Line capacity",
+  "specLength": "Length",
+  "specPower": "Power",
+  "specAction": "Action",
+  "specWeight": "Weight",
+  "specBearings": "Bearings",
+  "specMaxDrag": "Max drag",
+  "specLureWeight": "Lure weight",
+  "specLineStrength": "Line strength",
+  "gearCurrentLine": "Current line",
+  "gearChangedToday": "Changed today",
+  "gearSpooled": "Spooled",
+  "gearLineHealth": "Line health",
+  "gearLineUsed": "{pct}% used",
+  "@gearLineUsed": {
+    "placeholders": {
+      "pct": {
+        "type": "int"
+      }
+    }
+  },
+  "gearLineSessions": "{sessions} sessions since the last change · replace every {months} months or {interval} sessions",
+  "@gearLineSessions": {
+    "placeholders": {
+      "sessions": {
+        "type": "int"
+      },
+      "months": {
+        "type": "int"
+      },
+      "interval": {
+        "type": "int"
+      }
+    }
+  },
+  "gearNoLine": "No line logged yet",
+  "gearLogLine": "Log line",
+  "gearLineSheetTitle": "New line on {name}",
+  "@gearLineSheetTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "gearLineType": "Line type",
+  "gearLineBrand": "Line brand",
+  "gearLineStrength": "Strength (lb)",
+  "gearSpoolDate": "Spooled on",
+  "lineTypeBraid": "Braid",
+  "lineTypeMono": "Mono",
+  "lineTypeFluoro": "Fluorocarbon",
+  "gearUpkeepCount": "{count, plural, =0{No upkeep tasks} =1{1 upkeep task} other{{count} upkeep tasks}}",
+  "@gearUpkeepCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "gearAddTask": "Add upkeep task",
+  "gearTaskName": "Task",
+  "gearTaskHint": "For example: clean and grease",
+  "gearEveryDays": "Every how many days",
+  "gearEverySessions": "Every how many trips",
+  "gearTaskNeedsName": "Name the task.",
+  "gearTaskNeedsInterval": "Set days, trips or both.",
+  "gearFilterAll": "All",
+  "gearFilterOk": "Up to date",
+  "gearDueToday": "Due today",
+  "gearDueInDays": "{count, plural, =1{In 1 day} other{In {count} days}}",
+  "@gearDueInDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "gearOverdueDays": "{count, plural, =1{1 day late} other{{count} days late}}",
+  "@gearOverdueDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "gearTripsLeft": "{count, plural, =0{Due now} =1{1 trip left} other{{count} trips left}}",
+  "@gearTripsLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "gearEveryDaysText": "{count, plural, =1{Every day} other{Every {count} days}}",
+  "@gearEveryDaysText": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "gearEveryTripsText": "{count, plural, =1{every trip} other{every {count} trips}}",
+  "@gearEveryTripsText": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "gearLastDone": "Last done {date}",
+  "@gearLastDone": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "gearNeverDone": "Not done yet",
+  "gearTripsDone": "{count, plural, =1{1 trip since} other{{count} trips since}}",
+  "@gearTripsDone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "gearReplaceLine": "Replace fishing line",
+  "gearMarkDone": "Mark done",
+  "gearUpkeepEmptyTitle": "No upkeep yet",
+  "gearUpkeepEmptyBody": "Open a gear item and add a task, like cleaning a reel every 3 months.",
+  "gearScanHint": "Centre your gear in the frame",
+  "gearScanLabel": "Point at the reel, rod or its box",
+  "gearScanTake": "Take photo",
+  "gearScanGallery": "Choose a photo",
+  "gearAnalysing": "Identifying your gear…",
+  "gearAnalysingSub": "Reading the label",
+  "gearReviewTitle": "Review and save",
+  "gearAiIdentified": "AI identified",
+  "gearAiFilled": "Filled in by AI: check and edit",
+  "gearAiMark": "AI",
+  "gearFillYourself": "Fill in yourself",
+  "gearConfidence": "{pct}% sure",
+  "@gearConfidence": {
+    "placeholders": {
+      "pct": {
+        "type": "int"
+      }
+    }
+  },
+  "gearScanAgain": "Scan again",
+  "gearSaveToList": "Save to my gear",
+  "gearScanOff": "Gear scan is not available right now. Add the details yourself.",
+  "gearScanQuota": "You have used today's scans. Try again tomorrow.",
+  "gearScanFailed": "Could not read the gear. Try a clearer photo or add it yourself.",
+  "gearScanNothing": "Nothing readable found. Fill in the details yourself.",
+  "gearFormNew": "Add gear",
+  "gearFormEdit": "Edit gear",
+  "gearNameRequired": "Give it a name.",
+  "gearPriceInvalid": "Enter the price as a number.",
+  "gearEdit": "Edit",
+  "gearDelete": "Delete gear",
+  "gearDeleteConfirm": "Delete {name}? Its line history and upkeep go too.",
+  "@gearDeleteConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "gearSaveFailed": "Could not save. Check your connection and try again.",
+  "gearPickDate": "Pick a date"
 }

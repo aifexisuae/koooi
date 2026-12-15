@@ -2120,4 +2120,453 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get regulationsDisclaimer =>
       'सिर्फ़ मार्गदर्शन, क़ानूनी सलाह नहीं। नियम बदलते हैं: मत्स्य विभाग की आधिकारिक सूचना ही मान्य है।';
+
+  @override
+  String get gearTitle => 'मेरा गियर';
+
+  @override
+  String get gearTileSubtitle => 'टैकल, लाइन और देखभाल';
+
+  @override
+  String get gearTabGear => 'गियर';
+
+  @override
+  String get gearTabUpkeep => 'देखभाल';
+
+  @override
+  String gearBoxCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'मेरा टैकल बॉक्स · $count चीज़ें',
+      one: 'मेरा टैकल बॉक्स · 1 चीज़',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get gearScan => 'गियर स्कैन करें';
+
+  @override
+  String get gearAdd => 'गियर जोड़ें';
+
+  @override
+  String get gearEmptyTitle => 'आपका टैकल बॉक्स खाली है';
+
+  @override
+  String get gearEmptyBody =>
+      'लाइन और देखभाल पर नज़र रखने के लिए रील, रॉड या ल्योर जोड़ें.';
+
+  @override
+  String get gearUnavailable => 'गियर सूची रखने के लिए खाता और कनेक्शन चाहिए.';
+
+  @override
+  String get gearLoadFailed =>
+      'आपका गियर लोड नहीं हो सका. फिर से कोशिश करने के लिए नीचे खींचें.';
+
+  @override
+  String get gearCatReel => 'रील';
+
+  @override
+  String get gearCatRod => 'रॉड';
+
+  @override
+  String get gearCatLure => 'ल्योर';
+
+  @override
+  String get gearCatLine => 'लाइन';
+
+  @override
+  String get gearCatHook => 'हुक';
+
+  @override
+  String get gearCatNet => 'जाल';
+
+  @override
+  String get gearCatBoat => 'नावें';
+
+  @override
+  String get gearCatOther => 'अन्य';
+
+  @override
+  String get gearOneReel => 'रील';
+
+  @override
+  String get gearOneRod => 'रॉड';
+
+  @override
+  String get gearOneLure => 'ल्योर';
+
+  @override
+  String get gearOneLine => 'लाइन';
+
+  @override
+  String get gearOneHook => 'हुक';
+
+  @override
+  String get gearOneNet => 'जाल';
+
+  @override
+  String get gearOneBoat => 'नाव';
+
+  @override
+  String get gearOneOther => 'अन्य गियर';
+
+  @override
+  String get gearStatusOverdue => 'समय निकल गया';
+
+  @override
+  String get gearStatusSoon => 'जल्द करना है';
+
+  @override
+  String get gearStatusOk => 'ठीक है';
+
+  @override
+  String get gearLineOverdue => 'लाइन बदलें';
+
+  @override
+  String get gearLineSoon => 'लाइन जल्द बदलनी है';
+
+  @override
+  String get gearLineOk => 'लाइन ठीक है';
+
+  @override
+  String get gearName => 'नाम';
+
+  @override
+  String get gearCategory => 'प्रकार';
+
+  @override
+  String get gearBrand => 'ब्रांड';
+
+  @override
+  String get gearModel => 'मॉडल';
+
+  @override
+  String get gearSeries => 'साइज़ / सीरीज़';
+
+  @override
+  String get gearPurchased => 'खरीद की तारीख';
+
+  @override
+  String get gearPricePaid => 'चुकाई गई कीमत';
+
+  @override
+  String get gearNotes => 'नोट्स';
+
+  @override
+  String get gearSpecs => 'विवरण';
+
+  @override
+  String get gearAddSpec => 'विवरण जोड़ें';
+
+  @override
+  String get gearSpecName => 'विवरण';
+
+  @override
+  String get gearSpecValue => 'मान';
+
+  @override
+  String get gearSpecRemove => 'हटाएँ';
+
+  @override
+  String get specGearRatio => 'गियर अनुपात';
+
+  @override
+  String get specLineCapacity => 'लाइन क्षमता';
+
+  @override
+  String get specLength => 'लंबाई';
+
+  @override
+  String get specPower => 'पावर';
+
+  @override
+  String get specAction => 'एक्शन';
+
+  @override
+  String get specWeight => 'वज़न';
+
+  @override
+  String get specBearings => 'बेयरिंग';
+
+  @override
+  String get specMaxDrag => 'अधिकतम ड्रैग';
+
+  @override
+  String get specLureWeight => 'ल्योर वज़न';
+
+  @override
+  String get specLineStrength => 'लाइन की ताकत';
+
+  @override
+  String get gearCurrentLine => 'मौजूदा लाइन';
+
+  @override
+  String get gearChangedToday => 'आज बदली';
+
+  @override
+  String get gearSpooled => 'लपेटी गई';
+
+  @override
+  String get gearLineHealth => 'लाइन की हालत';
+
+  @override
+  String gearLineUsed(int pct) {
+    return '$pct% इस्तेमाल';
+  }
+
+  @override
+  String gearLineSessions(int sessions, int months, int interval) {
+    return 'पिछली बार बदलने के बाद $sessions ट्रिप · हर $months महीने या $interval ट्रिप में बदलें';
+  }
+
+  @override
+  String get gearNoLine => 'अभी तक कोई लाइन दर्ज नहीं';
+
+  @override
+  String get gearLogLine => 'लाइन दर्ज करें';
+
+  @override
+  String gearLineSheetTitle(String name) {
+    return '$name पर नई लाइन';
+  }
+
+  @override
+  String get gearLineType => 'लाइन का प्रकार';
+
+  @override
+  String get gearLineBrand => 'लाइन ब्रांड';
+
+  @override
+  String get gearLineStrength => 'क्षमता (lb)';
+
+  @override
+  String get gearSpoolDate => 'लपेटने की तारीख';
+
+  @override
+  String get lineTypeBraid => 'ब्रेड';
+
+  @override
+  String get lineTypeMono => 'मोनो';
+
+  @override
+  String get lineTypeFluoro => 'फ्लोरोकार्बन';
+
+  @override
+  String gearUpkeepCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'देखभाल के $count काम',
+      one: 'देखभाल का 1 काम',
+      zero: 'देखभाल का कोई काम नहीं',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get gearAddTask => 'देखभाल का काम जोड़ें';
+
+  @override
+  String get gearTaskName => 'काम';
+
+  @override
+  String get gearTaskHint => 'उदाहरण: साफ़ करें और ग्रीस लगाएँ';
+
+  @override
+  String get gearEveryDays => 'कितने दिनों में';
+
+  @override
+  String get gearEverySessions => 'कितनी ट्रिप में';
+
+  @override
+  String get gearTaskNeedsName => 'काम का नाम लिखें.';
+
+  @override
+  String get gearTaskNeedsInterval => 'दिन, ट्रिप या दोनों भरें.';
+
+  @override
+  String get gearFilterAll => 'सभी';
+
+  @override
+  String get gearFilterOk => 'अद्यतन';
+
+  @override
+  String get gearDueToday => 'आज';
+
+  @override
+  String gearDueInDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count दिनों में',
+      one: '1 दिन में',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String gearOverdueDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count दिन देर',
+      one: '1 दिन देर',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String gearTripsLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ट्रिप बाकी',
+      one: '1 ट्रिप बाकी',
+      zero: 'अभी करना है',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String gearEveryDaysText(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'हर $count दिन',
+      one: 'हर दिन',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String gearEveryTripsText(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'हर $count ट्रिप',
+      one: 'हर ट्रिप',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String gearLastDone(String date) {
+    return 'पिछली बार $date';
+  }
+
+  @override
+  String get gearNeverDone => 'अभी तक नहीं किया';
+
+  @override
+  String gearTripsDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'तब से $count ट्रिप',
+      one: 'तब से 1 ट्रिप',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get gearReplaceLine => 'मछली पकड़ने की लाइन बदलें';
+
+  @override
+  String get gearMarkDone => 'हो गया';
+
+  @override
+  String get gearUpkeepEmptyTitle => 'अभी कोई देखभाल नहीं';
+
+  @override
+  String get gearUpkeepEmptyBody =>
+      'कोई गियर खोलें और काम जोड़ें, जैसे हर 3 महीने में रील साफ़ करना.';
+
+  @override
+  String get gearScanHint => 'गियर को फ्रेम के बीच में रखें';
+
+  @override
+  String get gearScanLabel => 'रील, रॉड या उसके डिब्बे पर कैमरा रखें';
+
+  @override
+  String get gearScanTake => 'फ़ोटो लें';
+
+  @override
+  String get gearScanGallery => 'फ़ोटो चुनें';
+
+  @override
+  String get gearAnalysing => 'आपका गियर पहचाना जा रहा है…';
+
+  @override
+  String get gearAnalysingSub => 'लेबल पढ़ा जा रहा है';
+
+  @override
+  String get gearReviewTitle => 'जाँचें और सेव करें';
+
+  @override
+  String get gearAiIdentified => 'AI ने पहचाना';
+
+  @override
+  String get gearAiFilled => 'AI ने भरा: जाँचें और बदलें';
+
+  @override
+  String get gearAiMark => 'AI';
+
+  @override
+  String get gearFillYourself => 'खुद भरें';
+
+  @override
+  String gearConfidence(int pct) {
+    return '$pct% निश्चित';
+  }
+
+  @override
+  String get gearScanAgain => 'फिर से स्कैन करें';
+
+  @override
+  String get gearSaveToList => 'मेरे गियर में सेव करें';
+
+  @override
+  String get gearScanOff => 'गियर स्कैन अभी उपलब्ध नहीं है. विवरण खुद भरें.';
+
+  @override
+  String get gearScanQuota => 'आज के स्कैन पूरे हो गए. कल फिर कोशिश करें.';
+
+  @override
+  String get gearScanFailed =>
+      'गियर पढ़ा नहीं जा सका. साफ़ फ़ोटो लें या खुद जोड़ें.';
+
+  @override
+  String get gearScanNothing => 'पढ़ने लायक कुछ नहीं मिला. विवरण खुद भरें.';
+
+  @override
+  String get gearFormNew => 'गियर जोड़ें';
+
+  @override
+  String get gearFormEdit => 'गियर बदलें';
+
+  @override
+  String get gearNameRequired => 'इसका नाम लिखें.';
+
+  @override
+  String get gearPriceInvalid => 'कीमत संख्या में लिखें.';
+
+  @override
+  String get gearEdit => 'बदलें';
+
+  @override
+  String get gearDelete => 'गियर हटाएँ';
+
+  @override
+  String gearDeleteConfirm(String name) {
+    return '$name हटाएँ? इसकी लाइन का इतिहास और देखभाल भी हट जाएगी.';
+  }
+
+  @override
+  String get gearSaveFailed =>
+      'सेव नहीं हो सका. कनेक्शन जाँचें और फिर कोशिश करें.';
+
+  @override
+  String get gearPickDate => 'तारीख चुनें';
 }

@@ -2113,4 +2113,457 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get regulationsDisclaimer =>
       'A guide only, not legal advice. Rules change: the official notice from the fisheries department always wins.';
+
+  @override
+  String get gearTitle => 'My gear';
+
+  @override
+  String get gearTileSubtitle => 'Tackle, line and upkeep';
+
+  @override
+  String get gearTabGear => 'Gear';
+
+  @override
+  String get gearTabUpkeep => 'Upkeep';
+
+  @override
+  String gearBoxCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'My tackle box · $count items',
+      one: 'My tackle box · 1 item',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get gearScan => 'Scan gear';
+
+  @override
+  String get gearAdd => 'Add gear';
+
+  @override
+  String get gearEmptyTitle => 'Your tackle box is empty';
+
+  @override
+  String get gearEmptyBody =>
+      'Add a reel, rod or lure to keep track of its line and upkeep.';
+
+  @override
+  String get gearUnavailable =>
+      'Keeping a gear list needs an account and a connection.';
+
+  @override
+  String get gearLoadFailed =>
+      'Could not load your gear. Pull down to try again.';
+
+  @override
+  String get gearCatReel => 'Reels';
+
+  @override
+  String get gearCatRod => 'Rods';
+
+  @override
+  String get gearCatLure => 'Lures';
+
+  @override
+  String get gearCatLine => 'Line';
+
+  @override
+  String get gearCatHook => 'Hooks';
+
+  @override
+  String get gearCatNet => 'Nets';
+
+  @override
+  String get gearCatBoat => 'Boats';
+
+  @override
+  String get gearCatOther => 'Other';
+
+  @override
+  String get gearOneReel => 'Reel';
+
+  @override
+  String get gearOneRod => 'Rod';
+
+  @override
+  String get gearOneLure => 'Lure';
+
+  @override
+  String get gearOneLine => 'Line';
+
+  @override
+  String get gearOneHook => 'Hooks';
+
+  @override
+  String get gearOneNet => 'Net';
+
+  @override
+  String get gearOneBoat => 'Boat';
+
+  @override
+  String get gearOneOther => 'Other gear';
+
+  @override
+  String get gearStatusOverdue => 'Overdue';
+
+  @override
+  String get gearStatusSoon => 'Due soon';
+
+  @override
+  String get gearStatusOk => 'Good';
+
+  @override
+  String get gearLineOverdue => 'Replace line';
+
+  @override
+  String get gearLineSoon => 'Line due soon';
+
+  @override
+  String get gearLineOk => 'Line OK';
+
+  @override
+  String get gearName => 'Name';
+
+  @override
+  String get gearCategory => 'Type';
+
+  @override
+  String get gearBrand => 'Brand';
+
+  @override
+  String get gearModel => 'Model';
+
+  @override
+  String get gearSeries => 'Size / series';
+
+  @override
+  String get gearPurchased => 'Purchase date';
+
+  @override
+  String get gearPricePaid => 'Price paid';
+
+  @override
+  String get gearNotes => 'Notes';
+
+  @override
+  String get gearSpecs => 'Specs';
+
+  @override
+  String get gearAddSpec => 'Add spec';
+
+  @override
+  String get gearSpecName => 'Spec';
+
+  @override
+  String get gearSpecValue => 'Value';
+
+  @override
+  String get gearSpecRemove => 'Remove';
+
+  @override
+  String get specGearRatio => 'Gear ratio';
+
+  @override
+  String get specLineCapacity => 'Line capacity';
+
+  @override
+  String get specLength => 'Length';
+
+  @override
+  String get specPower => 'Power';
+
+  @override
+  String get specAction => 'Action';
+
+  @override
+  String get specWeight => 'Weight';
+
+  @override
+  String get specBearings => 'Bearings';
+
+  @override
+  String get specMaxDrag => 'Max drag';
+
+  @override
+  String get specLureWeight => 'Lure weight';
+
+  @override
+  String get specLineStrength => 'Line strength';
+
+  @override
+  String get gearCurrentLine => 'Current line';
+
+  @override
+  String get gearChangedToday => 'Changed today';
+
+  @override
+  String get gearSpooled => 'Spooled';
+
+  @override
+  String get gearLineHealth => 'Line health';
+
+  @override
+  String gearLineUsed(int pct) {
+    return '$pct% used';
+  }
+
+  @override
+  String gearLineSessions(int sessions, int months, int interval) {
+    return '$sessions sessions since the last change · replace every $months months or $interval sessions';
+  }
+
+  @override
+  String get gearNoLine => 'No line logged yet';
+
+  @override
+  String get gearLogLine => 'Log line';
+
+  @override
+  String gearLineSheetTitle(String name) {
+    return 'New line on $name';
+  }
+
+  @override
+  String get gearLineType => 'Line type';
+
+  @override
+  String get gearLineBrand => 'Line brand';
+
+  @override
+  String get gearLineStrength => 'Strength (lb)';
+
+  @override
+  String get gearSpoolDate => 'Spooled on';
+
+  @override
+  String get lineTypeBraid => 'Braid';
+
+  @override
+  String get lineTypeMono => 'Mono';
+
+  @override
+  String get lineTypeFluoro => 'Fluorocarbon';
+
+  @override
+  String gearUpkeepCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count upkeep tasks',
+      one: '1 upkeep task',
+      zero: 'No upkeep tasks',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get gearAddTask => 'Add upkeep task';
+
+  @override
+  String get gearTaskName => 'Task';
+
+  @override
+  String get gearTaskHint => 'For example: clean and grease';
+
+  @override
+  String get gearEveryDays => 'Every how many days';
+
+  @override
+  String get gearEverySessions => 'Every how many trips';
+
+  @override
+  String get gearTaskNeedsName => 'Name the task.';
+
+  @override
+  String get gearTaskNeedsInterval => 'Set days, trips or both.';
+
+  @override
+  String get gearFilterAll => 'All';
+
+  @override
+  String get gearFilterOk => 'Up to date';
+
+  @override
+  String get gearDueToday => 'Due today';
+
+  @override
+  String gearDueInDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'In $count days',
+      one: 'In 1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String gearOverdueDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days late',
+      one: '1 day late',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String gearTripsLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count trips left',
+      one: '1 trip left',
+      zero: 'Due now',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String gearEveryDaysText(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Every $count days',
+      one: 'Every day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String gearEveryTripsText(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'every $count trips',
+      one: 'every trip',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String gearLastDone(String date) {
+    return 'Last done $date';
+  }
+
+  @override
+  String get gearNeverDone => 'Not done yet';
+
+  @override
+  String gearTripsDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count trips since',
+      one: '1 trip since',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get gearReplaceLine => 'Replace fishing line';
+
+  @override
+  String get gearMarkDone => 'Mark done';
+
+  @override
+  String get gearUpkeepEmptyTitle => 'No upkeep yet';
+
+  @override
+  String get gearUpkeepEmptyBody =>
+      'Open a gear item and add a task, like cleaning a reel every 3 months.';
+
+  @override
+  String get gearScanHint => 'Centre your gear in the frame';
+
+  @override
+  String get gearScanLabel => 'Point at the reel, rod or its box';
+
+  @override
+  String get gearScanTake => 'Take photo';
+
+  @override
+  String get gearScanGallery => 'Choose a photo';
+
+  @override
+  String get gearAnalysing => 'Identifying your gear…';
+
+  @override
+  String get gearAnalysingSub => 'Reading the label';
+
+  @override
+  String get gearReviewTitle => 'Review and save';
+
+  @override
+  String get gearAiIdentified => 'AI identified';
+
+  @override
+  String get gearAiFilled => 'Filled in by AI: check and edit';
+
+  @override
+  String get gearAiMark => 'AI';
+
+  @override
+  String get gearFillYourself => 'Fill in yourself';
+
+  @override
+  String gearConfidence(int pct) {
+    return '$pct% sure';
+  }
+
+  @override
+  String get gearScanAgain => 'Scan again';
+
+  @override
+  String get gearSaveToList => 'Save to my gear';
+
+  @override
+  String get gearScanOff =>
+      'Gear scan is not available right now. Add the details yourself.';
+
+  @override
+  String get gearScanQuota =>
+      'You have used today\'s scans. Try again tomorrow.';
+
+  @override
+  String get gearScanFailed =>
+      'Could not read the gear. Try a clearer photo or add it yourself.';
+
+  @override
+  String get gearScanNothing =>
+      'Nothing readable found. Fill in the details yourself.';
+
+  @override
+  String get gearFormNew => 'Add gear';
+
+  @override
+  String get gearFormEdit => 'Edit gear';
+
+  @override
+  String get gearNameRequired => 'Give it a name.';
+
+  @override
+  String get gearPriceInvalid => 'Enter the price as a number.';
+
+  @override
+  String get gearEdit => 'Edit';
+
+  @override
+  String get gearDelete => 'Delete gear';
+
+  @override
+  String gearDeleteConfirm(String name) {
+    return 'Delete $name? Its line history and upkeep go too.';
+  }
+
+  @override
+  String get gearSaveFailed =>
+      'Could not save. Check your connection and try again.';
+
+  @override
+  String get gearPickDate => 'Pick a date';
 }

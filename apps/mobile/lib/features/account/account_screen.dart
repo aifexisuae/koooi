@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../app/palette.dart';
 import '../../app/providers.dart';
 import '../../data/data_providers.dart';
+import '../../data/gear_api.dart';
 import '../../design/tokens.g.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../../ui/brand.dart';
@@ -773,6 +774,15 @@ class _ProfileFormState extends ConsumerState<ProfileForm> {
                 tone: TileTone.leaf,
                 title: l.diary,
                 onTap: () => context.push('/diary'),
+              ),
+            if (!_firstRun && ref.watch(gearApiProvider) != null)
+              GroupedTile(
+                key: const Key('openGear'),
+                icon: Icons.phishing_rounded,
+                tone: TileTone.aqua,
+                title: l.gearTitle,
+                subtitle: l.gearTileSubtitle,
+                onTap: () => context.push('/gear'),
               ),
             GroupedTile(
               icon: Icons.palette_outlined,

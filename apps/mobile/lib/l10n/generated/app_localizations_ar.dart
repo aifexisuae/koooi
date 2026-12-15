@@ -2096,4 +2096,453 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get regulationsDisclaimer =>
       'للإرشاد فقط وليس استشارة قانونية. القواعد تتغير، والإشعار الرسمي من إدارة المصايد هو المرجع دائمًا.';
+
+  @override
+  String get gearTitle => 'معداتي';
+
+  @override
+  String get gearTileSubtitle => 'العُدّة والخيط والصيانة';
+
+  @override
+  String get gearTabGear => 'المعدات';
+
+  @override
+  String get gearTabUpkeep => 'الصيانة';
+
+  @override
+  String gearBoxCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'صندوق عُدّتي · $count قطع',
+      one: 'صندوق عُدّتي · قطعة واحدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get gearScan => 'امسح المعدّة';
+
+  @override
+  String get gearAdd => 'أضف معدّة';
+
+  @override
+  String get gearEmptyTitle => 'صندوق عُدّتك فارغ';
+
+  @override
+  String get gearEmptyBody =>
+      'أضف بكرة أو قصبة أو طُعمًا صناعيًا لمتابعة خيطها وصيانتها.';
+
+  @override
+  String get gearUnavailable =>
+      'تحتاج قائمة المعدات إلى حساب واتصال بالإنترنت.';
+
+  @override
+  String get gearLoadFailed =>
+      'تعذّر تحميل معداتك. اسحب للأسفل للمحاولة مجددًا.';
+
+  @override
+  String get gearCatReel => 'البكرات';
+
+  @override
+  String get gearCatRod => 'القصبات';
+
+  @override
+  String get gearCatLure => 'الطُعوم الصناعية';
+
+  @override
+  String get gearCatLine => 'الخيوط';
+
+  @override
+  String get gearCatHook => 'الخطاطيف';
+
+  @override
+  String get gearCatNet => 'الشباك';
+
+  @override
+  String get gearCatBoat => 'القوارب';
+
+  @override
+  String get gearCatOther => 'أخرى';
+
+  @override
+  String get gearOneReel => 'بكرة';
+
+  @override
+  String get gearOneRod => 'قصبة';
+
+  @override
+  String get gearOneLure => 'طُعم صناعي';
+
+  @override
+  String get gearOneLine => 'خيط';
+
+  @override
+  String get gearOneHook => 'خطاف';
+
+  @override
+  String get gearOneNet => 'شبكة';
+
+  @override
+  String get gearOneBoat => 'قارب';
+
+  @override
+  String get gearOneOther => 'معدّة أخرى';
+
+  @override
+  String get gearStatusOverdue => 'متأخرة';
+
+  @override
+  String get gearStatusSoon => 'مستحقة قريبًا';
+
+  @override
+  String get gearStatusOk => 'جيدة';
+
+  @override
+  String get gearLineOverdue => 'استبدل الخيط';
+
+  @override
+  String get gearLineSoon => 'حان وقت الخيط قريبًا';
+
+  @override
+  String get gearLineOk => 'الخيط جيد';
+
+  @override
+  String get gearName => 'الاسم';
+
+  @override
+  String get gearCategory => 'النوع';
+
+  @override
+  String get gearBrand => 'العلامة التجارية';
+
+  @override
+  String get gearModel => 'الطراز';
+
+  @override
+  String get gearSeries => 'المقاس / السلسلة';
+
+  @override
+  String get gearPurchased => 'تاريخ الشراء';
+
+  @override
+  String get gearPricePaid => 'السعر المدفوع';
+
+  @override
+  String get gearNotes => 'ملاحظات';
+
+  @override
+  String get gearSpecs => 'المواصفات';
+
+  @override
+  String get gearAddSpec => 'أضف مواصفة';
+
+  @override
+  String get gearSpecName => 'المواصفة';
+
+  @override
+  String get gearSpecValue => 'القيمة';
+
+  @override
+  String get gearSpecRemove => 'إزالة';
+
+  @override
+  String get specGearRatio => 'نسبة التروس';
+
+  @override
+  String get specLineCapacity => 'سعة الخيط';
+
+  @override
+  String get specLength => 'الطول';
+
+  @override
+  String get specPower => 'القوة';
+
+  @override
+  String get specAction => 'الحركة';
+
+  @override
+  String get specWeight => 'الوزن';
+
+  @override
+  String get specBearings => 'المحامل';
+
+  @override
+  String get specMaxDrag => 'أقصى سحب';
+
+  @override
+  String get specLureWeight => 'وزن الطُعم';
+
+  @override
+  String get specLineStrength => 'قوة الخيط';
+
+  @override
+  String get gearCurrentLine => 'الخيط الحالي';
+
+  @override
+  String get gearChangedToday => 'غُيّر اليوم';
+
+  @override
+  String get gearSpooled => 'لُفّ في';
+
+  @override
+  String get gearLineHealth => 'حالة الخيط';
+
+  @override
+  String gearLineUsed(int pct) {
+    return 'استُخدم $pct%';
+  }
+
+  @override
+  String gearLineSessions(int sessions, int months, int interval) {
+    return '$sessions رحلات منذ آخر تغيير · استبدله كل $months أشهر أو $interval رحلة';
+  }
+
+  @override
+  String get gearNoLine => 'لم يُسجّل خيط بعد';
+
+  @override
+  String get gearLogLine => 'سجّل الخيط';
+
+  @override
+  String gearLineSheetTitle(String name) {
+    return 'خيط جديد على $name';
+  }
+
+  @override
+  String get gearLineType => 'نوع الخيط';
+
+  @override
+  String get gearLineBrand => 'علامة الخيط';
+
+  @override
+  String get gearLineStrength => 'القوة (رطل)';
+
+  @override
+  String get gearSpoolDate => 'تاريخ اللف';
+
+  @override
+  String get lineTypeBraid => 'مضفّر';
+
+  @override
+  String get lineTypeMono => 'أحادي';
+
+  @override
+  String get lineTypeFluoro => 'فلوروكربون';
+
+  @override
+  String gearUpkeepCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count مهام صيانة',
+      one: 'مهمة صيانة واحدة',
+      zero: 'لا مهام صيانة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get gearAddTask => 'أضف مهمة صيانة';
+
+  @override
+  String get gearTaskName => 'المهمة';
+
+  @override
+  String get gearTaskHint => 'مثلًا: التنظيف والتشحيم';
+
+  @override
+  String get gearEveryDays => 'كل كم يومًا';
+
+  @override
+  String get gearEverySessions => 'كل كم رحلة';
+
+  @override
+  String get gearTaskNeedsName => 'اكتب اسم المهمة.';
+
+  @override
+  String get gearTaskNeedsInterval => 'حدّد الأيام أو الرحلات أو كليهما.';
+
+  @override
+  String get gearFilterAll => 'الكل';
+
+  @override
+  String get gearFilterOk => 'محدّثة';
+
+  @override
+  String get gearDueToday => 'اليوم';
+
+  @override
+  String gearDueInDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'خلال $count أيام',
+      one: 'خلال يوم',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String gearOverdueDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'متأخرة $count أيام',
+      one: 'متأخرة يومًا',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String gearTripsLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'بقيت $count رحلات',
+      one: 'بقيت رحلة',
+      zero: 'مستحقة الآن',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String gearEveryDaysText(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'كل $count يومًا',
+      one: 'كل يوم',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String gearEveryTripsText(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'كل $count رحلات',
+      one: 'كل رحلة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String gearLastDone(String date) {
+    return 'آخر مرة $date';
+  }
+
+  @override
+  String get gearNeverDone => 'لم تُنجز بعد';
+
+  @override
+  String gearTripsDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count رحلات منذ ذلك',
+      one: 'رحلة واحدة منذ ذلك',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get gearReplaceLine => 'استبدل خيط الصيد';
+
+  @override
+  String get gearMarkDone => 'تمّت';
+
+  @override
+  String get gearUpkeepEmptyTitle => 'لا صيانة بعد';
+
+  @override
+  String get gearUpkeepEmptyBody =>
+      'افتح معدّة وأضف مهمة، مثل تنظيف البكرة كل 3 أشهر.';
+
+  @override
+  String get gearScanHint => 'ضع المعدّة في وسط الإطار';
+
+  @override
+  String get gearScanLabel => 'وجّه الكاميرا إلى البكرة أو القصبة أو علبتها';
+
+  @override
+  String get gearScanTake => 'التقط صورة';
+
+  @override
+  String get gearScanGallery => 'اختر صورة';
+
+  @override
+  String get gearAnalysing => 'جارٍ التعرّف على معدّتك…';
+
+  @override
+  String get gearAnalysingSub => 'قراءة الملصق';
+
+  @override
+  String get gearReviewTitle => 'راجع واحفظ';
+
+  @override
+  String get gearAiIdentified => 'تعرّف عليه الذكاء الاصطناعي';
+
+  @override
+  String get gearAiFilled => 'ملأها الذكاء الاصطناعي: راجعها وعدّلها';
+
+  @override
+  String get gearAiMark => 'ذكاء اصطناعي';
+
+  @override
+  String get gearFillYourself => 'املأها بنفسك';
+
+  @override
+  String gearConfidence(int pct) {
+    return 'متأكد بنسبة $pct%';
+  }
+
+  @override
+  String get gearScanAgain => 'امسح مجددًا';
+
+  @override
+  String get gearSaveToList => 'احفظ في معداتي';
+
+  @override
+  String get gearScanOff => 'مسح المعدات غير متاح الآن. أضف التفاصيل بنفسك.';
+
+  @override
+  String get gearScanQuota => 'استخدمت عمليات المسح لليوم. حاول غدًا.';
+
+  @override
+  String get gearScanFailed =>
+      'تعذّرت قراءة المعدّة. جرّب صورة أوضح أو أضفها بنفسك.';
+
+  @override
+  String get gearScanNothing => 'لم يُعثر على شيء مقروء. املأ التفاصيل بنفسك.';
+
+  @override
+  String get gearFormNew => 'أضف معدّة';
+
+  @override
+  String get gearFormEdit => 'عدّل المعدّة';
+
+  @override
+  String get gearNameRequired => 'أعطها اسمًا.';
+
+  @override
+  String get gearPriceInvalid => 'أدخل السعر رقمًا.';
+
+  @override
+  String get gearEdit => 'تعديل';
+
+  @override
+  String get gearDelete => 'احذف المعدّة';
+
+  @override
+  String gearDeleteConfirm(String name) {
+    return 'حذف $name؟ سيُحذف سجل الخيط والصيانة أيضًا.';
+  }
+
+  @override
+  String get gearSaveFailed => 'تعذّر الحفظ. تحقّق من الاتصال وحاول مجددًا.';
+
+  @override
+  String get gearPickDate => 'اختر تاريخًا';
 }
