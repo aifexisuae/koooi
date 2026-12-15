@@ -462,6 +462,10 @@
   "functions": {
     "get-conditions": {
       "verify_jwt": false
+    },
+    // S12-02: signed-in anglers only (the function also checks the user).
+    "identify-gear": {
+      "verify_jwt": true
     }
   },
 

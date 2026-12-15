@@ -573,6 +573,26 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"gear_scan_runs": {
+                  Row: {
+                    "cost_minor": number,"created_at": string,"error_code": string | null,"finished_at": string | null,"id": string,"latency_ms": number | null,"model_version": string | null,"owner_id": string,"provider_key": string,"result": NonNullable<Json>,"status": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "cost_minor"?: number,"created_at"?: string,"error_code"?: string | null,"finished_at"?: string | null,"id"?: string,"latency_ms"?: number | null,"model_version"?: string | null,"owner_id": string,"provider_key": string,"result"?: NonNullable<Json>,"status"?: string
+                  }
+                  Update: {
+                    "cost_minor"?: number,"created_at"?: string,"error_code"?: string | null,"finished_at"?: string | null,"id"?: string,"latency_ms"?: number | null,"model_version"?: string | null,"owner_id"?: string,"provider_key"?: string,"result"?: NonNullable<Json>,"status"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "gear_scan_runs_provider_key_fkey"
+      columns: ["provider_key"]
+isOneToOne: false
+      referencedRelation: "ai_providers"
+      referencedColumns: ["key"]
+    }
+                  ]
                 },"identification_runs": {
                   Row: {
                     "candidates": NonNullable<Json>,"catch_id": string | null,"cost_minor": number,"created_at": string,"error_code": string | null,"finished_at": string | null,"id": string,"latency_ms": number | null,"model_version": string | null,"owner_id": string,"provider_key": string,"status": string
@@ -1601,6 +1621,11 @@ isOneToOne: false
               "cell": string,"lat": number,"lng": number,"payload": Json
             }[]
                            },
+"begin_gear_scan":
+{ Args: { "p_user": string }; Returns: {
+              "model": string,"provider_key": string,"run_id": string,"timeout_ms": number
+            }[]
+                           },
 "begin_identification":
 { Args: { "p_catch_id"?: string,"p_region_code"?: string,"p_user": string }; Returns: {
               "model": string,"provider_key": string,"run_id": string,"timeout_ms": number
@@ -1699,6 +1724,9 @@ isOneToOne: false
                            },
 "export_my_data":
 { Args: Record<PropertyKey, never>; Returns: Json
+                           },
+"finish_gear_scan":
+{ Args: { "p_error_code"?: string,"p_latency_ms"?: number,"p_result"?: Json,"p_run_id": string,"p_status": string }; Returns: Json
                            },
 "finish_identification":
 { Args: { "p_candidates"?: Json,"p_error_code"?: string,"p_latency_ms"?: number,"p_run_id": string,"p_status": string }; Returns: undefined
