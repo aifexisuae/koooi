@@ -86,6 +86,15 @@ class AppLocalizationsHi extends AppLocalizations {
       'साइन इन अभी उपलब्ध नहीं है। हम अभी खाते तैयार कर रहे हैं।';
 
   @override
+  String get continueWithGoogle => 'Google के साथ जारी रखें';
+
+  @override
+  String get signInOr => 'या';
+
+  @override
+  String get errorGoogle => 'Google साइन इन पूरा नहीं हुआ। फिर कोशिश करें।';
+
+  @override
   String get setupTitle => 'अपनी प्रोफ़ाइल सेट करें';
 
   @override

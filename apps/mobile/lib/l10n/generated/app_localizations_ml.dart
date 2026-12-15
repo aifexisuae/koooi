@@ -86,6 +86,15 @@ class AppLocalizationsMl extends AppLocalizations {
       'സൈൻ ഇൻ ഇതുവരെ ലഭ്യമല്ല. അക്കൗണ്ടുകൾ സജ്ജമാക്കിക്കൊണ്ടിരിക്കുകയാണ്.';
 
   @override
+  String get continueWithGoogle => 'Google ഉപയോഗിച്ച് തുടരുക';
+
+  @override
+  String get signInOr => 'അല്ലെങ്കിൽ';
+
+  @override
+  String get errorGoogle => 'Google സൈൻ ഇൻ പൂർത്തിയായില്ല. വീണ്ടും ശ്രമിക്കുക.';
+
+  @override
   String get setupTitle => 'നിങ്ങളുടെ പ്രൊഫൈൽ സജ്ജമാക്കുക';
 
   @override

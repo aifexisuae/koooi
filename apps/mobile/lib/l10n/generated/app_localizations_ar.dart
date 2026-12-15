@@ -86,6 +86,15 @@ class AppLocalizationsAr extends AppLocalizations {
       'تسجيل الدخول غير متاح بعد. ما زلنا نجهّز الحسابات.';
 
   @override
+  String get continueWithGoogle => 'المتابعة باستخدام Google';
+
+  @override
+  String get signInOr => 'أو';
+
+  @override
+  String get errorGoogle => 'لم يكتمل تسجيل الدخول عبر Google. حاول مجددًا.';
+
+  @override
   String get setupTitle => 'إعداد ملفك الشخصي';
 
   @override

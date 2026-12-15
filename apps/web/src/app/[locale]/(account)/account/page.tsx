@@ -98,8 +98,10 @@ async function AccountBody({
         : error === "deleteFailed"
           ? t.account.deleteFailed
           : null;
+  // Until setup is done the account only holds a default language (Google
+  // sign-up sends none), so start from the one the page is in.
   const profileLocale =
-    profile?.locale && isLocale(profile.locale) ? profile.locale : locale;
+    profile?.region_id && isLocale(profile.locale) ? profile.locale : locale;
 
   const name = profile?.display_name?.trim() ?? "";
   const districtName = districts.find((d) => d.id === profile?.region_id)?.name;
