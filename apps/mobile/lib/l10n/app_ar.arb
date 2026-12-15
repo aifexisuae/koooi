@@ -566,5 +566,19 @@
   "weekMoonPhase": "{phase, select, new{محاق} full{بدر} first_quarter{تربيع أول} last_quarter{تربيع أخير} other{بين أطوار القمر}}",
   "weekMoonDays": "{days, plural, =0{اليوم} =1{بعد يوم واحد} other{بفارق {days} أيام}}",
   "weekExplain": "تقييم من المد 35% والأمواج 30% والرياح 25% والقمر 10%. للإرشاد فقط، وليس نصيحة سلامة.",
-  "weekDayLabel": "{day}: {rating}"
+  "weekDayLabel": "{day}: {rating}",
+  "checklistStart": "ابدأ قائمة تجهيز الرحلة",
+  "checklistTitle": "قائمة تجهيز الرحلة",
+  "checklistPickIntro": "اختر قائمة لهذه الرحلة، وضع علامة على كل شيء أثناء التجهيز.",
+  "checklistNoteHint": "إلى أين تذهب؟ (اختياري)",
+  "checklistItemCount": "{count, plural, =1{عنصر واحد} other{{count} عناصر}}",
+  "checklistProgress": "{done} من {total} جاهز",
+  "checklistHeadOut": "انطلق",
+  "checklistHeadedOut": "انطلقت {when}",
+  "checklistSafeTrip": "رحلة آمنة وصيد موفق!",
+  "checklistRecent": "قوائم تجهيز الرحلات",
+  "checklistEmpty": "لا توجد قوائم بعد. ابدأ واحدة قبل رحلتك القادمة.",
+  "checklistSignIn": "سجّل الدخول لاستخدام قوائم التجهيز",
+  "checklistSignInBody": "تُحفظ قوائمك في حسابك ولا يراها غيرك.",
+  "checklistDelete": "حذف القائمة"
 }

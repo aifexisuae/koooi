@@ -1959,4 +1959,60 @@ class AppLocalizationsAr extends AppLocalizations {
   String weekDayLabel(String day, String rating) {
     return '$day: $rating';
   }
+
+  @override
+  String get checklistStart => 'ابدأ قائمة تجهيز الرحلة';
+
+  @override
+  String get checklistTitle => 'قائمة تجهيز الرحلة';
+
+  @override
+  String get checklistPickIntro =>
+      'اختر قائمة لهذه الرحلة، وضع علامة على كل شيء أثناء التجهيز.';
+
+  @override
+  String get checklistNoteHint => 'إلى أين تذهب؟ (اختياري)';
+
+  @override
+  String checklistItemCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count عناصر',
+      one: 'عنصر واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String checklistProgress(int done, int total) {
+    return '$done من $total جاهز';
+  }
+
+  @override
+  String get checklistHeadOut => 'انطلق';
+
+  @override
+  String checklistHeadedOut(String when) {
+    return 'انطلقت $when';
+  }
+
+  @override
+  String get checklistSafeTrip => 'رحلة آمنة وصيد موفق!';
+
+  @override
+  String get checklistRecent => 'قوائم تجهيز الرحلات';
+
+  @override
+  String get checklistEmpty =>
+      'لا توجد قوائم بعد. ابدأ واحدة قبل رحلتك القادمة.';
+
+  @override
+  String get checklistSignIn => 'سجّل الدخول لاستخدام قوائم التجهيز';
+
+  @override
+  String get checklistSignInBody => 'تُحفظ قوائمك في حسابك ولا يراها غيرك.';
+
+  @override
+  String get checklistDelete => 'حذف القائمة';
 }

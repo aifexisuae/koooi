@@ -1993,4 +1993,61 @@ class AppLocalizationsMl extends AppLocalizations {
   String weekDayLabel(String day, String rating) {
     return '$day: $rating';
   }
+
+  @override
+  String get checklistStart => 'യാത്രാ ചെക്ക്‌ലിസ്റ്റ് തുടങ്ങുക';
+
+  @override
+  String get checklistTitle => 'യാത്രാ ചെക്ക്‌ലിസ്റ്റ്';
+
+  @override
+  String get checklistPickIntro =>
+      'ഈ യാത്രയ്ക്കുള്ള ലിസ്റ്റ് തിരഞ്ഞെടുക്കുക. പാക്ക് ചെയ്യുമ്പോൾ ഓരോന്നും ടിക്ക് ചെയ്യുക.';
+
+  @override
+  String get checklistNoteHint => 'എവിടേക്കാണ് പോകുന്നത്? (ഐച്ഛികം)';
+
+  @override
+  String checklistItemCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ഇനങ്ങൾ',
+      one: '1 ഇനം',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String checklistProgress(int done, int total) {
+    return '$total-ൽ $done തയ്യാർ';
+  }
+
+  @override
+  String get checklistHeadOut => 'പുറപ്പെടാം';
+
+  @override
+  String checklistHeadedOut(String when) {
+    return '$when-ന് പുറപ്പെട്ടു';
+  }
+
+  @override
+  String get checklistSafeTrip => 'സുരക്ഷിതമായ യാത്ര ആശംസിക്കുന്നു!';
+
+  @override
+  String get checklistRecent => 'യാത്രാ ചെക്ക്‌ലിസ്റ്റുകൾ';
+
+  @override
+  String get checklistEmpty =>
+      'ഇതുവരെ ചെക്ക്‌ലിസ്റ്റുകളില്ല. അടുത്ത യാത്രയ്ക്ക് മുമ്പ് ഒന്ന് തുടങ്ങൂ.';
+
+  @override
+  String get checklistSignIn => 'യാത്രാ ചെക്ക്‌ലിസ്റ്റുകൾക്ക് സൈൻ ഇൻ ചെയ്യുക';
+
+  @override
+  String get checklistSignInBody =>
+      'നിങ്ങളുടെ ചെക്ക്‌ലിസ്റ്റുകൾ അക്കൗണ്ടിൽ സൂക്ഷിക്കും, നിങ്ങൾക്ക് മാത്രമേ കാണാനാകൂ.';
+
+  @override
+  String get checklistDelete => 'ചെക്ക്‌ലിസ്റ്റ് ഇല്ലാതാക്കുക';
 }

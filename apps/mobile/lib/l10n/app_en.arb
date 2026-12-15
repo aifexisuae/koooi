@@ -1016,5 +1016,43 @@
         "type": "String"
       }
     }
-  }
+  },
+  "checklistStart": "Start trip checklist",
+  "checklistTitle": "Trip checklist",
+  "checklistPickIntro": "Pick a list for this trip. Tick things off as you pack.",
+  "checklistNoteHint": "Where are you going? (optional)",
+  "checklistItemCount": "{count, plural, =1{1 item} other{{count} items}}",
+  "@checklistItemCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "checklistProgress": "{done} of {total} ready",
+  "@checklistProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "checklistHeadOut": "Head out",
+  "checklistHeadedOut": "Headed out {when}",
+  "@checklistHeadedOut": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "checklistSafeTrip": "Have a safe trip. Tight lines!",
+  "checklistRecent": "Trip checklists",
+  "checklistEmpty": "No checklists yet. Start one before your next trip.",
+  "checklistSignIn": "Sign in to use trip checklists",
+  "checklistSignInBody": "Your checklists are saved to your account and only you can see them.",
+  "checklistDelete": "Delete checklist"
 }

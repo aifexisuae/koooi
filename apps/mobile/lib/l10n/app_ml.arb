@@ -566,5 +566,19 @@
   "weekMoonPhase": "{phase, select, new{അമാവാസി} full{പൗർണമി} first_quarter{ശുക്ലപക്ഷ അർധചന്ദ്രൻ} last_quarter{കൃഷ്ണപക്ഷ അർധചന്ദ്രൻ} other{ചന്ദ്രഘട്ടങ്ങൾക്കിടയിൽ}}",
   "weekMoonDays": "{days, plural, =0{ഇന്ന്} =1{1 ദിവസം അകലെ} other{{days} ദിവസം അകലെ}}",
   "weekExplain": "വേലിയേറ്റം 35%, തിര 30%, കാറ്റ് 25%, ചന്ദ്രൻ 10% എന്നിവയിൽ നിന്നുള്ള സ്കോർ. ഒരു സൂചന മാത്രം, സുരക്ഷാ ഉപദേശമല്ല.",
-  "weekDayLabel": "{day}: {rating}"
+  "weekDayLabel": "{day}: {rating}",
+  "checklistStart": "യാത്രാ ചെക്ക്‌ലിസ്റ്റ് തുടങ്ങുക",
+  "checklistTitle": "യാത്രാ ചെക്ക്‌ലിസ്റ്റ്",
+  "checklistPickIntro": "ഈ യാത്രയ്ക്കുള്ള ലിസ്റ്റ് തിരഞ്ഞെടുക്കുക. പാക്ക് ചെയ്യുമ്പോൾ ഓരോന്നും ടിക്ക് ചെയ്യുക.",
+  "checklistNoteHint": "എവിടേക്കാണ് പോകുന്നത്? (ഐച്ഛികം)",
+  "checklistItemCount": "{count, plural, =1{1 ഇനം} other{{count} ഇനങ്ങൾ}}",
+  "checklistProgress": "{total}-ൽ {done} തയ്യാർ",
+  "checklistHeadOut": "പുറപ്പെടാം",
+  "checklistHeadedOut": "{when}-ന് പുറപ്പെട്ടു",
+  "checklistSafeTrip": "സുരക്ഷിതമായ യാത്ര ആശംസിക്കുന്നു!",
+  "checklistRecent": "യാത്രാ ചെക്ക്‌ലിസ്റ്റുകൾ",
+  "checklistEmpty": "ഇതുവരെ ചെക്ക്‌ലിസ്റ്റുകളില്ല. അടുത്ത യാത്രയ്ക്ക് മുമ്പ് ഒന്ന് തുടങ്ങൂ.",
+  "checklistSignIn": "യാത്രാ ചെക്ക്‌ലിസ്റ്റുകൾക്ക് സൈൻ ഇൻ ചെയ്യുക",
+  "checklistSignInBody": "നിങ്ങളുടെ ചെക്ക്‌ലിസ്റ്റുകൾ അക്കൗണ്ടിൽ സൂക്ഷിക്കും, നിങ്ങൾക്ക് മാത്രമേ കാണാനാകൂ.",
+  "checklistDelete": "ചെക്ക്‌ലിസ്റ്റ് ഇല്ലാതാക്കുക"
 }
