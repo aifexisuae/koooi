@@ -1024,5 +1024,21 @@
       "none": "Between moon phases"
     },
     "explain": "Scored from tides 35%, swell 30%, wind 25% and moon 10% for the Kochi coast. A guide only, not safety advice."
+  },
+  "checklistPage": {
+    "title": "Trip checklist",
+    "link": "Trip checklists",
+    "start": "Start trip checklist",
+    "intro": "Pick a list for this trip and tick things off as you pack. Only you can see your checklists.",
+    "itemCount": "{count} items",
+    "noteHint": "Where are you going? (optional)",
+    "recent": "Recent checklists",
+    "empty": "No checklists yet. Start one before your next trip.",
+    "progress": "{done} of {total} ready",
+    "headOut": "Head out",
+    "headedOut": "Headed out {when}. Have a safe trip!",
+    "delete": "Delete checklist",
+    "back": "All checklists",
+    "error": "That did not work. Please try again."
   }
 }

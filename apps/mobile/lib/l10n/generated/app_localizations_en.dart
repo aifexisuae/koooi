@@ -1975,4 +1975,61 @@ class AppLocalizationsEn extends AppLocalizations {
   String weekDayLabel(String day, String rating) {
     return '$day: $rating';
   }
+
+  @override
+  String get checklistStart => 'Start trip checklist';
+
+  @override
+  String get checklistTitle => 'Trip checklist';
+
+  @override
+  String get checklistPickIntro =>
+      'Pick a list for this trip. Tick things off as you pack.';
+
+  @override
+  String get checklistNoteHint => 'Where are you going? (optional)';
+
+  @override
+  String checklistItemCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items',
+      one: '1 item',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String checklistProgress(int done, int total) {
+    return '$done of $total ready';
+  }
+
+  @override
+  String get checklistHeadOut => 'Head out';
+
+  @override
+  String checklistHeadedOut(String when) {
+    return 'Headed out $when';
+  }
+
+  @override
+  String get checklistSafeTrip => 'Have a safe trip. Tight lines!';
+
+  @override
+  String get checklistRecent => 'Trip checklists';
+
+  @override
+  String get checklistEmpty =>
+      'No checklists yet. Start one before your next trip.';
+
+  @override
+  String get checklistSignIn => 'Sign in to use trip checklists';
+
+  @override
+  String get checklistSignInBody =>
+      'Your checklists are saved to your account and only you can see them.';
+
+  @override
+  String get checklistDelete => 'Delete checklist';
 }

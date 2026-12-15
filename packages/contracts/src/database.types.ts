@@ -239,6 +239,40 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"checklist_sessions": {
+                  Row: {
+                    "completed_at": string | null,"created_at": string,"id": string,"items": NonNullable<Json>,"template_id": string | null,"template_name": string,"trip_note": string | null,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "completed_at"?: string | null,"created_at"?: string,"id"?: string,"items": NonNullable<Json>,"template_id"?: string | null,"template_name": string,"trip_note"?: string | null,"user_id": string
+                  }
+                  Update: {
+                    "completed_at"?: string | null,"created_at"?: string,"id"?: string,"items"?: NonNullable<Json>,"template_id"?: string | null,"template_name"?: string,"trip_note"?: string | null,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "checklist_sessions_template_id_fkey"
+      columns: ["template_id"]
+isOneToOne: false
+      referencedRelation: "checklist_templates"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"checklist_templates": {
+                  Row: {
+                    "created_at": string,"fishing_type": string,"id": string,"items": NonNullable<Json>,"name": string,"name_ar": string | null,"name_hi": string | null,"name_ml": string | null,"sort_order": number,"updated_at": string,"user_id": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"fishing_type"?: string,"id"?: string,"items": NonNullable<Json>,"name": string,"name_ar"?: string | null,"name_hi"?: string | null,"name_ml"?: string | null,"sort_order"?: number,"updated_at"?: string,"user_id"?: string | null
+                  }
+                  Update: {
+                    "created_at"?: string,"fishing_type"?: string,"id"?: string,"items"?: NonNullable<Json>,"name"?: string,"name_ar"?: string | null,"name_hi"?: string | null,"name_ml"?: string | null,"sort_order"?: number,"updated_at"?: string,"user_id"?: string | null
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"club_invites": {
                   Row: {
                     "club_id": string,"code_hash": string,"created_at": string,"created_by": string | null,"expires_at": string,"id": string,"used_at": string | null,"used_by": string | null
@@ -1484,6 +1518,9 @@ isOneToOne: false
               "display_name": string,"is_me": boolean,"joined_at": string,"role": string,"user_id": string
             }[]
                            },
+"complete_checklist":
+{ Args: { "p_session_id": string }; Returns: string
+                           },
 "confirm_catch_photo":
 { Args: { "p_media_id": string }; Returns: string
                            },
@@ -1495,6 +1532,9 @@ isOneToOne: false
                            },
 "delete_catch":
 { Args: { "p_id": string }; Returns: undefined
+                           },
+"delete_checklist":
+{ Args: { "p_session_id": string }; Returns: undefined
                            },
 "delete_comment":
 { Args: { "p_id": string }; Returns: undefined
@@ -1843,6 +1883,9 @@ isOneToOne: false
 "set_ai_provider":
 { Args: { "p_day_limit_minor": number,"p_enabled": boolean,"p_key": string,"p_month_limit_minor": number,"p_reason": string }; Returns: undefined
                            },
+"set_checklist_item":
+{ Args: { "p_checked": boolean,"p_item_id": string,"p_session_id": string }; Returns: Json
+                           },
 "set_club_member":
 { Args: { "p_club": string,"p_role": string,"p_user": string }; Returns: undefined
                            },
@@ -1919,6 +1962,9 @@ isOneToOne: false
 { Args: { "p_shop": string }; Returns: {
               "added_at": string,"display_name": string,"is_me": boolean,"role": string,"user_id": string
             }[]
+                           },
+"start_checklist":
+{ Args: { "p_template_id": string,"p_trip_note"?: string }; Returns: string
                            },
 "store_conditions":
 { Args: { "p_cell": string,"p_payload": Json }; Returns: undefined

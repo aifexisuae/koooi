@@ -13,6 +13,7 @@ import {
 } from "@/components/ui";
 import { getLocale, getMessages } from "@/i18n/messages";
 import { defaultForecastPoint, loadWeek } from "@/lib/conditions";
+import { authEnabled } from "@/lib/supabase/config";
 import {
   advisory,
   catches,
@@ -41,6 +42,15 @@ export default async function Home() {
       </header>
       <PrototypeNotice t={t} />
       {week.length > 0 && <WeekForecast week={week} locale={locale} t={t.week} />}
+      {authEnabled && (
+        <Link
+          href={`/${locale}/checklist`}
+          className="flex min-h-14 items-center justify-center gap-3 rounded-2xl bg-blue-100 px-5 font-bold text-primary hover:brightness-105"
+        >
+          <Icon name="check" className="size-5" />
+          {t.checklistPage.start}
+        </Link>
+      )}
 
       <aside
         aria-label={t.today.advisory}

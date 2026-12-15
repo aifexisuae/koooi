@@ -3500,6 +3500,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{day}: {rating}'**
   String weekDayLabel(String day, String rating);
+
+  /// No description provided for @checklistStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start trip checklist'**
+  String get checklistStart;
+
+  /// No description provided for @checklistTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Trip checklist'**
+  String get checklistTitle;
+
+  /// No description provided for @checklistPickIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a list for this trip. Tick things off as you pack.'**
+  String get checklistPickIntro;
+
+  /// No description provided for @checklistNoteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Where are you going? (optional)'**
+  String get checklistNoteHint;
+
+  /// No description provided for @checklistItemCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 item} other{{count} items}}'**
+  String checklistItemCount(int count);
+
+  /// No description provided for @checklistProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} ready'**
+  String checklistProgress(int done, int total);
+
+  /// No description provided for @checklistHeadOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Head out'**
+  String get checklistHeadOut;
+
+  /// No description provided for @checklistHeadedOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Headed out {when}'**
+  String checklistHeadedOut(String when);
+
+  /// No description provided for @checklistSafeTrip.
+  ///
+  /// In en, this message translates to:
+  /// **'Have a safe trip. Tight lines!'**
+  String get checklistSafeTrip;
+
+  /// No description provided for @checklistRecent.
+  ///
+  /// In en, this message translates to:
+  /// **'Trip checklists'**
+  String get checklistRecent;
+
+  /// No description provided for @checklistEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No checklists yet. Start one before your next trip.'**
+  String get checklistEmpty;
+
+  /// No description provided for @checklistSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to use trip checklists'**
+  String get checklistSignIn;
+
+  /// No description provided for @checklistSignInBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your checklists are saved to your account and only you can see them.'**
+  String get checklistSignInBody;
+
+  /// No description provided for @checklistDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete checklist'**
+  String get checklistDelete;
 }
 
 class _AppLocalizationsDelegate

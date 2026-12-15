@@ -9,6 +9,7 @@ import '../../design/tokens.g.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../../ui/brand.dart';
 import 'account_providers.dart';
+import '../trip/checklist_screens.dart';
 import 'auth_repository.dart';
 
 String _failureText(AppLocalizations l, Object error) =>
@@ -712,6 +713,14 @@ class _ProfileFormState extends ConsumerState<ProfileForm> {
                 tone: TileTone.aqua,
                 title: l.supportTitle,
                 onTap: () => context.push('/support'),
+              ),
+            if (!_firstRun && ref.watch(checklistApiProvider) != null)
+              GroupedTile(
+                key: const Key('openChecklists'),
+                icon: Icons.checklist_rounded,
+                tone: TileTone.leaf,
+                title: l.checklistRecent,
+                onTap: () => context.push('/checklists'),
               ),
             if (!_firstRun)
               GroupedTile(

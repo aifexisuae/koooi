@@ -1982,4 +1982,61 @@ class AppLocalizationsHi extends AppLocalizations {
   String weekDayLabel(String day, String rating) {
     return '$day: $rating';
   }
+
+  @override
+  String get checklistStart => 'यात्रा चेकलिस्ट शुरू करें';
+
+  @override
+  String get checklistTitle => 'यात्रा चेकलिस्ट';
+
+  @override
+  String get checklistPickIntro =>
+      'इस यात्रा के लिए सूची चुनें। सामान रखते हुए टिक करते जाएँ।';
+
+  @override
+  String get checklistNoteHint => 'कहाँ जा रहे हैं? (वैकल्पिक)';
+
+  @override
+  String checklistItemCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count चीज़ें',
+      one: '1 चीज़',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String checklistProgress(int done, int total) {
+    return '$total में से $done तैयार';
+  }
+
+  @override
+  String get checklistHeadOut => 'चलें';
+
+  @override
+  String checklistHeadedOut(String when) {
+    return '$when को निकले';
+  }
+
+  @override
+  String get checklistSafeTrip => 'सुरक्षित यात्रा करें, अच्छी पकड़ हो!';
+
+  @override
+  String get checklistRecent => 'यात्रा चेकलिस्ट';
+
+  @override
+  String get checklistEmpty =>
+      'अभी कोई चेकलिस्ट नहीं। अगली यात्रा से पहले एक शुरू करें।';
+
+  @override
+  String get checklistSignIn => 'यात्रा चेकलिस्ट के लिए साइन इन करें';
+
+  @override
+  String get checklistSignInBody =>
+      'आपकी चेकलिस्ट आपके खाते में सहेजी जाती हैं और सिर्फ़ आप उन्हें देख सकते हैं।';
+
+  @override
+  String get checklistDelete => 'चेकलिस्ट हटाएँ';
 }
