@@ -986,5 +986,43 @@
     "declineSend": "Decline order",
     "collectBy": "Collect by {date}",
     "declineError": "Give the customer a reason (at least 3 characters)."
+  },
+  "gearPage": {
+    "title": "My gear",
+    "intro": "The rods, reels and tackle you fish with. Only you can see this.",
+    "empty": "No gear yet. Add your first rod or reel below.",
+    "appHint": "Log line changes, upkeep and gear scans in the Koooi app.",
+    "statusOk": "All good",
+    "statusSoon": "Due soon",
+    "statusOverdue": "Overdue",
+    "lineUsed": "Line {pct}% used",
+    "lineNone": "No line logged",
+    "upkeepDue": "Upkeep due: {count}",
+    "upkeepTasks": "Upkeep tasks: {count}",
+    "addTitle": "Add gear",
+    "name": "Name",
+    "namePlaceholder": "e.g. Shimano Stradic 4000",
+    "category": "Type",
+    "brand": "Brand",
+    "model": "Model",
+    "series": "Size or series",
+    "purchased": "Bought on",
+    "price": "Price paid",
+    "notes": "Notes",
+    "optional": "Optional",
+    "save": "Save gear",
+    "saved": "Gear saved.",
+    "failed": "Your gear was not saved. Check the details and try again.",
+    "bought": "Bought {date}",
+    "categories": {
+      "rod": "Rod",
+      "reel": "Reel",
+      "lure": "Lure",
+      "line": "Line",
+      "hook": "Hook",
+      "net": "Net",
+      "boat": "Boat",
+      "other": "Other"
+    }
   }
 }

@@ -11,6 +11,7 @@ import { createClient } from "@/lib/supabase/server";
 
 import { appealRemoval, deleteAccount, signOut } from "../actions";
 import { ProfileForm } from "../forms";
+import { GearSection } from "./gear-section";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getMessages();
@@ -57,6 +58,7 @@ async function AccountBody({
     { data: config },
     { data: regions },
     { data: notices },
+    { data: gear },
   ] = await Promise.all([
     supabase
       .from("profiles")
@@ -70,6 +72,7 @@ async function AccountBody({
     supabase.rpc("get_config"),
     supabase.rpc("list_regions", { p_locale: locale }),
     supabase.rpc("my_moderation_notices"),
+    supabase.rpc("my_gear_summary"),
   ]);
 
   const configValue = (key: string) =>
@@ -89,7 +92,7 @@ async function AccountBody({
     .filter((r) => r.level === "district")
     .map((r) => ({ id: r.id, name: r.name }));
 
-  const { saved, error } = await searchParams;
+  const { saved, error, gear: gearNotice } = await searchParams;
   const deleteError =
     error === "deleteConfirm"
       ? t.account.deleteConfirm
@@ -343,6 +346,18 @@ async function AccountBody({
                 ))}
               </ul>
             </section>
+          )}
+          {!firstRun && (
+            <GearSection
+              locale={locale}
+              t={t.gearPage}
+              rows={gear ?? []}
+              notice={
+                gearNotice === "saved" || gearNotice === "error"
+                  ? gearNotice
+                  : undefined
+              }
+            />
           )}
           {!firstRun && (
             <section
