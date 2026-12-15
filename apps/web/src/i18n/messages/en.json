@@ -986,5 +986,43 @@
     "declineSend": "Decline order",
     "collectBy": "Collect by {date}",
     "declineError": "Give the customer a reason (at least 3 characters)."
+  },
+  "week": {
+    "title": "Best days this week",
+    "todayLabel": "Today",
+    "today": "today",
+    "oneDayAway": "1 day away",
+    "daysAway": "{days} days away",
+    "rating": {
+      "excellent": "Excellent",
+      "good": "Good",
+      "fair": "Fair",
+      "poor": "Poor"
+    },
+    "swell": {
+      "excellent": "Calm swell",
+      "good": "Light swell",
+      "fair": "Moderate swell",
+      "poor": "Rough swell"
+    },
+    "wind": {
+      "excellent": "Light wind",
+      "good": "Gentle wind",
+      "fair": "Fresh wind",
+      "poor": "Strong wind"
+    },
+    "tideTurn": {
+      "dawn": "Dawn tide turn",
+      "dusk": "Dusk tide turn"
+    },
+    "noPrimeTide": "No tide turn at dawn or dusk",
+    "moon": {
+      "new": "New moon",
+      "full": "Full moon",
+      "first_quarter": "First quarter moon",
+      "last_quarter": "Last quarter moon",
+      "none": "Between moon phases"
+    },
+    "explain": "Scored from tides 35%, swell 30%, wind 25% and moon 10% for the Kochi coast. A guide only, not safety advice."
   }
 }

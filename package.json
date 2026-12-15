@@ -29,6 +29,7 @@
     "db:lint": "supabase db lint --schema public,private --level error --fail-on error",
     "db:test": "supabase test db",
     "db:stop": "supabase stop",
+    "functions:test": "node --test \"supabase/functions/**/*.test.ts\"",
     "contracts:gen": "supabase gen types typescript --schema public > packages/contracts/src/database.types.ts",
     "contracts:check": "supabase gen types typescript --schema public | diff -u packages/contracts/src/database.types.ts - && echo 'contracts up to date'"
   },

@@ -20,6 +20,7 @@ import '../../ui/widgets.dart';
 import '../common/app_bar_actions.dart';
 import '../conditions/sky_card.dart';
 import 'live_conditions_card.dart';
+import 'week_forecast_row.dart';
 
 /// Today (FR-04, doc 04 §4): saved spots, dated lunar windows, separate
 /// weather and tide cards, an advisory banner and a quick log action.
@@ -120,6 +121,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
       ),
       children: [
         _NextWindowCard(now: now, lat: sky.lat, lng: sky.lng),
+        const WeekForecastRow(),
         const LiveConditionsCard(),
         const PrototypeBanner(),
         // Sample advisory, weather and tides only explain the prototype;

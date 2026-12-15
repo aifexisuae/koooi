@@ -1909,4 +1909,88 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get logWeatherFill => 'പ്രവചനത്തിൽ നിന്ന് പൂരിപ്പിക്കുക';
+
+  @override
+  String get weekTitle => 'ഈ ആഴ്ചയിലെ മികച്ച ദിവസങ്ങൾ';
+
+  @override
+  String weekRating(String rating) {
+    String _temp0 = intl.Intl.selectLogic(rating, {
+      'excellent': 'മികച്ചത്',
+      'good': 'നല്ലത്',
+      'fair': 'ശരാശരി',
+      'other': 'മോശം',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get weekToday => 'ഇന്ന്';
+
+  @override
+  String weekSwell(String rating) {
+    String _temp0 = intl.Intl.selectLogic(rating, {
+      'excellent': 'ശാന്തമായ തിര',
+      'good': 'ചെറിയ തിര',
+      'fair': 'ഇടത്തരം തിര',
+      'other': 'ശക്തമായ തിര',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String weekWind(String rating) {
+    String _temp0 = intl.Intl.selectLogic(rating, {
+      'excellent': 'നേരിയ കാറ്റ്',
+      'good': 'മിതമായ കാറ്റ്',
+      'fair': 'ശക്തിയുള്ള കാറ്റ്',
+      'other': 'ശക്തമായ കാറ്റ്',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String weekTideTurn(String window) {
+    String _temp0 = intl.Intl.selectLogic(window, {
+      'dawn': 'പുലർച്ചെ വേലിമാറ്റം',
+      'other': 'സന്ധ്യക്ക് വേലിമാറ്റം',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get weekNoPrimeTide => 'പുലർച്ചെയോ സന്ധ്യക്കോ വേലിമാറ്റമില്ല';
+
+  @override
+  String weekMoonPhase(String phase) {
+    String _temp0 = intl.Intl.selectLogic(phase, {
+      'new': 'അമാവാസി',
+      'full': 'പൗർണമി',
+      'first_quarter': 'ശുക്ലപക്ഷ അർധചന്ദ്രൻ',
+      'last_quarter': 'കൃഷ്ണപക്ഷ അർധചന്ദ്രൻ',
+      'other': 'ചന്ദ്രഘട്ടങ്ങൾക്കിടയിൽ',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String weekMoonDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days ദിവസം അകലെ',
+      one: '1 ദിവസം അകലെ',
+      zero: 'ഇന്ന്',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get weekExplain =>
+      'വേലിയേറ്റം 35%, തിര 30%, കാറ്റ് 25%, ചന്ദ്രൻ 10% എന്നിവയിൽ നിന്നുള്ള സ്കോർ. ഒരു സൂചന മാത്രം, സുരക്ഷാ ഉപദേശമല്ല.';
+
+  @override
+  String weekDayLabel(String day, String rating) {
+    return '$day: $rating';
+  }
 }

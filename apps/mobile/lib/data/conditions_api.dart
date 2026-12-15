@@ -24,6 +24,7 @@ class LiveConditions {
     this.tideCurve = const [],
     this.days = const [],
     this.hours = const [],
+    this.week = const [],
     this.sourceTime,
     this.fetchedAt,
   });
@@ -109,6 +110,11 @@ class LiveConditions {
               swellDirDeg: _n(h['swell_wave_direction_deg']),
             ),
       ],
+      week: [
+        for (final w in (j['week'] as List?) ?? const [])
+          if (w is Map && DateTime.tryParse('${w['date']}') != null)
+            WeekDayScore.fromJson(w.cast<String, dynamic>()),
+      ],
       sourceTime: DateTime.tryParse('${j['fetched_at']}')?.toLocal(),
     );
   }
@@ -175,6 +181,10 @@ class LiveConditions {
   /// Every forecast hour from midnight today (wall-clock times), in order.
   final List<HourForecast> hours;
 
+  /// "Best days this week" (S14-01): scored on the server, in date order.
+  /// Empty on payloads cached before the score existed.
+  final List<WeekDayScore> week;
+
   /// Hours from the one that holds [now] onwards.
   List<HourForecast> hoursFrom(DateTime now) {
     final start = DateTime(now.year, now.month, now.day, now.hour);
@@ -210,12 +220,83 @@ class LiveConditions {
     tideCurve: tideCurve,
     days: days,
     hours: hours,
+    week: week,
     sourceTime: sourceTime,
     fetchedAt: at,
   );
 }
 
 double? _n(Object? v) => v is num ? v.toDouble() : null;
+
+/// One day of "Best days this week": a 0-100 score, its label and why.
+class WeekDayScore {
+  const WeekDayScore({
+    required this.date,
+    required this.score,
+    required this.label,
+    this.reasons = const [],
+  });
+
+  factory WeekDayScore.fromJson(Map<String, dynamic> j) => WeekDayScore(
+    date: DateTime.parse('${j['date']}'),
+    score: (j['score'] as num?)?.round() ?? 0,
+    label: j['label'] as String? ?? 'poor',
+    reasons: [
+      for (final r in (j['reasons'] as List?) ?? const [])
+        if (r is Map) WeekReason.fromJson(r.cast<String, dynamic>()),
+    ],
+  );
+
+  final DateTime date;
+  final int score;
+
+  /// excellent, good, fair or poor.
+  final String label;
+  final List<WeekReason> reasons;
+}
+
+/// Why a day scored as it did. [kind] is swell, wind, tide or moon; the
+/// app words it in the reader's language.
+class WeekReason {
+  const WeekReason({
+    required this.kind,
+    required this.rating,
+    this.value,
+    this.turns = const [],
+    this.phase,
+    this.daysOff = 0,
+  });
+
+  factory WeekReason.fromJson(Map<String, dynamic> j) => WeekReason(
+    kind: j['kind'] as String? ?? '',
+    rating: j['rating'] as String? ?? 'fair',
+    value: _n(j['height_m']) ?? _n(j['kmh']),
+    turns: [
+      for (final t in (j['turns'] as List?) ?? const [])
+        if (t is Map && DateTime.tryParse('${t['time']}') != null)
+          (
+            at: DateTime.parse('${t['time']}'),
+            high: t['kind'] == 'high',
+            window: '${t['window']}',
+          ),
+    ],
+    phase: j['phase'] as String?,
+    daysOff: (j['days_off'] as num?)?.round() ?? 0,
+  );
+
+  final String kind;
+  final String rating;
+
+  /// Swell height in metres or wind speed in km/h.
+  final double? value;
+
+  /// Tide turns in the dawn or dusk window (wall-clock times).
+  final List<({DateTime at, bool high, String window})> turns;
+
+  /// Nearest main moon phase, or null between phases.
+  final String? phase;
+  final int daysOff;
+}
 
 /// One day of the forecast.
 class DayForecast {

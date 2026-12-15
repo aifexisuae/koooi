@@ -1898,4 +1898,88 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get logWeatherFill => 'पूर्वानुमान से भरें';
+
+  @override
+  String get weekTitle => 'इस हफ़्ते के सबसे अच्छे दिन';
+
+  @override
+  String weekRating(String rating) {
+    String _temp0 = intl.Intl.selectLogic(rating, {
+      'excellent': 'बेहतरीन',
+      'good': 'अच्छा',
+      'fair': 'ठीक-ठाक',
+      'other': 'ख़राब',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get weekToday => 'आज';
+
+  @override
+  String weekSwell(String rating) {
+    String _temp0 = intl.Intl.selectLogic(rating, {
+      'excellent': 'शांत लहरें',
+      'good': 'हल्की लहरें',
+      'fair': 'मध्यम लहरें',
+      'other': 'ऊँची लहरें',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String weekWind(String rating) {
+    String _temp0 = intl.Intl.selectLogic(rating, {
+      'excellent': 'हल्की हवा',
+      'good': 'धीमी हवा',
+      'fair': 'तेज़ हवा',
+      'other': 'बहुत तेज़ हवा',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String weekTideTurn(String window) {
+    String _temp0 = intl.Intl.selectLogic(window, {
+      'dawn': 'सुबह ज्वार का बदलाव',
+      'other': 'शाम ज्वार का बदलाव',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get weekNoPrimeTide => 'सुबह या शाम ज्वार का बदलाव नहीं';
+
+  @override
+  String weekMoonPhase(String phase) {
+    String _temp0 = intl.Intl.selectLogic(phase, {
+      'new': 'अमावस्या',
+      'full': 'पूर्णिमा',
+      'first_quarter': 'शुक्ल पक्ष अष्टमी',
+      'last_quarter': 'कृष्ण पक्ष अष्टमी',
+      'other': 'चंद्र कलाओं के बीच',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String weekMoonDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days दिन दूर',
+      one: '1 दिन दूर',
+      zero: 'आज',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get weekExplain =>
+      'ज्वार 35%, लहरें 30%, हवा 25% और चाँद 10% से बना स्कोर। सिर्फ़ एक अंदाज़ा, सुरक्षा सलाह नहीं।';
+
+  @override
+  String weekDayLabel(String day, String rating) {
+    return '$day: $rating';
+  }
 }

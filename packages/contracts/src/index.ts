@@ -21,5 +21,8 @@ export type {
   ConditionsResponse,
   ConditionsTide,
   SwellData,
+  WeekDay,
+  WeekRating,
+  WeekReason,
 } from "./conditions";
 export { FORECAST_DAYS } from "./conditions";
