@@ -13,6 +13,8 @@ import { fill } from "@/prototype/format";
 import { updateChecklist } from "../actions";
 import { readItems } from "../items";
 
+export const instant = false;
+
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getMessages();
   return { title: t.checklistPage.title, robots: { index: false } };
