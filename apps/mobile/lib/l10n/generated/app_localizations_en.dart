@@ -1593,6 +1593,88 @@ class AppLocalizationsEn extends AppLocalizations {
   String get trackRecordingNotice => 'Recording your track';
 
   @override
+  String get tripStartEntry => 'Start fishing trip';
+
+  @override
+  String get tripInProgress => 'Trip in progress, tap to open';
+
+  @override
+  String get tripTitle => 'Trip tracker';
+
+  @override
+  String get tripName => 'Trip name';
+
+  @override
+  String get tripOfflineNote =>
+      'Works offline. GPS uses satellites, so no mobile signal is needed.';
+
+  @override
+  String get tripStartButton => 'Start trip';
+
+  @override
+  String get tripPrivateNote =>
+      'Only you can see this route and its photos. They are kept on this phone.';
+
+  @override
+  String get tripEndConfirm => 'End this trip?';
+
+  @override
+  String get tripEndConfirmBody =>
+      'Recording stops and the trip is saved on this phone.';
+
+  @override
+  String get tripKeepGoing => 'Keep recording';
+
+  @override
+  String get tripEnd => 'End trip';
+
+  @override
+  String get tripPhotoAdded => 'Photo added and pinned to your route';
+
+  @override
+  String get tripNotRecording => 'No trip is recording';
+
+  @override
+  String get tripRecording => 'Recording';
+
+  @override
+  String get tripNoRoute =>
+      'Your route appears here once the phone has a GPS fix.';
+
+  @override
+  String get tripWaitingGps => 'Waiting for GPS…';
+
+  @override
+  String get tripGpsOk => 'GPS';
+
+  @override
+  String get tripTime => 'Time';
+
+  @override
+  String get tripDistance => 'Distance';
+
+  @override
+  String get tripPhotos => 'Photos';
+
+  @override
+  String get tripCatches => 'Catches';
+
+  @override
+  String get tripAddPhoto => 'Add photo';
+
+  @override
+  String get tripLogCatch => 'Log catch';
+
+  @override
+  String get tripSummaryTitle => 'Trip summary';
+
+  @override
+  String get tripNotFound => 'This trip is no longer on this phone.';
+
+  @override
+  String get tripDuration => 'Duration';
+
+  @override
   String get mapLayers => 'Map layers';
 
   @override

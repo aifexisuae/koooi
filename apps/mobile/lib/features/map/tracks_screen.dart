@@ -15,6 +15,7 @@ import '../../design/tokens.g.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../../ui/brand.dart';
 import '../../ui/labels.dart';
+import '../trip/trip_screens.dart';
 
 /// Recorded tracks and marked spots, kept on the phone: show one on the
 /// map, navigate to a mark, export as GPX, or delete.
@@ -66,6 +67,10 @@ class TracksScreen extends ConsumerWidget {
                 trailing: PopupMenuButton<String>(
                   onSelected: (a) => _trackAction(context, ref, t, a),
                   itemBuilder: (_) => [
+                    PopupMenuItem(
+                      value: 'summary',
+                      child: Text(l.tripSummaryTitle),
+                    ),
                     PopupMenuItem(value: 'show', child: Text(l.trackShow)),
                     PopupMenuItem(value: 'gpx', child: Text(l.trackExport)),
                     if (t.id != recording)
@@ -138,8 +143,12 @@ class TracksScreen extends ConsumerWidget {
       case 'show':
         await ref.read(shownTrackProvider.notifier).show(t.id);
         if (context.mounted) context.pop();
+      case 'summary':
+        await context.push('/trip/${t.id}');
       case 'delete':
+        final photos = await db.tripPhotosOf(t.id);
         await db.deleteTrack(t.id);
+        await deleteTripPhotoFiles(photos);
       case 'gpx':
         final pts = await db.pointsOf(t.id);
         final marks = ref.read(waypointsProvider).value ?? const <Waypoint>[];

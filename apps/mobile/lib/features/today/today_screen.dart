@@ -22,6 +22,7 @@ import '../conditions/sky_card.dart';
 import 'live_conditions_card.dart';
 import 'week_forecast_row.dart';
 import '../trip/checklist_screens.dart';
+import '../trip/trip_screens.dart';
 import '../regulations/regulations_screen.dart';
 
 /// Today (FR-04, doc 04 §4): saved spots, dated lunar windows, separate
@@ -127,6 +128,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
         _NextWindowCard(now: now, lat: sky.lat, lng: sky.lng),
         const RegulationsBanner(),
         const WeekForecastRow(),
+        const TripTodayButton(),
         const StartChecklistButton(),
         const LiveConditionsCard(),
         const PrototypeBanner(),

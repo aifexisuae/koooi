@@ -3951,6 +3951,393 @@ class WaypointsCompanion extends UpdateCompanion<Waypoint> {
   }
 }
 
+class $TripPhotosTable extends TripPhotos
+    with TableInfo<$TripPhotosTable, TripPhoto> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $TripPhotosTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _trackIdMeta = const VerificationMeta(
+    'trackId',
+  );
+  @override
+  late final GeneratedColumn<int> trackId = GeneratedColumn<int>(
+    'track_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES tracks (id)',
+    ),
+  );
+  static const VerificationMeta _pathMeta = const VerificationMeta('path');
+  @override
+  late final GeneratedColumn<String> path = GeneratedColumn<String>(
+    'path',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _takenAtMeta = const VerificationMeta(
+    'takenAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> takenAt = GeneratedColumn<DateTime>(
+    'taken_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _latMeta = const VerificationMeta('lat');
+  @override
+  late final GeneratedColumn<double> lat = GeneratedColumn<double>(
+    'lat',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _lngMeta = const VerificationMeta('lng');
+  @override
+  late final GeneratedColumn<double> lng = GeneratedColumn<double>(
+    'lng',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [id, trackId, path, takenAt, lat, lng];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'trip_photos';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<TripPhoto> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('track_id')) {
+      context.handle(
+        _trackIdMeta,
+        trackId.isAcceptableOrUnknown(data['track_id']!, _trackIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_trackIdMeta);
+    }
+    if (data.containsKey('path')) {
+      context.handle(
+        _pathMeta,
+        path.isAcceptableOrUnknown(data['path']!, _pathMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_pathMeta);
+    }
+    if (data.containsKey('taken_at')) {
+      context.handle(
+        _takenAtMeta,
+        takenAt.isAcceptableOrUnknown(data['taken_at']!, _takenAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_takenAtMeta);
+    }
+    if (data.containsKey('lat')) {
+      context.handle(
+        _latMeta,
+        lat.isAcceptableOrUnknown(data['lat']!, _latMeta),
+      );
+    }
+    if (data.containsKey('lng')) {
+      context.handle(
+        _lngMeta,
+        lng.isAcceptableOrUnknown(data['lng']!, _lngMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  TripPhoto map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return TripPhoto(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      trackId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}track_id'],
+      )!,
+      path: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}path'],
+      )!,
+      takenAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}taken_at'],
+      )!,
+      lat: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}lat'],
+      ),
+      lng: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}lng'],
+      ),
+    );
+  }
+
+  @override
+  $TripPhotosTable createAlias(String alias) {
+    return $TripPhotosTable(attachedDatabase, alias);
+  }
+}
+
+class TripPhoto extends DataClass implements Insertable<TripPhoto> {
+  final int id;
+  final int trackId;
+  final String path;
+  final DateTime takenAt;
+  final double? lat;
+  final double? lng;
+  const TripPhoto({
+    required this.id,
+    required this.trackId,
+    required this.path,
+    required this.takenAt,
+    this.lat,
+    this.lng,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['track_id'] = Variable<int>(trackId);
+    map['path'] = Variable<String>(path);
+    map['taken_at'] = Variable<DateTime>(takenAt);
+    if (!nullToAbsent || lat != null) {
+      map['lat'] = Variable<double>(lat);
+    }
+    if (!nullToAbsent || lng != null) {
+      map['lng'] = Variable<double>(lng);
+    }
+    return map;
+  }
+
+  TripPhotosCompanion toCompanion(bool nullToAbsent) {
+    return TripPhotosCompanion(
+      id: Value(id),
+      trackId: Value(trackId),
+      path: Value(path),
+      takenAt: Value(takenAt),
+      lat: lat == null && nullToAbsent ? const Value.absent() : Value(lat),
+      lng: lng == null && nullToAbsent ? const Value.absent() : Value(lng),
+    );
+  }
+
+  factory TripPhoto.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return TripPhoto(
+      id: serializer.fromJson<int>(json['id']),
+      trackId: serializer.fromJson<int>(json['trackId']),
+      path: serializer.fromJson<String>(json['path']),
+      takenAt: serializer.fromJson<DateTime>(json['takenAt']),
+      lat: serializer.fromJson<double?>(json['lat']),
+      lng: serializer.fromJson<double?>(json['lng']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'trackId': serializer.toJson<int>(trackId),
+      'path': serializer.toJson<String>(path),
+      'takenAt': serializer.toJson<DateTime>(takenAt),
+      'lat': serializer.toJson<double?>(lat),
+      'lng': serializer.toJson<double?>(lng),
+    };
+  }
+
+  TripPhoto copyWith({
+    int? id,
+    int? trackId,
+    String? path,
+    DateTime? takenAt,
+    Value<double?> lat = const Value.absent(),
+    Value<double?> lng = const Value.absent(),
+  }) => TripPhoto(
+    id: id ?? this.id,
+    trackId: trackId ?? this.trackId,
+    path: path ?? this.path,
+    takenAt: takenAt ?? this.takenAt,
+    lat: lat.present ? lat.value : this.lat,
+    lng: lng.present ? lng.value : this.lng,
+  );
+  TripPhoto copyWithCompanion(TripPhotosCompanion data) {
+    return TripPhoto(
+      id: data.id.present ? data.id.value : this.id,
+      trackId: data.trackId.present ? data.trackId.value : this.trackId,
+      path: data.path.present ? data.path.value : this.path,
+      takenAt: data.takenAt.present ? data.takenAt.value : this.takenAt,
+      lat: data.lat.present ? data.lat.value : this.lat,
+      lng: data.lng.present ? data.lng.value : this.lng,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('TripPhoto(')
+          ..write('id: $id, ')
+          ..write('trackId: $trackId, ')
+          ..write('path: $path, ')
+          ..write('takenAt: $takenAt, ')
+          ..write('lat: $lat, ')
+          ..write('lng: $lng')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, trackId, path, takenAt, lat, lng);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is TripPhoto &&
+          other.id == this.id &&
+          other.trackId == this.trackId &&
+          other.path == this.path &&
+          other.takenAt == this.takenAt &&
+          other.lat == this.lat &&
+          other.lng == this.lng);
+}
+
+class TripPhotosCompanion extends UpdateCompanion<TripPhoto> {
+  final Value<int> id;
+  final Value<int> trackId;
+  final Value<String> path;
+  final Value<DateTime> takenAt;
+  final Value<double?> lat;
+  final Value<double?> lng;
+  const TripPhotosCompanion({
+    this.id = const Value.absent(),
+    this.trackId = const Value.absent(),
+    this.path = const Value.absent(),
+    this.takenAt = const Value.absent(),
+    this.lat = const Value.absent(),
+    this.lng = const Value.absent(),
+  });
+  TripPhotosCompanion.insert({
+    this.id = const Value.absent(),
+    required int trackId,
+    required String path,
+    required DateTime takenAt,
+    this.lat = const Value.absent(),
+    this.lng = const Value.absent(),
+  }) : trackId = Value(trackId),
+       path = Value(path),
+       takenAt = Value(takenAt);
+  static Insertable<TripPhoto> custom({
+    Expression<int>? id,
+    Expression<int>? trackId,
+    Expression<String>? path,
+    Expression<DateTime>? takenAt,
+    Expression<double>? lat,
+    Expression<double>? lng,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (trackId != null) 'track_id': trackId,
+      if (path != null) 'path': path,
+      if (takenAt != null) 'taken_at': takenAt,
+      if (lat != null) 'lat': lat,
+      if (lng != null) 'lng': lng,
+    });
+  }
+
+  TripPhotosCompanion copyWith({
+    Value<int>? id,
+    Value<int>? trackId,
+    Value<String>? path,
+    Value<DateTime>? takenAt,
+    Value<double?>? lat,
+    Value<double?>? lng,
+  }) {
+    return TripPhotosCompanion(
+      id: id ?? this.id,
+      trackId: trackId ?? this.trackId,
+      path: path ?? this.path,
+      takenAt: takenAt ?? this.takenAt,
+      lat: lat ?? this.lat,
+      lng: lng ?? this.lng,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (trackId.present) {
+      map['track_id'] = Variable<int>(trackId.value);
+    }
+    if (path.present) {
+      map['path'] = Variable<String>(path.value);
+    }
+    if (takenAt.present) {
+      map['taken_at'] = Variable<DateTime>(takenAt.value);
+    }
+    if (lat.present) {
+      map['lat'] = Variable<double>(lat.value);
+    }
+    if (lng.present) {
+      map['lng'] = Variable<double>(lng.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('TripPhotosCompanion(')
+          ..write('id: $id, ')
+          ..write('trackId: $trackId, ')
+          ..write('path: $path, ')
+          ..write('takenAt: $takenAt, ')
+          ..write('lat: $lat, ')
+          ..write('lng: $lng')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$LocalDb extends GeneratedDatabase {
   _$LocalDb(QueryExecutor e) : super(e);
   $LocalDbManager get managers => $LocalDbManager(this);
@@ -3963,6 +4350,7 @@ abstract class _$LocalDb extends GeneratedDatabase {
   late final $TracksTable tracks = $TracksTable(this);
   late final $TrackPointsTable trackPoints = $TrackPointsTable(this);
   late final $WaypointsTable waypoints = $WaypointsTable(this);
+  late final $TripPhotosTable tripPhotos = $TripPhotosTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -3975,6 +4363,7 @@ abstract class _$LocalDb extends GeneratedDatabase {
     tracks,
     trackPoints,
     waypoints,
+    tripPhotos,
   ];
 }
 
@@ -5366,6 +5755,24 @@ final class $$TracksTableReferences
       manager.$state.copyWith(prefetchedData: cache),
     );
   }
+
+  static MultiTypedResultKey<$TripPhotosTable, List<TripPhoto>>
+  _tripPhotosRefsTable(_$LocalDb db) => MultiTypedResultKey.fromTable(
+    db.tripPhotos,
+    aliasName: 'tracks__id__trip_photos__track_id',
+  );
+
+  $$TripPhotosTableProcessedTableManager get tripPhotosRefs {
+    final manager = $$TripPhotosTableTableManager(
+      $_db,
+      $_db.tripPhotos,
+    ).filter((f) => f.trackId.id.sqlEquals($_itemColumn<int>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_tripPhotosRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
 }
 
 class $$TracksTableFilterComposer extends Composer<_$LocalDb, $TracksTable> {
@@ -5417,6 +5824,31 @@ class $$TracksTableFilterComposer extends Composer<_$LocalDb, $TracksTable> {
           }) => $$TrackPointsTableFilterComposer(
             $db: $db,
             $table: $db.trackPoints,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> tripPhotosRefs(
+    Expression<bool> Function($$TripPhotosTableFilterComposer f) f,
+  ) {
+    final $$TripPhotosTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.tripPhotos,
+      getReferencedColumn: (t) => t.trackId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$TripPhotosTableFilterComposer(
+            $db: $db,
+            $table: $db.tripPhotos,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -5509,6 +5941,31 @@ class $$TracksTableAnnotationComposer
     );
     return f(composer);
   }
+
+  Expression<T> tripPhotosRefs<T extends Object>(
+    Expression<T> Function($$TripPhotosTableAnnotationComposer a) f,
+  ) {
+    final $$TripPhotosTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.tripPhotos,
+      getReferencedColumn: (t) => t.trackId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$TripPhotosTableAnnotationComposer(
+            $db: $db,
+            $table: $db.tripPhotos,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
 }
 
 class $$TracksTableTableManager
@@ -5524,7 +5981,7 @@ class $$TracksTableTableManager
           $$TracksTableUpdateCompanionBuilder,
           (Track, $$TracksTableReferences),
           Track,
-          PrefetchHooks Function({bool trackPointsRefs})
+          PrefetchHooks Function({bool trackPointsRefs, bool tripPhotosRefs})
         > {
   $$TracksTableTableManager(_$LocalDb db, $TracksTable table)
     : super(
@@ -5573,36 +6030,61 @@ class $$TracksTableTableManager
                 ),
               )
               .toList(),
-          prefetchHooksCallback: ({trackPointsRefs = false}) {
-            return PrefetchHooks(
-              db: db,
-              explicitlyWatchedTables: [if (trackPointsRefs) db.trackPoints],
-              addJoins: null,
-              getPrefetchedDataCallback: (items) async {
-                return [
-                  if (trackPointsRefs)
-                    await $_getPrefetchedDataByColumns<
-                      Track,
-                      $TracksTable,
-                      TrackPoint,
-                      $TrackPointsTable
-                    >(
-                      currentTable: table,
-                      referencedTable: $$TracksTableReferences
-                          ._trackPointsRefsTable(db),
-                      managerFromTypedResult: (p0) => $$TracksTableReferences(
-                        db,
-                        table,
-                        p0,
-                      ).trackPointsRefs,
-                      currentColumn: 'id',
-                      referencedColumn: 'track_id',
-                      typedResults: items,
-                    ),
-                ];
+          prefetchHooksCallback:
+              ({trackPointsRefs = false, tripPhotosRefs = false}) {
+                return PrefetchHooks(
+                  db: db,
+                  explicitlyWatchedTables: [
+                    if (trackPointsRefs) db.trackPoints,
+                    if (tripPhotosRefs) db.tripPhotos,
+                  ],
+                  addJoins: null,
+                  getPrefetchedDataCallback: (items) async {
+                    return [
+                      if (trackPointsRefs)
+                        await $_getPrefetchedDataByColumns<
+                          Track,
+                          $TracksTable,
+                          TrackPoint,
+                          $TrackPointsTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$TracksTableReferences
+                              ._trackPointsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$TracksTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).trackPointsRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'track_id',
+                          typedResults: items,
+                        ),
+                      if (tripPhotosRefs)
+                        await $_getPrefetchedDataByColumns<
+                          Track,
+                          $TracksTable,
+                          TripPhoto,
+                          $TripPhotosTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$TracksTableReferences
+                              ._tripPhotosRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$TracksTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).tripPhotosRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'track_id',
+                          typedResults: items,
+                        ),
+                    ];
+                  },
+                );
               },
-            );
-          },
         ),
       );
 }
@@ -5619,7 +6101,7 @@ typedef $$TracksTableProcessedTableManager =
       $$TracksTableUpdateCompanionBuilder,
       (Track, $$TracksTableReferences),
       Track,
-      PrefetchHooks Function({bool trackPointsRefs})
+      PrefetchHooks Function({bool trackPointsRefs, bool tripPhotosRefs})
     >;
 typedef $$TrackPointsTableCreateCompanionBuilder =
     TrackPointsCompanion Function({
@@ -6163,6 +6645,332 @@ typedef $$WaypointsTableProcessedTableManager =
       Waypoint,
       PrefetchHooks Function()
     >;
+typedef $$TripPhotosTableCreateCompanionBuilder = TripPhotosCompanion Function({
+  Value<int> id,
+  required int trackId,
+  required String path,
+  required DateTime takenAt,
+  Value<double?> lat,
+  Value<double?> lng,
+});
+typedef $$TripPhotosTableUpdateCompanionBuilder = TripPhotosCompanion Function({
+  Value<int> id,
+  Value<int> trackId,
+  Value<String> path,
+  Value<DateTime> takenAt,
+  Value<double?> lat,
+  Value<double?> lng,
+});
+
+final class $$TripPhotosTableReferences
+    extends BaseReferences<_$LocalDb, $TripPhotosTable, TripPhoto> {
+  $$TripPhotosTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static $TracksTable _trackIdTable(_$LocalDb db) =>
+      db.tracks.createAlias('trip_photos__track_id__tracks__id');
+
+  $$TracksTableProcessedTableManager get trackId {
+    final $_column = $_itemColumn<int>('track_id')!;
+
+    final manager = $$TracksTableTableManager(
+      $_db,
+      $_db.tracks,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_trackIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$TripPhotosTableFilterComposer
+    extends Composer<_$LocalDb, $TripPhotosTable> {
+  $$TripPhotosTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get path => $composableBuilder(
+    column: $table.path,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get takenAt => $composableBuilder(
+    column: $table.takenAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get lat => $composableBuilder(
+    column: $table.lat,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get lng => $composableBuilder(
+    column: $table.lng,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$TracksTableFilterComposer get trackId {
+    final $$TracksTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.trackId,
+      referencedTable: $db.tracks,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$TracksTableFilterComposer(
+            $db: $db,
+            $table: $db.tracks,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$TripPhotosTableOrderingComposer
+    extends Composer<_$LocalDb, $TripPhotosTable> {
+  $$TripPhotosTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get path => $composableBuilder(
+    column: $table.path,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get takenAt => $composableBuilder(
+    column: $table.takenAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get lat => $composableBuilder(
+    column: $table.lat,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get lng => $composableBuilder(
+    column: $table.lng,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$TracksTableOrderingComposer get trackId {
+    final $$TracksTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.trackId,
+      referencedTable: $db.tracks,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$TracksTableOrderingComposer(
+            $db: $db,
+            $table: $db.tracks,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$TripPhotosTableAnnotationComposer
+    extends Composer<_$LocalDb, $TripPhotosTable> {
+  $$TripPhotosTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get path =>
+      $composableBuilder(column: $table.path, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get takenAt =>
+      $composableBuilder(column: $table.takenAt, builder: (column) => column);
+
+  GeneratedColumn<double> get lat =>
+      $composableBuilder(column: $table.lat, builder: (column) => column);
+
+  GeneratedColumn<double> get lng =>
+      $composableBuilder(column: $table.lng, builder: (column) => column);
+
+  $$TracksTableAnnotationComposer get trackId {
+    final $$TracksTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.trackId,
+      referencedTable: $db.tracks,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$TracksTableAnnotationComposer(
+            $db: $db,
+            $table: $db.tracks,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$TripPhotosTableTableManager
+    extends
+        RootTableManager<
+          _$LocalDb,
+          $TripPhotosTable,
+          TripPhoto,
+          $$TripPhotosTableFilterComposer,
+          $$TripPhotosTableOrderingComposer,
+          $$TripPhotosTableAnnotationComposer,
+          $$TripPhotosTableCreateCompanionBuilder,
+          $$TripPhotosTableUpdateCompanionBuilder,
+          (TripPhoto, $$TripPhotosTableReferences),
+          TripPhoto,
+          PrefetchHooks Function({bool trackId})
+        > {
+  $$TripPhotosTableTableManager(_$LocalDb db, $TripPhotosTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$TripPhotosTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$TripPhotosTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$TripPhotosTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<int> trackId = const Value.absent(),
+                Value<String> path = const Value.absent(),
+                Value<DateTime> takenAt = const Value.absent(),
+                Value<double?> lat = const Value.absent(),
+                Value<double?> lng = const Value.absent(),
+              }) => TripPhotosCompanion(
+                id: id,
+                trackId: trackId,
+                path: path,
+                takenAt: takenAt,
+                lat: lat,
+                lng: lng,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required int trackId,
+                required String path,
+                required DateTime takenAt,
+                Value<double?> lat = const Value.absent(),
+                Value<double?> lng = const Value.absent(),
+              }) => TripPhotosCompanion.insert(
+                id: id,
+                trackId: trackId,
+                path: path,
+                takenAt: takenAt,
+                lat: lat,
+                lng: lng,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$TripPhotosTable, TripPhoto>(table),
+                  $$TripPhotosTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({trackId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (trackId) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.trackId,
+                        referencedTable: $$TripPhotosTableReferences
+                            ._trackIdTable(db),
+                        referencedColumn: $$TripPhotosTableReferences
+                            ._trackIdTable(db)
+                            .id,
+                      ) as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$TripPhotosTableProcessedTableManager =
+    ProcessedTableManager<
+      _$LocalDb,
+      $TripPhotosTable,
+      TripPhoto,
+      $$TripPhotosTableFilterComposer,
+      $$TripPhotosTableOrderingComposer,
+      $$TripPhotosTableAnnotationComposer,
+      $$TripPhotosTableCreateCompanionBuilder,
+      $$TripPhotosTableUpdateCompanionBuilder,
+      (TripPhoto, $$TripPhotosTableReferences),
+      TripPhoto,
+      PrefetchHooks Function({bool trackId})
+    >;
 
 class $LocalDbManager {
   final _$LocalDb _db;
@@ -6181,4 +6989,6 @@ class $LocalDbManager {
       $$TrackPointsTableTableManager(_db, _db.trackPoints);
   $$WaypointsTableTableManager get waypoints =>
       $$WaypointsTableTableManager(_db, _db.waypoints);
+  $$TripPhotosTableTableManager get tripPhotos =>
+      $$TripPhotosTableTableManager(_db, _db.tripPhotos);
 }
