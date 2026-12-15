@@ -36,14 +36,8 @@ class GearScreen extends ConsumerWidget {
               labelColor: Colors.white,
               unselectedLabelColor: Colors.white.withValues(alpha: 0.7),
               tabs: [
-                Tab(
-                  icon: const Icon(Icons.phishing_rounded),
-                  text: l.gearTabGear,
-                ),
-                Tab(
-                  icon: const Icon(Icons.build_outlined),
-                  text: l.gearTabUpkeep,
-                ),
+                _CompactTab(icon: Icons.phishing_rounded, text: l.gearTabGear),
+                _CompactTab(icon: Icons.build_outlined, text: l.gearTabUpkeep),
               ],
             ),
           ),
@@ -73,6 +67,26 @@ class GearScreen extends ConsumerWidget {
       ),
     );
   }
+}
+
+/// Icon and label side by side, so the tab bar takes one short row.
+class _CompactTab extends StatelessWidget {
+  const _CompactTab({required this.icon, required this.text});
+  final IconData icon;
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Tab(
+    height: 44,
+    child: Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Icon(icon, size: 20),
+        const SizedBox(width: KoooiTokens.space2),
+        Flexible(child: Text(text, overflow: TextOverflow.ellipsis)),
+      ],
+    ),
+  );
 }
 
 class _LoadError extends StatelessWidget {
@@ -132,10 +146,12 @@ class _GearTab extends ConsumerWidget {
               if (items.isEmpty)
                 EmptyState(
                   title: l.gearEmptyTitle,
+                  bodyColor: GearColors.textSoft,
+                  compact: true,
                   body: l.gearEmptyBody,
                   picture: const Icon(
                     Icons.backpack_outlined,
-                    size: 72,
+                    size: 56,
                     color: GearColors.cyan,
                   ),
                 ),
@@ -710,10 +726,12 @@ class _UpkeepTabState extends ConsumerState<_UpkeepTab> {
                 const SizedBox(height: KoooiTokens.space4),
                 EmptyState(
                   title: l.gearUpkeepEmptyTitle,
+                  bodyColor: GearColors.textSoft,
+                  compact: true,
                   body: l.gearUpkeepEmptyBody,
                   picture: const Icon(
                     Icons.build_circle_outlined,
-                    size: 72,
+                    size: 56,
                     color: GearColors.cyan,
                   ),
                 ),

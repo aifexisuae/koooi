@@ -149,7 +149,7 @@ class GearSectionLabel extends StatelessWidget {
   Widget build(BuildContext context) => Padding(
     padding: const EdgeInsetsDirectional.fromSTEB(
       KoooiTokens.space1,
-      KoooiTokens.space4,
+      KoooiTokens.space3,
       KoooiTokens.space1,
       KoooiTokens.space2,
     ),
