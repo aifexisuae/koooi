@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 import 'dart:async';
 
 import 'package:koooi/data/device_location.dart';
@@ -640,12 +641,26 @@ void main() {
       200,
       scrollable: scroll,
     );
+    // Three days show at a time; the rest scroll inside the list.
+    final list = find.byKey(const Key('forecastList'));
+    await tester.ensureVisible(list);
+    await tester.pumpAndSettle();
+    expect(tester.getSize(list).height, 3 * 76.0);
+    final days = tester
+        .state<ScrollableState>(
+          find.descendant(of: list, matching: find.byType(Scrollable)),
+        )
+        .position;
+    Future<void> showDay(int i) async {
+      days.jumpTo(math.min(i * 76.0, days.maxScrollExtent));
+      await tester.pumpAndSettle();
+      final top = tester.getTopLeft(list).dy;
+      final dayTop = tester.getTopLeft(find.byKey(Key('forecastDay-$i'))).dy;
+      expect(dayTop, inInclusiveRange(top, top + 2 * 76.0));
+    }
+
     // Day 9 is the last the wave model reaches; day 13 has no swell.
-    await tester.scrollUntilVisible(
-      find.byKey(const Key('forecastDay-8')),
-      200,
-      scrollable: scroll,
-    );
+    await showDay(8);
     expect(
       find.descendant(
         of: find.byKey(const Key('forecastDay-8')),
@@ -653,11 +668,7 @@ void main() {
       ),
       findsOneWidget,
     );
-    await tester.scrollUntilVisible(
-      find.byKey(const Key('forecastDay-15')),
-      200,
-      scrollable: scroll,
-    );
+    await showDay(12);
     expect(
       find.descendant(
         of: find.byKey(const Key('forecastDay-12')),
@@ -665,6 +676,7 @@ void main() {
       ),
       findsOneWidget,
     );
+    await showDay(15);
     await tester.scrollUntilVisible(
       find.byKey(const Key('swellNoData')),
       200,

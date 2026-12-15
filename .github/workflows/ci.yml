@@ -27,6 +27,8 @@ jobs:
       - name: Design tokens up to date and contrast OK
         if: hashFiles('scripts/build-tokens.mjs') != ''
         run: node scripts/build-tokens.mjs --check
+      - name: Edge Function unit tests
+        run: npm run functions:test
       - run: npm run web:lint
       - run: npm run web:typecheck
       - run: npm run web:build

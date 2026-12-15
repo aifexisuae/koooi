@@ -243,6 +243,24 @@ abstract class AppLocalizations {
   /// **'Sign-in is not available yet. We are still setting up accounts.'**
   String get signInUnavailable;
 
+  /// No description provided for @continueWithGoogle.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with Google'**
+  String get continueWithGoogle;
+
+  /// No description provided for @signInOr.
+  ///
+  /// In en, this message translates to:
+  /// **'or'**
+  String get signInOr;
+
+  /// No description provided for @errorGoogle.
+  ///
+  /// In en, this message translates to:
+  /// **'Google sign-in did not finish. Please try again.'**
+  String get errorGoogle;
+
   /// No description provided for @setupTitle.
   ///
   /// In en, this message translates to:
@@ -3434,6 +3452,252 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Fill from forecast'**
   String get logWeatherFill;
+
+  /// No description provided for @weekTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Best days this week'**
+  String get weekTitle;
+
+  /// No description provided for @weekRating.
+  ///
+  /// In en, this message translates to:
+  /// **'{rating, select, excellent{Excellent} good{Good} fair{Fair} other{Poor}}'**
+  String weekRating(String rating);
+
+  /// No description provided for @weekToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get weekToday;
+
+  /// No description provided for @weekSwell.
+  ///
+  /// In en, this message translates to:
+  /// **'{rating, select, excellent{Calm swell} good{Light swell} fair{Moderate swell} other{Rough swell}}'**
+  String weekSwell(String rating);
+
+  /// No description provided for @weekWind.
+  ///
+  /// In en, this message translates to:
+  /// **'{rating, select, excellent{Light wind} good{Gentle wind} fair{Fresh wind} other{Strong wind}}'**
+  String weekWind(String rating);
+
+  /// No description provided for @weekTideTurn.
+  ///
+  /// In en, this message translates to:
+  /// **'{window, select, dawn{Dawn tide turn} other{Dusk tide turn}}'**
+  String weekTideTurn(String window);
+
+  /// No description provided for @weekNoPrimeTide.
+  ///
+  /// In en, this message translates to:
+  /// **'No tide turn at dawn or dusk'**
+  String get weekNoPrimeTide;
+
+  /// No description provided for @weekMoonPhase.
+  ///
+  /// In en, this message translates to:
+  /// **'{phase, select, new{New moon} full{Full moon} first_quarter{First quarter moon} last_quarter{Last quarter moon} other{Between moon phases}}'**
+  String weekMoonPhase(String phase);
+
+  /// No description provided for @weekMoonDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =0{today} =1{1 day away} other{{days} days away}}'**
+  String weekMoonDays(int days);
+
+  /// No description provided for @weekExplain.
+  ///
+  /// In en, this message translates to:
+  /// **'Scored from tides 35%, swell 30%, wind 25% and moon 10%. A guide only, not safety advice.'**
+  String get weekExplain;
+
+  /// No description provided for @weekDayLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{day}: {rating}'**
+  String weekDayLabel(String day, String rating);
+
+  /// No description provided for @checklistStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start trip checklist'**
+  String get checklistStart;
+
+  /// No description provided for @checklistTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Trip checklist'**
+  String get checklistTitle;
+
+  /// No description provided for @checklistPickIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a list for this trip. Tick things off as you pack.'**
+  String get checklistPickIntro;
+
+  /// No description provided for @checklistNoteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Where are you going? (optional)'**
+  String get checklistNoteHint;
+
+  /// No description provided for @checklistItemCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 item} other{{count} items}}'**
+  String checklistItemCount(int count);
+
+  /// No description provided for @checklistProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} ready'**
+  String checklistProgress(int done, int total);
+
+  /// No description provided for @checklistHeadOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Head out'**
+  String get checklistHeadOut;
+
+  /// No description provided for @checklistHeadedOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Headed out {when}'**
+  String checklistHeadedOut(String when);
+
+  /// No description provided for @checklistSafeTrip.
+  ///
+  /// In en, this message translates to:
+  /// **'Have a safe trip. Tight lines!'**
+  String get checklistSafeTrip;
+
+  /// No description provided for @checklistRecent.
+  ///
+  /// In en, this message translates to:
+  /// **'Trip checklists'**
+  String get checklistRecent;
+
+  /// No description provided for @checklistEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No checklists yet. Start one before your next trip.'**
+  String get checklistEmpty;
+
+  /// No description provided for @checklistSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to use trip checklists'**
+  String get checklistSignIn;
+
+  /// No description provided for @checklistSignInBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your checklists are saved to your account and only you can see them.'**
+  String get checklistSignInBody;
+
+  /// No description provided for @checklistDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete checklist'**
+  String get checklistDelete;
+
+  /// No description provided for @regulationsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Fishing rules'**
+  String get regulationsTitle;
+
+  /// No description provided for @regulationsIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Seasons, size limits, gear rules and licences for where you fish. Always check the official notice too.'**
+  String get regulationsIntro;
+
+  /// No description provided for @regulationCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'{category, select, season{Season} size_limit{Size limit} bag_limit{Bag limit} gear_restriction{Gear rule} licence{Licence} other{General}}'**
+  String regulationCategory(String category);
+
+  /// No description provided for @regulationsAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get regulationsAll;
+
+  /// No description provided for @regulationsAllRegions.
+  ///
+  /// In en, this message translates to:
+  /// **'All regions'**
+  String get regulationsAllRegions;
+
+  /// No description provided for @regulationsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No rules to show yet.'**
+  String get regulationsEmpty;
+
+  /// No description provided for @regulationsFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'From {date}'**
+  String regulationsFrom(String date);
+
+  /// No description provided for @regulationsBetween.
+  ///
+  /// In en, this message translates to:
+  /// **'{from} to {until}'**
+  String regulationsBetween(String from, String until);
+
+  /// No description provided for @regulationsIndicative.
+  ///
+  /// In en, this message translates to:
+  /// **'Placeholder: verify'**
+  String get regulationsIndicative;
+
+  /// No description provided for @regulationsInForce.
+  ///
+  /// In en, this message translates to:
+  /// **'In force now'**
+  String get regulationsInForce;
+
+  /// No description provided for @regulationsInForceNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Fishing rule in force now'**
+  String get regulationsInForceNow;
+
+  /// No description provided for @regulationsNew.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{New fishing rule} other{{count} new fishing rules}}'**
+  String regulationsNew(int count);
+
+  /// No description provided for @regulationsSeeAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to see the rules'**
+  String get regulationsSeeAll;
+
+  /// No description provided for @regulationsGotIt.
+  ///
+  /// In en, this message translates to:
+  /// **'Got it'**
+  String get regulationsGotIt;
+
+  /// No description provided for @regulationsSeen.
+  ///
+  /// In en, this message translates to:
+  /// **'Seen'**
+  String get regulationsSeen;
+
+  /// No description provided for @regulationsDisclaimer.
+  ///
+  /// In en, this message translates to:
+  /// **'A guide only, not legal advice. Rules change: the official notice from the fisheries department always wins.'**
+  String get regulationsDisclaimer;
 
   /// No description provided for @gearTitle.
   ///

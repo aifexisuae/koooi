@@ -61,7 +61,7 @@ CI runs the same steps in `.github/workflows/db.yml` against a throwaway local s
 - Only the `public` schema is exposed (GraphQL schema removed).
 - Email confirmation on; password change needs a recent sign-in; passwords at least 10 characters with upper, lower and digits.
 - TOTP MFA enabled locally so admin MFA flows can be built and tested.
-- Auth redirects allowed only to `localhost:3000`.
+- Auth redirects allowed only to `localhost:3000` and the mobile app's `com.aifexis.koooi://login-callback`.
 
 These affect the local stack only. Matching hosted settings are a separate change that needs owner approval.
 

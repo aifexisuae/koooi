@@ -86,6 +86,15 @@ class AppLocalizationsEn extends AppLocalizations {
       'Sign-in is not available yet. We are still setting up accounts.';
 
   @override
+  String get continueWithGoogle => 'Continue with Google';
+
+  @override
+  String get signInOr => 'or';
+
+  @override
+  String get errorGoogle => 'Google sign-in did not finish. Please try again.';
+
+  @override
   String get setupTitle => 'Set up your profile';
 
   @override
@@ -1891,6 +1900,219 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get logWeatherFill => 'Fill from forecast';
+
+  @override
+  String get weekTitle => 'Best days this week';
+
+  @override
+  String weekRating(String rating) {
+    String _temp0 = intl.Intl.selectLogic(rating, {
+      'excellent': 'Excellent',
+      'good': 'Good',
+      'fair': 'Fair',
+      'other': 'Poor',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get weekToday => 'Today';
+
+  @override
+  String weekSwell(String rating) {
+    String _temp0 = intl.Intl.selectLogic(rating, {
+      'excellent': 'Calm swell',
+      'good': 'Light swell',
+      'fair': 'Moderate swell',
+      'other': 'Rough swell',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String weekWind(String rating) {
+    String _temp0 = intl.Intl.selectLogic(rating, {
+      'excellent': 'Light wind',
+      'good': 'Gentle wind',
+      'fair': 'Fresh wind',
+      'other': 'Strong wind',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String weekTideTurn(String window) {
+    String _temp0 = intl.Intl.selectLogic(window, {
+      'dawn': 'Dawn tide turn',
+      'other': 'Dusk tide turn',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get weekNoPrimeTide => 'No tide turn at dawn or dusk';
+
+  @override
+  String weekMoonPhase(String phase) {
+    String _temp0 = intl.Intl.selectLogic(phase, {
+      'new': 'New moon',
+      'full': 'Full moon',
+      'first_quarter': 'First quarter moon',
+      'last_quarter': 'Last quarter moon',
+      'other': 'Between moon phases',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String weekMoonDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days away',
+      one: '1 day away',
+      zero: 'today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get weekExplain =>
+      'Scored from tides 35%, swell 30%, wind 25% and moon 10%. A guide only, not safety advice.';
+
+  @override
+  String weekDayLabel(String day, String rating) {
+    return '$day: $rating';
+  }
+
+  @override
+  String get checklistStart => 'Start trip checklist';
+
+  @override
+  String get checklistTitle => 'Trip checklist';
+
+  @override
+  String get checklistPickIntro =>
+      'Pick a list for this trip. Tick things off as you pack.';
+
+  @override
+  String get checklistNoteHint => 'Where are you going? (optional)';
+
+  @override
+  String checklistItemCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items',
+      one: '1 item',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String checklistProgress(int done, int total) {
+    return '$done of $total ready';
+  }
+
+  @override
+  String get checklistHeadOut => 'Head out';
+
+  @override
+  String checklistHeadedOut(String when) {
+    return 'Headed out $when';
+  }
+
+  @override
+  String get checklistSafeTrip => 'Have a safe trip. Tight lines!';
+
+  @override
+  String get checklistRecent => 'Trip checklists';
+
+  @override
+  String get checklistEmpty =>
+      'No checklists yet. Start one before your next trip.';
+
+  @override
+  String get checklistSignIn => 'Sign in to use trip checklists';
+
+  @override
+  String get checklistSignInBody =>
+      'Your checklists are saved to your account and only you can see them.';
+
+  @override
+  String get checklistDelete => 'Delete checklist';
+
+  @override
+  String get regulationsTitle => 'Fishing rules';
+
+  @override
+  String get regulationsIntro =>
+      'Seasons, size limits, gear rules and licences for where you fish. Always check the official notice too.';
+
+  @override
+  String regulationCategory(String category) {
+    String _temp0 = intl.Intl.selectLogic(category, {
+      'season': 'Season',
+      'size_limit': 'Size limit',
+      'bag_limit': 'Bag limit',
+      'gear_restriction': 'Gear rule',
+      'licence': 'Licence',
+      'other': 'General',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get regulationsAll => 'All';
+
+  @override
+  String get regulationsAllRegions => 'All regions';
+
+  @override
+  String get regulationsEmpty => 'No rules to show yet.';
+
+  @override
+  String regulationsFrom(String date) {
+    return 'From $date';
+  }
+
+  @override
+  String regulationsBetween(String from, String until) {
+    return '$from to $until';
+  }
+
+  @override
+  String get regulationsIndicative => 'Placeholder: verify';
+
+  @override
+  String get regulationsInForce => 'In force now';
+
+  @override
+  String get regulationsInForceNow => 'Fishing rule in force now';
+
+  @override
+  String regulationsNew(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count new fishing rules',
+      one: 'New fishing rule',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get regulationsSeeAll => 'Tap to see the rules';
+
+  @override
+  String get regulationsGotIt => 'Got it';
+
+  @override
+  String get regulationsSeen => 'Seen';
+
+  @override
+  String get regulationsDisclaimer =>
+      'A guide only, not legal advice. Rules change: the official notice from the fisheries department always wins.';
 
   @override
   String get gearTitle => 'My gear';

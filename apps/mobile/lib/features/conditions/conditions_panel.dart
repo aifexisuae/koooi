@@ -885,14 +885,16 @@ class ForecastStrip extends StatelessWidget {
       key: const Key('forecastStrip'),
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        for (final (i, d) in days.indexed)
-          _DayCard(
+        _DayList(
+          count: days.length,
+          itemBuilder: (i) => _DayCard(
             key: Key('forecastDay-$i'),
-            day: d,
-            today: DateUtils.isSameDay(d.date, today),
+            day: days[i],
+            today: DateUtils.isSameDay(days[i].date, today),
             lo: lo,
             hi: hi,
           ),
+        ),
         Padding(
           padding: const EdgeInsetsDirectional.only(start: 4, top: 2),
           child: Wrap(
@@ -943,6 +945,60 @@ class ForecastStrip extends StatelessWidget {
           ),
         ],
       ],
+    );
+  }
+}
+
+/// Shows [visibleRows] day cards and scrolls the rest inside a fixed box,
+/// with the scrollbar always showing so it is clear more days are below.
+class _DayList extends StatefulWidget {
+  const _DayList({required this.count, required this.itemBuilder});
+  final int count;
+  final Widget Function(int i) itemBuilder;
+
+  static const visibleRows = 3;
+
+  /// A day card's height plus its bottom margin (see [_DayCard]).
+  static const rowExtent = 68.0 + KoooiTokens.space2;
+
+  @override
+  State<_DayList> createState() => _DayListState();
+}
+
+class _DayListState extends State<_DayList> {
+  final _controller = ScrollController();
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (widget.count <= _DayList.visibleRows) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          for (var i = 0; i < widget.count; i++) widget.itemBuilder(i),
+        ],
+      );
+    }
+    return SizedBox(
+      key: const Key('forecastList'),
+      height: _DayList.rowExtent * _DayList.visibleRows,
+      child: Scrollbar(
+        controller: _controller,
+        thumbVisibility: true,
+        child: ListView.builder(
+          controller: _controller,
+          primary: false,
+          padding: const EdgeInsetsDirectional.only(end: 10),
+          itemExtent: _DayList.rowExtent,
+          itemCount: widget.count,
+          itemBuilder: (context, i) => widget.itemBuilder(i),
+        ),
+      ),
     );
   }
 }

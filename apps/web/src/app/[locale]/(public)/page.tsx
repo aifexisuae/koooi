@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import { HeroWave, Icon, IconTile } from "@/components/brand";
 import { MoonCard } from "@/components/moon-card";
+import { WeekForecast } from "@/components/week-forecast";
 import {
   Card,
   PrototypeNotice,
@@ -11,6 +12,9 @@ import {
   SpeciesTile,
 } from "@/components/ui";
 import { getLocale, getMessages } from "@/i18n/messages";
+import { defaultForecastPoint, loadWeek } from "@/lib/conditions";
+import { loadRegulations } from "@/lib/regulations";
+import { authEnabled } from "@/lib/supabase/config";
 import {
   advisory,
   catches,
@@ -27,6 +31,10 @@ import { fill, fmtDate, fmtNumber } from "@/prototype/format";
 export default async function Home() {
   const locale = await getLocale();
   const t = await getMessages();
+  const week = await loadWeek(defaultForecastPoint.lat, defaultForecastPoint.lng);
+  // New rules, or a season in force, for the banner (as a guest sees them).
+  const highlighted = (await loadRegulations(locale)).filter((r) => r.highlight);
+  const season = highlighted.find((r) => r.category === "season" && r.in_force);
   return (
     <div className="flex flex-col gap-4">
       <header className="on-primary hero-gradient relative overflow-hidden rounded-hero px-6 pt-8 pb-14 text-on-primary md:px-10">
@@ -37,6 +45,31 @@ export default async function Home() {
         <HeroWave />
       </header>
       <PrototypeNotice t={t} />
+      {highlighted.length > 0 && (
+        <Link
+          href={`/${locale}/regulations`}
+          className="flex items-start gap-3 rounded-card border-[1.5px] border-sun-200 bg-sun-100 p-4 hover:brightness-105"
+        >
+          <Icon name="alert" className="size-6 shrink-0 text-warning" />
+          <span className="flex flex-col">
+            <span className="font-bold text-warning">
+              {season ? t.regulationsPage.bannerInForce : t.regulationsPage.bannerNew}
+            </span>
+            <span className="font-semibold">{(season ?? highlighted[0]).title}</span>
+            <span className="text-sm underline">{t.regulationsPage.bannerSee}</span>
+          </span>
+        </Link>
+      )}
+      {week.length > 0 && <WeekForecast week={week} locale={locale} t={t.week} />}
+      {authEnabled && (
+        <Link
+          href={`/${locale}/checklist`}
+          className="flex min-h-14 items-center justify-center gap-3 rounded-2xl bg-blue-100 px-5 font-bold text-primary hover:brightness-105"
+        >
+          <Icon name="check" className="size-5" />
+          {t.checklistPage.start}
+        </Link>
+      )}
 
       <aside
         aria-label={t.today.advisory}

@@ -86,6 +86,15 @@ class AppLocalizationsHi extends AppLocalizations {
       'साइन इन अभी उपलब्ध नहीं है। हम अभी खाते तैयार कर रहे हैं।';
 
   @override
+  String get continueWithGoogle => 'Google के साथ जारी रखें';
+
+  @override
+  String get signInOr => 'या';
+
+  @override
+  String get errorGoogle => 'Google साइन इन पूरा नहीं हुआ। फिर कोशिश करें।';
+
+  @override
   String get setupTitle => 'अपनी प्रोफ़ाइल सेट करें';
 
   @override
@@ -1898,6 +1907,219 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get logWeatherFill => 'पूर्वानुमान से भरें';
+
+  @override
+  String get weekTitle => 'इस हफ़्ते के सबसे अच्छे दिन';
+
+  @override
+  String weekRating(String rating) {
+    String _temp0 = intl.Intl.selectLogic(rating, {
+      'excellent': 'बेहतरीन',
+      'good': 'अच्छा',
+      'fair': 'ठीक-ठाक',
+      'other': 'ख़राब',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get weekToday => 'आज';
+
+  @override
+  String weekSwell(String rating) {
+    String _temp0 = intl.Intl.selectLogic(rating, {
+      'excellent': 'शांत लहरें',
+      'good': 'हल्की लहरें',
+      'fair': 'मध्यम लहरें',
+      'other': 'ऊँची लहरें',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String weekWind(String rating) {
+    String _temp0 = intl.Intl.selectLogic(rating, {
+      'excellent': 'हल्की हवा',
+      'good': 'धीमी हवा',
+      'fair': 'तेज़ हवा',
+      'other': 'बहुत तेज़ हवा',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String weekTideTurn(String window) {
+    String _temp0 = intl.Intl.selectLogic(window, {
+      'dawn': 'सुबह ज्वार का बदलाव',
+      'other': 'शाम ज्वार का बदलाव',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get weekNoPrimeTide => 'सुबह या शाम ज्वार का बदलाव नहीं';
+
+  @override
+  String weekMoonPhase(String phase) {
+    String _temp0 = intl.Intl.selectLogic(phase, {
+      'new': 'अमावस्या',
+      'full': 'पूर्णिमा',
+      'first_quarter': 'शुक्ल पक्ष अष्टमी',
+      'last_quarter': 'कृष्ण पक्ष अष्टमी',
+      'other': 'चंद्र कलाओं के बीच',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String weekMoonDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days दिन दूर',
+      one: '1 दिन दूर',
+      zero: 'आज',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get weekExplain =>
+      'ज्वार 35%, लहरें 30%, हवा 25% और चाँद 10% से बना स्कोर। सिर्फ़ एक अंदाज़ा, सुरक्षा सलाह नहीं।';
+
+  @override
+  String weekDayLabel(String day, String rating) {
+    return '$day: $rating';
+  }
+
+  @override
+  String get checklistStart => 'यात्रा चेकलिस्ट शुरू करें';
+
+  @override
+  String get checklistTitle => 'यात्रा चेकलिस्ट';
+
+  @override
+  String get checklistPickIntro =>
+      'इस यात्रा के लिए सूची चुनें। सामान रखते हुए टिक करते जाएँ।';
+
+  @override
+  String get checklistNoteHint => 'कहाँ जा रहे हैं? (वैकल्पिक)';
+
+  @override
+  String checklistItemCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count चीज़ें',
+      one: '1 चीज़',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String checklistProgress(int done, int total) {
+    return '$total में से $done तैयार';
+  }
+
+  @override
+  String get checklistHeadOut => 'चलें';
+
+  @override
+  String checklistHeadedOut(String when) {
+    return '$when को निकले';
+  }
+
+  @override
+  String get checklistSafeTrip => 'सुरक्षित यात्रा करें, अच्छी पकड़ हो!';
+
+  @override
+  String get checklistRecent => 'यात्रा चेकलिस्ट';
+
+  @override
+  String get checklistEmpty =>
+      'अभी कोई चेकलिस्ट नहीं। अगली यात्रा से पहले एक शुरू करें।';
+
+  @override
+  String get checklistSignIn => 'यात्रा चेकलिस्ट के लिए साइन इन करें';
+
+  @override
+  String get checklistSignInBody =>
+      'आपकी चेकलिस्ट आपके खाते में सहेजी जाती हैं और सिर्फ़ आप उन्हें देख सकते हैं।';
+
+  @override
+  String get checklistDelete => 'चेकलिस्ट हटाएँ';
+
+  @override
+  String get regulationsTitle => 'मछली पकड़ने के नियम';
+
+  @override
+  String get regulationsIntro =>
+      'जहाँ आप मछली पकड़ते हैं वहाँ के मौसम, आकार सीमा, उपकरण नियम और लाइसेंस। आधिकारिक सूचना भी ज़रूर देखें।';
+
+  @override
+  String regulationCategory(String category) {
+    String _temp0 = intl.Intl.selectLogic(category, {
+      'season': 'मौसम',
+      'size_limit': 'आकार सीमा',
+      'bag_limit': 'संख्या सीमा',
+      'gear_restriction': 'उपकरण नियम',
+      'licence': 'लाइसेंस',
+      'other': 'सामान्य',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get regulationsAll => 'सभी';
+
+  @override
+  String get regulationsAllRegions => 'सभी क्षेत्र';
+
+  @override
+  String get regulationsEmpty => 'अभी दिखाने को कोई नियम नहीं।';
+
+  @override
+  String regulationsFrom(String date) {
+    return '$date से';
+  }
+
+  @override
+  String regulationsBetween(String from, String until) {
+    return '$from से $until तक';
+  }
+
+  @override
+  String get regulationsIndicative => 'अस्थायी: पुष्टि करें';
+
+  @override
+  String get regulationsInForce => 'अभी लागू';
+
+  @override
+  String get regulationsInForceNow => 'अभी लागू नियम';
+
+  @override
+  String regulationsNew(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count नए नियम',
+      one: 'नया नियम',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get regulationsSeeAll => 'नियम देखने के लिए टैप करें';
+
+  @override
+  String get regulationsGotIt => 'समझ गया';
+
+  @override
+  String get regulationsSeen => 'देख लिया';
+
+  @override
+  String get regulationsDisclaimer =>
+      'सिर्फ़ मार्गदर्शन, क़ानूनी सलाह नहीं। नियम बदलते हैं: मत्स्य विभाग की आधिकारिक सूचना ही मान्य है।';
 
   @override
   String get gearTitle => 'मेरा गियर';

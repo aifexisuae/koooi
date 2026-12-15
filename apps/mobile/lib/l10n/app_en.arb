@@ -31,6 +31,9 @@
   "verifyCode": "Sign in",
   "useDifferentEmail": "Use a different email",
   "signInUnavailable": "Sign-in is not available yet. We are still setting up accounts.",
+  "continueWithGoogle": "Continue with Google",
+  "signInOr": "or",
+  "errorGoogle": "Google sign-in did not finish. Please try again.",
   "setupTitle": "Set up your profile",
   "setupIntro": "Tell us a little about you. You can change this later.",
   "displayName": "Display name",
@@ -954,6 +957,154 @@
   "logWeatherNone": "No live forecast for this time. Fill in what you remember.",
   "logWeatherClear": "Clear weather",
   "logWeatherFill": "Fill from forecast",
+  "weekTitle": "Best days this week",
+  "weekRating": "{rating, select, excellent{Excellent} good{Good} fair{Fair} other{Poor}}",
+  "@weekRating": {
+    "placeholders": {
+      "rating": {
+        "type": "String"
+      }
+    }
+  },
+  "weekToday": "Today",
+  "weekSwell": "{rating, select, excellent{Calm swell} good{Light swell} fair{Moderate swell} other{Rough swell}}",
+  "@weekSwell": {
+    "placeholders": {
+      "rating": {
+        "type": "String"
+      }
+    }
+  },
+  "weekWind": "{rating, select, excellent{Light wind} good{Gentle wind} fair{Fresh wind} other{Strong wind}}",
+  "@weekWind": {
+    "placeholders": {
+      "rating": {
+        "type": "String"
+      }
+    }
+  },
+  "weekTideTurn": "{window, select, dawn{Dawn tide turn} other{Dusk tide turn}}",
+  "@weekTideTurn": {
+    "placeholders": {
+      "window": {
+        "type": "String"
+      }
+    }
+  },
+  "weekNoPrimeTide": "No tide turn at dawn or dusk",
+  "weekMoonPhase": "{phase, select, new{New moon} full{Full moon} first_quarter{First quarter moon} last_quarter{Last quarter moon} other{Between moon phases}}",
+  "@weekMoonPhase": {
+    "placeholders": {
+      "phase": {
+        "type": "String"
+      }
+    }
+  },
+  "weekMoonDays": "{days, plural, =0{today} =1{1 day away} other{{days} days away}}",
+  "@weekMoonDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "weekExplain": "Scored from tides 35%, swell 30%, wind 25% and moon 10%. A guide only, not safety advice.",
+  "weekDayLabel": "{day}: {rating}",
+  "@weekDayLabel": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "rating": {
+        "type": "String"
+      }
+    }
+  },
+  "checklistStart": "Start trip checklist",
+  "checklistTitle": "Trip checklist",
+  "checklistPickIntro": "Pick a list for this trip. Tick things off as you pack.",
+  "checklistNoteHint": "Where are you going? (optional)",
+  "checklistItemCount": "{count, plural, =1{1 item} other{{count} items}}",
+  "@checklistItemCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "checklistProgress": "{done} of {total} ready",
+  "@checklistProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "checklistHeadOut": "Head out",
+  "checklistHeadedOut": "Headed out {when}",
+  "@checklistHeadedOut": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "checklistSafeTrip": "Have a safe trip. Tight lines!",
+  "checklistRecent": "Trip checklists",
+  "checklistEmpty": "No checklists yet. Start one before your next trip.",
+  "checklistSignIn": "Sign in to use trip checklists",
+  "checklistSignInBody": "Your checklists are saved to your account and only you can see them.",
+  "checklistDelete": "Delete checklist",
+  "regulationsTitle": "Fishing rules",
+  "regulationsIntro": "Seasons, size limits, gear rules and licences for where you fish. Always check the official notice too.",
+  "regulationCategory": "{category, select, season{Season} size_limit{Size limit} bag_limit{Bag limit} gear_restriction{Gear rule} licence{Licence} other{General}}",
+  "@regulationCategory": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "regulationsAll": "All",
+  "regulationsAllRegions": "All regions",
+  "regulationsEmpty": "No rules to show yet.",
+  "regulationsFrom": "From {date}",
+  "@regulationsFrom": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "regulationsBetween": "{from} to {until}",
+  "@regulationsBetween": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "until": {
+        "type": "String"
+      }
+    }
+  },
+  "regulationsIndicative": "Placeholder: verify",
+  "regulationsInForce": "In force now",
+  "regulationsInForceNow": "Fishing rule in force now",
+  "regulationsNew": "{count, plural, =1{New fishing rule} other{{count} new fishing rules}}",
+  "@regulationsNew": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "regulationsSeeAll": "Tap to see the rules",
+  "regulationsGotIt": "Got it",
+  "regulationsSeen": "Seen",
+  "regulationsDisclaimer": "A guide only, not legal advice. Rules change: the official notice from the fisheries department always wins.",
   "gearTitle": "My gear",
   "gearTileSubtitle": "Tackle, line and upkeep",
   "gearTabGear": "Gear",

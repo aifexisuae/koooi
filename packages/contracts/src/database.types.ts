@@ -239,6 +239,40 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"checklist_sessions": {
+                  Row: {
+                    "completed_at": string | null,"created_at": string,"id": string,"items": NonNullable<Json>,"template_id": string | null,"template_name": string,"trip_note": string | null,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "completed_at"?: string | null,"created_at"?: string,"id"?: string,"items": NonNullable<Json>,"template_id"?: string | null,"template_name": string,"trip_note"?: string | null,"user_id": string
+                  }
+                  Update: {
+                    "completed_at"?: string | null,"created_at"?: string,"id"?: string,"items"?: NonNullable<Json>,"template_id"?: string | null,"template_name"?: string,"trip_note"?: string | null,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "checklist_sessions_template_id_fkey"
+      columns: ["template_id"]
+isOneToOne: false
+      referencedRelation: "checklist_templates"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"checklist_templates": {
+                  Row: {
+                    "created_at": string,"fishing_type": string,"id": string,"items": NonNullable<Json>,"name": string,"name_ar": string | null,"name_hi": string | null,"name_ml": string | null,"sort_order": number,"updated_at": string,"user_id": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"fishing_type"?: string,"id"?: string,"items": NonNullable<Json>,"name": string,"name_ar"?: string | null,"name_hi"?: string | null,"name_ml"?: string | null,"sort_order"?: number,"updated_at"?: string,"user_id"?: string | null
+                  }
+                  Update: {
+                    "created_at"?: string,"fishing_type"?: string,"id"?: string,"items"?: NonNullable<Json>,"name"?: string,"name_ar"?: string | null,"name_hi"?: string | null,"name_ml"?: string | null,"sort_order"?: number,"updated_at"?: string,"user_id"?: string | null
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"club_invites": {
                   Row: {
                     "club_id": string,"code_hash": string,"created_at": string,"created_by": string | null,"expires_at": string,"id": string,"used_at": string | null,"used_by": string | null
@@ -458,6 +492,32 @@ isOneToOne: false
                   }
                   Relationships: [
                     
+                  ]
+                },"fishing_regulations": {
+                  Row: {
+                    "body_ar": string | null,"body_en": string,"body_hi": string | null,"body_ml": string | null,"category": string,"created_at": string,"created_by": string | null,"effective_from": string,"effective_until": string | null,"id": string,"indicative": boolean,"region_id": string,"species_id": string | null,"title_ar": string | null,"title_en": string,"title_hi": string | null,"title_ml": string | null,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "body_ar"?: string | null,"body_en"?: string,"body_hi"?: string | null,"body_ml"?: string | null,"category": string,"created_at"?: string,"created_by"?: string | null,"effective_from": string,"effective_until"?: string | null,"id"?: string,"indicative"?: boolean,"region_id": string,"species_id"?: string | null,"title_ar"?: string | null,"title_en": string,"title_hi"?: string | null,"title_ml"?: string | null,"updated_at"?: string
+                  }
+                  Update: {
+                    "body_ar"?: string | null,"body_en"?: string,"body_hi"?: string | null,"body_ml"?: string | null,"category"?: string,"created_at"?: string,"created_by"?: string | null,"effective_from"?: string,"effective_until"?: string | null,"id"?: string,"indicative"?: boolean,"region_id"?: string,"species_id"?: string | null,"title_ar"?: string | null,"title_en"?: string,"title_hi"?: string | null,"title_ml"?: string | null,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "fishing_regulations_region_id_fkey"
+      columns: ["region_id"]
+isOneToOne: false
+      referencedRelation: "regions"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "fishing_regulations_species_id_fkey"
+      columns: ["species_id"]
+isOneToOne: false
+      referencedRelation: "species"
+      referencedColumns: ["id"]
+    }
                   ]
                 },"follows": {
                   Row: {
@@ -1111,6 +1171,26 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"regulation_acknowledgements": {
+                  Row: {
+                    "acknowledged_at": string,"id": string,"regulation_id": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "acknowledged_at"?: string,"id"?: string,"regulation_id": string,"user_id": string
+                  }
+                  Update: {
+                    "acknowledged_at"?: string,"id"?: string,"regulation_id"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "regulation_acknowledgements_regulation_id_fkey"
+      columns: ["regulation_id"]
+isOneToOne: false
+      referencedRelation: "fishing_regulations"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"reports": {
                   Row: {
                     "created_at": string,"id": string,"note": string | null,"reason": string,"reporter_id": string,"resolved_at": string | null,"state": string,"target_id": string,"target_kind": string
@@ -1397,6 +1477,9 @@ isOneToOne: false
 "accept_shop_invite":
 { Args: { "p_code": string }; Returns: string
                            },
+"acknowledge_regulation":
+{ Args: { "p_regulation_id": string }; Returns: undefined
+                           },
 "add_comment":
 { Args: { "p_body": string,"p_post_id": string }; Returns: string
                            },
@@ -1427,6 +1510,9 @@ isOneToOne: false
 "admin_decide_appeal":
 { Args: { "p_appeal_id": string,"p_decision": string,"p_reason": string }; Returns: undefined
                            },
+"admin_delete_regulation":
+{ Args: { "p_id": string,"p_reason": string }; Returns: undefined
+                           },
 "admin_list_advisories":
 { Args: { "p_reason"?: string }; Returns: {
               "ends_at": string,"id": string,"languages": (string)[],"region_code": string,"severity": string,"starts_at": string,"title": string
@@ -1440,6 +1526,11 @@ isOneToOne: false
 "admin_list_flags":
 { Args: { "p_reason"?: string }; Returns: {
               "description": string,"enabled": boolean,"key": string,"updated_at": string
+            }[]
+                           },
+"admin_list_regulations":
+{ Args: { "p_reason"?: string }; Returns: {
+              "body_ar": string,"body_en": string,"body_hi": string,"body_ml": string,"category": string,"effective_from": string,"effective_until": string,"id": string,"indicative": boolean,"region_code": string,"species_slug": string,"title_ar": string,"title_en": string,"title_hi": string,"title_ml": string,"updated_at": string
             }[]
                            },
 "admin_moderate":
@@ -1465,6 +1556,9 @@ isOneToOne: false
                            },
 "admin_save_article":
 { Args: { "p_reason": string,"p_slug": string,"p_texts": Json,"p_topic": string }; Returns: string
+                           },
+"admin_save_regulation":
+{ Args: { "p_category": string,"p_effective_from": string,"p_effective_until"?: string,"p_id"?: string,"p_indicative"?: boolean,"p_reason": string,"p_region_code": string,"p_species_slug"?: string,"p_texts": Json }; Returns: string
                            },
 "admin_set_club_state":
 { Args: { "p_club": string,"p_reason": string,"p_state": string }; Returns: undefined
@@ -1569,6 +1663,9 @@ isOneToOne: false
               "display_name": string,"is_me": boolean,"joined_at": string,"role": string,"user_id": string
             }[]
                            },
+"complete_checklist":
+{ Args: { "p_session_id": string }; Returns: string
+                           },
 "confirm_catch_photo":
 { Args: { "p_media_id": string }; Returns: string
                            },
@@ -1580,6 +1677,9 @@ isOneToOne: false
                            },
 "delete_catch":
 { Args: { "p_id": string }; Returns: undefined
+                           },
+"delete_checklist":
+{ Args: { "p_session_id": string }; Returns: undefined
                            },
 "delete_comment":
 { Args: { "p_id": string }; Returns: undefined
@@ -1738,6 +1838,11 @@ isOneToOne: false
 "list_regions":
 { Args: { "p_locale"?: string }; Returns: {
               "code": string,"id": string,"level": string,"name": string,"parent_id": string,"sort_order": number,"time_zone": string
+            }[]
+                           },
+"list_regulations":
+{ Args: { "p_category"?: string,"p_locale"?: string,"p_region_code"?: string }; Returns: {
+              "acknowledged": boolean,"body": string,"category": string,"effective_from": string,"effective_until": string,"highlight": boolean,"id": string,"in_force": boolean,"indicative": boolean,"is_new": boolean,"region_code": string,"region_name": string,"species_name": string,"species_slug": string,"title": string
             }[]
                            },
 "list_shops":
@@ -1959,6 +2064,9 @@ isOneToOne: false
 "set_ai_provider":
 { Args: { "p_day_limit_minor": number,"p_enabled": boolean,"p_key": string,"p_month_limit_minor": number,"p_reason": string }; Returns: undefined
                            },
+"set_checklist_item":
+{ Args: { "p_checked": boolean,"p_item_id": string,"p_session_id": string }; Returns: Json
+                           },
 "set_club_member":
 { Args: { "p_club": string,"p_role": string,"p_user": string }; Returns: undefined
                            },
@@ -2035,6 +2143,9 @@ isOneToOne: false
 { Args: { "p_shop": string }; Returns: {
               "added_at": string,"display_name": string,"is_me": boolean,"role": string,"user_id": string
             }[]
+                           },
+"start_checklist":
+{ Args: { "p_template_id": string,"p_trip_note"?: string }; Returns: string
                            },
 "store_conditions":
 { Args: { "p_cell": string,"p_payload": Json }; Returns: undefined

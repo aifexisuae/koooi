@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -10,6 +12,7 @@ import '../../design/tokens.g.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../../ui/brand.dart';
 import 'account_providers.dart';
+import '../trip/checklist_screens.dart';
 import 'auth_repository.dart';
 
 String _failureText(AppLocalizations l, Object error) =>
@@ -17,6 +20,7 @@ String _failureText(AppLocalizations l, Object error) =>
       AuthFailure.unavailable => l.signInUnavailable,
       AuthFailure.invalidCode => l.errorInvalidCode,
       AuthFailure.tooMany => l.errorTooMany,
+      AuthFailure.google => l.errorGoogle,
       AuthFailure.generic => l.errorGeneric,
     };
 
@@ -239,9 +243,23 @@ class _SignInViewState extends ConsumerState<SignInView> {
   String? _sentTo;
   String? _error;
   bool _busy = false;
+  late final StreamSubscription<void> _googleFailures;
+
+  @override
+  void initState() {
+    super.initState();
+    _googleFailures = ref
+        .read(authRepositoryProvider)
+        .googleFailures
+        .listen(
+          (_) =>
+              setState(() => _error = AppLocalizations.of(context).errorGoogle),
+        );
+  }
 
   @override
   void dispose() {
+    unawaited(_googleFailures.cancel());
     _email.dispose();
     _code.dispose();
     super.dispose();
@@ -354,6 +372,29 @@ class _SignInViewState extends ConsumerState<SignInView> {
                     }),
               child: Text(l.useDifferentEmail),
             ),
+          if (sentTo == null && flagOn(ref, 'auth.google_mobile')) ...[
+            const SizedBox(height: KoooiTokens.space3),
+            Text(
+              l.signInOr,
+              textAlign: TextAlign.center,
+              style: theme.bodyMedium?.copyWith(color: KoooiTokens.textMuted),
+            ),
+            const SizedBox(height: KoooiTokens.space3),
+            OutlinedButton.icon(
+              key: const Key('google'),
+              onPressed: _busy
+                  ? null
+                  : () =>
+                        _run(ref.read(authRepositoryProvider).signInWithGoogle),
+              icon: Image.asset(
+                'assets/images/google_g.png',
+                width: 20,
+                height: 20,
+                excludeFromSemantics: true,
+              ),
+              label: Text(l.continueWithGoogle),
+            ),
+          ],
         ],
       ),
     );
@@ -413,7 +454,12 @@ class _ProfileFormState extends ConsumerState<ProfileForm> {
     text: widget.profile.displayName ?? '',
   );
   late String? _regionId = widget.profile.regionId;
-  late String _locale = widget.profile.locale;
+
+  /// Until setup is done the account only holds a default language (Google
+  /// sign-up sends none), so start from the one the app is showing.
+  late String _locale = widget.profile.regionId == null
+      ? ref.read(localeProvider).value?.languageCode ?? widget.profile.locale
+      : widget.profile.locale;
   bool _terms = false;
   bool _adult = false;
   bool _askAdult = false;
@@ -713,6 +759,14 @@ class _ProfileFormState extends ConsumerState<ProfileForm> {
                 tone: TileTone.aqua,
                 title: l.supportTitle,
                 onTap: () => context.push('/support'),
+              ),
+            if (!_firstRun && ref.watch(checklistApiProvider) != null)
+              GroupedTile(
+                key: const Key('openChecklists'),
+                icon: Icons.checklist_rounded,
+                tone: TileTone.leaf,
+                title: l.checklistRecent,
+                onTap: () => context.push('/checklists'),
               ),
             if (!_firstRun)
               GroupedTile(
