@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import { HeroWave, Icon, IconTile } from "@/components/brand";
 import { MoonCard } from "@/components/moon-card";
+import { WeekForecast } from "@/components/week-forecast";
 import {
   Card,
   PrototypeNotice,
@@ -11,6 +12,7 @@ import {
   SpeciesTile,
 } from "@/components/ui";
 import { getLocale, getMessages } from "@/i18n/messages";
+import { defaultForecastPoint, loadWeek } from "@/lib/conditions";
 import {
   advisory,
   catches,
@@ -27,6 +29,7 @@ import { fill, fmtDate, fmtNumber } from "@/prototype/format";
 export default async function Home() {
   const locale = await getLocale();
   const t = await getMessages();
+  const week = await loadWeek(defaultForecastPoint.lat, defaultForecastPoint.lng);
   return (
     <div className="flex flex-col gap-4">
       <header className="on-primary hero-gradient relative overflow-hidden rounded-hero px-6 pt-8 pb-14 text-on-primary md:px-10">
@@ -37,6 +40,7 @@ export default async function Home() {
         <HeroWave />
       </header>
       <PrototypeNotice t={t} />
+      {week.length > 0 && <WeekForecast week={week} locale={locale} t={t.week} />}
 
       <aside
         aria-label={t.today.advisory}

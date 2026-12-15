@@ -3434,6 +3434,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Fill from forecast'**
   String get logWeatherFill;
+
+  /// No description provided for @weekTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Best days this week'**
+  String get weekTitle;
+
+  /// No description provided for @weekRating.
+  ///
+  /// In en, this message translates to:
+  /// **'{rating, select, excellent{Excellent} good{Good} fair{Fair} other{Poor}}'**
+  String weekRating(String rating);
+
+  /// No description provided for @weekToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get weekToday;
+
+  /// No description provided for @weekSwell.
+  ///
+  /// In en, this message translates to:
+  /// **'{rating, select, excellent{Calm swell} good{Light swell} fair{Moderate swell} other{Rough swell}}'**
+  String weekSwell(String rating);
+
+  /// No description provided for @weekWind.
+  ///
+  /// In en, this message translates to:
+  /// **'{rating, select, excellent{Light wind} good{Gentle wind} fair{Fresh wind} other{Strong wind}}'**
+  String weekWind(String rating);
+
+  /// No description provided for @weekTideTurn.
+  ///
+  /// In en, this message translates to:
+  /// **'{window, select, dawn{Dawn tide turn} other{Dusk tide turn}}'**
+  String weekTideTurn(String window);
+
+  /// No description provided for @weekNoPrimeTide.
+  ///
+  /// In en, this message translates to:
+  /// **'No tide turn at dawn or dusk'**
+  String get weekNoPrimeTide;
+
+  /// No description provided for @weekMoonPhase.
+  ///
+  /// In en, this message translates to:
+  /// **'{phase, select, new{New moon} full{Full moon} first_quarter{First quarter moon} last_quarter{Last quarter moon} other{Between moon phases}}'**
+  String weekMoonPhase(String phase);
+
+  /// No description provided for @weekMoonDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =0{today} =1{1 day away} other{{days} days away}}'**
+  String weekMoonDays(int days);
+
+  /// No description provided for @weekExplain.
+  ///
+  /// In en, this message translates to:
+  /// **'Scored from tides 35%, swell 30%, wind 25% and moon 10%. A guide only, not safety advice.'**
+  String get weekExplain;
+
+  /// No description provided for @weekDayLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{day}: {rating}'**
+  String weekDayLabel(String day, String rating);
 }
 
 class _AppLocalizationsDelegate

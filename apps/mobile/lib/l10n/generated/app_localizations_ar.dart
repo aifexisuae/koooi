@@ -1875,4 +1875,88 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get logWeatherFill => 'املأ من التوقعات';
+
+  @override
+  String get weekTitle => 'أفضل أيام هذا الأسبوع';
+
+  @override
+  String weekRating(String rating) {
+    String _temp0 = intl.Intl.selectLogic(rating, {
+      'excellent': 'ممتاز',
+      'good': 'جيد',
+      'fair': 'مقبول',
+      'other': 'ضعيف',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get weekToday => 'اليوم';
+
+  @override
+  String weekSwell(String rating) {
+    String _temp0 = intl.Intl.selectLogic(rating, {
+      'excellent': 'أمواج هادئة',
+      'good': 'أمواج خفيفة',
+      'fair': 'أمواج متوسطة',
+      'other': 'أمواج عالية',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String weekWind(String rating) {
+    String _temp0 = intl.Intl.selectLogic(rating, {
+      'excellent': 'رياح خفيفة',
+      'good': 'رياح لطيفة',
+      'fair': 'رياح نشطة',
+      'other': 'رياح قوية',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String weekTideTurn(String window) {
+    String _temp0 = intl.Intl.selectLogic(window, {
+      'dawn': 'تحوّل المد فجرًا',
+      'other': 'تحوّل المد مساءً',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get weekNoPrimeTide => 'لا تحوّل للمد فجرًا أو مساءً';
+
+  @override
+  String weekMoonPhase(String phase) {
+    String _temp0 = intl.Intl.selectLogic(phase, {
+      'new': 'محاق',
+      'full': 'بدر',
+      'first_quarter': 'تربيع أول',
+      'last_quarter': 'تربيع أخير',
+      'other': 'بين أطوار القمر',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String weekMoonDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'بفارق $days أيام',
+      one: 'بعد يوم واحد',
+      zero: 'اليوم',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get weekExplain =>
+      'تقييم من المد 35% والأمواج 30% والرياح 25% والقمر 10%. للإرشاد فقط، وليس نصيحة سلامة.';
+
+  @override
+  String weekDayLabel(String day, String rating) {
+    return '$day: $rating';
+  }
 }

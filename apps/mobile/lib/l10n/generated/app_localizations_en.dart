@@ -1891,4 +1891,88 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get logWeatherFill => 'Fill from forecast';
+
+  @override
+  String get weekTitle => 'Best days this week';
+
+  @override
+  String weekRating(String rating) {
+    String _temp0 = intl.Intl.selectLogic(rating, {
+      'excellent': 'Excellent',
+      'good': 'Good',
+      'fair': 'Fair',
+      'other': 'Poor',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get weekToday => 'Today';
+
+  @override
+  String weekSwell(String rating) {
+    String _temp0 = intl.Intl.selectLogic(rating, {
+      'excellent': 'Calm swell',
+      'good': 'Light swell',
+      'fair': 'Moderate swell',
+      'other': 'Rough swell',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String weekWind(String rating) {
+    String _temp0 = intl.Intl.selectLogic(rating, {
+      'excellent': 'Light wind',
+      'good': 'Gentle wind',
+      'fair': 'Fresh wind',
+      'other': 'Strong wind',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String weekTideTurn(String window) {
+    String _temp0 = intl.Intl.selectLogic(window, {
+      'dawn': 'Dawn tide turn',
+      'other': 'Dusk tide turn',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get weekNoPrimeTide => 'No tide turn at dawn or dusk';
+
+  @override
+  String weekMoonPhase(String phase) {
+    String _temp0 = intl.Intl.selectLogic(phase, {
+      'new': 'New moon',
+      'full': 'Full moon',
+      'first_quarter': 'First quarter moon',
+      'last_quarter': 'Last quarter moon',
+      'other': 'Between moon phases',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String weekMoonDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days away',
+      one: '1 day away',
+      zero: 'today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get weekExplain =>
+      'Scored from tides 35%, swell 30%, wind 25% and moon 10%. A guide only, not safety advice.';
+
+  @override
+  String weekDayLabel(String day, String rating) {
+    return '$day: $rating';
+  }
 }

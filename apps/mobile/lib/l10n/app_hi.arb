@@ -555,5 +555,16 @@
   "logWeatherAuto": "लाइव पूर्वानुमान से भरा गया। जो गलत हो उसे बदलें।",
   "logWeatherNone": "इस समय का लाइव पूर्वानुमान नहीं है। जो याद हो वह भरें।",
   "logWeatherClear": "मौसम हटाएँ",
-  "logWeatherFill": "पूर्वानुमान से भरें"
+  "logWeatherFill": "पूर्वानुमान से भरें",
+  "weekTitle": "इस हफ़्ते के सबसे अच्छे दिन",
+  "weekRating": "{rating, select, excellent{बेहतरीन} good{अच्छा} fair{ठीक-ठाक} other{ख़राब}}",
+  "weekToday": "आज",
+  "weekSwell": "{rating, select, excellent{शांत लहरें} good{हल्की लहरें} fair{मध्यम लहरें} other{ऊँची लहरें}}",
+  "weekWind": "{rating, select, excellent{हल्की हवा} good{धीमी हवा} fair{तेज़ हवा} other{बहुत तेज़ हवा}}",
+  "weekTideTurn": "{window, select, dawn{सुबह ज्वार का बदलाव} other{शाम ज्वार का बदलाव}}",
+  "weekNoPrimeTide": "सुबह या शाम ज्वार का बदलाव नहीं",
+  "weekMoonPhase": "{phase, select, new{अमावस्या} full{पूर्णिमा} first_quarter{शुक्ल पक्ष अष्टमी} last_quarter{कृष्ण पक्ष अष्टमी} other{चंद्र कलाओं के बीच}}",
+  "weekMoonDays": "{days, plural, =0{आज} =1{1 दिन दूर} other{{days} दिन दूर}}",
+  "weekExplain": "ज्वार 35%, लहरें 30%, हवा 25% और चाँद 10% से बना स्कोर। सिर्फ़ एक अंदाज़ा, सुरक्षा सलाह नहीं।",
+  "weekDayLabel": "{day}: {rating}"
 }
