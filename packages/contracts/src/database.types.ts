@@ -493,6 +493,32 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
+                },"fishing_regulations": {
+                  Row: {
+                    "body_ar": string | null,"body_en": string,"body_hi": string | null,"body_ml": string | null,"category": string,"created_at": string,"created_by": string | null,"effective_from": string,"effective_until": string | null,"id": string,"indicative": boolean,"region_id": string,"species_id": string | null,"title_ar": string | null,"title_en": string,"title_hi": string | null,"title_ml": string | null,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "body_ar"?: string | null,"body_en"?: string,"body_hi"?: string | null,"body_ml"?: string | null,"category": string,"created_at"?: string,"created_by"?: string | null,"effective_from": string,"effective_until"?: string | null,"id"?: string,"indicative"?: boolean,"region_id": string,"species_id"?: string | null,"title_ar"?: string | null,"title_en": string,"title_hi"?: string | null,"title_ml"?: string | null,"updated_at"?: string
+                  }
+                  Update: {
+                    "body_ar"?: string | null,"body_en"?: string,"body_hi"?: string | null,"body_ml"?: string | null,"category"?: string,"created_at"?: string,"created_by"?: string | null,"effective_from"?: string,"effective_until"?: string | null,"id"?: string,"indicative"?: boolean,"region_id"?: string,"species_id"?: string | null,"title_ar"?: string | null,"title_en"?: string,"title_hi"?: string | null,"title_ml"?: string | null,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "fishing_regulations_region_id_fkey"
+      columns: ["region_id"]
+isOneToOne: false
+      referencedRelation: "regions"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "fishing_regulations_species_id_fkey"
+      columns: ["species_id"]
+isOneToOne: false
+      referencedRelation: "species"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"follows": {
                   Row: {
                     "created_at": string,"followee_id": string,"follower_id": string
@@ -1065,6 +1091,26 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"regulation_acknowledgements": {
+                  Row: {
+                    "acknowledged_at": string,"id": string,"regulation_id": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "acknowledged_at"?: string,"id"?: string,"regulation_id": string,"user_id": string
+                  }
+                  Update: {
+                    "acknowledged_at"?: string,"id"?: string,"regulation_id"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "regulation_acknowledgements_regulation_id_fkey"
+      columns: ["regulation_id"]
+isOneToOne: false
+      referencedRelation: "fishing_regulations"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"reports": {
                   Row: {
                     "created_at": string,"id": string,"note": string | null,"reason": string,"reporter_id": string,"resolved_at": string | null,"state": string,"target_id": string,"target_kind": string
@@ -1351,6 +1397,9 @@ isOneToOne: false
 "accept_shop_invite":
 { Args: { "p_code": string }; Returns: string
                            },
+"acknowledge_regulation":
+{ Args: { "p_regulation_id": string }; Returns: undefined
+                           },
 "add_comment":
 { Args: { "p_body": string,"p_post_id": string }; Returns: string
                            },
@@ -1381,6 +1430,9 @@ isOneToOne: false
 "admin_decide_appeal":
 { Args: { "p_appeal_id": string,"p_decision": string,"p_reason": string }; Returns: undefined
                            },
+"admin_delete_regulation":
+{ Args: { "p_id": string,"p_reason": string }; Returns: undefined
+                           },
 "admin_list_advisories":
 { Args: { "p_reason"?: string }; Returns: {
               "ends_at": string,"id": string,"languages": (string)[],"region_code": string,"severity": string,"starts_at": string,"title": string
@@ -1394,6 +1446,11 @@ isOneToOne: false
 "admin_list_flags":
 { Args: { "p_reason"?: string }; Returns: {
               "description": string,"enabled": boolean,"key": string,"updated_at": string
+            }[]
+                           },
+"admin_list_regulations":
+{ Args: { "p_reason"?: string }; Returns: {
+              "body_ar": string,"body_en": string,"body_hi": string,"body_ml": string,"category": string,"effective_from": string,"effective_until": string,"id": string,"indicative": boolean,"region_code": string,"species_slug": string,"title_ar": string,"title_en": string,"title_hi": string,"title_ml": string,"updated_at": string
             }[]
                            },
 "admin_moderate":
@@ -1419,6 +1476,9 @@ isOneToOne: false
                            },
 "admin_save_article":
 { Args: { "p_reason": string,"p_slug": string,"p_texts": Json,"p_topic": string }; Returns: string
+                           },
+"admin_save_regulation":
+{ Args: { "p_category": string,"p_effective_from": string,"p_effective_until"?: string,"p_id"?: string,"p_indicative"?: boolean,"p_reason": string,"p_region_code": string,"p_species_slug"?: string,"p_texts": Json }; Returns: string
                            },
 "admin_set_club_state":
 { Args: { "p_club": string,"p_reason": string,"p_state": string }; Returns: undefined
@@ -1684,6 +1744,11 @@ isOneToOne: false
 "list_regions":
 { Args: { "p_locale"?: string }; Returns: {
               "code": string,"id": string,"level": string,"name": string,"parent_id": string,"sort_order": number,"time_zone": string
+            }[]
+                           },
+"list_regulations":
+{ Args: { "p_category"?: string,"p_locale"?: string,"p_region_code"?: string }; Returns: {
+              "acknowledged": boolean,"body": string,"category": string,"effective_from": string,"effective_until": string,"highlight": boolean,"id": string,"in_force": boolean,"indicative": boolean,"is_new": boolean,"region_code": string,"region_name": string,"species_name": string,"species_slug": string,"title": string
             }[]
                            },
 "list_shops":

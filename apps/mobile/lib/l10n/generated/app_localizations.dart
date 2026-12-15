@@ -3584,6 +3584,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Delete checklist'**
   String get checklistDelete;
+
+  /// No description provided for @regulationsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Fishing rules'**
+  String get regulationsTitle;
+
+  /// No description provided for @regulationsIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Seasons, size limits, gear rules and licences for where you fish. Always check the official notice too.'**
+  String get regulationsIntro;
+
+  /// No description provided for @regulationCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'{category, select, season{Season} size_limit{Size limit} bag_limit{Bag limit} gear_restriction{Gear rule} licence{Licence} other{General}}'**
+  String regulationCategory(String category);
+
+  /// No description provided for @regulationsAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get regulationsAll;
+
+  /// No description provided for @regulationsAllRegions.
+  ///
+  /// In en, this message translates to:
+  /// **'All regions'**
+  String get regulationsAllRegions;
+
+  /// No description provided for @regulationsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No rules to show yet.'**
+  String get regulationsEmpty;
+
+  /// No description provided for @regulationsFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'From {date}'**
+  String regulationsFrom(String date);
+
+  /// No description provided for @regulationsBetween.
+  ///
+  /// In en, this message translates to:
+  /// **'{from} to {until}'**
+  String regulationsBetween(String from, String until);
+
+  /// No description provided for @regulationsIndicative.
+  ///
+  /// In en, this message translates to:
+  /// **'Placeholder: verify'**
+  String get regulationsIndicative;
+
+  /// No description provided for @regulationsInForce.
+  ///
+  /// In en, this message translates to:
+  /// **'In force now'**
+  String get regulationsInForce;
+
+  /// No description provided for @regulationsInForceNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Fishing rule in force now'**
+  String get regulationsInForceNow;
+
+  /// No description provided for @regulationsNew.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{New fishing rule} other{{count} new fishing rules}}'**
+  String regulationsNew(int count);
+
+  /// No description provided for @regulationsSeeAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to see the rules'**
+  String get regulationsSeeAll;
+
+  /// No description provided for @regulationsGotIt.
+  ///
+  /// In en, this message translates to:
+  /// **'Got it'**
+  String get regulationsGotIt;
+
+  /// No description provided for @regulationsSeen.
+  ///
+  /// In en, this message translates to:
+  /// **'Seen'**
+  String get regulationsSeen;
+
+  /// No description provided for @regulationsDisclaimer.
+  ///
+  /// In en, this message translates to:
+  /// **'A guide only, not legal advice. Rules change: the official notice from the fisheries department always wins.'**
+  String get regulationsDisclaimer;
 }
 
 class _AppLocalizationsDelegate

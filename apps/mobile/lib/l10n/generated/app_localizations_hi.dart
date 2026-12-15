@@ -2039,4 +2039,76 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get checklistDelete => 'चेकलिस्ट हटाएँ';
+
+  @override
+  String get regulationsTitle => 'मछली पकड़ने के नियम';
+
+  @override
+  String get regulationsIntro =>
+      'जहाँ आप मछली पकड़ते हैं वहाँ के मौसम, आकार सीमा, उपकरण नियम और लाइसेंस। आधिकारिक सूचना भी ज़रूर देखें।';
+
+  @override
+  String regulationCategory(String category) {
+    String _temp0 = intl.Intl.selectLogic(category, {
+      'season': 'मौसम',
+      'size_limit': 'आकार सीमा',
+      'bag_limit': 'संख्या सीमा',
+      'gear_restriction': 'उपकरण नियम',
+      'licence': 'लाइसेंस',
+      'other': 'सामान्य',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get regulationsAll => 'सभी';
+
+  @override
+  String get regulationsAllRegions => 'सभी क्षेत्र';
+
+  @override
+  String get regulationsEmpty => 'अभी दिखाने को कोई नियम नहीं।';
+
+  @override
+  String regulationsFrom(String date) {
+    return '$date से';
+  }
+
+  @override
+  String regulationsBetween(String from, String until) {
+    return '$from से $until तक';
+  }
+
+  @override
+  String get regulationsIndicative => 'अस्थायी: पुष्टि करें';
+
+  @override
+  String get regulationsInForce => 'अभी लागू';
+
+  @override
+  String get regulationsInForceNow => 'अभी लागू नियम';
+
+  @override
+  String regulationsNew(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count नए नियम',
+      one: 'नया नियम',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get regulationsSeeAll => 'नियम देखने के लिए टैप करें';
+
+  @override
+  String get regulationsGotIt => 'समझ गया';
+
+  @override
+  String get regulationsSeen => 'देख लिया';
+
+  @override
+  String get regulationsDisclaimer =>
+      'सिर्फ़ मार्गदर्शन, क़ानूनी सलाह नहीं। नियम बदलते हैं: मत्स्य विभाग की आधिकारिक सूचना ही मान्य है।';
 }

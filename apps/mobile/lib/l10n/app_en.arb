@@ -1054,5 +1054,52 @@
   "checklistEmpty": "No checklists yet. Start one before your next trip.",
   "checklistSignIn": "Sign in to use trip checklists",
   "checklistSignInBody": "Your checklists are saved to your account and only you can see them.",
-  "checklistDelete": "Delete checklist"
+  "checklistDelete": "Delete checklist",
+  "regulationsTitle": "Fishing rules",
+  "regulationsIntro": "Seasons, size limits, gear rules and licences for where you fish. Always check the official notice too.",
+  "regulationCategory": "{category, select, season{Season} size_limit{Size limit} bag_limit{Bag limit} gear_restriction{Gear rule} licence{Licence} other{General}}",
+  "@regulationCategory": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "regulationsAll": "All",
+  "regulationsAllRegions": "All regions",
+  "regulationsEmpty": "No rules to show yet.",
+  "regulationsFrom": "From {date}",
+  "@regulationsFrom": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "regulationsBetween": "{from} to {until}",
+  "@regulationsBetween": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "until": {
+        "type": "String"
+      }
+    }
+  },
+  "regulationsIndicative": "Placeholder: verify",
+  "regulationsInForce": "In force now",
+  "regulationsInForceNow": "Fishing rule in force now",
+  "regulationsNew": "{count, plural, =1{New fishing rule} other{{count} new fishing rules}}",
+  "@regulationsNew": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "regulationsSeeAll": "Tap to see the rules",
+  "regulationsGotIt": "Got it",
+  "regulationsSeen": "Seen",
+  "regulationsDisclaimer": "A guide only, not legal advice. Rules change: the official notice from the fisheries department always wins."
 }

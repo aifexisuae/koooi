@@ -2032,4 +2032,76 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get checklistDelete => 'Delete checklist';
+
+  @override
+  String get regulationsTitle => 'Fishing rules';
+
+  @override
+  String get regulationsIntro =>
+      'Seasons, size limits, gear rules and licences for where you fish. Always check the official notice too.';
+
+  @override
+  String regulationCategory(String category) {
+    String _temp0 = intl.Intl.selectLogic(category, {
+      'season': 'Season',
+      'size_limit': 'Size limit',
+      'bag_limit': 'Bag limit',
+      'gear_restriction': 'Gear rule',
+      'licence': 'Licence',
+      'other': 'General',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get regulationsAll => 'All';
+
+  @override
+  String get regulationsAllRegions => 'All regions';
+
+  @override
+  String get regulationsEmpty => 'No rules to show yet.';
+
+  @override
+  String regulationsFrom(String date) {
+    return 'From $date';
+  }
+
+  @override
+  String regulationsBetween(String from, String until) {
+    return '$from to $until';
+  }
+
+  @override
+  String get regulationsIndicative => 'Placeholder: verify';
+
+  @override
+  String get regulationsInForce => 'In force now';
+
+  @override
+  String get regulationsInForceNow => 'Fishing rule in force now';
+
+  @override
+  String regulationsNew(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count new fishing rules',
+      one: 'New fishing rule',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get regulationsSeeAll => 'Tap to see the rules';
+
+  @override
+  String get regulationsGotIt => 'Got it';
+
+  @override
+  String get regulationsSeen => 'Seen';
+
+  @override
+  String get regulationsDisclaimer =>
+      'A guide only, not legal advice. Rules change: the official notice from the fisheries department always wins.';
 }
