@@ -533,6 +533,46 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
+                },"gear_items": {
+                  Row: {
+                    "brand": string | null,"category": string,"created_at": string,"id": string,"model": string | null,"name": string,"notes": string | null,"photo_url": string | null,"price_paid": number | null,"purchased_at": string | null,"series": string | null,"specs": NonNullable<Json>,"updated_at": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "brand"?: string | null,"category": string,"created_at"?: string,"id"?: string,"model"?: string | null,"name": string,"notes"?: string | null,"photo_url"?: string | null,"price_paid"?: number | null,"purchased_at"?: string | null,"series"?: string | null,"specs"?: NonNullable<Json>,"updated_at"?: string,"user_id"?: string
+                  }
+                  Update: {
+                    "brand"?: string | null,"category"?: string,"created_at"?: string,"id"?: string,"model"?: string | null,"name"?: string,"notes"?: string | null,"photo_url"?: string | null,"price_paid"?: number | null,"purchased_at"?: string | null,"series"?: string | null,"specs"?: NonNullable<Json>,"updated_at"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "gear_items_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"gear_maintenance": {
+                  Row: {
+                    "created_at": string,"gear_item_id": string,"id": string,"interval_days": number | null,"interval_sessions": number | null,"last_done_at": string | null,"last_done_session_count": number | null,"notes": string | null,"task": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"gear_item_id": string,"id"?: string,"interval_days"?: number | null,"interval_sessions"?: number | null,"last_done_at"?: string | null,"last_done_session_count"?: number | null,"notes"?: string | null,"task": string,"updated_at"?: string
+                  }
+                  Update: {
+                    "created_at"?: string,"gear_item_id"?: string,"id"?: string,"interval_days"?: number | null,"interval_sessions"?: number | null,"last_done_at"?: string | null,"last_done_session_count"?: number | null,"notes"?: string | null,"task"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "gear_maintenance_gear_item_id_fkey"
+      columns: ["gear_item_id"]
+isOneToOne: false
+      referencedRelation: "gear_items"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"identification_runs": {
                   Row: {
                     "candidates": NonNullable<Json>,"catch_id": string | null,"cost_minor": number,"created_at": string,"error_code": string | null,"finished_at": string | null,"id": string,"latency_ms": number | null,"model_version": string | null,"owner_id": string,"provider_key": string,"status": string
@@ -596,6 +636,26 @@ isOneToOne: true
       columns: ["variant_id"]
 isOneToOne: false
       referencedRelation: "product_variants"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"line_history": {
+                  Row: {
+                    "created_at": string,"gear_item_id": string,"id": string,"line_brand": string | null,"line_strength_lb": number | null,"line_type": string,"replaced_at": string | null,"session_count_at_replace": number | null,"spooled_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"gear_item_id": string,"id"?: string,"line_brand"?: string | null,"line_strength_lb"?: number | null,"line_type": string,"replaced_at"?: string | null,"session_count_at_replace"?: number | null,"spooled_at": string
+                  }
+                  Update: {
+                    "created_at"?: string,"gear_item_id"?: string,"id"?: string,"line_brand"?: string | null,"line_strength_lb"?: number | null,"line_type"?: string,"replaced_at"?: string | null,"session_count_at_replace"?: number | null,"spooled_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "line_history_gear_item_id_fkey"
+      columns: ["gear_item_id"]
+isOneToOne: false
+      referencedRelation: "gear_items"
       referencedColumns: ["id"]
     }
                   ]
@@ -1599,6 +1659,12 @@ isOneToOne: false
 "delete_comment":
 { Args: { "p_id": string }; Returns: undefined
                            },
+"delete_gear_item":
+{ Args: { "p_id": string }; Returns: undefined
+                           },
+"delete_gear_maintenance":
+{ Args: { "p_id": string }; Returns: undefined
+                           },
 "delete_post":
 { Args: { "p_id": string }; Returns: undefined
                            },
@@ -1766,6 +1832,12 @@ isOneToOne: false
               "code": string,"name": string,"time_zone": string
             }[]
                            },
+"log_line_change":
+{ Args: { "p_gear_item_id": string,"p_line_brand"?: string,"p_line_strength_lb"?: number,"p_line_type": string,"p_spooled_at"?: string }; Returns: string
+                           },
+"mark_gear_maintenance_done":
+{ Args: { "p_done_at"?: string,"p_id": string }; Returns: undefined
+                           },
 "mark_notifications_read":
 { Args: { "p_ids"?: (string)[] }; Returns: number
                            },
@@ -1790,6 +1862,16 @@ isOneToOne: false
 "my_entries":
 { Args: { "p_event"?: string,"p_locale"?: string }; Returns: {
               "catch_id": string,"caught_at": string,"event_id": string,"id": string,"length_mm": number,"review_reason": string,"review_state": string,"species_name": string,"submitted_at": string,"weight_g": number
+            }[]
+                           },
+"my_gear_summary":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "brand": string,"category": string,"created_at": string,"due_soon_count": number,"id": string,"line": Json,"maintenance_count": number,"model": string,"name": string,"next_due_at": string,"notes": string,"overdue_count": number,"photo_url": string,"price_paid": number,"purchased_at": string,"series": string,"specs": Json,"status": string,"updated_at": string
+            }[]
+                           },
+"my_gear_upkeep":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "category": string,"days_left": number,"days_since": number,"due_at": string,"gear_item_id": string,"gear_name": string,"health_pct": number,"id": string,"interval_days": number,"interval_sessions": number,"kind": string,"last_done_at": string,"sessions_left": number,"sessions_since": number,"status": string,"task": string
             }[]
                            },
 "my_identification":
@@ -1925,6 +2007,12 @@ isOneToOne: false
                            },
 "save_event":
 { Args: { "p_club": string,"p_ends_at": string,"p_event": string,"p_max_entries": number,"p_members_only": boolean,"p_region_code": string,"p_scoring": string,"p_species_slugs": (string)[],"p_sponsor_name": string,"p_starts_at": string,"p_texts": Json,"p_water_types": (string)[] }; Returns: string
+                           },
+"save_gear_item":
+{ Args: { "p_brand"?: string,"p_category": string,"p_id"?: string,"p_model"?: string,"p_name": string,"p_notes"?: string,"p_photo_url"?: string,"p_price_paid"?: number,"p_purchased_at"?: string,"p_series"?: string,"p_specs"?: Json }; Returns: string
+                           },
+"save_gear_maintenance":
+{ Args: { "p_gear_item_id": string,"p_id"?: string,"p_interval_days"?: number,"p_interval_sessions"?: number,"p_notes"?: string,"p_task": string }; Returns: string
                            },
 "save_offer":
 { Args: { "p_claim_days"?: number,"p_ends_at": string,"p_fulfilment": string,"p_max_claims": number,"p_offer": string,"p_original_price": number,"p_price": number,"p_shop": string,"p_sponsored": boolean,"p_starts_at": string,"p_stock": string,"p_texts": Json }; Returns: string
