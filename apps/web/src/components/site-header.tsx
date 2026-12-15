@@ -11,6 +11,7 @@ export function SiteHeader({ locale, t }: { locale: Locale; t: Messages }) {
     { href: `/${locale}/spots`, label: t.site.spots },
     { href: `/${locale}/species`, label: t.site.species },
     { href: `/${locale}/learn`, label: t.site.learn },
+    { href: `/${locale}/regulations`, label: t.site.regulations },
     { href: `/${locale}/community`, label: t.site.community },
     { href: `/${locale}/shops`, label: t.site.shops },
     { href: `/${locale}/settings`, label: t.site.settings },

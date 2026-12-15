@@ -2015,4 +2015,76 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get checklistDelete => 'حذف القائمة';
+
+  @override
+  String get regulationsTitle => 'قواعد الصيد';
+
+  @override
+  String get regulationsIntro =>
+      'المواسم وحدود الأحجام وقواعد المعدات والتراخيص في مكان صيدك. راجع الإشعار الرسمي دائمًا أيضًا.';
+
+  @override
+  String regulationCategory(String category) {
+    String _temp0 = intl.Intl.selectLogic(category, {
+      'season': 'موسم',
+      'size_limit': 'حد الحجم',
+      'bag_limit': 'حد الكمية',
+      'gear_restriction': 'قاعدة معدات',
+      'licence': 'ترخيص',
+      'other': 'عام',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get regulationsAll => 'الكل';
+
+  @override
+  String get regulationsAllRegions => 'كل المناطق';
+
+  @override
+  String get regulationsEmpty => 'لا توجد قواعد لعرضها بعد.';
+
+  @override
+  String regulationsFrom(String date) {
+    return 'من $date';
+  }
+
+  @override
+  String regulationsBetween(String from, String until) {
+    return 'من $from إلى $until';
+  }
+
+  @override
+  String get regulationsIndicative => 'مؤقت: تحقّق';
+
+  @override
+  String get regulationsInForce => 'سارٍ الآن';
+
+  @override
+  String get regulationsInForceNow => 'قاعدة صيد سارية الآن';
+
+  @override
+  String regulationsNew(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count قواعد صيد جديدة',
+      one: 'قاعدة صيد جديدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get regulationsSeeAll => 'اضغط لعرض القواعد';
+
+  @override
+  String get regulationsGotIt => 'فهمت';
+
+  @override
+  String get regulationsSeen => 'تمت المشاهدة';
+
+  @override
+  String get regulationsDisclaimer =>
+      'للإرشاد فقط وليس استشارة قانونية. القواعد تتغير، والإشعار الرسمي من إدارة المصايد هو المرجع دائمًا.';
 }

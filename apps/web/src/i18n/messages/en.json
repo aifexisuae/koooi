@@ -115,7 +115,8 @@
     "legal": "Legal",
     "privacy": "Privacy",
     "terms": "Terms",
-    "communityRules": "Community rules"
+    "communityRules": "Community rules",
+    "regulations": "Fishing rules"
   },
   "proto": {
     "sample": "Sample data",
@@ -1040,5 +1041,32 @@
     "delete": "Delete checklist",
     "back": "All checklists",
     "error": "That did not work. Please try again."
+  },
+  "regulationsPage": {
+    "title": "Fishing rules",
+    "intro": "Seasons, size limits, gear rules and licences for where you fish. Always check the official notice too.",
+    "disclaimer": "A guide only, not legal advice. Rules change: the official notice from the fisheries department always wins.",
+    "all": "All",
+    "allRegions": "All regions",
+    "filterCategory": "Filter by type",
+    "filterRegion": "Filter by region",
+    "empty": "No rules to show yet.",
+    "from": "From {date}",
+    "between": "{from} to {until}",
+    "indicative": "Placeholder: verify",
+    "inForce": "In force now",
+    "gotIt": "Got it",
+    "seen": "Seen",
+    "categories": {
+      "season": "Season",
+      "size_limit": "Size limit",
+      "bag_limit": "Bag limit",
+      "gear_restriction": "Gear rule",
+      "licence": "Licence",
+      "general": "General"
+    },
+    "bannerInForce": "Fishing rule in force now",
+    "bannerNew": "New fishing rules",
+    "bannerSee": "See the rules"
   }
 }

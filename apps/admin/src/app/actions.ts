@@ -353,3 +353,64 @@ export async function decideClub(form: FormData): Promise<void> {
   revalidatePath("/");
   redirect(`/?${error ? "error=denied" : "saved=club"}#clubs`);
 }
+
+const REG_CATEGORIES = ["season", "bag_limit", "size_limit", "gear_restriction", "licence", "general"];
+const REGION_CODE = /^[A-Z]{2}(-[A-Z0-9]{1,4}){0,3}$/;
+const DATE = /^\d{4}-\d{2}-\d{2}$/;
+
+/** Creates or edits a fishing regulation (S14-03); audited by the RPC. */
+export async function saveRegulation(form: FormData): Promise<void> {
+  await requireStaff();
+  const reason = reasonFrom(form);
+  if (reason.length < 5) redirect("/?error=reason#regulations");
+  const id = String(form.get("id") ?? "");
+  const region = String(form.get("region") ?? "");
+  const category = String(form.get("category") ?? "");
+  const speciesSlug = String(form.get("species") ?? "").trim();
+  const from = String(form.get("from") ?? "");
+  const until = String(form.get("until") ?? "");
+  if (
+    (id && !UUID.test(id)) ||
+    !REGION_CODE.test(region) ||
+    !REG_CATEGORIES.includes(category) ||
+    (speciesSlug && !SLUG.test(speciesSlug)) ||
+    !DATE.test(from) ||
+    (until && !DATE.test(until))
+  ) {
+    redirect("/?error=denied#regulations");
+  }
+  const texts: Record<string, { title: string; body: string }> = {};
+  for (const l of LOCALES) {
+    const title = String(form.get(`title_${l}`) ?? "").trim().slice(0, 140);
+    const body = String(form.get(`body_${l}`) ?? "").trim().slice(0, 4000);
+    if (title) texts[l] = { title, body };
+  }
+  if (!texts.en) redirect("/?error=english#regulations");
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("admin_save_regulation", {
+    p_id: id || undefined,
+    p_region_code: region,
+    p_species_slug: speciesSlug || undefined,
+    p_category: category,
+    p_effective_from: from,
+    p_effective_until: until || undefined,
+    p_texts: texts,
+    p_indicative: form.get("indicative") === "1",
+    p_reason: reason,
+  });
+  revalidatePath("/");
+  redirect(`/?${error ? "error=denied" : "saved=regulation"}#regulations`);
+}
+
+/** Deletes a fishing regulation; audited with its last values. */
+export async function deleteRegulation(form: FormData): Promise<void> {
+  await requireStaff();
+  const reason = reasonFrom(form);
+  if (reason.length < 5) redirect("/?error=reason#regulations");
+  const id = String(form.get("id") ?? "");
+  if (!UUID.test(id)) redirect("/?error=denied#regulations");
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("admin_delete_regulation", { p_id: id, p_reason: reason });
+  revalidatePath("/");
+  redirect(`/?${error ? "error=denied" : "saved=regulation"}#regulations`);
+}

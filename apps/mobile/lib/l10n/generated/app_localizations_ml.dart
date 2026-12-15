@@ -2050,4 +2050,76 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get checklistDelete => 'ചെക്ക്‌ലിസ്റ്റ് ഇല്ലാതാക്കുക';
+
+  @override
+  String get regulationsTitle => 'മത്സ്യബന്ധന നിയമങ്ങൾ';
+
+  @override
+  String get regulationsIntro =>
+      'നിങ്ങൾ മീൻപിടിക്കുന്ന സ്ഥലത്തെ സീസണുകൾ, വലിപ്പ പരിധികൾ, ഉപകരണ നിയമങ്ങൾ, ലൈസൻസുകൾ. ഔദ്യോഗിക അറിയിപ്പും എപ്പോഴും പരിശോധിക്കുക.';
+
+  @override
+  String regulationCategory(String category) {
+    String _temp0 = intl.Intl.selectLogic(category, {
+      'season': 'സീസൺ',
+      'size_limit': 'വലിപ്പ പരിധി',
+      'bag_limit': 'എണ്ണ പരിധി',
+      'gear_restriction': 'ഉപകരണ നിയമം',
+      'licence': 'ലൈസൻസ്',
+      'other': 'പൊതുവായത്',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get regulationsAll => 'എല്ലാം';
+
+  @override
+  String get regulationsAllRegions => 'എല്ലാ പ്രദേശങ്ങളും';
+
+  @override
+  String get regulationsEmpty => 'കാണിക്കാൻ നിയമങ്ങളൊന്നുമില്ല.';
+
+  @override
+  String regulationsFrom(String date) {
+    return '$date മുതൽ';
+  }
+
+  @override
+  String regulationsBetween(String from, String until) {
+    return '$from മുതൽ $until വരെ';
+  }
+
+  @override
+  String get regulationsIndicative => 'താൽക്കാലികം: ഉറപ്പാക്കുക';
+
+  @override
+  String get regulationsInForce => 'ഇപ്പോൾ പ്രാബല്യത്തിൽ';
+
+  @override
+  String get regulationsInForceNow => 'ഇപ്പോൾ പ്രാബല്യത്തിലുള്ള നിയമം';
+
+  @override
+  String regulationsNew(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count പുതിയ മത്സ്യബന്ധന നിയമങ്ങൾ',
+      one: 'പുതിയ മത്സ്യബന്ധന നിയമം',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get regulationsSeeAll => 'നിയമങ്ങൾ കാണാൻ ടാപ്പ് ചെയ്യുക';
+
+  @override
+  String get regulationsGotIt => 'മനസ്സിലായി';
+
+  @override
+  String get regulationsSeen => 'കണ്ടു';
+
+  @override
+  String get regulationsDisclaimer =>
+      'ഒരു സൂചന മാത്രം, നിയമോപദേശമല്ല. നിയമങ്ങൾ മാറാം: ഫിഷറീസ് വകുപ്പിന്റെ ഔദ്യോഗിക അറിയിപ്പാണ് അന്തിമം.';
 }

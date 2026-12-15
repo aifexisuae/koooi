@@ -580,5 +580,21 @@
   "checklistEmpty": "لا توجد قوائم بعد. ابدأ واحدة قبل رحلتك القادمة.",
   "checklistSignIn": "سجّل الدخول لاستخدام قوائم التجهيز",
   "checklistSignInBody": "تُحفظ قوائمك في حسابك ولا يراها غيرك.",
-  "checklistDelete": "حذف القائمة"
+  "checklistDelete": "حذف القائمة",
+  "regulationsTitle": "قواعد الصيد",
+  "regulationsIntro": "المواسم وحدود الأحجام وقواعد المعدات والتراخيص في مكان صيدك. راجع الإشعار الرسمي دائمًا أيضًا.",
+  "regulationCategory": "{category, select, season{موسم} size_limit{حد الحجم} bag_limit{حد الكمية} gear_restriction{قاعدة معدات} licence{ترخيص} other{عام}}",
+  "regulationsAll": "الكل",
+  "regulationsAllRegions": "كل المناطق",
+  "regulationsEmpty": "لا توجد قواعد لعرضها بعد.",
+  "regulationsFrom": "من {date}",
+  "regulationsBetween": "من {from} إلى {until}",
+  "regulationsIndicative": "مؤقت: تحقّق",
+  "regulationsInForce": "سارٍ الآن",
+  "regulationsInForceNow": "قاعدة صيد سارية الآن",
+  "regulationsNew": "{count, plural, =1{قاعدة صيد جديدة} other{{count} قواعد صيد جديدة}}",
+  "regulationsSeeAll": "اضغط لعرض القواعد",
+  "regulationsGotIt": "فهمت",
+  "regulationsSeen": "تمت المشاهدة",
+  "regulationsDisclaimer": "للإرشاد فقط وليس استشارة قانونية. القواعد تتغير، والإشعار الرسمي من إدارة المصايد هو المرجع دائمًا."
 }

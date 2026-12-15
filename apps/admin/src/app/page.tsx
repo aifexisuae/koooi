@@ -6,6 +6,7 @@ import { requireStaff } from "@/lib/staff";
 import { createClient } from "@/lib/supabase";
 
 import { ArticlesSection } from "./articles";
+import { RegulationsSection } from "./regulations";
 import { OrdersSection } from "./orders";
 import { ShopsSection } from "./shops";
 import { ClubsSection } from "./clubs";
@@ -66,7 +67,7 @@ async function Dashboard({ searchParams }: { searchParams: PageProps<"/">["searc
   const canModerate = isAdmin || staff.roles.includes("moderator");
   const canSupport = isAdmin || staff.roles.includes("support");
   const supabase = await createClient();
-  const [flags, usage, audit, queue, suggestions, catalogue, advisories, regions, reports, appeals, articles] =
+  const [flags, usage, audit, queue, suggestions, catalogue, advisories, regions, reports, appeals, articles, regulations] =
     await Promise.all([
     isAdmin ? supabase.rpc("admin_list_flags", {}) : null,
     isAdmin ? supabase.rpc("ai_provider_usage", {}) : null,
@@ -79,6 +80,7 @@ async function Dashboard({ searchParams }: { searchParams: PageProps<"/">["searc
     canModerate ? supabase.rpc("admin_moderation_queue", {}) : null,
     canModerate ? supabase.rpc("admin_appeal_queue", {}) : null,
     canCurate ? supabase.rpc("admin_list_articles", {}) : null,
+    canCurate ? supabase.rpc("admin_list_regulations", {}) : null,
   ]);
   const { saved, error } = await searchParams;
 
@@ -331,6 +333,16 @@ async function Dashboard({ searchParams }: { searchParams: PageProps<"/">["searc
         {articles && (
           <Section id="articles" title="Articles (Learn)">
             <ArticlesSection rows={articles.data ?? []} />
+          </Section>
+        )}
+
+        {regulations && (
+          <Section id="regulations" title="Fishing regulations">
+            <RegulationsSection
+              rows={regulations.data ?? []}
+              regions={regions?.data ?? []}
+              species={catalogue?.data ?? []}
+            />
           </Section>
         )}
 
