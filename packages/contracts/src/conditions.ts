@@ -77,6 +77,30 @@ export type ConditionsResponse = {
   /** Modelled, not an official tide table: the next two days only. */
   tides: ConditionsTide[];
   tide_curve: { time: string; height_m: number }[];
+  /** "Best days this week" (S14-01). Missing on payloads cached before it. */
+  week?: WeekDay[];
+};
+
+/** Mirrors supabase/functions/_shared/fishing-week.ts. */
+export type WeekRating = "excellent" | "good" | "fair" | "poor";
+export type MoonPhaseName = "new" | "first_quarter" | "full" | "last_quarter";
+
+export type WeekReason =
+  | { kind: "swell"; rating: WeekRating; height_m: number }
+  | { kind: "wind"; rating: WeekRating; kmh: number }
+  | {
+    kind: "tide";
+    rating: WeekRating;
+    turns: { time: string; kind: "high" | "low"; window: "dawn" | "dusk" }[];
+  }
+  | { kind: "moon"; rating: WeekRating; phase: MoonPhaseName | null; days_off: number };
+
+export type WeekDay = {
+  date: string;
+  /** 0 to 100: tides 35%, swell 30%, wind 25%, moon 10%. */
+  score: number;
+  label: WeekRating;
+  reasons: WeekReason[];
 };
 
 /** Days of forecast the function returns. */

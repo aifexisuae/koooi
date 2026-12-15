@@ -1,4 +1,13 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:url_launcher/url_launcher.dart';
+
+/// Where Google sign-in returns to the app. The scheme is registered in
+/// AndroidManifest.xml and Info.plist, and the address must be on the
+/// redirect allow list in Supabase Auth.
+const authCallbackUrl = 'com.aifexis.koooi://login-callback';
 
 /// Signed-in user as the app needs it.
 class AuthUser {
@@ -29,7 +38,7 @@ class District {
   final String name;
 }
 
-enum AuthFailure { unavailable, invalidCode, tooMany, generic }
+enum AuthFailure { unavailable, invalidCode, tooMany, google, generic }
 
 class SignInException implements Exception {
   const SignInException(this.failure);
@@ -44,6 +53,14 @@ abstract class AuthRepository {
   AuthUser? get currentUser;
   Future<void> sendCode(String email, {required String locale});
   Future<void> verifyCode(String email, String code);
+
+  /// Opens Google's sign-in page in the browser. The session arrives later
+  /// through [userChanges], when the browser returns to the app.
+  Future<void> signInWithGoogle();
+
+  /// Fires when a Google sign-in comes back without a session, for example
+  /// because the angler cancelled it.
+  Stream<void> get googleFailures;
   Future<void> signOut();
 
   /// Permanently deletes the signed-in account, its diary and photos
@@ -78,6 +95,10 @@ class UnavailableAuthRepository implements AuthRepository {
   @override
   Future<void> verifyCode(String email, String code) async => _fail();
   @override
+  Future<void> signInWithGoogle() async => _fail();
+  @override
+  Stream<void> get googleFailures => const Stream.empty();
+  @override
   Future<void> signOut() async {}
   @override
   Future<void> deleteAccount() async => _fail();
@@ -98,8 +119,26 @@ class UnavailableAuthRepository implements AuthRepository {
 }
 
 class SupabaseAuthRepository implements AuthRepository {
-  SupabaseAuthRepository(this._client);
+  SupabaseAuthRepository(this._client) {
+    // Lives as long as the app, like the client itself.
+    _client.auth.onAuthStateChange.listen((state) {
+      if (state.event == AuthChangeEvent.signedIn) _googleReturned();
+    }, onError: (Object _) => _googleReturned(failed: true));
+  }
   final SupabaseClient _client;
+  final _googleFailures = StreamController<void>.broadcast();
+  bool _googlePending = false;
+
+  /// The browser came back from Google: closes the in-app browser sheet on
+  /// iOS, which stays open otherwise, and reports a failed sign-in.
+  void _googleReturned({bool failed = false}) {
+    if (!_googlePending) return;
+    _googlePending = false;
+    if (defaultTargetPlatform == TargetPlatform.iOS) {
+      unawaited(closeInAppWebView().catchError((Object _) {}));
+    }
+    if (failed) _googleFailures.add(null);
+  }
 
   @override
   bool get available => true;
@@ -112,7 +151,11 @@ class SupabaseAuthRepository implements AuthRepository {
 
   @override
   Stream<AuthUser?> userChanges() =>
-      _client.auth.onAuthStateChange.map((s) => _map(s.session?.user));
+      // Errors here (a cancelled Google sign-in, a failed token refresh)
+      // don't change who is signed in; a lost session arrives as an event.
+      _client.auth.onAuthStateChange
+          .map((s) => _map(s.session?.user))
+          .handleError((Object _) {});
 
   Never _rethrow(Object e) {
     if (e is AuthApiException && e.statusCode == '429') {
@@ -149,6 +192,27 @@ class SupabaseAuthRepository implements AuthRepository {
       throw const SignInException(AuthFailure.invalidCode);
     } catch (e) {
       _rethrow(e);
+    }
+  }
+
+  @override
+  Stream<void> get googleFailures => _googleFailures.stream;
+
+  @override
+  Future<void> signInWithGoogle() async {
+    _googlePending = true;
+    var opened = false;
+    try {
+      opened = await _client.auth.signInWithOAuth(
+        OAuthProvider.google,
+        redirectTo: authCallbackUrl,
+      );
+    } catch (_) {
+      // Reported below, the same as a browser that did not open.
+    }
+    if (!opened) {
+      _googlePending = false;
+      throw const SignInException(AuthFailure.google);
     }
   }
 

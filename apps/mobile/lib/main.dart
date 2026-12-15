@@ -7,6 +7,8 @@ import 'app/app.dart';
 import 'app/providers.dart';
 import 'core/env.dart';
 import 'data/articles_api.dart';
+import 'data/checklist_api.dart';
+import 'data/regulations_api.dart';
 import 'data/community_api.dart';
 import 'data/conditions_api.dart';
 import 'data/data_providers.dart';
@@ -23,6 +25,8 @@ import 'data/orders_api.dart';
 import 'data/shops_api.dart';
 import 'features/account/account_providers.dart';
 import 'features/account/auth_repository.dart';
+import 'features/trip/checklist_screens.dart';
+import 'features/regulations/regulations_screen.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -40,6 +44,8 @@ Future<void> main() async {
   OrdersApi? orders;
   EventsApi? events;
   GearApi? gear;
+  ChecklistApi? checklists;
+  RegulationsApi? regulations;
   if (Env.authConfigured) {
     await Supabase.initialize(
       url: Env.supabaseUrl,
@@ -56,6 +62,8 @@ Future<void> main() async {
     orders = SupabaseOrdersApi(Supabase.instance.client);
     events = SupabaseEventsApi(Supabase.instance.client);
     gear = SupabaseGearApi(Supabase.instance.client);
+    checklists = SupabaseChecklistApi(Supabase.instance.client);
+    regulations = SupabaseRegulationsApi(Supabase.instance.client);
   }
 
   // Vector map with labels in the app language and offline areas.
@@ -82,6 +90,8 @@ Future<void> main() async {
         ordersApiProvider.overrideWithValue(orders),
         eventsApiProvider.overrideWithValue(events),
         gearApiProvider.overrideWithValue(gear),
+        checklistApiProvider.overrideWithValue(checklists),
+        regulationsApiProvider.overrideWithValue(regulations),
         offlineTileStoreProvider.overrideWithValue(tiles),
         mapStyleLoaderProvider.overrideWithValue(
           OpenFreeMapStyleLoader(tiles, KoooiMapClient(tiles)),

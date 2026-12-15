@@ -21,6 +21,8 @@ import '../features/shell/home_shell.dart';
 import '../features/shops/shops_screen.dart';
 import '../features/support/support_screen.dart';
 import '../features/today/today_screen.dart';
+import '../features/trip/checklist_screens.dart';
+import '../features/regulations/regulations_screen.dart';
 import '../l10n/generated/app_localizations.dart';
 
 /// Five-tab shell: Today, Map, Log catch, Community, Shops (doc 04).
@@ -106,6 +108,23 @@ GoRouter buildRouter() => GoRouter(
       path: '/my-spot/:id',
       builder: (context, state) =>
           MySpotScreen(id: state.pathParameters['id']!),
+    ),
+    GoRoute(
+      path: '/checklist',
+      builder: (context, state) => const ChecklistStartScreen(),
+    ),
+    GoRoute(
+      path: '/checklist/:id',
+      builder: (context, state) =>
+          ChecklistScreen(id: state.pathParameters['id']!),
+    ),
+    GoRoute(
+      path: '/regulations',
+      builder: (context, state) => const RegulationsScreen(),
+    ),
+    GoRoute(
+      path: '/checklists',
+      builder: (context, state) => const RecentChecklistsScreen(),
     ),
   ],
 );

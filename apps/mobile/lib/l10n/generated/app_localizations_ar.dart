@@ -86,6 +86,15 @@ class AppLocalizationsAr extends AppLocalizations {
       'تسجيل الدخول غير متاح بعد. ما زلنا نجهّز الحسابات.';
 
   @override
+  String get continueWithGoogle => 'المتابعة باستخدام Google';
+
+  @override
+  String get signInOr => 'أو';
+
+  @override
+  String get errorGoogle => 'لم يكتمل تسجيل الدخول عبر Google. حاول مجددًا.';
+
+  @override
   String get setupTitle => 'إعداد ملفك الشخصي';
 
   @override
@@ -1875,6 +1884,218 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get logWeatherFill => 'املأ من التوقعات';
+
+  @override
+  String get weekTitle => 'أفضل أيام هذا الأسبوع';
+
+  @override
+  String weekRating(String rating) {
+    String _temp0 = intl.Intl.selectLogic(rating, {
+      'excellent': 'ممتاز',
+      'good': 'جيد',
+      'fair': 'مقبول',
+      'other': 'ضعيف',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get weekToday => 'اليوم';
+
+  @override
+  String weekSwell(String rating) {
+    String _temp0 = intl.Intl.selectLogic(rating, {
+      'excellent': 'أمواج هادئة',
+      'good': 'أمواج خفيفة',
+      'fair': 'أمواج متوسطة',
+      'other': 'أمواج عالية',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String weekWind(String rating) {
+    String _temp0 = intl.Intl.selectLogic(rating, {
+      'excellent': 'رياح خفيفة',
+      'good': 'رياح لطيفة',
+      'fair': 'رياح نشطة',
+      'other': 'رياح قوية',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String weekTideTurn(String window) {
+    String _temp0 = intl.Intl.selectLogic(window, {
+      'dawn': 'تحوّل المد فجرًا',
+      'other': 'تحوّل المد مساءً',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get weekNoPrimeTide => 'لا تحوّل للمد فجرًا أو مساءً';
+
+  @override
+  String weekMoonPhase(String phase) {
+    String _temp0 = intl.Intl.selectLogic(phase, {
+      'new': 'محاق',
+      'full': 'بدر',
+      'first_quarter': 'تربيع أول',
+      'last_quarter': 'تربيع أخير',
+      'other': 'بين أطوار القمر',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String weekMoonDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'بفارق $days أيام',
+      one: 'بعد يوم واحد',
+      zero: 'اليوم',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get weekExplain =>
+      'تقييم من المد 35% والأمواج 30% والرياح 25% والقمر 10%. للإرشاد فقط، وليس نصيحة سلامة.';
+
+  @override
+  String weekDayLabel(String day, String rating) {
+    return '$day: $rating';
+  }
+
+  @override
+  String get checklistStart => 'ابدأ قائمة تجهيز الرحلة';
+
+  @override
+  String get checklistTitle => 'قائمة تجهيز الرحلة';
+
+  @override
+  String get checklistPickIntro =>
+      'اختر قائمة لهذه الرحلة، وضع علامة على كل شيء أثناء التجهيز.';
+
+  @override
+  String get checklistNoteHint => 'إلى أين تذهب؟ (اختياري)';
+
+  @override
+  String checklistItemCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count عناصر',
+      one: 'عنصر واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String checklistProgress(int done, int total) {
+    return '$done من $total جاهز';
+  }
+
+  @override
+  String get checklistHeadOut => 'انطلق';
+
+  @override
+  String checklistHeadedOut(String when) {
+    return 'انطلقت $when';
+  }
+
+  @override
+  String get checklistSafeTrip => 'رحلة آمنة وصيد موفق!';
+
+  @override
+  String get checklistRecent => 'قوائم تجهيز الرحلات';
+
+  @override
+  String get checklistEmpty =>
+      'لا توجد قوائم بعد. ابدأ واحدة قبل رحلتك القادمة.';
+
+  @override
+  String get checklistSignIn => 'سجّل الدخول لاستخدام قوائم التجهيز';
+
+  @override
+  String get checklistSignInBody => 'تُحفظ قوائمك في حسابك ولا يراها غيرك.';
+
+  @override
+  String get checklistDelete => 'حذف القائمة';
+
+  @override
+  String get regulationsTitle => 'قواعد الصيد';
+
+  @override
+  String get regulationsIntro =>
+      'المواسم وحدود الأحجام وقواعد المعدات والتراخيص في مكان صيدك. راجع الإشعار الرسمي دائمًا أيضًا.';
+
+  @override
+  String regulationCategory(String category) {
+    String _temp0 = intl.Intl.selectLogic(category, {
+      'season': 'موسم',
+      'size_limit': 'حد الحجم',
+      'bag_limit': 'حد الكمية',
+      'gear_restriction': 'قاعدة معدات',
+      'licence': 'ترخيص',
+      'other': 'عام',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get regulationsAll => 'الكل';
+
+  @override
+  String get regulationsAllRegions => 'كل المناطق';
+
+  @override
+  String get regulationsEmpty => 'لا توجد قواعد لعرضها بعد.';
+
+  @override
+  String regulationsFrom(String date) {
+    return 'من $date';
+  }
+
+  @override
+  String regulationsBetween(String from, String until) {
+    return 'من $from إلى $until';
+  }
+
+  @override
+  String get regulationsIndicative => 'مؤقت: تحقّق';
+
+  @override
+  String get regulationsInForce => 'سارٍ الآن';
+
+  @override
+  String get regulationsInForceNow => 'قاعدة صيد سارية الآن';
+
+  @override
+  String regulationsNew(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count قواعد صيد جديدة',
+      one: 'قاعدة صيد جديدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get regulationsSeeAll => 'اضغط لعرض القواعد';
+
+  @override
+  String get regulationsGotIt => 'فهمت';
+
+  @override
+  String get regulationsSeen => 'تمت المشاهدة';
+
+  @override
+  String get regulationsDisclaimer =>
+      'للإرشاد فقط وليس استشارة قانونية. القواعد تتغير، والإشعار الرسمي من إدارة المصايد هو المرجع دائمًا.';
 
   @override
   String get gearTitle => 'معداتي';

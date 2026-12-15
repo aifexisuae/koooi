@@ -3,6 +3,8 @@
 // before launch). Returns one normalised payload so the provider can be
 // swapped without changing the apps.
 
+import { scoreWeek, WEEK_DAYS, type WeekDay } from "./fishing-week.ts";
+
 export type Conditions = {
   source: "open-meteo";
   attribution: string;
@@ -51,6 +53,8 @@ export type Conditions = {
   tides: Tide[];
   // The hourly modelled sea level behind those turning points, for a chart.
   tide_curve: { time: string; height_m: number }[];
+  // "Best days this week" (S14-01): a score for each of the next 7 days.
+  week: WeekDay[];
 };
 
 export type Hour = {
@@ -153,6 +157,29 @@ export function normaliseConditions(forecast: Json, marine: Json | null, now: Da
   const at = (key: string, i: number | undefined, src: Json) => (i === undefined ? null : num(arr(src[key])[i]));
   const seaTimes = arr(mh.time).slice(0, TIDE_HOURS);
   const seaLevels = arr(mh.sea_level_height_msl).slice(0, TIDE_HOURS);
+  const weekTides = marine && arr(mh.sea_level_height_msl).some((v) => num(v) !== null)
+    ? tideTurns(arr(mh.time).slice(0, WEEK_DAYS * 24), arr(mh.sea_level_height_msl).slice(0, WEEK_DAYS * 24))
+    : null;
+  const days = arr(daily.time).map((d, i) => {
+    const m = mDay.get(String(d));
+    return {
+      date: String(d),
+      sunrise: String(arr(daily.sunrise)[i] ?? ""),
+      sunset: String(arr(daily.sunset)[i] ?? ""),
+      rain_chance_pct: num(arr(daily.precipitation_probability_max)[i]),
+      temp_max_c: num(arr(daily.temperature_2m_max)[i]),
+      temp_min_c: num(arr(daily.temperature_2m_min)[i]),
+      wind_max_kmh: num(arr(daily.wind_speed_10m_max)[i]),
+      wind_dir_deg: num(arr(daily.wind_direction_10m_dominant)[i]),
+      weather_code: num(arr(daily.weather_code)[i]),
+      wave_height_max_m: at("wave_height_max", m, md),
+      wave_period_max_s: at("wave_period_max", m, md),
+      wave_direction_deg: at("wave_direction_dominant", m, md),
+      swell_wave_height_max_m: at("swell_wave_height_max", m, md),
+      swell_wave_period_max_s: at("swell_wave_period_max", m, md),
+      swell_wave_direction_deg: at("swell_wave_direction_dominant", m, md),
+    };
+  });
   return {
     source: "open-meteo",
     attribution: "Weather data by Open-Meteo.com (CC BY 4.0)",
@@ -166,26 +193,7 @@ export function normaliseConditions(forecast: Json, marine: Json | null, now: Da
       cloud_pct: num(cur.cloud_cover),
       weather_code: num(cur.weather_code),
     },
-    daily: arr(daily.time).map((d, i) => {
-      const m = mDay.get(String(d));
-      return {
-        date: String(d),
-        sunrise: String(arr(daily.sunrise)[i] ?? ""),
-        sunset: String(arr(daily.sunset)[i] ?? ""),
-        rain_chance_pct: num(arr(daily.precipitation_probability_max)[i]),
-        temp_max_c: num(arr(daily.temperature_2m_max)[i]),
-        temp_min_c: num(arr(daily.temperature_2m_min)[i]),
-        wind_max_kmh: num(arr(daily.wind_speed_10m_max)[i]),
-        wind_dir_deg: num(arr(daily.wind_direction_10m_dominant)[i]),
-        weather_code: num(arr(daily.weather_code)[i]),
-        wave_height_max_m: at("wave_height_max", m, md),
-        wave_period_max_s: at("wave_period_max", m, md),
-        wave_direction_deg: at("wave_direction_dominant", m, md),
-        swell_wave_height_max_m: at("swell_wave_height_max", m, md),
-        swell_wave_period_max_s: at("swell_wave_period_max", m, md),
-        swell_wave_direction_deg: at("swell_wave_direction_dominant", m, md),
-      };
-    }),
+    daily: days,
     hourly: arr(fh.time).map((t, i) => {
       const m = mAt.get(String(t));
       return {
@@ -217,5 +225,6 @@ export function normaliseConditions(forecast: Json, marine: Json | null, now: Da
         : null,
     tides: tideTurns(seaTimes, seaLevels),
     tide_curve: tideCurve(seaTimes, seaLevels),
+    week: scoreWeek(days, weekTides),
   };
 }
