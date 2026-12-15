@@ -18,6 +18,7 @@ import 'data/nav_providers.dart';
 import 'data/notifications_api.dart';
 import 'data/support_api.dart';
 import 'data/events_api.dart';
+import 'data/gear_api.dart';
 import 'data/orders_api.dart';
 import 'data/shops_api.dart';
 import 'features/account/account_providers.dart';
@@ -38,6 +39,7 @@ Future<void> main() async {
   ShopsApi? shops;
   OrdersApi? orders;
   EventsApi? events;
+  GearApi? gear;
   if (Env.authConfigured) {
     await Supabase.initialize(
       url: Env.supabaseUrl,
@@ -53,6 +55,7 @@ Future<void> main() async {
     shops = SupabaseShopsApi(Supabase.instance.client);
     orders = SupabaseOrdersApi(Supabase.instance.client);
     events = SupabaseEventsApi(Supabase.instance.client);
+    gear = SupabaseGearApi(Supabase.instance.client);
   }
 
   // Vector map with labels in the app language and offline areas.
@@ -78,6 +81,7 @@ Future<void> main() async {
         shopsApiProvider.overrideWithValue(shops),
         ordersApiProvider.overrideWithValue(orders),
         eventsApiProvider.overrideWithValue(events),
+        gearApiProvider.overrideWithValue(gear),
         offlineTileStoreProvider.overrideWithValue(tiles),
         mapStyleLoaderProvider.overrideWithValue(
           OpenFreeMapStyleLoader(tiles, KoooiMapClient(tiles)),

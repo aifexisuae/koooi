@@ -8,6 +8,8 @@ import '../features/community/community_screen.dart';
 import '../features/community/events_screen.dart';
 import '../features/diary/diary_screen.dart';
 import '../features/diary/share_screen.dart';
+import '../features/gear/gear_scan_screen.dart';
+import '../features/gear/gear_screen.dart';
 import '../features/learn/learn_screen.dart';
 import '../features/log/log_catch_screen.dart';
 import '../features/map/map_screen.dart';
@@ -49,6 +51,11 @@ GoRouter buildRouter() => GoRouter(
       builder: (context, state) => const SettingsScreen(),
     ),
     GoRoute(path: '/diary', builder: (context, state) => const DiaryScreen()),
+    GoRoute(path: '/gear', builder: (context, state) => const GearScreen()),
+    GoRoute(
+      path: '/gear/scan',
+      builder: (context, state) => const GearScanScreen(),
+    ),
     GoRoute(path: '/tracks', builder: (context, state) => const TracksScreen()),
     GoRoute(path: '/events', builder: (context, state) => const EventsScreen()),
     GoRoute(path: '/learn', builder: (context, state) => const LearnScreen()),

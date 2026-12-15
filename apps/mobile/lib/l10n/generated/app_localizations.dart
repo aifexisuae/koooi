@@ -3434,6 +3434,738 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Fill from forecast'**
   String get logWeatherFill;
+
+  /// No description provided for @gearTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My gear'**
+  String get gearTitle;
+
+  /// No description provided for @gearTileSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tackle, line and upkeep'**
+  String get gearTileSubtitle;
+
+  /// No description provided for @gearTabGear.
+  ///
+  /// In en, this message translates to:
+  /// **'Gear'**
+  String get gearTabGear;
+
+  /// No description provided for @gearTabUpkeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Upkeep'**
+  String get gearTabUpkeep;
+
+  /// No description provided for @gearBoxCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{My tackle box · 1 item} other{My tackle box · {count} items}}'**
+  String gearBoxCount(int count);
+
+  /// No description provided for @gearScan.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan gear'**
+  String get gearScan;
+
+  /// No description provided for @gearAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add gear'**
+  String get gearAdd;
+
+  /// No description provided for @gearEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your tackle box is empty'**
+  String get gearEmptyTitle;
+
+  /// No description provided for @gearEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a reel, rod or lure to keep track of its line and upkeep.'**
+  String get gearEmptyBody;
+
+  /// No description provided for @gearUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Keeping a gear list needs an account and a connection.'**
+  String get gearUnavailable;
+
+  /// No description provided for @gearLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load your gear. Pull down to try again.'**
+  String get gearLoadFailed;
+
+  /// No description provided for @gearCatReel.
+  ///
+  /// In en, this message translates to:
+  /// **'Reels'**
+  String get gearCatReel;
+
+  /// No description provided for @gearCatRod.
+  ///
+  /// In en, this message translates to:
+  /// **'Rods'**
+  String get gearCatRod;
+
+  /// No description provided for @gearCatLure.
+  ///
+  /// In en, this message translates to:
+  /// **'Lures'**
+  String get gearCatLure;
+
+  /// No description provided for @gearCatLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Line'**
+  String get gearCatLine;
+
+  /// No description provided for @gearCatHook.
+  ///
+  /// In en, this message translates to:
+  /// **'Hooks'**
+  String get gearCatHook;
+
+  /// No description provided for @gearCatNet.
+  ///
+  /// In en, this message translates to:
+  /// **'Nets'**
+  String get gearCatNet;
+
+  /// No description provided for @gearCatBoat.
+  ///
+  /// In en, this message translates to:
+  /// **'Boats'**
+  String get gearCatBoat;
+
+  /// No description provided for @gearCatOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get gearCatOther;
+
+  /// No description provided for @gearOneReel.
+  ///
+  /// In en, this message translates to:
+  /// **'Reel'**
+  String get gearOneReel;
+
+  /// No description provided for @gearOneRod.
+  ///
+  /// In en, this message translates to:
+  /// **'Rod'**
+  String get gearOneRod;
+
+  /// No description provided for @gearOneLure.
+  ///
+  /// In en, this message translates to:
+  /// **'Lure'**
+  String get gearOneLure;
+
+  /// No description provided for @gearOneLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Line'**
+  String get gearOneLine;
+
+  /// No description provided for @gearOneHook.
+  ///
+  /// In en, this message translates to:
+  /// **'Hooks'**
+  String get gearOneHook;
+
+  /// No description provided for @gearOneNet.
+  ///
+  /// In en, this message translates to:
+  /// **'Net'**
+  String get gearOneNet;
+
+  /// No description provided for @gearOneBoat.
+  ///
+  /// In en, this message translates to:
+  /// **'Boat'**
+  String get gearOneBoat;
+
+  /// No description provided for @gearOneOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other gear'**
+  String get gearOneOther;
+
+  /// No description provided for @gearStatusOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue'**
+  String get gearStatusOverdue;
+
+  /// No description provided for @gearStatusSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Due soon'**
+  String get gearStatusSoon;
+
+  /// No description provided for @gearStatusOk.
+  ///
+  /// In en, this message translates to:
+  /// **'Good'**
+  String get gearStatusOk;
+
+  /// No description provided for @gearLineOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace line'**
+  String get gearLineOverdue;
+
+  /// No description provided for @gearLineSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Line due soon'**
+  String get gearLineSoon;
+
+  /// No description provided for @gearLineOk.
+  ///
+  /// In en, this message translates to:
+  /// **'Line OK'**
+  String get gearLineOk;
+
+  /// No description provided for @gearName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get gearName;
+
+  /// No description provided for @gearCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get gearCategory;
+
+  /// No description provided for @gearBrand.
+  ///
+  /// In en, this message translates to:
+  /// **'Brand'**
+  String get gearBrand;
+
+  /// No description provided for @gearModel.
+  ///
+  /// In en, this message translates to:
+  /// **'Model'**
+  String get gearModel;
+
+  /// No description provided for @gearSeries.
+  ///
+  /// In en, this message translates to:
+  /// **'Size / series'**
+  String get gearSeries;
+
+  /// No description provided for @gearPurchased.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase date'**
+  String get gearPurchased;
+
+  /// No description provided for @gearPricePaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Price paid'**
+  String get gearPricePaid;
+
+  /// No description provided for @gearNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get gearNotes;
+
+  /// No description provided for @gearSpecs.
+  ///
+  /// In en, this message translates to:
+  /// **'Specs'**
+  String get gearSpecs;
+
+  /// No description provided for @gearAddSpec.
+  ///
+  /// In en, this message translates to:
+  /// **'Add spec'**
+  String get gearAddSpec;
+
+  /// No description provided for @gearSpecName.
+  ///
+  /// In en, this message translates to:
+  /// **'Spec'**
+  String get gearSpecName;
+
+  /// No description provided for @gearSpecValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Value'**
+  String get gearSpecValue;
+
+  /// No description provided for @gearSpecRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get gearSpecRemove;
+
+  /// No description provided for @specGearRatio.
+  ///
+  /// In en, this message translates to:
+  /// **'Gear ratio'**
+  String get specGearRatio;
+
+  /// No description provided for @specLineCapacity.
+  ///
+  /// In en, this message translates to:
+  /// **'Line capacity'**
+  String get specLineCapacity;
+
+  /// No description provided for @specLength.
+  ///
+  /// In en, this message translates to:
+  /// **'Length'**
+  String get specLength;
+
+  /// No description provided for @specPower.
+  ///
+  /// In en, this message translates to:
+  /// **'Power'**
+  String get specPower;
+
+  /// No description provided for @specAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Action'**
+  String get specAction;
+
+  /// No description provided for @specWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight'**
+  String get specWeight;
+
+  /// No description provided for @specBearings.
+  ///
+  /// In en, this message translates to:
+  /// **'Bearings'**
+  String get specBearings;
+
+  /// No description provided for @specMaxDrag.
+  ///
+  /// In en, this message translates to:
+  /// **'Max drag'**
+  String get specMaxDrag;
+
+  /// No description provided for @specLureWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Lure weight'**
+  String get specLureWeight;
+
+  /// No description provided for @specLineStrength.
+  ///
+  /// In en, this message translates to:
+  /// **'Line strength'**
+  String get specLineStrength;
+
+  /// No description provided for @gearCurrentLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Current line'**
+  String get gearCurrentLine;
+
+  /// No description provided for @gearChangedToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Changed today'**
+  String get gearChangedToday;
+
+  /// No description provided for @gearSpooled.
+  ///
+  /// In en, this message translates to:
+  /// **'Spooled'**
+  String get gearSpooled;
+
+  /// No description provided for @gearLineHealth.
+  ///
+  /// In en, this message translates to:
+  /// **'Line health'**
+  String get gearLineHealth;
+
+  /// No description provided for @gearLineUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'{pct}% used'**
+  String gearLineUsed(int pct);
+
+  /// No description provided for @gearLineSessions.
+  ///
+  /// In en, this message translates to:
+  /// **'{sessions} sessions since the last change · replace every {months} months or {interval} sessions'**
+  String gearLineSessions(int sessions, int months, int interval);
+
+  /// No description provided for @gearNoLine.
+  ///
+  /// In en, this message translates to:
+  /// **'No line logged yet'**
+  String get gearNoLine;
+
+  /// No description provided for @gearLogLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Log line'**
+  String get gearLogLine;
+
+  /// No description provided for @gearLineSheetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New line on {name}'**
+  String gearLineSheetTitle(String name);
+
+  /// No description provided for @gearLineType.
+  ///
+  /// In en, this message translates to:
+  /// **'Line type'**
+  String get gearLineType;
+
+  /// No description provided for @gearLineBrand.
+  ///
+  /// In en, this message translates to:
+  /// **'Line brand'**
+  String get gearLineBrand;
+
+  /// No description provided for @gearLineStrength.
+  ///
+  /// In en, this message translates to:
+  /// **'Strength (lb)'**
+  String get gearLineStrength;
+
+  /// No description provided for @gearSpoolDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Spooled on'**
+  String get gearSpoolDate;
+
+  /// No description provided for @lineTypeBraid.
+  ///
+  /// In en, this message translates to:
+  /// **'Braid'**
+  String get lineTypeBraid;
+
+  /// No description provided for @lineTypeMono.
+  ///
+  /// In en, this message translates to:
+  /// **'Mono'**
+  String get lineTypeMono;
+
+  /// No description provided for @lineTypeFluoro.
+  ///
+  /// In en, this message translates to:
+  /// **'Fluorocarbon'**
+  String get lineTypeFluoro;
+
+  /// No description provided for @gearUpkeepCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No upkeep tasks} =1{1 upkeep task} other{{count} upkeep tasks}}'**
+  String gearUpkeepCount(int count);
+
+  /// No description provided for @gearAddTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Add upkeep task'**
+  String get gearAddTask;
+
+  /// No description provided for @gearTaskName.
+  ///
+  /// In en, this message translates to:
+  /// **'Task'**
+  String get gearTaskName;
+
+  /// No description provided for @gearTaskHint.
+  ///
+  /// In en, this message translates to:
+  /// **'For example: clean and grease'**
+  String get gearTaskHint;
+
+  /// No description provided for @gearEveryDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Every how many days'**
+  String get gearEveryDays;
+
+  /// No description provided for @gearEverySessions.
+  ///
+  /// In en, this message translates to:
+  /// **'Every how many trips'**
+  String get gearEverySessions;
+
+  /// No description provided for @gearTaskNeedsName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name the task.'**
+  String get gearTaskNeedsName;
+
+  /// No description provided for @gearTaskNeedsInterval.
+  ///
+  /// In en, this message translates to:
+  /// **'Set days, trips or both.'**
+  String get gearTaskNeedsInterval;
+
+  /// No description provided for @gearFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get gearFilterAll;
+
+  /// No description provided for @gearFilterOk.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to date'**
+  String get gearFilterOk;
+
+  /// No description provided for @gearDueToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Due today'**
+  String get gearDueToday;
+
+  /// No description provided for @gearDueInDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{In 1 day} other{In {count} days}}'**
+  String gearDueInDays(int count);
+
+  /// No description provided for @gearOverdueDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 day late} other{{count} days late}}'**
+  String gearOverdueDays(int count);
+
+  /// No description provided for @gearTripsLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Due now} =1{1 trip left} other{{count} trips left}}'**
+  String gearTripsLeft(int count);
+
+  /// No description provided for @gearEveryDaysText.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Every day} other{Every {count} days}}'**
+  String gearEveryDaysText(int count);
+
+  /// No description provided for @gearEveryTripsText.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{every trip} other{every {count} trips}}'**
+  String gearEveryTripsText(int count);
+
+  /// No description provided for @gearLastDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Last done {date}'**
+  String gearLastDone(String date);
+
+  /// No description provided for @gearNeverDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Not done yet'**
+  String get gearNeverDone;
+
+  /// No description provided for @gearTripsDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 trip since} other{{count} trips since}}'**
+  String gearTripsDone(int count);
+
+  /// No description provided for @gearReplaceLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace fishing line'**
+  String get gearReplaceLine;
+
+  /// No description provided for @gearMarkDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark done'**
+  String get gearMarkDone;
+
+  /// No description provided for @gearUpkeepEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No upkeep yet'**
+  String get gearUpkeepEmptyTitle;
+
+  /// No description provided for @gearUpkeepEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Open a gear item and add a task, like cleaning a reel every 3 months.'**
+  String get gearUpkeepEmptyBody;
+
+  /// No description provided for @gearScanHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Centre your gear in the frame'**
+  String get gearScanHint;
+
+  /// No description provided for @gearScanLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Point at the reel, rod or its box'**
+  String get gearScanLabel;
+
+  /// No description provided for @gearScanTake.
+  ///
+  /// In en, this message translates to:
+  /// **'Take photo'**
+  String get gearScanTake;
+
+  /// No description provided for @gearScanGallery.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a photo'**
+  String get gearScanGallery;
+
+  /// No description provided for @gearAnalysing.
+  ///
+  /// In en, this message translates to:
+  /// **'Identifying your gear…'**
+  String get gearAnalysing;
+
+  /// No description provided for @gearAnalysingSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading the label'**
+  String get gearAnalysingSub;
+
+  /// No description provided for @gearReviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Review and save'**
+  String get gearReviewTitle;
+
+  /// No description provided for @gearAiIdentified.
+  ///
+  /// In en, this message translates to:
+  /// **'AI identified'**
+  String get gearAiIdentified;
+
+  /// No description provided for @gearAiFilled.
+  ///
+  /// In en, this message translates to:
+  /// **'Filled in by AI: check and edit'**
+  String get gearAiFilled;
+
+  /// No description provided for @gearAiMark.
+  ///
+  /// In en, this message translates to:
+  /// **'AI'**
+  String get gearAiMark;
+
+  /// No description provided for @gearFillYourself.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill in yourself'**
+  String get gearFillYourself;
+
+  /// No description provided for @gearConfidence.
+  ///
+  /// In en, this message translates to:
+  /// **'{pct}% sure'**
+  String gearConfidence(int pct);
+
+  /// No description provided for @gearScanAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan again'**
+  String get gearScanAgain;
+
+  /// No description provided for @gearSaveToList.
+  ///
+  /// In en, this message translates to:
+  /// **'Save to my gear'**
+  String get gearSaveToList;
+
+  /// No description provided for @gearScanOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Gear scan is not available right now. Add the details yourself.'**
+  String get gearScanOff;
+
+  /// No description provided for @gearScanQuota.
+  ///
+  /// In en, this message translates to:
+  /// **'You have used today\'s scans. Try again tomorrow.'**
+  String get gearScanQuota;
+
+  /// No description provided for @gearScanFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not read the gear. Try a clearer photo or add it yourself.'**
+  String get gearScanFailed;
+
+  /// No description provided for @gearScanNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing readable found. Fill in the details yourself.'**
+  String get gearScanNothing;
+
+  /// No description provided for @gearFormNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Add gear'**
+  String get gearFormNew;
+
+  /// No description provided for @gearFormEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit gear'**
+  String get gearFormEdit;
+
+  /// No description provided for @gearNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Give it a name.'**
+  String get gearNameRequired;
+
+  /// No description provided for @gearPriceInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the price as a number.'**
+  String get gearPriceInvalid;
+
+  /// No description provided for @gearEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get gearEdit;
+
+  /// No description provided for @gearDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete gear'**
+  String get gearDelete;
+
+  /// No description provided for @gearDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {name}? Its line history and upkeep go too.'**
+  String gearDeleteConfirm(String name);
+
+  /// No description provided for @gearSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save. Check your connection and try again.'**
+  String get gearSaveFailed;
+
+  /// No description provided for @gearPickDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a date'**
+  String get gearPickDate;
 }
 
 class _AppLocalizationsDelegate

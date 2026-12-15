@@ -1909,4 +1909,458 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get logWeatherFill => 'പ്രവചനത്തിൽ നിന്ന് പൂരിപ്പിക്കുക';
+
+  @override
+  String get gearTitle => 'എന്റെ ഉപകരണങ്ങൾ';
+
+  @override
+  String get gearTileSubtitle => 'ടാക്കിൾ, ലൈൻ, പരിപാലനം';
+
+  @override
+  String get gearTabGear => 'ഉപകരണങ്ങൾ';
+
+  @override
+  String get gearTabUpkeep => 'പരിപാലനം';
+
+  @override
+  String gearBoxCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'എന്റെ ടാക്കിൾ ബോക്സ് · $count ഇനങ്ങൾ',
+      one: 'എന്റെ ടാക്കിൾ ബോക്സ് · 1 ഇനം',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get gearScan => 'ഉപകരണം സ്കാൻ ചെയ്യുക';
+
+  @override
+  String get gearAdd => 'ഉപകരണം ചേർക്കുക';
+
+  @override
+  String get gearEmptyTitle => 'നിങ്ങളുടെ ടാക്കിൾ ബോക്സ് ശൂന്യമാണ്';
+
+  @override
+  String get gearEmptyBody =>
+      'ലൈനും പരിപാലനവും ശ്രദ്ധിക്കാൻ ഒരു റീൽ, റോഡ് അല്ലെങ്കിൽ ലൂർ ചേർക്കുക.';
+
+  @override
+  String get gearUnavailable =>
+      'ഉപകരണ പട്ടിക സൂക്ഷിക്കാൻ അക്കൗണ്ടും കണക്ഷനും വേണം.';
+
+  @override
+  String get gearLoadFailed =>
+      'നിങ്ങളുടെ ഉപകരണങ്ങൾ ലോഡ് ചെയ്യാനായില്ല. വീണ്ടും ശ്രമിക്കാൻ താഴേക്ക് വലിക്കുക.';
+
+  @override
+  String get gearCatReel => 'റീലുകൾ';
+
+  @override
+  String get gearCatRod => 'റോഡുകൾ';
+
+  @override
+  String get gearCatLure => 'ലൂറുകൾ';
+
+  @override
+  String get gearCatLine => 'ലൈൻ';
+
+  @override
+  String get gearCatHook => 'ചൂണ്ടക്കൊളുത്തുകൾ';
+
+  @override
+  String get gearCatNet => 'വലകൾ';
+
+  @override
+  String get gearCatBoat => 'വള്ളങ്ങൾ';
+
+  @override
+  String get gearCatOther => 'മറ്റുള്ളവ';
+
+  @override
+  String get gearOneReel => 'റീൽ';
+
+  @override
+  String get gearOneRod => 'റോഡ്';
+
+  @override
+  String get gearOneLure => 'ലൂർ';
+
+  @override
+  String get gearOneLine => 'ലൈൻ';
+
+  @override
+  String get gearOneHook => 'ചൂണ്ടക്കൊളുത്ത്';
+
+  @override
+  String get gearOneNet => 'വല';
+
+  @override
+  String get gearOneBoat => 'വള്ളം';
+
+  @override
+  String get gearOneOther => 'മറ്റ് ഉപകരണം';
+
+  @override
+  String get gearStatusOverdue => 'സമയം കഴിഞ്ഞു';
+
+  @override
+  String get gearStatusSoon => 'ഉടൻ ചെയ്യണം';
+
+  @override
+  String get gearStatusOk => 'നല്ല നിലയിൽ';
+
+  @override
+  String get gearLineOverdue => 'ലൈൻ മാറ്റുക';
+
+  @override
+  String get gearLineSoon => 'ലൈൻ ഉടൻ മാറ്റണം';
+
+  @override
+  String get gearLineOk => 'ലൈൻ നല്ലത്';
+
+  @override
+  String get gearName => 'പേര്';
+
+  @override
+  String get gearCategory => 'തരം';
+
+  @override
+  String get gearBrand => 'ബ്രാൻഡ്';
+
+  @override
+  String get gearModel => 'മോഡൽ';
+
+  @override
+  String get gearSeries => 'വലിപ്പം / സീരീസ്';
+
+  @override
+  String get gearPurchased => 'വാങ്ങിയ തീയതി';
+
+  @override
+  String get gearPricePaid => 'നൽകിയ വില';
+
+  @override
+  String get gearNotes => 'കുറിപ്പുകൾ';
+
+  @override
+  String get gearSpecs => 'വിവരങ്ങൾ';
+
+  @override
+  String get gearAddSpec => 'വിവരം ചേർക്കുക';
+
+  @override
+  String get gearSpecName => 'വിവരം';
+
+  @override
+  String get gearSpecValue => 'മൂല്യം';
+
+  @override
+  String get gearSpecRemove => 'നീക്കുക';
+
+  @override
+  String get specGearRatio => 'ഗിയർ അനുപാതം';
+
+  @override
+  String get specLineCapacity => 'ലൈൻ ശേഷി';
+
+  @override
+  String get specLength => 'നീളം';
+
+  @override
+  String get specPower => 'ശക്തി';
+
+  @override
+  String get specAction => 'ആക്ഷൻ';
+
+  @override
+  String get specWeight => 'ഭാരം';
+
+  @override
+  String get specBearings => 'ബെയറിങ്ങുകൾ';
+
+  @override
+  String get specMaxDrag => 'പരമാവധി ഡ്രാഗ്';
+
+  @override
+  String get specLureWeight => 'ലൂർ ഭാരം';
+
+  @override
+  String get specLineStrength => 'ലൈൻ ബലം';
+
+  @override
+  String get gearCurrentLine => 'ഇപ്പോഴത്തെ ലൈൻ';
+
+  @override
+  String get gearChangedToday => 'ഇന്ന് മാറ്റി';
+
+  @override
+  String get gearSpooled => 'ചുറ്റിയത്';
+
+  @override
+  String get gearLineHealth => 'ലൈനിന്റെ നില';
+
+  @override
+  String gearLineUsed(int pct) {
+    return '$pct% ഉപയോഗിച്ചു';
+  }
+
+  @override
+  String gearLineSessions(int sessions, int months, int interval) {
+    return 'അവസാനം മാറ്റിയ ശേഷം $sessions യാത്രകൾ · ഓരോ $months മാസത്തിലോ $interval യാത്രകളിലോ മാറ്റുക';
+  }
+
+  @override
+  String get gearNoLine => 'ഇതുവരെ ലൈൻ രേഖപ്പെടുത്തിയില്ല';
+
+  @override
+  String get gearLogLine => 'ലൈൻ രേഖപ്പെടുത്തുക';
+
+  @override
+  String gearLineSheetTitle(String name) {
+    return '$name -ൽ പുതിയ ലൈൻ';
+  }
+
+  @override
+  String get gearLineType => 'ലൈൻ തരം';
+
+  @override
+  String get gearLineBrand => 'ലൈൻ ബ്രാൻഡ്';
+
+  @override
+  String get gearLineStrength => 'ബലം (lb)';
+
+  @override
+  String get gearSpoolDate => 'ചുറ്റിയ തീയതി';
+
+  @override
+  String get lineTypeBraid => 'ബ്രെയ്ഡ്';
+
+  @override
+  String get lineTypeMono => 'മോണോ';
+
+  @override
+  String get lineTypeFluoro => 'ഫ്ലൂറോകാർബൺ';
+
+  @override
+  String gearUpkeepCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count പരിപാലന ജോലികൾ',
+      one: '1 പരിപാലന ജോലി',
+      zero: 'പരിപാലന ജോലികളില്ല',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get gearAddTask => 'പരിപാലന ജോലി ചേർക്കുക';
+
+  @override
+  String get gearTaskName => 'ജോലി';
+
+  @override
+  String get gearTaskHint => 'ഉദാഹരണം: വൃത്തിയാക്കി ഗ്രീസ് ഇടുക';
+
+  @override
+  String get gearEveryDays => 'എത്ര ദിവസം കൂടുമ്പോൾ';
+
+  @override
+  String get gearEverySessions => 'എത്ര യാത്ര കൂടുമ്പോൾ';
+
+  @override
+  String get gearTaskNeedsName => 'ജോലിക്ക് പേര് നൽകുക.';
+
+  @override
+  String get gearTaskNeedsInterval => 'ദിവസമോ യാത്രകളോ രണ്ടും നൽകുക.';
+
+  @override
+  String get gearFilterAll => 'എല്ലാം';
+
+  @override
+  String get gearFilterOk => 'കൃത്യമാണ്';
+
+  @override
+  String get gearDueToday => 'ഇന്ന്';
+
+  @override
+  String gearDueInDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ദിവസത്തിൽ',
+      one: '1 ദിവസത്തിൽ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String gearOverdueDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ദിവസം വൈകി',
+      one: '1 ദിവസം വൈകി',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String gearTripsLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count യാത്രകൾ കൂടി',
+      one: '1 യാത്ര കൂടി',
+      zero: 'ഇപ്പോൾ ചെയ്യണം',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String gearEveryDaysText(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ഓരോ $count ദിവസത്തിലും',
+      one: 'ദിവസവും',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String gearEveryTripsText(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ഓരോ $count യാത്രയിലും',
+      one: 'ഓരോ യാത്രയിലും',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String gearLastDone(String date) {
+    return 'അവസാനം ചെയ്തത് $date';
+  }
+
+  @override
+  String get gearNeverDone => 'ഇതുവരെ ചെയ്തിട്ടില്ല';
+
+  @override
+  String gearTripsDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'അതിന് ശേഷം $count യാത്രകൾ',
+      one: 'അതിന് ശേഷം 1 യാത്ര',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get gearReplaceLine => 'ചൂണ്ടനൂൽ മാറ്റുക';
+
+  @override
+  String get gearMarkDone => 'ചെയ്തതായി രേഖപ്പെടുത്തുക';
+
+  @override
+  String get gearUpkeepEmptyTitle => 'ഇതുവരെ പരിപാലനമില്ല';
+
+  @override
+  String get gearUpkeepEmptyBody =>
+      'ഒരു ഉപകരണം തുറന്ന് ജോലി ചേർക്കുക, ഉദാഹരണത്തിന് 3 മാസം കൂടുമ്പോൾ റീൽ വൃത്തിയാക്കൽ.';
+
+  @override
+  String get gearScanHint => 'ഉപകരണം ഫ്രെയിമിന്റെ നടുവിൽ വയ്ക്കുക';
+
+  @override
+  String get gearScanLabel =>
+      'റീലിലേക്കോ റോഡിലേക്കോ അതിന്റെ പെട്ടിയിലേക്കോ ക്യാമറ തിരിക്കുക';
+
+  @override
+  String get gearScanTake => 'ഫോട്ടോ എടുക്കുക';
+
+  @override
+  String get gearScanGallery => 'ഫോട്ടോ തിരഞ്ഞെടുക്കുക';
+
+  @override
+  String get gearAnalysing => 'നിങ്ങളുടെ ഉപകരണം തിരിച്ചറിയുന്നു…';
+
+  @override
+  String get gearAnalysingSub => 'ലേബൽ വായിക്കുന്നു';
+
+  @override
+  String get gearReviewTitle => 'പരിശോധിച്ച് സേവ് ചെയ്യുക';
+
+  @override
+  String get gearAiIdentified => 'AI തിരിച്ചറിഞ്ഞത്';
+
+  @override
+  String get gearAiFilled => 'AI പൂരിപ്പിച്ചത്: പരിശോധിച്ച് തിരുത്തുക';
+
+  @override
+  String get gearAiMark => 'AI';
+
+  @override
+  String get gearFillYourself => 'നിങ്ങൾ തന്നെ പൂരിപ്പിക്കുക';
+
+  @override
+  String gearConfidence(int pct) {
+    return '$pct% ഉറപ്പ്';
+  }
+
+  @override
+  String get gearScanAgain => 'വീണ്ടും സ്കാൻ ചെയ്യുക';
+
+  @override
+  String get gearSaveToList => 'എന്റെ ഉപകരണങ്ങളിൽ സേവ് ചെയ്യുക';
+
+  @override
+  String get gearScanOff =>
+      'ഇപ്പോൾ ഉപകരണ സ്കാൻ ലഭ്യമല്ല. വിവരങ്ങൾ സ്വയം ചേർക്കുക.';
+
+  @override
+  String get gearScanQuota =>
+      'ഇന്നത്തെ സ്കാനുകൾ തീർന്നു. നാളെ വീണ്ടും ശ്രമിക്കുക.';
+
+  @override
+  String get gearScanFailed =>
+      'ഉപകരണം വായിക്കാനായില്ല. കൂടുതൽ വ്യക്തമായ ഫോട്ടോ എടുക്കുക അല്ലെങ്കിൽ സ്വയം ചേർക്കുക.';
+
+  @override
+  String get gearScanNothing =>
+      'വായിക്കാവുന്നതൊന്നും കണ്ടില്ല. വിവരങ്ങൾ സ്വയം പൂരിപ്പിക്കുക.';
+
+  @override
+  String get gearFormNew => 'ഉപകരണം ചേർക്കുക';
+
+  @override
+  String get gearFormEdit => 'ഉപകരണം തിരുത്തുക';
+
+  @override
+  String get gearNameRequired => 'ഒരു പേര് നൽകുക.';
+
+  @override
+  String get gearPriceInvalid => 'വില ഒരു സംഖ്യയായി നൽകുക.';
+
+  @override
+  String get gearEdit => 'തിരുത്തുക';
+
+  @override
+  String get gearDelete => 'ഉപകരണം നീക്കം ചെയ്യുക';
+
+  @override
+  String gearDeleteConfirm(String name) {
+    return '$name നീക്കം ചെയ്യണോ? അതിന്റെ ലൈൻ ചരിത്രവും പരിപാലനവും പോകും.';
+  }
+
+  @override
+  String get gearSaveFailed =>
+      'സേവ് ചെയ്യാനായില്ല. കണക്ഷൻ പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക.';
+
+  @override
+  String get gearPickDate => 'തീയതി തിരഞ്ഞെടുക്കുക';
 }
