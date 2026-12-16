@@ -923,6 +923,9 @@ class AppLocalizationsMl extends AppLocalizations {
   String get themeNavy => 'നേവി നീലയും നാരങ്ങപ്പച്ചയും';
 
   @override
+  String get themePremium => 'ഓഷ്യൻ പ്രീമിയം (ആഴക്കടലും ആമ്പറും)';
+
+  @override
   String get liveHighTide => 'വേലിയേറ്റം';
 
   @override
@@ -2001,88 +2004,93 @@ class AppLocalizationsMl extends AppLocalizations {
   String get logWeatherFill => 'പ്രവചനത്തിൽ നിന്ന് പൂരിപ്പിക്കുക';
 
   @override
-  String get weekTitle => 'ഈ ആഴ്ചയിലെ മികച്ച ദിവസങ്ങൾ';
+  String get tabPlan => 'പ്ലാൻ';
 
   @override
-  String weekRating(String rating) {
-    String _temp0 = intl.Intl.selectLogic(rating, {
-      'excellent': 'മികച്ചത്',
-      'good': 'നല്ലത്',
-      'fair': 'ശരാശരി',
-      'other': 'മോശം',
-    });
-    return '$_temp0';
+  String get plannerTitle => 'മീൻപിടിത്ത പ്ലാനർ';
+
+  @override
+  String get planPlaceTitle => 'ഏതു സ്ഥലത്തിന്';
+
+  @override
+  String get planMyLocation => 'എന്റെ സ്ഥലം';
+
+  @override
+  String get planPublicPlaces => 'പൊതു സ്ഥലങ്ങൾ';
+
+  @override
+  String get planChangePlace => 'സ്ഥലം മാറ്റുക';
+
+  @override
+  String get planPrevWeek => 'മുമ്പത്തെ ദിവസങ്ങൾ';
+
+  @override
+  String get planNextWeek => 'അടുത്ത ദിവസങ്ങൾ';
+
+  @override
+  String get planPickDate => 'തീയതി തിരഞ്ഞെടുക്കുക';
+
+  @override
+  String get planNoData => 'വിവരമില്ല';
+
+  @override
+  String planDayUnavailable(int days) {
+    return 'ഈ ദിവസത്തെ പ്രവചനം ഇതുവരെ ലഭ്യമല്ല. പ്രവചനം ഏകദേശം $days ദിവസം മുന്നോട്ട് വരെ, തിരമാല അതിലും കുറവ്.';
   }
 
   @override
-  String get weekToday => 'ഇന്ന്';
+  String get planOffline =>
+      'പ്രവചനം ഇപ്പോൾ ലഭ്യമല്ല (ഓഫ്‌ലൈൻ അല്ലെങ്കിൽ ഓഫാണ്). താഴെയുള്ള ചന്ദ്ര സമയങ്ങൾ ഫോണിൽ തന്നെ കണക്കാക്കിയതാണ്.';
 
   @override
-  String weekSwell(String rating) {
-    String _temp0 = intl.Intl.selectLogic(rating, {
-      'excellent': 'ശാന്തമായ തിര',
-      'good': 'ചെറിയ തിര',
-      'fair': 'ഇടത്തരം തിര',
-      'other': 'ശക്തമായ തിര',
-    });
-    return '$_temp0';
+  String get planLive => 'തത്സമയം';
+
+  @override
+  String get planForecastBadge => 'പ്രവചനം';
+
+  @override
+  String get planUnknown => 'അറിയില്ല';
+
+  @override
+  String get planTideNotThisDay =>
+      'ഈ ദിവസത്തെ വേലിയേറ്റ സമയം ലഭ്യമല്ല. വേലിയേറ്റ മാതൃക അടുത്ത രണ്ടു ദിവസം മാത്രം.';
+
+  @override
+  String get planCompare => 'ദിവസങ്ങൾ താരതമ്യം ചെയ്യുക';
+
+  @override
+  String get planDetails => 'ദിവസ വിവരങ്ങൾ';
+
+  @override
+  String get planWarning =>
+      'മുന്നറിയിപ്പ് നിലവിലുണ്ട്. പോകാൻ പ്ലാൻ ചെയ്യുന്നതിനു മുമ്പ് ഔദ്യോഗിക മുന്നറിയിപ്പുകൾ പരിശോധിക്കുക.';
+
+  @override
+  String get planWindowsNote =>
+      'തീറ്റ സമയം ചന്ദ്രനെ അടിസ്ഥാനമാക്കിയുള്ള ഏകദേശ കണക്കാണ്, മീൻ കിട്ടുമെന്ന ഉറപ്പല്ല.';
+
+  @override
+  String get planChecklistForDay => 'ഈ ദിവസത്തേക്കുള്ള ചെക്ക്‌ലിസ്റ്റ്';
+
+  @override
+  String planTripNote(String date, String place) {
+    return '$date യാത്ര · $place';
   }
 
   @override
-  String weekWind(String rating) {
-    String _temp0 = intl.Intl.selectLogic(rating, {
-      'excellent': 'നേരിയ കാറ്റ്',
-      'good': 'മിതമായ കാറ്റ്',
-      'fair': 'ശക്തിയുള്ള കാറ്റ്',
-      'other': 'ശക്തമായ കാറ്റ്',
-    });
-    return '$_temp0';
+  String planDaySemantics(String day, String details) {
+    return '$day. $details';
   }
 
   @override
-  String weekTideTurn(String window) {
-    String _temp0 = intl.Intl.selectLogic(window, {
-      'dawn': 'പുലർച്ചെ വേലിമാറ്റം',
-      'other': 'സന്ധ്യക്ക് വേലിമാറ്റം',
-    });
-    return '$_temp0';
-  }
+  String get planCompareNote =>
+      'ഓരോ ദിവസത്തെയും ഏറ്റവും കൂടിയ കാറ്റും തിരമാലയും. മഴ ഏറ്റവും കൂടിയ സാധ്യത.';
 
   @override
-  String get weekNoPrimeTide => 'പുലർച്ചെയോ സന്ധ്യക്കോ വേലിമാറ്റമില്ല';
+  String get planTemp => 'താപനില';
 
   @override
-  String weekMoonPhase(String phase) {
-    String _temp0 = intl.Intl.selectLogic(phase, {
-      'new': 'അമാവാസി',
-      'full': 'പൗർണമി',
-      'first_quarter': 'ശുക്ലപക്ഷ അർധചന്ദ്രൻ',
-      'last_quarter': 'കൃഷ്ണപക്ഷ അർധചന്ദ്രൻ',
-      'other': 'ചന്ദ്രഘട്ടങ്ങൾക്കിടയിൽ',
-    });
-    return '$_temp0';
-  }
-
-  @override
-  String weekMoonDays(int days) {
-    String _temp0 = intl.Intl.pluralLogic(
-      days,
-      locale: localeName,
-      other: '$days ദിവസം അകലെ',
-      one: '1 ദിവസം അകലെ',
-      zero: 'ഇന്ന്',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get weekExplain =>
-      'വേലിയേറ്റം 35%, തിര 30%, കാറ്റ് 25%, ചന്ദ്രൻ 10% എന്നിവയിൽ നിന്നുള്ള സ്കോർ. ഒരു സൂചന മാത്രം, സുരക്ഷാ ഉപദേശമല്ല.';
-
-  @override
-  String weekDayLabel(String day, String rating) {
-    return '$day: $rating';
-  }
+  String get planSourceLine => 'ഈ സ്ഥലത്തെ പ്രവചനം';
 
   @override
   String get checklistStart => 'യാത്രാ ചെക്ക്‌ലിസ്റ്റ് തുടങ്ങുക';

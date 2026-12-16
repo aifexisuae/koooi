@@ -102,7 +102,7 @@ void main() {
     expect(tile.dx, greaterThan(title.dx));
   });
 
-  for (final theme in ['ocean', 'electric', 'indigo', 'navy']) {
+  for (final theme in ['ocean', 'electric', 'indigo', 'navy', 'premium']) {
     testWidgets('renders in the $theme theme', (tester) async {
       await _pump(tester, _screen(), theme: theme);
       expect(tester.takeException(), isNull);

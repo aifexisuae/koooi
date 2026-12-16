@@ -264,7 +264,8 @@ void main() {
     expect(find.byKey(const Key('liveConditions')), findsOneWidget);
     expect(find.text('29 °C'), findsOneWidget);
     expect(find.text('1.2 m'), findsOneWidget);
-    expect(find.textContaining('Open-Meteo'), findsOneWidget);
+    // In the planner outlook and the live block.
+    expect(find.textContaining('Open-Meteo'), findsNWidgets(2));
     // Next tides after the fixed 06:30 clock.
     expect(find.text('15:00'), findsOneWidget);
     // The next low is both a reading and the tide's next turn.
@@ -274,7 +275,7 @@ void main() {
     // Sea state from 1.2 m waves.
     expect(find.text('Sea: Slight'), findsOneWidget);
     expect(find.text('6 kn'), findsOneWidget);
-    expect(find.textContaining('not an official tide table'), findsOneWidget);
+    expect(find.textContaining('not an official tide table'), findsNWidgets(2));
     // Guests get the default point; never a device position.
     expect(on.asked.single, (9.93, 76.26));
   });
@@ -460,7 +461,8 @@ void main() {
     expect(find.text('32°'), findsWidgets);
     expect(find.text('24°'), findsWidgets);
     expect(find.byKey(const Key('tideChart')), findsOneWidget);
-    expect(find.byKey(const Key('windArrow')), findsOneWidget);
+    // The planner outlook's wind and the live wind tile.
+    expect(find.byKey(const Key('windArrow')), findsWidgets);
     expect(find.byKey(const Key('dataTime')), findsOneWidget);
     await tester.scrollUntilVisible(
       find.byKey(const Key('officialAdvisories')),

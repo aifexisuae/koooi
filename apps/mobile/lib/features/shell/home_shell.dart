@@ -24,7 +24,7 @@ class HomeShell extends ConsumerWidget {
         onSelected: (i) =>
             shell.goBranch(i, initialLocation: i == shell.currentIndex),
         items: [
-          (Icons.wb_sunny_outlined, Icons.wb_sunny, l.tabToday),
+          (Icons.event_note_outlined, Icons.event_note, l.tabPlan),
           (Icons.map_outlined, Icons.map, l.tabMap),
           (Icons.add_a_photo_outlined, Icons.add_a_photo, l.tabLogCatch),
           (Icons.forum_outlined, Icons.forum, l.tabCommunity),

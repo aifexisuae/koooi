@@ -89,6 +89,10 @@ class LiveConditions {
               windDirDeg: _n(d['wind_dir_deg']),
               weatherCode: _n(d['weather_code'])?.round(),
               waveMaxM: _n(d['wave_height_max_m']),
+              wavePeriodMaxS: _n(d['wave_period_max_s']),
+              waveDirDeg: _n(d['wave_direction_deg']),
+              sunrise: hm(d['sunrise']),
+              sunset: hm(d['sunset']),
               swellMaxM: _n(d['swell_wave_height_max_m']),
               swellPeriodMaxS: _n(d['swell_wave_period_max_s']),
               swellDirDeg: _n(d['swell_wave_direction_deg']),
@@ -309,9 +313,13 @@ class DayForecast {
     this.windDirDeg,
     this.weatherCode,
     this.waveMaxM,
+    this.wavePeriodMaxS,
+    this.waveDirDeg,
     this.swellMaxM,
     this.swellPeriodMaxS,
     this.swellDirDeg,
+    this.sunrise,
+    this.sunset,
   });
   final DateTime date;
   final double? tempMaxC;
@@ -324,11 +332,19 @@ class DayForecast {
   /// Highest combined sea and swell of the day; null inland and past the
   /// end of the wave model.
   final double? waveMaxM;
+
+  /// Longest wave period of the day and where the sea mostly comes from.
+  final double? wavePeriodMaxS;
+  final double? waveDirDeg;
   final double? swellMaxM;
   final double? swellPeriodMaxS;
 
   /// Where the day's swell mostly comes from, degrees from north.
   final double? swellDirDeg;
+
+  /// Local sunrise and sunset ("HH:mm"), when the provider gave them.
+  final String? sunrise;
+  final String? sunset;
 }
 
 /// One hour of the forecast. Marine readings are null inland and past the

@@ -7,24 +7,29 @@ import '../../data/data_providers.dart';
 import '../../design/tokens.g.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../conditions/conditions_panel.dart';
+import 'planner_state.dart';
 
-/// Live forecast (FR-04) when the conditions.open_meteo flag is on. Shows
-/// nothing when the flag is off, offline or without a backend, so the
-/// sample cards below still explain the screen.
+/// Live forecast (FR-04) when the conditions.open_meteo flag is on, for the
+/// place being planned, while today is the selected day. Safety notices
+/// show on every day. Shows no forecast when the flag is off, offline or
+/// without a backend, so the sample cards below still explain the screen.
 class LiveConditionsCard extends ConsumerWidget {
   const LiveConditionsCard({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final notices = ref.watch(advisoriesProvider).value ?? const [];
-    final c = ref.watch(liveConditionsProvider).value;
+    final c = ref.watch(plannerDayOffsetProvider) == 0
+        ? ref.watch(plannerConditionsProvider).value
+        : null;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         for (final a in notices) _AdvisoryCard(a),
         if (c != null) _conditions(context, ref, c),
         // Real builds always point to the official warnings.
-        if (c != null || !ref.watch(prototypeModeProvider))
+        if (ref.watch(plannerConditionsProvider).value != null ||
+            !ref.watch(prototypeModeProvider))
           const OfficialAdvisoriesLink(),
       ],
     );

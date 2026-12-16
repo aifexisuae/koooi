@@ -1261,11 +1261,15 @@ class HourlyStrip extends StatelessWidget {
     required this.now,
     this.sunrise,
     this.sunset,
+    this.highlightNow = true,
   });
   final List<HourForecast> hours;
   final DateTime now;
   final String? sunrise;
   final String? sunset;
+
+  /// The first hour is "now" (false for a later day in the planner).
+  final bool highlightNow;
 
   @override
   Widget build(BuildContext context) {
@@ -1283,7 +1287,7 @@ class HourlyStrip extends StatelessWidget {
         separatorBuilder: (_, _) => const SizedBox(width: KoooiTokens.space2),
         itemBuilder: (context, i) {
           final h = hours[i];
-          final first = i == 0;
+          final first = highlightNow && i == 0;
           final midnight = h.at.hour == 0;
           final night = _isNight(h.at, sunrise, sunset);
           final fg = first ? KoooiTokens.colorNeutral900 : Colors.white;

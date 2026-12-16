@@ -904,6 +904,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get themeNavy => 'الكحلي والليموني';
 
   @override
+  String get themePremium => 'المحيط الفاخر (البحر العميق والكهرماني)';
+
+  @override
   String get liveHighTide => 'المد';
 
   @override
@@ -1967,88 +1970,92 @@ class AppLocalizationsAr extends AppLocalizations {
   String get logWeatherFill => 'املأ من التوقعات';
 
   @override
-  String get weekTitle => 'أفضل أيام هذا الأسبوع';
+  String get tabPlan => 'خطة';
 
   @override
-  String weekRating(String rating) {
-    String _temp0 = intl.Intl.selectLogic(rating, {
-      'excellent': 'ممتاز',
-      'good': 'جيد',
-      'fair': 'مقبول',
-      'other': 'ضعيف',
-    });
-    return '$_temp0';
+  String get plannerTitle => 'مخطط الصيد';
+
+  @override
+  String get planPlaceTitle => 'التخطيط لـ';
+
+  @override
+  String get planMyLocation => 'موقعي';
+
+  @override
+  String get planPublicPlaces => 'أماكن عامة';
+
+  @override
+  String get planChangePlace => 'تغيير المكان';
+
+  @override
+  String get planPrevWeek => 'أيام سابقة';
+
+  @override
+  String get planNextWeek => 'أيام لاحقة';
+
+  @override
+  String get planPickDate => 'اختر تاريخًا';
+
+  @override
+  String get planNoData => 'لا بيانات';
+
+  @override
+  String planDayUnavailable(int days) {
+    return 'لا توقعات لهذا اليوم بعد. تصل التوقعات إلى نحو $days يومًا، والأمواج أقل من ذلك.';
   }
 
   @override
-  String get weekToday => 'اليوم';
+  String get planOffline =>
+      'التوقعات غير متاحة الآن (دون اتصال أو متوقفة). أوقات القمر أدناه محسوبة على هاتفك.';
 
   @override
-  String weekSwell(String rating) {
-    String _temp0 = intl.Intl.selectLogic(rating, {
-      'excellent': 'أمواج هادئة',
-      'good': 'أمواج خفيفة',
-      'fair': 'أمواج متوسطة',
-      'other': 'أمواج عالية',
-    });
-    return '$_temp0';
+  String get planLive => 'مباشر';
+
+  @override
+  String get planForecastBadge => 'توقعات';
+
+  @override
+  String get planUnknown => 'غير معروف';
+
+  @override
+  String get planTideNotThisDay =>
+      'أوقات المد غير متاحة لهذا اليوم. نموذج المد يغطي اليومين التاليين فقط.';
+
+  @override
+  String get planCompare => 'قارن الأيام';
+
+  @override
+  String get planDetails => 'تفاصيل اليوم';
+
+  @override
+  String get planWarning =>
+      'تحذير ساري. راجع التحذيرات الرسمية قبل التخطيط للخروج.';
+
+  @override
+  String get planWindowsNote =>
+      'أوقات التغذية تقديرات من القمر، وليست وعدًا بالصيد.';
+
+  @override
+  String get planChecklistForDay => 'قائمة التحقق لهذا اليوم';
+
+  @override
+  String planTripNote(String date, String place) {
+    return 'رحلة $date · $place';
   }
 
   @override
-  String weekWind(String rating) {
-    String _temp0 = intl.Intl.selectLogic(rating, {
-      'excellent': 'رياح خفيفة',
-      'good': 'رياح لطيفة',
-      'fair': 'رياح نشطة',
-      'other': 'رياح قوية',
-    });
-    return '$_temp0';
+  String planDaySemantics(String day, String details) {
+    return '$day. $details';
   }
 
   @override
-  String weekTideTurn(String window) {
-    String _temp0 = intl.Intl.selectLogic(window, {
-      'dawn': 'تحوّل المد فجرًا',
-      'other': 'تحوّل المد مساءً',
-    });
-    return '$_temp0';
-  }
+  String get planCompareNote => 'أعلى رياح وأمواج لكل يوم. المطر أعلى احتمال.';
 
   @override
-  String get weekNoPrimeTide => 'لا تحوّل للمد فجرًا أو مساءً';
+  String get planTemp => 'الحرارة';
 
   @override
-  String weekMoonPhase(String phase) {
-    String _temp0 = intl.Intl.selectLogic(phase, {
-      'new': 'محاق',
-      'full': 'بدر',
-      'first_quarter': 'تربيع أول',
-      'last_quarter': 'تربيع أخير',
-      'other': 'بين أطوار القمر',
-    });
-    return '$_temp0';
-  }
-
-  @override
-  String weekMoonDays(int days) {
-    String _temp0 = intl.Intl.pluralLogic(
-      days,
-      locale: localeName,
-      other: 'بفارق $days أيام',
-      one: 'بعد يوم واحد',
-      zero: 'اليوم',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get weekExplain =>
-      'تقييم من المد 35% والأمواج 30% والرياح 25% والقمر 10%. للإرشاد فقط، وليس نصيحة سلامة.';
-
-  @override
-  String weekDayLabel(String day, String rating) {
-    return '$day: $rating';
-  }
+  String get planSourceLine => 'توقعات هذا المكان';
 
   @override
   String get checklistStart => 'ابدأ قائمة تجهيز الرحلة';

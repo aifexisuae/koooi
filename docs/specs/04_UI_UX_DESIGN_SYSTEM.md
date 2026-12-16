@@ -21,7 +21,7 @@ Original design, not a clone. Malayalam-first; four-language template (ml, en, h
 | Screen | Content and interaction | States |
 |---|---|---|
 | Onboarding | language, region/locality, optional location permission, sign-in or guest, age attestation [P], consents | denied permission, offline, invalid input |
-| Today | saved spots, dated lunar windows, separate weather/tide cards, advisory banner, quick log | stale, unavailable, loading, empty |
+| Plan (Fishing Planner; was Today, owner 16 Dec 2026) | 7-day date strip with calendar, selected-day outlook (weather, wind, waves, rain, tides, dated lunar windows), compare days, day details, place switcher (GPS, own spots, public places), advisory banner, checklist and trip shortcuts; no day score | stale, unavailable day, missing tides, offline, loading, empty |
 | Map | search (Malayalam and transliterated), water/district/access filters, shop/event layers, pin details, save private, submit correction | denied GPS, tile error, no results |
 | Log Catch | camera/gallery/manual, editable time/location, AI suggestions, weight/length, bait, gear tags, story, privacy | draft, queued, uploading, failed, confirmed |
 | Diary | private timeline, trips incl. zero-catch, filters, edit/delete, analytics tab (FR-17) | offline, empty, conflict |
@@ -34,7 +34,7 @@ Original design, not a clone. Malayalam-first; four-language template (ml, en, h
 | Account | profile, privacy, consents, export, delete (re-auth) | pending deletion |
 | Checkout (later) | one shop, stock, delivery/pickup, totals, payment and status | expired, pending, failed, refunded |
 
-Mobile tabs: Today, Map, Log Catch, Community, Shops; profile holds diary, trips, analytics, settings.
+Mobile tabs: Plan (route /today), Map, Log Catch, Community, Shops; profile holds diary, trips, analytics, settings.
 
 ## 5. Merchant portal (in apps/web, mobile-first) [C need, P screens]
 Apply & verification status; shop profile (location, hours); staff invite/revoke; offer builder with bilingual preview, sponsored toggle; redemption console (scan QR / type code, confirm once, purchase amount); dashboard (views, clicks, claims, redemptions, verified purchases) with CSV export; notifications. Later: catalogue and bulk CSV, inventory, order queue, returns, settlements.

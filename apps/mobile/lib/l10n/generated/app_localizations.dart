@@ -1749,6 +1749,12 @@ abstract class AppLocalizations {
   /// **'Navy and lime'**
   String get themeNavy;
 
+  /// No description provided for @themePremium.
+  ///
+  /// In en, this message translates to:
+  /// **'Ocean premium (deep sea and amber)'**
+  String get themePremium;
+
   /// No description provided for @liveHighTide.
   ///
   /// In en, this message translates to:
@@ -3609,71 +3615,161 @@ abstract class AppLocalizations {
   /// **'Fill from forecast'**
   String get logWeatherFill;
 
-  /// No description provided for @weekTitle.
+  /// No description provided for @tabPlan.
   ///
   /// In en, this message translates to:
-  /// **'Best days this week'**
-  String get weekTitle;
+  /// **'Plan'**
+  String get tabPlan;
 
-  /// No description provided for @weekRating.
+  /// No description provided for @plannerTitle.
   ///
   /// In en, this message translates to:
-  /// **'{rating, select, excellent{Excellent} good{Good} fair{Fair} other{Poor}}'**
-  String weekRating(String rating);
+  /// **'Fishing Planner'**
+  String get plannerTitle;
 
-  /// No description provided for @weekToday.
+  /// No description provided for @planPlaceTitle.
   ///
   /// In en, this message translates to:
-  /// **'Today'**
-  String get weekToday;
+  /// **'Plan for'**
+  String get planPlaceTitle;
 
-  /// No description provided for @weekSwell.
+  /// No description provided for @planMyLocation.
   ///
   /// In en, this message translates to:
-  /// **'{rating, select, excellent{Calm swell} good{Light swell} fair{Moderate swell} other{Rough swell}}'**
-  String weekSwell(String rating);
+  /// **'My location'**
+  String get planMyLocation;
 
-  /// No description provided for @weekWind.
+  /// No description provided for @planPublicPlaces.
   ///
   /// In en, this message translates to:
-  /// **'{rating, select, excellent{Light wind} good{Gentle wind} fair{Fresh wind} other{Strong wind}}'**
-  String weekWind(String rating);
+  /// **'Public places'**
+  String get planPublicPlaces;
 
-  /// No description provided for @weekTideTurn.
+  /// No description provided for @planChangePlace.
   ///
   /// In en, this message translates to:
-  /// **'{window, select, dawn{Dawn tide turn} other{Dusk tide turn}}'**
-  String weekTideTurn(String window);
+  /// **'Change place'**
+  String get planChangePlace;
 
-  /// No description provided for @weekNoPrimeTide.
+  /// No description provided for @planPrevWeek.
   ///
   /// In en, this message translates to:
-  /// **'No tide turn at dawn or dusk'**
-  String get weekNoPrimeTide;
+  /// **'Earlier days'**
+  String get planPrevWeek;
 
-  /// No description provided for @weekMoonPhase.
+  /// No description provided for @planNextWeek.
   ///
   /// In en, this message translates to:
-  /// **'{phase, select, new{New moon} full{Full moon} first_quarter{First quarter moon} last_quarter{Last quarter moon} other{Between moon phases}}'**
-  String weekMoonPhase(String phase);
+  /// **'Later days'**
+  String get planNextWeek;
 
-  /// No description provided for @weekMoonDays.
+  /// No description provided for @planPickDate.
   ///
   /// In en, this message translates to:
-  /// **'{days, plural, =0{today} =1{1 day away} other{{days} days away}}'**
-  String weekMoonDays(int days);
+  /// **'Pick a date'**
+  String get planPickDate;
 
-  /// No description provided for @weekExplain.
+  /// No description provided for @planNoData.
   ///
   /// In en, this message translates to:
-  /// **'Scored from tides 35%, swell 30%, wind 25% and moon 10%. A guide only, not safety advice.'**
-  String get weekExplain;
+  /// **'No data'**
+  String get planNoData;
 
-  /// No description provided for @weekDayLabel.
+  /// No description provided for @planDayUnavailable.
   ///
   /// In en, this message translates to:
-  /// **'{day}: {rating}'**
-  String weekDayLabel(String day, String rating);
+  /// **'No forecast for this day yet. Forecasts reach about {days} days ahead, and waves fewer.'**
+  String planDayUnavailable(int days);
+
+  /// No description provided for @planOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Forecast not available right now (offline or switched off). Moon times below are worked out on your phone.'**
+  String get planOffline;
+
+  /// No description provided for @planLive.
+  ///
+  /// In en, this message translates to:
+  /// **'Live'**
+  String get planLive;
+
+  /// No description provided for @planForecastBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Forecast'**
+  String get planForecastBadge;
+
+  /// No description provided for @planUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown'**
+  String get planUnknown;
+
+  /// No description provided for @planTideNotThisDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Tide times are not available for this day. The tide model covers the next two days.'**
+  String get planTideNotThisDay;
+
+  /// No description provided for @planCompare.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare days'**
+  String get planCompare;
+
+  /// No description provided for @planDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Day details'**
+  String get planDetails;
+
+  /// No description provided for @planWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Warning in force. Check official warnings before you plan to go out.'**
+  String get planWarning;
+
+  /// No description provided for @planWindowsNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Feeding windows are estimates from the moon, not a promise of fish.'**
+  String get planWindowsNote;
+
+  /// No description provided for @planChecklistForDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Checklist for this day'**
+  String get planChecklistForDay;
+
+  /// No description provided for @planTripNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Trip on {date} · {place}'**
+  String planTripNote(String date, String place);
+
+  /// No description provided for @planDaySemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'{day}. {details}'**
+  String planDaySemantics(String day, String details);
+
+  /// No description provided for @planCompareNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Highest wind and waves of each day. Rain is the highest chance.'**
+  String get planCompareNote;
+
+  /// No description provided for @planTemp.
+  ///
+  /// In en, this message translates to:
+  /// **'Temperature'**
+  String get planTemp;
+
+  /// No description provided for @planSourceLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Forecast for this place'**
+  String get planSourceLine;
 
   /// No description provided for @checklistStart.
   ///
