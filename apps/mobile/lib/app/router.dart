@@ -22,6 +22,7 @@ import '../features/shops/shops_screen.dart';
 import '../features/support/support_screen.dart';
 import '../features/today/today_screen.dart';
 import '../features/trip/checklist_screens.dart';
+import '../features/trip/trip_screens.dart';
 import '../features/regulations/regulations_screen.dart';
 import '../l10n/generated/app_localizations.dart';
 
@@ -125,6 +126,20 @@ GoRouter buildRouter() => GoRouter(
     GoRoute(
       path: '/checklists',
       builder: (context, state) => const RecentChecklistsScreen(),
+    ),
+    GoRoute(
+      path: '/trip',
+      builder: (context, state) => const TripStartScreen(),
+    ),
+    GoRoute(
+      path: '/trip/live',
+      builder: (context, state) => const TripLiveScreen(),
+    ),
+    GoRoute(
+      path: '/trip/:id',
+      builder: (context, state) => TripSummaryScreen(
+        trackId: int.tryParse(state.pathParameters['id']!) ?? -1,
+      ),
     ),
   ],
 );

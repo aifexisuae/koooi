@@ -1611,6 +1611,87 @@ class AppLocalizationsMl extends AppLocalizations {
   String get trackRecordingNotice => 'നിങ്ങളുടെ യാത്രാവഴി റെക്കോർഡ് ചെയ്യുന്നു';
 
   @override
+  String get tripStartEntry => 'മീൻപിടിത്ത യാത്ര തുടങ്ങുക';
+
+  @override
+  String get tripInProgress => 'യാത്ര നടക്കുന്നു, തുറക്കാൻ തൊടുക';
+
+  @override
+  String get tripTitle => 'യാത്ര ട്രാക്കർ';
+
+  @override
+  String get tripName => 'യാത്രയുടെ പേര്';
+
+  @override
+  String get tripOfflineNote =>
+      'ഓഫ്‌ലൈനായി പ്രവർത്തിക്കും. ജിപിഎസ് ഉപഗ്രഹങ്ങൾ ഉപയോഗിക്കുന്നതിനാൽ മൊബൈൽ സിഗ്നൽ ആവശ്യമില്ല.';
+
+  @override
+  String get tripStartButton => 'യാത്ര തുടങ്ങുക';
+
+  @override
+  String get tripPrivateNote =>
+      'ഈ റൂട്ടും ഫോട്ടോകളും നിങ്ങൾക്ക് മാത്രമേ കാണാനാകൂ. അവ ഈ ഫോണിൽ തന്നെ സൂക്ഷിക്കുന്നു.';
+
+  @override
+  String get tripEndConfirm => 'ഈ യാത്ര അവസാനിപ്പിക്കണോ?';
+
+  @override
+  String get tripEndConfirmBody =>
+      'റെക്കോർഡിംഗ് നിർത്തി യാത്ര ഈ ഫോണിൽ സേവ് ചെയ്യും.';
+
+  @override
+  String get tripKeepGoing => 'റെക്കോർഡിംഗ് തുടരുക';
+
+  @override
+  String get tripEnd => 'യാത്ര അവസാനിപ്പിക്കുക';
+
+  @override
+  String get tripPhotoAdded => 'ഫോട്ടോ ചേർത്തു, റൂട്ടിൽ അടയാളപ്പെടുത്തി';
+
+  @override
+  String get tripNotRecording => 'ഒരു യാത്രയും റെക്കോർഡ് ചെയ്യുന്നില്ല';
+
+  @override
+  String get tripRecording => 'റെക്കോർഡ് ചെയ്യുന്നു';
+
+  @override
+  String get tripNoRoute => 'ജിപിഎസ് ലഭിച്ചാൽ നിങ്ങളുടെ റൂട്ട് ഇവിടെ കാണാം.';
+
+  @override
+  String get tripWaitingGps => 'ജിപിഎസിനായി കാത്തിരിക്കുന്നു…';
+
+  @override
+  String get tripGpsOk => 'ജിപിഎസ്';
+
+  @override
+  String get tripTime => 'സമയം';
+
+  @override
+  String get tripDistance => 'ദൂരം';
+
+  @override
+  String get tripPhotos => 'ഫോട്ടോകൾ';
+
+  @override
+  String get tripCatches => 'മീനുകൾ';
+
+  @override
+  String get tripAddPhoto => 'ഫോട്ടോ ചേർക്കുക';
+
+  @override
+  String get tripLogCatch => 'മീൻ രേഖപ്പെടുത്തുക';
+
+  @override
+  String get tripSummaryTitle => 'യാത്രാ സംഗ്രഹം';
+
+  @override
+  String get tripNotFound => 'ഈ യാത്ര ഇപ്പോൾ ഈ ഫോണിൽ ഇല്ല.';
+
+  @override
+  String get tripDuration => 'ദൈർഘ്യം';
+
+  @override
   String get mapLayers => 'മാപ്പ് ലെയറുകൾ';
 
   @override

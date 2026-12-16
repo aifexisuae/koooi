@@ -1600,6 +1600,87 @@ class AppLocalizationsHi extends AppLocalizations {
   String get trackRecordingNotice => 'आपका रास्ता रिकॉर्ड हो रहा है';
 
   @override
+  String get tripStartEntry => 'मछली पकड़ने की यात्रा शुरू करें';
+
+  @override
+  String get tripInProgress => 'यात्रा जारी है, खोलने के लिए टैप करें';
+
+  @override
+  String get tripTitle => 'यात्रा ट्रैकर';
+
+  @override
+  String get tripName => 'यात्रा का नाम';
+
+  @override
+  String get tripOfflineNote =>
+      'ऑफ़लाइन काम करता है। GPS उपग्रहों से चलता है, इसलिए मोबाइल सिग्नल की ज़रूरत नहीं।';
+
+  @override
+  String get tripStartButton => 'यात्रा शुरू करें';
+
+  @override
+  String get tripPrivateNote =>
+      'यह रास्ता और इसकी तस्वीरें सिर्फ़ आप देख सकते हैं। ये इसी फ़ोन में रहती हैं।';
+
+  @override
+  String get tripEndConfirm => 'यह यात्रा समाप्त करें?';
+
+  @override
+  String get tripEndConfirmBody =>
+      'रिकॉर्डिंग रुक जाएगी और यात्रा इस फ़ोन में सहेज ली जाएगी।';
+
+  @override
+  String get tripKeepGoing => 'रिकॉर्डिंग जारी रखें';
+
+  @override
+  String get tripEnd => 'यात्रा समाप्त करें';
+
+  @override
+  String get tripPhotoAdded => 'फ़ोटो जोड़ी गई और आपके रास्ते पर लगा दी गई';
+
+  @override
+  String get tripNotRecording => 'कोई यात्रा रिकॉर्ड नहीं हो रही';
+
+  @override
+  String get tripRecording => 'रिकॉर्डिंग';
+
+  @override
+  String get tripNoRoute => 'GPS मिलते ही आपका रास्ता यहाँ दिखेगा।';
+
+  @override
+  String get tripWaitingGps => 'GPS का इंतज़ार…';
+
+  @override
+  String get tripGpsOk => 'GPS';
+
+  @override
+  String get tripTime => 'समय';
+
+  @override
+  String get tripDistance => 'दूरी';
+
+  @override
+  String get tripPhotos => 'फ़ोटो';
+
+  @override
+  String get tripCatches => 'पकड़';
+
+  @override
+  String get tripAddPhoto => 'फ़ोटो जोड़ें';
+
+  @override
+  String get tripLogCatch => 'पकड़ दर्ज करें';
+
+  @override
+  String get tripSummaryTitle => 'यात्रा सारांश';
+
+  @override
+  String get tripNotFound => 'यह यात्रा अब इस फ़ोन में नहीं है।';
+
+  @override
+  String get tripDuration => 'अवधि';
+
+  @override
   String get mapLayers => 'मानचित्र परतें';
 
   @override

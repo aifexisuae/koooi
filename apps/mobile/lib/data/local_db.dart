@@ -125,6 +125,18 @@ class TrackPoints extends Table {
   RealColumn get courseDeg => real().nullable()();
 }
 
+/// Photos taken during a trip (schema 7), on the phone only like the
+/// track itself. The position is the GPS fix when the photo was taken; null
+/// before the first fix.
+class TripPhotos extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  IntColumn get trackId => integer().references(Tracks, #id)();
+  TextColumn get path => text()();
+  DateTimeColumn get takenAt => dateTime()();
+  RealColumn get lat => real().nullable()();
+  RealColumn get lng => real().nullable()();
+}
+
 /// Marks dropped at sea (fish spots, a reef, the marina), on the phone
 /// only; they work without a connection (schema 5).
 class Waypoints extends Table {
@@ -144,6 +156,7 @@ class Waypoints extends Table {
     Tracks,
     TrackPoints,
     Waypoints,
+    TripPhotos,
   ],
 )
 class LocalDb extends _$LocalDb {
@@ -151,7 +164,7 @@ class LocalDb extends _$LocalDb {
     : super(executor ?? driftDatabase(name: 'koooi_local'));
 
   @override
-  int get schemaVersion => 6;
+  int get schemaVersion => 7;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -205,6 +218,7 @@ class LocalDb extends _$LocalDb {
         await m.createTable(trackPoints);
         await m.createTable(waypoints);
       }
+      if (from < 7) await m.createTable(tripPhotos);
     },
   );
 
@@ -299,7 +313,27 @@ class LocalDb extends _$LocalDb {
             ..orderBy([(t) => OrderingTerm.asc(t.at)]))
           .get();
 
+  Future<Track?> trackById(int id) =>
+      (select(tracks)..where((t) => t.id.equals(id))).getSingleOrNull();
+
+  Future<int> addTripPhoto(TripPhotosCompanion p) => into(tripPhotos).insert(p);
+
+  Stream<List<TripPhoto>> watchTripPhotos(int trackId) =>
+      (select(tripPhotos)
+            ..where((t) => t.trackId.equals(trackId))
+            ..orderBy([(t) => OrderingTerm.asc(t.takenAt)]))
+          .watch();
+
+  Future<List<TripPhoto>> tripPhotosOf(int trackId) =>
+      (select(tripPhotos)
+            ..where((t) => t.trackId.equals(trackId))
+            ..orderBy([(t) => OrderingTerm.asc(t.takenAt)]))
+          .get();
+
+  /// Deletes the track, its points and its photo rows (the caller removes
+  /// the photo files).
   Future<void> deleteTrack(int id) => transaction(() async {
+    await (delete(tripPhotos)..where((t) => t.trackId.equals(id))).go();
     await (delete(trackPoints)..where((t) => t.trackId.equals(id))).go();
     await (delete(tracks)..where((t) => t.id.equals(id))).go();
   });

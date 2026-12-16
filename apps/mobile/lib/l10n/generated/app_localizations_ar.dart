@@ -1579,6 +1579,87 @@ class AppLocalizationsAr extends AppLocalizations {
   String get trackRecordingNotice => 'يتم تسجيل مسارك';
 
   @override
+  String get tripStartEntry => 'ابدأ رحلة صيد';
+
+  @override
+  String get tripInProgress => 'رحلة جارية، اضغط للفتح';
+
+  @override
+  String get tripTitle => 'متتبع الرحلة';
+
+  @override
+  String get tripName => 'اسم الرحلة';
+
+  @override
+  String get tripOfflineNote =>
+      'يعمل دون اتصال. يعتمد GPS على الأقمار الصناعية، فلا حاجة إلى إشارة الجوال.';
+
+  @override
+  String get tripStartButton => 'ابدأ الرحلة';
+
+  @override
+  String get tripPrivateNote =>
+      'أنت وحدك ترى هذا المسار وصوره. تُحفظ على هذا الهاتف.';
+
+  @override
+  String get tripEndConfirm => 'إنهاء هذه الرحلة؟';
+
+  @override
+  String get tripEndConfirmBody =>
+      'يتوقف التسجيل وتُحفظ الرحلة على هذا الهاتف.';
+
+  @override
+  String get tripKeepGoing => 'تابع التسجيل';
+
+  @override
+  String get tripEnd => 'إنهاء الرحلة';
+
+  @override
+  String get tripPhotoAdded => 'أُضيفت الصورة وثُبّتت على مسارك';
+
+  @override
+  String get tripNotRecording => 'لا توجد رحلة قيد التسجيل';
+
+  @override
+  String get tripRecording => 'يسجّل';
+
+  @override
+  String get tripNoRoute => 'يظهر مسارك هنا عندما يحدد الهاتف موقعه.';
+
+  @override
+  String get tripWaitingGps => 'بانتظار GPS…';
+
+  @override
+  String get tripGpsOk => 'GPS';
+
+  @override
+  String get tripTime => 'الوقت';
+
+  @override
+  String get tripDistance => 'المسافة';
+
+  @override
+  String get tripPhotos => 'الصور';
+
+  @override
+  String get tripCatches => 'الصيد';
+
+  @override
+  String get tripAddPhoto => 'أضف صورة';
+
+  @override
+  String get tripLogCatch => 'سجّل صيدًا';
+
+  @override
+  String get tripSummaryTitle => 'ملخص الرحلة';
+
+  @override
+  String get tripNotFound => 'لم تعد هذه الرحلة على هذا الهاتف.';
+
+  @override
+  String get tripDuration => 'المدة';
+
+  @override
   String get mapLayers => 'طبقات الخريطة';
 
   @override

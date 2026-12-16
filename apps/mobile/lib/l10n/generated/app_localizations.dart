@@ -2985,6 +2985,162 @@ abstract class AppLocalizations {
   /// **'Recording your track'**
   String get trackRecordingNotice;
 
+  /// No description provided for @tripStartEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'Start fishing trip'**
+  String get tripStartEntry;
+
+  /// No description provided for @tripInProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Trip in progress, tap to open'**
+  String get tripInProgress;
+
+  /// No description provided for @tripTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Trip tracker'**
+  String get tripTitle;
+
+  /// No description provided for @tripName.
+  ///
+  /// In en, this message translates to:
+  /// **'Trip name'**
+  String get tripName;
+
+  /// No description provided for @tripOfflineNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Works offline. GPS uses satellites, so no mobile signal is needed.'**
+  String get tripOfflineNote;
+
+  /// No description provided for @tripStartButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Start trip'**
+  String get tripStartButton;
+
+  /// No description provided for @tripPrivateNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Only you can see this route and its photos. They are kept on this phone.'**
+  String get tripPrivateNote;
+
+  /// No description provided for @tripEndConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'End this trip?'**
+  String get tripEndConfirm;
+
+  /// No description provided for @tripEndConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Recording stops and the trip is saved on this phone.'**
+  String get tripEndConfirmBody;
+
+  /// No description provided for @tripKeepGoing.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep recording'**
+  String get tripKeepGoing;
+
+  /// No description provided for @tripEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'End trip'**
+  String get tripEnd;
+
+  /// No description provided for @tripPhotoAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo added and pinned to your route'**
+  String get tripPhotoAdded;
+
+  /// No description provided for @tripNotRecording.
+  ///
+  /// In en, this message translates to:
+  /// **'No trip is recording'**
+  String get tripNotRecording;
+
+  /// No description provided for @tripRecording.
+  ///
+  /// In en, this message translates to:
+  /// **'Recording'**
+  String get tripRecording;
+
+  /// No description provided for @tripNoRoute.
+  ///
+  /// In en, this message translates to:
+  /// **'Your route appears here once the phone has a GPS fix.'**
+  String get tripNoRoute;
+
+  /// No description provided for @tripWaitingGps.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for GPS…'**
+  String get tripWaitingGps;
+
+  /// No description provided for @tripGpsOk.
+  ///
+  /// In en, this message translates to:
+  /// **'GPS'**
+  String get tripGpsOk;
+
+  /// No description provided for @tripTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get tripTime;
+
+  /// No description provided for @tripDistance.
+  ///
+  /// In en, this message translates to:
+  /// **'Distance'**
+  String get tripDistance;
+
+  /// No description provided for @tripPhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos'**
+  String get tripPhotos;
+
+  /// No description provided for @tripCatches.
+  ///
+  /// In en, this message translates to:
+  /// **'Catches'**
+  String get tripCatches;
+
+  /// No description provided for @tripAddPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Add photo'**
+  String get tripAddPhoto;
+
+  /// No description provided for @tripLogCatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Log catch'**
+  String get tripLogCatch;
+
+  /// No description provided for @tripSummaryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Trip summary'**
+  String get tripSummaryTitle;
+
+  /// No description provided for @tripNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This trip is no longer on this phone.'**
+  String get tripNotFound;
+
+  /// No description provided for @tripDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'Duration'**
+  String get tripDuration;
+
   /// No description provided for @mapLayers.
   ///
   /// In en, this message translates to:
