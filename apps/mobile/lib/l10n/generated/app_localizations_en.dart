@@ -1984,88 +1984,93 @@ class AppLocalizationsEn extends AppLocalizations {
   String get logWeatherFill => 'Fill from forecast';
 
   @override
-  String get weekTitle => 'Best days this week';
+  String get tabPlan => 'Plan';
 
   @override
-  String weekRating(String rating) {
-    String _temp0 = intl.Intl.selectLogic(rating, {
-      'excellent': 'Excellent',
-      'good': 'Good',
-      'fair': 'Fair',
-      'other': 'Poor',
-    });
-    return '$_temp0';
+  String get plannerTitle => 'Fishing Planner';
+
+  @override
+  String get planPlaceTitle => 'Plan for';
+
+  @override
+  String get planMyLocation => 'My location';
+
+  @override
+  String get planPublicPlaces => 'Public places';
+
+  @override
+  String get planChangePlace => 'Change place';
+
+  @override
+  String get planPrevWeek => 'Earlier days';
+
+  @override
+  String get planNextWeek => 'Later days';
+
+  @override
+  String get planPickDate => 'Pick a date';
+
+  @override
+  String get planNoData => 'No data';
+
+  @override
+  String planDayUnavailable(int days) {
+    return 'No forecast for this day yet. Forecasts reach about $days days ahead, and waves fewer.';
   }
 
   @override
-  String get weekToday => 'Today';
+  String get planOffline =>
+      'Forecast not available right now (offline or switched off). Moon times below are worked out on your phone.';
 
   @override
-  String weekSwell(String rating) {
-    String _temp0 = intl.Intl.selectLogic(rating, {
-      'excellent': 'Calm swell',
-      'good': 'Light swell',
-      'fair': 'Moderate swell',
-      'other': 'Rough swell',
-    });
-    return '$_temp0';
+  String get planLive => 'Live';
+
+  @override
+  String get planForecastBadge => 'Forecast';
+
+  @override
+  String get planUnknown => 'Unknown';
+
+  @override
+  String get planTideNotThisDay =>
+      'Tide times are not available for this day. The tide model covers the next two days.';
+
+  @override
+  String get planCompare => 'Compare days';
+
+  @override
+  String get planDetails => 'Day details';
+
+  @override
+  String get planWarning =>
+      'Warning in force. Check official warnings before you plan to go out.';
+
+  @override
+  String get planWindowsNote =>
+      'Feeding windows are estimates from the moon, not a promise of fish.';
+
+  @override
+  String get planChecklistForDay => 'Checklist for this day';
+
+  @override
+  String planTripNote(String date, String place) {
+    return 'Trip on $date · $place';
   }
 
   @override
-  String weekWind(String rating) {
-    String _temp0 = intl.Intl.selectLogic(rating, {
-      'excellent': 'Light wind',
-      'good': 'Gentle wind',
-      'fair': 'Fresh wind',
-      'other': 'Strong wind',
-    });
-    return '$_temp0';
+  String planDaySemantics(String day, String details) {
+    return '$day. $details';
   }
 
   @override
-  String weekTideTurn(String window) {
-    String _temp0 = intl.Intl.selectLogic(window, {
-      'dawn': 'Dawn tide turn',
-      'other': 'Dusk tide turn',
-    });
-    return '$_temp0';
-  }
+  String get planCompareNote =>
+      'Highest wind and waves of each day. Rain is the highest chance.';
 
   @override
-  String get weekNoPrimeTide => 'No tide turn at dawn or dusk';
+  String get planTemp => 'Temperature';
 
   @override
-  String weekMoonPhase(String phase) {
-    String _temp0 = intl.Intl.selectLogic(phase, {
-      'new': 'New moon',
-      'full': 'Full moon',
-      'first_quarter': 'First quarter moon',
-      'last_quarter': 'Last quarter moon',
-      'other': 'Between moon phases',
-    });
-    return '$_temp0';
-  }
-
-  @override
-  String weekMoonDays(int days) {
-    String _temp0 = intl.Intl.pluralLogic(
-      days,
-      locale: localeName,
-      other: '$days days away',
-      one: '1 day away',
-      zero: 'today',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get weekExplain =>
-      'Scored from tides 35%, swell 30%, wind 25% and moon 10%. A guide only, not safety advice.';
-
-  @override
-  String weekDayLabel(String day, String rating) {
-    return '$day: $rating';
-  }
+  String get planSourceLine => 'Forecast for this place';
 
   @override
   String get checklistStart => 'Start trip checklist';

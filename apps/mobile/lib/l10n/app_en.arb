@@ -983,69 +983,59 @@
   "logWeatherNone": "No live forecast for this time. Fill in what you remember.",
   "logWeatherClear": "Clear weather",
   "logWeatherFill": "Fill from forecast",
-  "weekTitle": "Best days this week",
-  "weekRating": "{rating, select, excellent{Excellent} good{Good} fair{Fair} other{Poor}}",
-  "@weekRating": {
-    "placeholders": {
-      "rating": {
-        "type": "String"
-      }
-    }
-  },
-  "weekToday": "Today",
-  "weekSwell": "{rating, select, excellent{Calm swell} good{Light swell} fair{Moderate swell} other{Rough swell}}",
-  "@weekSwell": {
-    "placeholders": {
-      "rating": {
-        "type": "String"
-      }
-    }
-  },
-  "weekWind": "{rating, select, excellent{Light wind} good{Gentle wind} fair{Fresh wind} other{Strong wind}}",
-  "@weekWind": {
-    "placeholders": {
-      "rating": {
-        "type": "String"
-      }
-    }
-  },
-  "weekTideTurn": "{window, select, dawn{Dawn tide turn} other{Dusk tide turn}}",
-  "@weekTideTurn": {
-    "placeholders": {
-      "window": {
-        "type": "String"
-      }
-    }
-  },
-  "weekNoPrimeTide": "No tide turn at dawn or dusk",
-  "weekMoonPhase": "{phase, select, new{New moon} full{Full moon} first_quarter{First quarter moon} last_quarter{Last quarter moon} other{Between moon phases}}",
-  "@weekMoonPhase": {
-    "placeholders": {
-      "phase": {
-        "type": "String"
-      }
-    }
-  },
-  "weekMoonDays": "{days, plural, =0{today} =1{1 day away} other{{days} days away}}",
-  "@weekMoonDays": {
+  "tabPlan": "Plan",
+  "plannerTitle": "Fishing Planner",
+  "planPlaceTitle": "Plan for",
+  "planMyLocation": "My location",
+  "planPublicPlaces": "Public places",
+  "planChangePlace": "Change place",
+  "planPrevWeek": "Earlier days",
+  "planNextWeek": "Later days",
+  "planPickDate": "Pick a date",
+  "planNoData": "No data",
+  "planDayUnavailable": "No forecast for this day yet. Forecasts reach about {days} days ahead, and waves fewer.",
+  "@planDayUnavailable": {
     "placeholders": {
       "days": {
         "type": "int"
       }
     }
   },
-  "weekExplain": "Scored from tides 35%, swell 30%, wind 25% and moon 10%. A guide only, not safety advice.",
-  "weekDayLabel": "{day}: {rating}",
-  "@weekDayLabel": {
+  "planOffline": "Forecast not available right now (offline or switched off). Moon times below are worked out on your phone.",
+  "planLive": "Live",
+  "planForecastBadge": "Forecast",
+  "planUnknown": "Unknown",
+  "planTideNotThisDay": "Tide times are not available for this day. The tide model covers the next two days.",
+  "planCompare": "Compare days",
+  "planDetails": "Day details",
+  "planWarning": "Warning in force. Check official warnings before you plan to go out.",
+  "planWindowsNote": "Feeding windows are estimates from the moon, not a promise of fish.",
+  "planChecklistForDay": "Checklist for this day",
+  "planTripNote": "Trip on {date} · {place}",
+  "@planTripNote": {
     "placeholders": {
-      "day": {
+      "date": {
         "type": "String"
       },
-      "rating": {
+      "place": {
         "type": "String"
       }
     }
   },
+  "planDaySemantics": "{day}. {details}",
+  "@planDaySemantics": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "details": {
+        "type": "String"
+      }
+    }
+  },
+  "planCompareNote": "Highest wind and waves of each day. Rain is the highest chance.",
+  "planTemp": "Temperature",
+  "planSourceLine": "Forecast for this place",
   "checklistStart": "Start trip checklist",
   "checklistTitle": "Trip checklist",
   "checklistPickIntro": "Pick a list for this trip. Tick things off as you pack.",

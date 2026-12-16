@@ -20,13 +20,16 @@ import '../../ui/widgets.dart';
 import '../common/app_bar_actions.dart';
 import '../conditions/sky_card.dart';
 import 'live_conditions_card.dart';
-import 'week_forecast_row.dart';
+import 'planner_state.dart';
+import 'planner_widgets.dart';
 import '../trip/checklist_screens.dart';
 import '../trip/trip_screens.dart';
 import '../regulations/regulations_screen.dart';
 
-/// Today (FR-04, doc 04 §4): saved spots, dated lunar windows, separate
-/// weather and tide cards, an advisory banner and a quick log action.
+/// Fishing Planner, the Plan tab (FR-04, planner spec v1.1): pick a day
+/// and a place, see that day's forecast, feeding windows and tides, then
+/// prepare. Today is just the first day. The route stays /today so old
+/// links keep working.
 class TodayScreen extends ConsumerStatefulWidget {
   const TodayScreen({super.key});
 
@@ -71,6 +74,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
     _lastRefresh = DateTime.now();
     ref.invalidate(devicePositionProvider);
     ref.invalidate(liveConditionsProvider);
+    ref.invalidate(conditionsAtProvider);
     ref.invalidate(advisoriesProvider);
     ref.invalidate(regulationsHereProvider);
     await ref
@@ -85,9 +89,12 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
     final now = ref.watch(nowProvider);
     final fmt = Fmt(context);
     final theme = Theme.of(context).textTheme;
-    final live = ref.watch(liveConditionsProvider).value != null;
+    final live = ref.watch(plannerConditionsProvider).value != null;
     final prototype = ref.watch(prototypeModeProvider);
-    final sky = ref.watch(skyPointProvider);
+    final sky = ref.watch(plannerPointProvider);
+    final date = ref.watch(plannerDateProvider);
+    final isToday = ref.watch(plannerDayOffsetProvider) == 0;
+    final place = ref.watch(plannerPlaceProvider);
     // Only real builds list the angler's spots (the prototype shows samples).
     final mySpots = prototype || !ref.watch(realDataProvider)
         ? const <MySpot>[]
@@ -110,34 +117,65 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              l.tabToday,
+              l.plannerTitle,
               style: theme.titleSmall?.copyWith(
                 color: Colors.white.withValues(alpha: 0.85),
               ),
             ),
             Text(
-              fmt.dateLong(now),
+              fmt.dateLong(date),
               style: theme.headlineMedium?.copyWith(color: Colors.white),
             ),
             const SizedBox(height: KoooiTokens.space3),
-            const _HereLocationPill(),
+            Row(
+              children: [
+                Flexible(
+                  child: place == null
+                      ? const _HereLocationPill()
+                      : _LocationPill(
+                          place.label,
+                          key: const Key('planPlacePill'),
+                          icon: place.private
+                              ? Icons.lock_outline
+                              : Icons.place_outlined,
+                          onTap: () => showPlacePicker(context),
+                        ),
+                ),
+                IconButton(
+                  key: const Key('planChangePlace'),
+                  tooltip: l.planChangePlace,
+                  color: Colors.white,
+                  icon: const Icon(Icons.edit_location_alt_outlined),
+                  onPressed: () => showPlacePicker(context),
+                ),
+              ],
+            ),
           ],
         ),
       ),
       children: [
-        _NextWindowCard(now: now, lat: sky.lat, lng: sky.lng),
+        const PlanDateStrip(),
+        if (isToday) _NextWindowCard(now: now, lat: sky.lat, lng: sky.lng),
+        const PlanDayOutlook(),
         const RegulationsBanner(),
-        const WeekForecastRow(),
-        const TripTodayButton(),
-        const StartChecklistButton(),
+        if (isToday) const TripTodayButton(),
+        StartChecklistButton(
+          label: isToday ? null : l.planChecklistForDay,
+          note: l.planTripNote(
+            fmt.date(date),
+            place?.label ??
+                ref.watch(locatedDistrictProvider).value?.name ??
+                l.planMyLocation,
+          ),
+        ),
         const LiveConditionsCard(),
         const PrototypeBanner(),
         // Sample advisory, weather and tides only explain the prototype;
         // real builds show live data or nothing.
-        if (prototype) _AdvisoryBanner(now: now),
-        SkyCard(now: now, lat: sky.lat, lng: sky.lng),
-        if (prototype && !live) const _WeatherCard(),
-        if (prototype && !live) _TideCard(now: now),
+        if (prototype && isToday) _AdvisoryBanner(now: now),
+        SkyCard(now: momentOn(date, now), lat: sky.lat, lng: sky.lng),
+        if (prototype && !live && isToday) const _WeatherCard(),
+        if (prototype && !live && isToday) _TideCard(now: now),
         if (prototype) ...[
           GroupLabel(l.savedSpots),
           GroupedList(
