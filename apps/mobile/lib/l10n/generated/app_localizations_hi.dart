@@ -914,6 +914,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get themeNavy => 'नेवी नीला और लाइम';
 
   @override
+  String get themePremium => 'ओशन प्रीमियम (गहरा समुद्र और एम्बर)';
+
+  @override
   String get liveHighTide => 'ज्वार';
 
   @override

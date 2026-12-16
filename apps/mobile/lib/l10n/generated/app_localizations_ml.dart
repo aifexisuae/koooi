@@ -923,6 +923,9 @@ class AppLocalizationsMl extends AppLocalizations {
   String get themeNavy => 'നേവി നീലയും നാരങ്ങപ്പച്ചയും';
 
   @override
+  String get themePremium => 'ഓഷ്യൻ പ്രീമിയം (ആഴക്കടലും ആമ്പറും)';
+
+  @override
   String get liveHighTide => 'വേലിയേറ്റം';
 
   @override

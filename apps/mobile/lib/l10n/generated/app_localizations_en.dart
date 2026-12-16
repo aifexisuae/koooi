@@ -909,6 +909,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get themeNavy => 'Navy and lime';
 
   @override
+  String get themePremium => 'Ocean premium (deep sea and amber)';
+
+  @override
   String get liveHighTide => 'High tide';
 
   @override

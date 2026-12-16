@@ -1749,6 +1749,12 @@ abstract class AppLocalizations {
   /// **'Navy and lime'**
   String get themeNavy;
 
+  /// No description provided for @themePremium.
+  ///
+  /// In en, this message translates to:
+  /// **'Ocean premium (deep sea and amber)'**
+  String get themePremium;
+
   /// No description provided for @liveHighTide.
   ///
   /// In en, this message translates to:

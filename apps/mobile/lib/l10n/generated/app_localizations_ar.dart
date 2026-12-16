@@ -904,6 +904,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get themeNavy => 'الكحلي والليموني';
 
   @override
+  String get themePremium => 'المحيط الفاخر (البحر العميق والكهرماني)';
+
+  @override
   String get liveHighTide => 'المد';
 
   @override
