@@ -540,32 +540,42 @@ class EmptyState extends StatelessWidget {
     this.body,
     this.action,
     this.picture = const EmptyPicture(),
+    this.bodyColor,
+    this.compact = false,
   });
   final String title;
   final String? body;
   final Widget? action;
   final Widget picture;
 
+  /// Body text colour; defaults to the muted brand grey (light screens).
+  final Color? bodyColor;
+
+  /// Less vertical padding, for denser screens.
+  final bool compact;
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context).textTheme;
     return Card(
       child: Padding(
-        padding: const EdgeInsetsDirectional.symmetric(
-          horizontal: KoooiTokens.space6,
-          vertical: KoooiTokens.space8,
+        padding: EdgeInsetsDirectional.symmetric(
+          horizontal: compact ? KoooiTokens.space5 : KoooiTokens.space6,
+          vertical: compact ? KoooiTokens.space5 : KoooiTokens.space8,
         ),
         child: Column(
           children: [
             picture,
-            const SizedBox(height: KoooiTokens.space4),
+            SizedBox(height: compact ? KoooiTokens.space3 : KoooiTokens.space4),
             Text(title, style: theme.titleLarge, textAlign: TextAlign.center),
             if (body != null) ...[
               const SizedBox(height: KoooiTokens.space2),
               Text(
                 body!,
                 textAlign: TextAlign.center,
-                style: theme.bodyMedium?.copyWith(color: KoooiTokens.textMuted),
+                style: theme.bodyMedium?.copyWith(
+                  color: bodyColor ?? KoooiTokens.textMuted,
+                ),
               ),
             ],
             if (action != null) ...[
