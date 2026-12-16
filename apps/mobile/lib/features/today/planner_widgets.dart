@@ -41,6 +41,9 @@ DateTime momentOn(DateTime date, DateTime now) =>
 String _n(BuildContext context, double v, [int d = 0]) =>
     Fmt(context).number(v, decimals: d);
 
+/// Keeps a number and its unit in reading order inside Arabic text.
+String _ltr(String s) => '\u2066$s\u2069';
+
 /// Seven days to pick from, with each day's weather, highest wind and
 /// highest waves. Days past the forecast say so.
 class PlanDateStrip extends ConsumerWidget {
@@ -351,26 +354,40 @@ class PlanDayOutlook extends ConsumerWidget {
     if (windows.isNotEmpty) {
       body.add(const SizedBox(height: KoooiTokens.space3));
       body.add(
-        Wrap(
+        LayoutBuilder(
           key: const Key('planWindows'),
-          spacing: KoooiTokens.space4,
-          runSpacing: KoooiTokens.space2,
-          children: [
-            for (final w in windows.take(4))
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  WindowKindTag(major: w.kind == WindowKind.major),
-                  Text(
-                    '${fmt.time(w.start)} – ${fmt.time(w.end)}',
-                    style: theme.titleLarge?.copyWith(
-                      fontWeight: FontWeight.w800,
-                      fontFeatures: const [FontFeature.tabularFigures()],
+          builder: (context, box) {
+            final w = (box.maxWidth - KoooiTokens.space3) / 2;
+            return Wrap(
+              spacing: KoooiTokens.space3,
+              runSpacing: KoooiTokens.space2,
+              children: [
+                for (final win in windows.take(4))
+                  SizedBox(
+                    width: w,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        WindowKindTag(major: win.kind == WindowKind.major),
+                        FittedBox(
+                          fit: BoxFit.scaleDown,
+                          alignment: AlignmentDirectional.centerStart,
+                          child: Text(
+                            '${fmt.time(win.start)}–${fmt.time(win.end)}',
+                            style: theme.titleMedium?.copyWith(
+                              fontWeight: FontWeight.w800,
+                              fontFeatures: const [
+                                FontFeature.tabularFigures(),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
                   ),
-                ],
-              ),
-          ],
+              ],
+            );
+          },
         ),
       );
       body.add(const SizedBox(height: KoooiTokens.space1));
@@ -395,24 +412,30 @@ class PlanDayOutlook extends ConsumerWidget {
     if (showActions) {
       body.add(const SizedBox(height: KoooiTokens.space3));
       body.add(
-        Wrap(
-          spacing: KoooiTokens.space2,
-          runSpacing: KoooiTokens.space2,
+        Row(
           children: [
-            if (c != null && c.days.isNotEmpty)
-              OutlinedButton.icon(
-                key: const Key('planCompare'),
-                style: OutlinedButton.styleFrom(minimumSize: const Size(0, 48)),
-                icon: const Icon(Icons.compare_arrows_rounded),
-                label: Text(l.planCompare),
-                onPressed: () => showCompareDays(context),
+            if (c != null && c.days.isNotEmpty) ...[
+              Expanded(
+                child: OutlinedButton.icon(
+                  key: const Key('planCompare'),
+                  style: OutlinedButton.styleFrom(
+                    minimumSize: const Size(0, 48),
+                  ),
+                  icon: const Icon(Icons.compare_arrows_rounded),
+                  label: Text(l.planCompare, maxLines: 1),
+                  onPressed: () => showCompareDays(context),
+                ),
               ),
-            FilledButton.tonalIcon(
-              key: const Key('planDetails'),
-              style: FilledButton.styleFrom(minimumSize: const Size(0, 48)),
-              icon: const Icon(Icons.schedule_rounded),
-              label: Text(l.planDetails),
-              onPressed: () => context.push('/today/day/${isoDay(date)}'),
+              const SizedBox(width: KoooiTokens.space2),
+            ],
+            Expanded(
+              child: FilledButton.tonalIcon(
+                key: const Key('planDetails'),
+                style: FilledButton.styleFrom(minimumSize: const Size(0, 48)),
+                icon: const Icon(Icons.schedule_rounded),
+                label: Text(l.planDetails, maxLines: 1),
+                onPressed: () => context.push('/today/day/${isoDay(date)}'),
+              ),
             ),
           ],
         ),
@@ -544,7 +567,7 @@ class _Facts extends StatelessWidget {
         l.liveWind,
         d.windMaxKmh == null
             ? l.planUnknown
-            : '${_n(context, d.windMaxKmh!)} km/h',
+            : _ltr('${_n(context, d.windMaxKmh!)} km/h'),
         d.windDirDeg == null
             ? null
             : WindArrow(degrees: d.windDirDeg!, compact: true),
@@ -555,11 +578,13 @@ class _Facts extends StatelessWidget {
           l.liveWaves,
           d.waveMaxM == null
               ? l.planUnknown
-              : [
-                  '${_n(context, d.waveMaxM!, 1)} m',
-                  if (d.wavePeriodMaxS != null)
-                    '${_n(context, d.wavePeriodMaxS!)} s',
-                ].join(' · '),
+              : _ltr(
+                  [
+                    '${_n(context, d.waveMaxM!, 1)} m',
+                    if (d.wavePeriodMaxS != null)
+                      '${_n(context, d.wavePeriodMaxS!)} s',
+                  ].join(' · '),
+                ),
           d.waveDirDeg == null
               ? null
               : WindArrow(degrees: d.waveDirDeg!, compact: true),
@@ -649,24 +674,48 @@ class _TideLine extends StatelessWidget {
       key: const Key('planTides'),
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Wrap(
-          spacing: KoooiTokens.space2,
-          runSpacing: KoooiTokens.space2,
-          children: [
-            for (final t in turns)
-              Chip(
-                avatar: Icon(
-                  t.high
-                      ? Icons.arrow_upward_rounded
-                      : Icons.arrow_downward_rounded,
-                  size: 18,
-                ),
-                label: Text(
-                  '${t.high ? l.tideHigh : l.tideLow} ${fmt.time(t.at)} · '
-                  '${_n(context, t.heightM, 2)} m',
-                ),
-              ),
-          ],
+        LayoutBuilder(
+          builder: (context, box) {
+            final w = (box.maxWidth - KoooiTokens.space2) / 2;
+            return Wrap(
+              spacing: KoooiTokens.space2,
+              runSpacing: KoooiTokens.space2,
+              children: [
+                for (final t in turns)
+                  Container(
+                    width: w,
+                    padding: const EdgeInsetsDirectional.symmetric(
+                      horizontal: KoooiTokens.space2,
+                      vertical: KoooiTokens.space1,
+                    ),
+                    decoration: BoxDecoration(
+                      color: t.high
+                          ? context.palette.aqua100
+                          : KoooiTokens.colorNeutral100,
+                      borderRadius: BorderRadius.circular(KoooiTokens.radiusLg),
+                    ),
+                    child: Row(
+                      children: [
+                        Icon(
+                          t.high
+                              ? Icons.arrow_upward_rounded
+                              : Icons.arrow_downward_rounded,
+                          size: 18,
+                        ),
+                        const SizedBox(width: KoooiTokens.space1),
+                        Expanded(
+                          child: Text(
+                            '${t.high ? l.tideHigh : l.tideLow} ${fmt.time(t.at)}'
+                            ' · ${_ltr('${_n(context, t.heightM, 2)} m')}',
+                            style: const TextStyle(fontWeight: FontWeight.w600),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+              ],
+            );
+          },
         ),
         const SizedBox(height: KoooiTokens.space1),
         Text(l.liveTideNote, style: muted),
@@ -716,7 +765,7 @@ class _CompareSheet extends ConsumerWidget {
                 final d = dayForecastFor(c, date);
                 final turns = c == null ? const <Tide>[] : tidesOn(c, date);
                 String v(double? x, String unit, [int dec = 0]) =>
-                    x == null ? '–' : '${_n(context, x, dec)} $unit';
+                    x == null ? '–' : _ltr('${_n(context, x, dec)} $unit');
                 return ListTile(
                   key: Key('compare-${isoDay(date)}'),
                   selected: i == offset,
@@ -896,7 +945,17 @@ class PlanDayScreen extends ConsumerWidget {
     final day = dayForecastFor(c, date);
     final muted = Theme.of(context).textTheme.bodySmall
         ?.copyWith(color: KoooiTokens.textMuted);
-    final hours = c == null ? const <HourForecast>[] : hoursOn(c, date);
+    final isToday = dayOf(now) == date;
+    final hours = c == null
+        ? const <HourForecast>[]
+        : [
+            for (final h in hoursOn(c, date))
+              if (!isToday ||
+                  !h.at.isBefore(
+                    DateTime(now.year, now.month, now.day, now.hour),
+                  ))
+                h,
+          ];
     final curve = c == null
         ? const <({DateTime at, double heightM})>[]
         : [
@@ -918,11 +977,20 @@ class PlanDayScreen extends ConsumerWidget {
                   ?.copyWith(fontWeight: FontWeight.w700),
             ),
             const SizedBox(height: KoooiTokens.space2),
-            HourlyStrip(
-              hours: hours,
-              now: momentOn(date, now),
-              sunrise: day?.sunrise,
-              sunset: day?.sunset,
+            // The strip is drawn for a dark sky background.
+            Container(
+              padding: const EdgeInsetsDirectional.all(KoooiTokens.space3),
+              decoration: BoxDecoration(
+                color: context.palette.blue900,
+                borderRadius: BorderRadius.circular(KoooiTokens.radiusXl),
+              ),
+              child: HourlyStrip(
+                hours: hours,
+                now: momentOn(date, now),
+                sunrise: day?.sunrise,
+                sunset: day?.sunset,
+                highlightNow: isToday,
+              ),
             ),
           ],
           if (c != null && curve.length > 2 && tideCoversDay(c, date)) ...[
