@@ -21,6 +21,7 @@ Future<LocalDb> pumpKoooi(
   String? route,
   List<Override> overrides = const [],
   Future<void> Function(LocalDb db)? seed,
+  Duration utcOffset = const Duration(hours: 5, minutes: 30),
 }) async {
   tester.view.physicalSize = const Size(1080, 2400);
   tester.view.devicePixelRatio = 2.625;
@@ -41,6 +42,9 @@ Future<LocalDb> pumpKoooi(
       overrides: [
         localDbProvider.overrideWithValue(db),
         nowProvider.overrideWithValue(DateTime(2026, 12, 7, 6, 30)),
+        // A fixed time zone (India by default), so sky and fallback checks
+        // don't depend on the machine running the tests.
+        phoneUtcOffsetProvider.overrideWithValue(utcOffset),
         catchPhotoPickerProvider.overrideWithValue((_) async => testPhotoPath),
         ...overrides,
       ],

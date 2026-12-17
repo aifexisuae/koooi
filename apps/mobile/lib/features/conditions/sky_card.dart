@@ -16,17 +16,26 @@ class SkyCard extends StatelessWidget {
     required this.now,
     required this.lat,
     required this.lng,
+    required this.utcOffset,
   });
   final DateTime now;
   final double lat;
   final double lng;
 
+  /// The phone's time zone; times are shown as wall-clock times in it.
+  final Duration utcOffset;
+
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final fmt = Fmt(context);
-    final sky = skyDay(now, lat, lng);
-    final windows = feedingWindows(now, lat: lat, lng: lng);
+    final sky = skyDay(now, lat, lng, utcOffset: utcOffset);
+    final windows = feedingWindows(
+      now,
+      lat: lat,
+      lng: lng,
+      utcOffset: utcOffset,
+    );
     final muted = Theme.of(context).textTheme.bodySmall
         ?.copyWith(color: KoooiTokens.textMuted);
     String t(DateTime? d) => d == null ? l.skyNone : fmt.time(d);
@@ -96,11 +105,16 @@ class _Fact extends StatelessWidget {
 
 /// The windows the angler can still use from [now]: the rest of today's,
 /// then tomorrow's.
-List<FeedingWindow> upcomingWindows(DateTime now, double lat, double lng) {
+List<FeedingWindow> upcomingWindows(
+  DateTime now,
+  double lat,
+  double lng,
+  Duration utcOffset,
+) {
   final tomorrow = DateTime(now.year, now.month, now.day + 1);
   return [
-      ...feedingWindows(now, lat: lat, lng: lng),
-      ...feedingWindows(tomorrow, lat: lat, lng: lng),
+      ...feedingWindows(now, lat: lat, lng: lng, utcOffset: utcOffset),
+      ...feedingWindows(tomorrow, lat: lat, lng: lng, utcOffset: utcOffset),
     ].where((w) => w.end.isAfter(now)).toList()
     ..sort((a, b) => a.start.compareTo(b.start));
 }

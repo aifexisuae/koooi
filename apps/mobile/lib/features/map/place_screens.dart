@@ -259,7 +259,12 @@ class ConditionsAt extends ConsumerWidget {
             ),
           ),
         ),
-        SkyCard(now: now, lat: lat, lng: lng),
+        SkyCard(
+          now: now,
+          lat: lat,
+          lng: lng,
+          utcOffset: ref.watch(phoneUtcOffsetProvider),
+        ),
         const OfficialAdvisoriesLink(),
       ],
     );

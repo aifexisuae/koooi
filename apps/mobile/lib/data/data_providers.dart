@@ -174,9 +174,20 @@ final enabledFlagsProvider = FutureProvider<Set<String>>((ref) async {
 bool flagOn(WidgetRef ref, String key) =>
     ref.watch(enabledFlagsProvider).value?.contains(key) ?? false;
 
-/// Kochi, used for the forecast when the phone's position is unknown and
-/// the angler has no saved spot.
-const defaultConditionsPoint = (lat: 9.93, lng: 76.26);
+/// Fallback places for the forecast, sky times and map when the phone's
+/// position is unknown and the angler has no saved spot.
+const kochiPoint = (lat: 9.93, lng: 76.26);
+const dubaiPoint = (lat: 25.20, lng: 55.27);
+
+/// The fallback picked from the phone's time zone: Gulf Standard Time
+/// (UTC+4) gives Dubai, anything else Kochi (owner decision, 17 Dec 2026).
+({double lat, double lng}) fallbackPointFor(Duration utcOffset) =>
+    utcOffset == const Duration(hours: 4) ? dubaiPoint : kochiPoint;
+
+/// [fallbackPointFor] the phone's current time zone.
+final fallbackPointProvider = Provider<({double lat, double lng})>(
+  (ref) => fallbackPointFor(ref.watch(phoneUtcOffsetProvider)),
+);
 
 /// Reads the phone's position (overridden in main.dart with GPS).
 final deviceLocationProvider = Provider<DeviceLocation>(
@@ -257,7 +268,9 @@ final liveConditionsProvider = FutureProvider<LiveConditions?>((ref) async {
             (s) => s.isEmpty ? null : (lat: s.first.lat, lng: s.first.lng),
           ),
         );
-  final at = here ?? first ?? defaultConditionsPoint;
+  final ({double lat, double lng}) at = here != null
+      ? (lat: here.lat, lng: here.lng)
+      : first ?? ref.read(fallbackPointProvider);
   try {
     final c = await api.conditions(at.lat, at.lng);
     return c?.stamped(DateTime.now());
@@ -276,7 +289,7 @@ final skyPointProvider = Provider<({double lat, double lng})>((ref) {
       ? ref.watch(mySpotsProvider).value ?? const <MySpot>[]
       : const <MySpot>[];
   if (spots.isNotEmpty) return (lat: spots.first.lat, lng: spots.first.lng);
-  return defaultConditionsPoint;
+  return ref.watch(fallbackPointProvider);
 });
 
 /// The forecast at one place (a spot or public place page). Null when the
