@@ -32,7 +32,7 @@ List<FeedingWindow> feedingWindows(
   DateTime day, {
   double lat = 9.93,
   double lng = 76.26,
-  Duration? utcOffset,
+  Duration utcOffset = kolkataOffset,
 }) {
   final sky = skyDay(day, lat, lng, utcOffset: utcOffset);
   FeedingWindow around(DateTime c, WindowKind kind, WindowAnchor anchor) {

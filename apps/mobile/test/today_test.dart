@@ -13,11 +13,10 @@ void main() {
     await pumpAt(tester, 'en');
     expect(find.text('Advisory'), findsOneWidget);
     expect(find.text('Moon and feeding windows'), findsOneWidget);
-    // Windows follow the phone's own clock, so how many fall in today
-    // depends on the test machine's time zone.
-    expect(find.text('Major'), findsAtLeastNWidgets(2));
+    // Two in the moon card, one in the next-window card.
+    expect(find.text('Major'), findsNWidgets(3));
     expect(find.byKey(const Key('nextWindow')), findsOneWidget);
-    expect(find.text('Minor'), findsWidgets);
+    expect(find.text('Minor'), findsNWidgets(2));
     await tester.scrollUntilVisible(
       find.text('May be out of date. Check again before you go.'),
       200,
