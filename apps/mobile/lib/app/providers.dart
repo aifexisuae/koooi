@@ -45,5 +45,11 @@ class LocaleController extends AsyncNotifier<Locale> {
 /// Current time; overridden in tests so screens render deterministically.
 final nowProvider = Provider<DateTime>((ref) => DateTime.now());
 
+/// The phone's time zone offset (e.g. +4:00 in the UAE, +5:30 in India).
+/// Sun, moon and feeding-window times are shown in it. Overridden in tests.
+final phoneUtcOffsetProvider = Provider<Duration>(
+  (ref) => DateTime.now().timeZoneOffset,
+);
+
 /// Prototype mode (sample data, device-only drafts). Overridable in tests.
 final prototypeModeProvider = Provider<bool>((ref) => Env.prototypeMode);

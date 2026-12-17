@@ -212,7 +212,7 @@ class _TileMapViewState extends ConsumerState<TileMapView> {
             mapController: _map,
             options: MapOptions(
               initialCenter: me == null
-                  ? const LatLng(10.1, 76.4)
+                  ? ll(ref.watch(fallbackPointProvider))
                   : LatLng(me.lat, me.lng),
               initialZoom: me == null ? 7.5 : 12,
               minZoom: 3,
