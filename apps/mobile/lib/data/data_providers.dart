@@ -175,8 +175,25 @@ bool flagOn(WidgetRef ref, String key) =>
     ref.watch(enabledFlagsProvider).value?.contains(key) ?? false;
 
 /// Kochi, used for the forecast when the phone's position is unknown and
-/// the angler has no saved spot.
+/// the angler has no saved spot, unless the phone's clock says otherwise.
 const defaultConditionsPoint = (lat: 9.93, lng: 76.26);
+
+/// Dubai Creek's mouth, the fallback for a phone on UAE time.
+const uaeConditionsPoint = (lat: 25.27, lng: 55.30);
+
+/// The fallback place for a phone whose clock is [offset] from UTC: UAE
+/// time (UTC+4) picks the UAE, anything else Kochi. Only the offset is
+/// read; nothing about the phone is sent.
+({double lat, double lng}) fallbackPointFor(Duration offset) =>
+    offset == const Duration(hours: 4)
+    ? uaeConditionsPoint
+    : defaultConditionsPoint;
+
+/// The fallback place for this phone, from its own time zone. Overridable
+/// in tests.
+final fallbackPointProvider = Provider<({double lat, double lng})>(
+  (ref) => fallbackPointFor(DateTime.now().timeZoneOffset),
+);
 
 /// Reads the phone's position (overridden in main.dart with GPS).
 final deviceLocationProvider = Provider<DeviceLocation>(
@@ -257,7 +274,8 @@ final liveConditionsProvider = FutureProvider<LiveConditions?>((ref) async {
             (s) => s.isEmpty ? null : (lat: s.first.lat, lng: s.first.lng),
           ),
         );
-  final at = here ?? first ?? defaultConditionsPoint;
+  final ({double lat, double lng}) fallback = ref.read(fallbackPointProvider);
+  final at = here ?? first ?? fallback;
   try {
     final c = await api.conditions(at.lat, at.lng);
     return c?.stamped(DateTime.now());
@@ -276,7 +294,7 @@ final skyPointProvider = Provider<({double lat, double lng})>((ref) {
       ? ref.watch(mySpotsProvider).value ?? const <MySpot>[]
       : const <MySpot>[];
   if (spots.isNotEmpty) return (lat: spots.first.lat, lng: spots.first.lng);
-  return defaultConditionsPoint;
+  return ref.watch(fallbackPointProvider);
 });
 
 /// The forecast at one place (a spot or public place page). Null when the

@@ -14,9 +14,14 @@ import 'dart:math' as math;
 /// convention as the forecast's tide and sunrise times.
 const astronomyAlgorithmVersion = 'meeus-lp-1';
 
-/// Kerala's time zone (Asia/Kolkata has no daylight saving). Other regions
-/// pass their own offset.
+/// India's time zone (Asia/Kolkata has no daylight saving).
 const kolkataOffset = Duration(hours: 5, minutes: 30);
+
+/// The phone's own UTC offset on the calendar day of [day] (noon, so a
+/// daylight-saving change that night doesn't matter). Sun and moon times
+/// default to it, so they read in the angler's own clock wherever they are.
+Duration phoneUtcOffset(DateTime day) =>
+    DateTime(day.year, day.month, day.day, 12).timeZoneOffset;
 
 const _rad = math.pi / 180;
 const _obliquity = 23.4397 * _rad;
@@ -183,30 +188,23 @@ class SkyDay {
 }
 
 /// Sun and moon events in the local day of [day] (its year, month and day
-/// are read as the region's calendar date) at [lat], [lng].
-SkyDay skyDay(
-  DateTime day,
-  double lat,
-  double lng, {
-  Duration utcOffset = kolkataOffset,
-}) {
+/// are read as the local calendar date) at [lat], [lng]. [utcOffset] is the
+/// clock the times are given in; the phone's own by default.
+SkyDay skyDay(DateTime day, double lat, double lng, {Duration? utcOffset}) {
+  final offset = utcOffset ?? phoneUtcOffset(day);
   final midnight = DateTime(day.year, day.month, day.day);
   // The UTC instant of local midnight in the region.
-  final startUtc = DateTime.utc(
-    day.year,
-    day.month,
-    day.day,
-  ).subtract(utcOffset);
+  final startUtc = DateTime.utc(day.year, day.month, day.day).subtract(offset);
   final endUtc = DateTime.utc(
     day.year,
     day.month,
     day.day + 1,
-  ).subtract(utcOffset);
+  ).subtract(offset);
   final latRad = lat * _rad;
   final lngRad = lng * _rad;
 
   DateTime toLocal(DateTime utc) {
-    final w = utc.add(utcOffset);
+    final w = utc.add(offset);
     return DateTime(w.year, w.month, w.day, w.hour, w.minute, w.second);
   }
 
