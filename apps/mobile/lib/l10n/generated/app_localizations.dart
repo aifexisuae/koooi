@@ -723,6 +723,12 @@ abstract class AppLocalizations {
   /// **'Finding your location…'**
   String get locationFinding;
 
+  /// No description provided for @locationNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Location not found · tap to retry'**
+  String get locationNotFound;
+
   /// No description provided for @locationOffTap.
   ///
   /// In en, this message translates to:
@@ -2754,8 +2760,8 @@ abstract class AppLocalizations {
   /// No description provided for @officialAdvisories.
   ///
   /// In en, this message translates to:
-  /// **'Official sea warnings (INCOIS)'**
-  String get officialAdvisories;
+  /// **'Official sea warnings ({source})'**
+  String officialAdvisories(String source);
 
   /// No description provided for @officialAdvisoriesNote.
   ///

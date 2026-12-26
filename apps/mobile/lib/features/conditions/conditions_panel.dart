@@ -7,14 +7,24 @@ import '../../app/palette.dart';
 import '../../core/astronomy.dart';
 import '../../data/conditions_api.dart';
 import '../../data/data_providers.dart';
+import '../../data/nav.dart';
 import '../../design/tokens.g.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../../ui/labels.dart';
 
-/// Official high wave and ocean state alerts for India's coast (INCOIS).
-final officialAdvisoriesUrl = Uri.parse(
-  'https://incois.gov.in/site/services/hwa.jsp',
-);
+/// Who gives official warnings at a place: India's high wave and ocean state
+/// alerts (INCOIS), the UAE's National Center of Meteorology (NCM), and
+/// elsewhere the World Meteorological Organization's page of every national
+/// service's warnings.
+({String name, Uri url}) officialWarningsAt(double lat, double lng) =>
+    switch (countryAt(lat, lng)) {
+      'IN' => (
+        name: 'INCOIS',
+        url: Uri.parse('https://incois.gov.in/site/services/hwa.jsp'),
+      ),
+      'AE' => (name: 'NCM', url: Uri.parse('https://www.ncm.gov.ae/?lang=en')),
+      _ => (name: 'WMO', url: Uri.parse('https://severeweather.wmo.int/')),
+    };
 
 /// Numbers and units stay left to right in every language.
 const _ltr = TextDirection.ltr;
@@ -2098,19 +2108,26 @@ class _TidePainter extends CustomPainter {
 
 /// A link to the official sea warnings, shown wherever conditions are.
 class OfficialAdvisoriesLink extends ConsumerWidget {
-  const OfficialAdvisoriesLink({super.key});
+  const OfficialAdvisoriesLink({
+    super.key,
+    required this.lat,
+    required this.lng,
+  });
+  final double lat;
+  final double lng;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
+    final source = officialWarningsAt(lat, lng);
     return Card(
       key: const Key('officialAdvisories'),
       child: ListTile(
         leading: const Icon(Icons.campaign_outlined),
-        title: Text(l.officialAdvisories),
+        title: Text(l.officialAdvisories(source.name)),
         subtitle: Text(l.officialAdvisoriesNote),
         trailing: const Icon(Icons.open_in_new),
-        onTap: () => ref.read(linkOpenerProvider)(officialAdvisoriesUrl),
+        onTap: () => ref.read(linkOpenerProvider)(source.url),
       ),
     );
   }

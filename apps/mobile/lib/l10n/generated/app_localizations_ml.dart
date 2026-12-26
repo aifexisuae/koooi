@@ -361,6 +361,10 @@ class AppLocalizationsMl extends AppLocalizations {
   String get locationFinding => 'നിങ്ങളുടെ സ്ഥലം കണ്ടെത്തുന്നു…';
 
   @override
+  String get locationNotFound =>
+      'സ്ഥാനം കണ്ടെത്തിയില്ല · വീണ്ടും ശ്രമിക്കാൻ തൊടുക';
+
+  @override
   String get locationOffTap => 'ലൊക്കേഷൻ ഓഫാണ് · അനുവദിക്കാൻ ടാപ്പ് ചെയ്യുക';
 
   @override
@@ -1482,7 +1486,9 @@ class AppLocalizationsMl extends AppLocalizations {
   }
 
   @override
-  String get officialAdvisories => 'ഔദ്യോഗിക കടൽ മുന്നറിയിപ്പുകൾ (INCOIS)';
+  String officialAdvisories(String source) {
+    return 'ഔദ്യോഗിക കടൽ മുന്നറിയിപ്പുകൾ ($source)';
+  }
 
   @override
   String get officialAdvisoriesNote =>

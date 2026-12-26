@@ -352,6 +352,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get locationFinding => 'جارٍ تحديد موقعك…';
 
   @override
+  String get locationNotFound => 'تعذّر تحديد الموقع · اضغط للمحاولة مجددًا';
+
+  @override
   String get locationOffTap => 'الموقع متوقف · اضغط للسماح';
 
   @override
@@ -1452,7 +1455,9 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get officialAdvisories => 'تحذيرات البحر الرسمية (INCOIS)';
+  String officialAdvisories(String source) {
+    return 'تحذيرات البحر الرسمية ($source)';
+  }
 
   @override
   String get officialAdvisoriesNote =>

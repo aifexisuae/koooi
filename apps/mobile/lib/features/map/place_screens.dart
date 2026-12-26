@@ -265,7 +265,7 @@ class ConditionsAt extends ConsumerWidget {
           lng: lng,
           utcOffset: ref.watch(phoneUtcOffsetProvider),
         ),
-        const OfficialAdvisoriesLink(),
+        OfficialAdvisoriesLink(lat: lat, lng: lng),
       ],
     );
   }

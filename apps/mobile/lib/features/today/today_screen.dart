@@ -75,6 +75,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
   Future<void> _refresh() async {
     _lastRefresh = DateTime.now();
     ref.invalidate(devicePositionProvider);
+    ref.invalidate(districtAtProvider);
     ref.invalidate(liveConditionsProvider);
     ref.invalidate(conditionsAtProvider);
     ref.invalidate(advisoriesProvider);
@@ -216,6 +217,14 @@ class _HereLocationPill extends ConsumerWidget {
     }
     final problem = fix.problem;
     if (problem == LocationProblem.unavailable) {
+      // Never names a sample district on a real build.
+      if (!ref.watch(prototypeModeProvider)) {
+        return _LocationPill(
+          l.locationNotFound,
+          key: const Key('locationNotFound'),
+          onTap: () => ref.invalidate(devicePositionProvider),
+        );
+      }
       return _LocationPill(
         l.nearDistrict(SampleConditions.homeDistrict.of(locale)),
       );

@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:koooi/app/providers.dart';
 import 'package:koooi/data/conditions_api.dart';
 import 'package:koooi/data/data_providers.dart';
+import 'package:koooi/features/conditions/conditions_panel.dart';
 import 'package:koooi/features/map/tile_map_view.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -31,7 +32,12 @@ class FakeConditionsApi implements ConditionsApi {
   }
 
   @override
-  Future<List<Advisory>> advisories(String locale) async => notices;
+  Future<List<Advisory>> advisories(String locale, {String? regionCode}) async {
+    noticesAskedFor.add(regionCode);
+    return notices;
+  }
+
+  final noticesAskedFor = <String?>[];
 
   final located = <(double, double, String)>[];
 
@@ -395,6 +401,67 @@ void main() {
     expect(find.text('Notice for Ernakulam'), findsOneWidget);
     expect(find.text('Rough sea'), findsOneWidget);
     expect(find.byKey(const Key('liveConditions')), findsNothing);
+  });
+
+  testWidgets('notices and official warnings follow the phone', (tester) async {
+    Future<FakeConditionsApi> at(DevicePosition? here) async {
+      final api = FakeConditionsApi(
+        {'conditions.open_meteo'},
+        notices: const [
+          Advisory(
+            id: 'a1',
+            severity: 'danger',
+            title: 'Rough sea',
+            regionName: 'Kerala',
+            regionCode: 'IN-KL',
+          ),
+        ],
+      );
+      await tester.pumpWidget(const SizedBox());
+      await pumpKoooi(
+        tester,
+        overrides: [
+          prototypeModeProvider.overrideWithValue(false),
+          conditionsApiProvider.overrideWithValue(api),
+          deviceLocationProvider.overrideWithValue(
+            here == null
+                ? const NoDeviceLocation()
+                : FakeDeviceLocation(at: here),
+          ),
+        ],
+      );
+      return api;
+    }
+
+    final notice = find.byKey(const Key('advisory-a1'));
+    final warning = find.byKey(const Key('planWarning'));
+
+    // Ernakulam: the server picks the notices for the district.
+    var api = await at((lat: 9.95, lng: 76.27));
+    expect(api.noticesAskedFor.last, 'IN-KL-EKM');
+    expect(notice, findsOneWidget);
+    expect(find.textContaining('(INCOIS)'), findsOneWidget);
+
+    // Dubai: no Kerala notice, and the UAE's own warnings.
+    await at((lat: 25.2, lng: 55.27));
+    expect(notice, findsNothing);
+    expect(warning, findsNothing);
+    expect(find.textContaining('(NCM)'), findsOneWidget);
+
+    // Off India outside any district: still shown.
+    await at((lat: 14, lng: 72));
+    expect(notice, findsOneWidget);
+
+    // Unknown position: every notice shows, and no district is claimed.
+    api = await at(null);
+    expect(api.noticesAskedFor.last, isNull);
+    expect(notice, findsOneWidget);
+    expect(find.byKey(const Key('locationNotFound')), findsOneWidget);
+    expect(find.textContaining('Kottayam'), findsNothing);
+  });
+
+  test('official warnings elsewhere come from the WMO', () {
+    expect(officialWarningsAt(51.5, 0).name, 'WMO');
   });
 
   testWidgets('Map uses real tiles only when the flag is on', (tester) async {
