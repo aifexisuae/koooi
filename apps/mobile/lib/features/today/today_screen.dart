@@ -99,6 +99,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
     final place = ref.watch(plannerPlaceProvider);
     final hasHours = c != null && hoursOn(c, date).isNotEmpty;
     final hasForecast = hasHours || (live && isToday);
+    final offset = ref.watch(phoneUtcOffsetProvider);
     // Only real builds list the angler's spots (the prototype shows samples).
     final mySpots = prototype || !ref.watch(realDataProvider)
         ? const <MySpot>[]
@@ -146,7 +147,12 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
           _SummaryCard(
             showReadings: hasForecast,
             window: isToday
-                ? _NextWindow(now: now, lat: sky.lat, lng: sky.lng)
+                ? _NextWindow(
+                    now: now,
+                    lat: sky.lat,
+                    lng: sky.lng,
+                    utcOffset: offset,
+                  )
                 : null,
           ),
         const PlanDateStrip(),
@@ -168,7 +174,12 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
         // Sample advisory, weather and tides only explain the prototype;
         // real builds show live data or nothing.
         if (prototype && isToday) _AdvisoryBanner(now: now),
-        SkyCard(now: momentOn(date, now), lat: sky.lat, lng: sky.lng),
+        SkyCard(
+          now: momentOn(date, now),
+          lat: sky.lat,
+          lng: sky.lng,
+          utcOffset: offset,
+        ),
         if (prototype && !live && isToday) const _WeatherCard(),
         if (prototype && !live && isToday) _TideCard(now: now),
         if (prototype) ...[
@@ -315,17 +326,23 @@ class _SummaryCard extends StatelessWidget {
 /// The feeding window on now, or the next one. Worked out on the phone from
 /// the moon (no data sent).
 class _NextWindow extends StatelessWidget {
-  const _NextWindow({required this.now, required this.lat, required this.lng});
+  const _NextWindow({
+    required this.now,
+    required this.lat,
+    required this.lng,
+    required this.utcOffset,
+  });
   final DateTime now;
   final double lat;
   final double lng;
+  final Duration utcOffset;
 
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final fmt = Fmt(context);
     final theme = Theme.of(context).textTheme;
-    final windows = upcomingWindows(now, lat, lng);
+    final windows = upcomingWindows(now, lat, lng, utcOffset);
     final current = windows
         .where((w) => !now.isBefore(w.start) && now.isBefore(w.end))
         .firstOrNull;
