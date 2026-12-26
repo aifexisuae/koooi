@@ -39,7 +39,13 @@ class HourTimelineCard extends ConsumerWidget {
     final r = ref.watch(plannerReadingsProvider);
     final level = tideLevelAt(c, moment);
     final tide = tideThrough(c, date);
-    final bands = feedingBands(date, now, point.lat, point.lng);
+    final bands = feedingBands(
+      date,
+      now,
+      point.lat,
+      point.lng,
+      ref.watch(phoneUtcOffsetProvider),
+    );
 
     String time(double x) =>
         fmt.time(date.add(Duration(minutes: (x * 60 + 1e-6).floor())));

@@ -75,7 +75,13 @@ void main() {
   });
 
   test('feeding bands stay inside the day', () {
-    final bands = feedingBands(_day, DateTime(2026, 12, 7, 12), 9.93, 76.26);
+    final bands = feedingBands(
+      _day,
+      DateTime(2026, 12, 7, 12),
+      9.93,
+      76.26,
+      const Duration(hours: 5, minutes: 30),
+    );
     expect(bands, isNotEmpty);
     for (final b in bands) {
       expect(b.start, inInclusiveRange(0, 24));

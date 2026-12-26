@@ -256,7 +256,13 @@ class TideHero extends ConsumerWidget {
                             if (t.high)
                               (hourOn(date, t.at), t.heightM, fmt.time(t.at)),
                       ],
-                      windows: feedingBands(date, now, point.lat, point.lng),
+                      windows: feedingBands(
+                        date,
+                        now,
+                        point.lat,
+                        point.lng,
+                        ref.watch(phoneUtcOffsetProvider),
+                      ),
                       ticks: [
                         for (final h in const [6, 12, 18])
                           (h, fmt.time(date.add(Duration(hours: h)))),
@@ -288,6 +294,7 @@ List<({double start, double end, bool major})> feedingBands(
   DateTime now,
   double lat,
   double lng,
+  Duration utcOffset,
 ) {
   final seen = <int>{};
   final out = <({double start, double end, bool major})>[];
@@ -296,7 +303,12 @@ List<({double start, double end, bool major})> feedingBands(
       DateTime(date.year, date.month, date.day + day),
       now,
     );
-    for (final w in feedingWindows(moment, lat: lat, lng: lng)) {
+    for (final w in feedingWindows(
+      moment,
+      lat: lat,
+      lng: lng,
+      utcOffset: utcOffset,
+    )) {
       final start = hourOn(date, w.start);
       final end = hourOn(date, w.end);
       if (end <= 0 || start >= 24) continue;

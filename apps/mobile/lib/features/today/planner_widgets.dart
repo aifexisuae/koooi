@@ -344,6 +344,7 @@ class PlanDayOutlook extends ConsumerWidget {
       momentOn(date, now),
       lat: point.lat,
       lng: point.lng,
+      utcOffset: ref.watch(phoneUtcOffsetProvider),
     );
     final live = isToday && c != null;
 
@@ -1040,7 +1041,12 @@ class PlanDayScreen extends ConsumerWidget {
             ),
           ],
           const SizedBox(height: KoooiTokens.space4),
-          SkyCard(now: momentOn(date, now), lat: point.lat, lng: point.lng),
+          SkyCard(
+            now: momentOn(date, now),
+            lat: point.lat,
+            lng: point.lng,
+            utcOffset: ref.watch(phoneUtcOffsetProvider),
+          ),
           const SizedBox(height: KoooiTokens.space2),
           const OfficialAdvisoriesLink(),
         ],
