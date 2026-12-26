@@ -67,7 +67,7 @@ IconData weatherIconFilled(int code) => switch (code) {
 enum SkyPhase { dawn, day, dusk, night }
 
 /// Minutes after midnight from a local "HH:mm" time.
-int? _minutesOf(String? hhmm) {
+int? minutesOf(String? hhmm) {
   if (hhmm == null) return null;
   final m = RegExp(r'^(\d{1,2}):(\d{2})').firstMatch(hhmm);
   if (m == null) return null;
@@ -77,8 +77,8 @@ int? _minutesOf(String? hhmm) {
 /// Dawn and dusk run from a little before to a little after sunrise and
 /// sunset; without times, 06:00 and 18:00 stand in.
 SkyPhase skyPhaseAt(DateTime t, {String? sunrise, String? sunset}) {
-  final rise = _minutesOf(sunrise) ?? 6 * 60;
-  final set = _minutesOf(sunset) ?? 18 * 60;
+  final rise = minutesOf(sunrise) ?? 6 * 60;
+  final set = minutesOf(sunset) ?? 18 * 60;
   final m = t.hour * 60 + t.minute;
   if (m >= rise - 50 && m < rise + 40) return SkyPhase.dawn;
   if (m >= set - 40 && m < set + 50) return SkyPhase.dusk;
@@ -88,8 +88,8 @@ SkyPhase skyPhaseAt(DateTime t, {String? sunrise, String? sunset}) {
 
 /// Whether an hour falls between sunset and sunrise.
 bool _isNight(DateTime t, String? sunrise, String? sunset) {
-  final rise = _minutesOf(sunrise) ?? 6 * 60;
-  final set = _minutesOf(sunset) ?? 18 * 60;
+  final rise = minutesOf(sunrise) ?? 6 * 60;
+  final set = minutesOf(sunset) ?? 18 * 60;
   final m = t.hour * 60 + t.minute;
   return m < rise || m >= set;
 }
@@ -158,9 +158,18 @@ BoxDecoration _cardDecoration(BuildContext context, {double radius = 24}) {
 /// doc 06). Laid out like a premium weather app: a sky block with the
 /// hours, a grid of readings, the tide, the swell and the days ahead.
 class ConditionsPanel extends StatelessWidget {
-  const ConditionsPanel({super.key, required this.c, required this.now});
+  const ConditionsPanel({
+    super.key,
+    required this.c,
+    required this.now,
+    this.showNow = true,
+  });
   final LiveConditions c;
   final DateTime now;
+
+  /// The sky block, readings and tide chart. Off on the planner home, where
+  /// the tide scene and the hourly timeline show them.
+  final bool showNow;
 
   @override
   Widget build(BuildContext context) {
@@ -234,13 +243,14 @@ class ConditionsPanel extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _SkyHero(
-          c: c,
-          today: today,
-          now: now,
-          seaState: c.waveM == null ? null : seaStateKey(c.waveM!),
-        ),
-        if (tiles.isNotEmpty) ...[
+        if (showNow)
+          _SkyHero(
+            c: c,
+            today: today,
+            now: now,
+            seaState: c.waveM == null ? null : seaStateKey(c.waveM!),
+          ),
+        if (showNow && tiles.isNotEmpty) ...[
           const SizedBox(height: KoooiTokens.space3),
           LayoutBuilder(
             builder: (context, box) {
@@ -255,7 +265,7 @@ class ConditionsPanel extends StatelessWidget {
             },
           ),
         ],
-        if (c.tideCurve.length > 2) ...[
+        if (showNow && c.tideCurve.length > 2) ...[
           const SizedBox(height: KoooiTokens.space5),
           Container(
             padding: const EdgeInsetsDirectional.fromSTEB(16, 16, 16, 12),
@@ -468,7 +478,7 @@ class _SkyHero extends StatelessWidget {
                           icon: Icons.air,
                           text:
                               '${n(c.windKmh!)} km/h'
-                              '${c.windDirDeg == null ? '' : ' ${_compass(c.windDirDeg!)}'}',
+                              '${c.windDirDeg == null ? '' : ' ${compass(c.windDirDeg!)}'}',
                         ),
                       if (c.rainChancePct != null)
                         _HeroChip(
@@ -635,7 +645,7 @@ class _SkyDecorPainter extends CustomPainter {
       old.phase != phase || old.rtl != rtl;
 }
 
-String _compass(double deg) {
+String compass(double deg) {
   const points = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
   return points[((deg % 360) / 45).round() % 8];
 }
@@ -1560,7 +1570,7 @@ class SwellPanel extends StatelessWidget {
                       ),
                       const SizedBox(height: 6),
                       Text(
-                        _compass(c.swellDirDeg!),
+                        compass(c.swellDirDeg!),
                         style: const TextStyle(
                           color: Colors.white,
                           fontWeight: FontWeight.w800,

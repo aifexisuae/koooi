@@ -2076,6 +2076,52 @@ class AppLocalizationsHi extends AppLocalizations {
       'हर दिन की सबसे तेज़ हवा और ऊँची लहरें। बारिश सबसे अधिक संभावना।';
 
   @override
+  String get planTideUp => 'ज्वार चढ़ रहा है';
+
+  @override
+  String get planTideDown => 'ज्वार उतर रहा है';
+
+  @override
+  String planHourNow(String time) {
+    return 'अभी, $time';
+  }
+
+  @override
+  String planHourAt(String time) {
+    return '$time पर';
+  }
+
+  @override
+  String planInMinutes(int minutes) {
+    return '$minutes मिनट में';
+  }
+
+  @override
+  String planInHours(int hours, int minutes) {
+    return '$hours घंटे $minutes मिनट में';
+  }
+
+  @override
+  String get planFeeding => 'भोजन समय';
+
+  @override
+  String planFeedingNext(String time) {
+    return 'अगला $time';
+  }
+
+  @override
+  String get planFeedingNone => 'इस दिन और नहीं';
+
+  @override
+  String get planScrubHint => 'कोई भी घंटा देखने के लिए उँगली खिसकाएँ।';
+
+  @override
+  String get planTimeOfDay => 'दिन का समय';
+
+  @override
+  String get planRainShort => 'बारिश';
+
+  @override
   String get planTemp => 'तापमान';
 
   @override

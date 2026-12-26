@@ -3759,6 +3759,78 @@ abstract class AppLocalizations {
   /// **'Highest wind and waves of each day. Rain is the highest chance.'**
   String get planCompareNote;
 
+  /// No description provided for @planTideUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Rising tide'**
+  String get planTideUp;
+
+  /// No description provided for @planTideDown.
+  ///
+  /// In en, this message translates to:
+  /// **'Falling tide'**
+  String get planTideDown;
+
+  /// No description provided for @planHourNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Now, {time}'**
+  String planHourNow(String time);
+
+  /// No description provided for @planHourAt.
+  ///
+  /// In en, this message translates to:
+  /// **'At {time}'**
+  String planHourAt(String time);
+
+  /// No description provided for @planInMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'In {minutes} min'**
+  String planInMinutes(int minutes);
+
+  /// No description provided for @planInHours.
+  ///
+  /// In en, this message translates to:
+  /// **'In {hours} h {minutes} min'**
+  String planInHours(int hours, int minutes);
+
+  /// No description provided for @planFeeding.
+  ///
+  /// In en, this message translates to:
+  /// **'Feeding'**
+  String get planFeeding;
+
+  /// No description provided for @planFeedingNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next at {time}'**
+  String planFeedingNext(String time);
+
+  /// No description provided for @planFeedingNone.
+  ///
+  /// In en, this message translates to:
+  /// **'None left this day'**
+  String get planFeedingNone;
+
+  /// No description provided for @planScrubHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Slide across to check any hour.'**
+  String get planScrubHint;
+
+  /// No description provided for @planTimeOfDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Time of day'**
+  String get planTimeOfDay;
+
+  /// No description provided for @planRainShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Rain'**
+  String get planRainShort;
+
   /// No description provided for @planTemp.
   ///
   /// In en, this message translates to:

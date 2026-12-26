@@ -21,7 +21,7 @@ Original design, not a clone. Malayalam-first; four-language template (ml, en, h
 | Screen | Content and interaction | States |
 |---|---|---|
 | Onboarding | language, region/locality, optional location permission, sign-in or guest, age attestation [P], consents | denied permission, offline, invalid input |
-| Plan (Fishing Planner; was Today, owner 16 Dec 2026) | 7-day date strip with calendar, selected-day outlook (weather, wind, waves, rain, tides, dated lunar windows), compare days, day details, place switcher (GPS, own spots, public places), advisory banner, checklist and trip shortcuts; no day score | stale, unavailable day, missing tides, offline, loading, empty |
+| Plan (Fishing Planner; was Today, owner 16 Dec 2026) | tide scene for the selected day with a sky that follows the hour (owner, 26 Dec 2026), hourly timeline on the same clock, 7-day date strip with calendar, selected-day outlook (weather, wind, waves, rain, tides, dated lunar windows), compare days, day details, place switcher (GPS, own spots, public places), advisory banner, checklist and trip shortcuts; no day score | stale, unavailable day, missing tides, offline, loading, empty |
 | Map | search (Malayalam and transliterated), water/district/access filters, shop/event layers, pin details, save private, submit correction | denied GPS, tile error, no results |
 | Log Catch | camera/gallery/manual, editable time/location, AI suggestions, weight/length, bait, gear tags, story, privacy | draft, queued, uploading, failed, confirmed |
 | Diary | private timeline, trips incl. zero-catch, filters, edit/delete, analytics tab (FR-17) | offline, empty, conflict |

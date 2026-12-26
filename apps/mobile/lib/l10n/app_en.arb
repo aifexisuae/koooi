@@ -1035,6 +1035,56 @@
     }
   },
   "planCompareNote": "Highest wind and waves of each day. Rain is the highest chance.",
+  "planTideUp": "Rising tide",
+  "planTideDown": "Falling tide",
+  "planHourNow": "Now, {time}",
+  "@planHourNow": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "planHourAt": "At {time}",
+  "@planHourAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "planInMinutes": "In {minutes} min",
+  "@planInMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "planInHours": "In {hours} h {minutes} min",
+  "@planInHours": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "planFeeding": "Feeding",
+  "planFeedingNext": "Next at {time}",
+  "@planFeedingNext": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "planFeedingNone": "None left this day",
+  "planScrubHint": "Slide across to check any hour.",
+  "planTimeOfDay": "Time of day",
+  "planRainShort": "Rain",
   "planTemp": "Temperature",
   "planSourceLine": "Forecast for this place",
   "checklistStart": "Start trip checklist",

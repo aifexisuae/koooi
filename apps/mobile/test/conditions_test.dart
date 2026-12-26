@@ -262,19 +262,21 @@ void main() {
       overrides: [conditionsApiProvider.overrideWithValue(on)],
     );
     expect(find.byKey(const Key('liveConditions')), findsOneWidget);
-    expect(find.text('29 °C'), findsOneWidget);
-    expect(find.text('1.2 m'), findsOneWidget);
+    final readings = find.byKey(const Key('hourReadings'));
+    for (final v in ['29 °C', '1.2 m', '12 km/h']) {
+      expect(
+        find.descendant(of: readings, matching: find.text(v)),
+        findsOneWidget,
+      );
+    }
     // In the planner outlook and the live block.
     expect(find.textContaining('Open-Meteo'), findsNWidgets(2));
-    // Next tides after the fixed 06:30 clock.
-    expect(find.text('15:00'), findsOneWidget);
-    // The next low is both a reading and the tide's next turn.
-    expect(find.text('09:00'), findsNWidgets(2));
-    expect(find.byKey(const Key('tideNow')), findsOneWidget);
-    expect(find.text('Falling'), findsOneWidget);
-    // Sea state from 1.2 m waves.
-    expect(find.text('Sea: Slight'), findsOneWidget);
-    expect(find.text('6 kn'), findsOneWidget);
+    // Falling at the fixed 06:30 clock, towards the 9:00 low.
+    expect(find.text('Falling tide'), findsOneWidget);
+    expect(
+      tester.widget<Text>(find.byKey(const Key('tideNext'))).data,
+      allOf(contains('Low tide'), contains('9:00'), contains('-0.38')),
+    );
     expect(find.textContaining('not an official tide table'), findsNWidgets(2));
     // Guests get the default point; never a device position.
     expect(on.asked.single, (9.93, 76.26));
@@ -446,7 +448,7 @@ void main() {
     expect(old.sourceTime, isNull);
   });
 
-  testWidgets('Today shows the forecast, tide chart and official link', (
+  testWidgets('Today shows the forecast, tide scene and official link', (
     tester,
   ) async {
     await pumpKoooi(
@@ -460,7 +462,7 @@ void main() {
     expect(find.byKey(const Key('forecastStrip')), findsOneWidget);
     expect(find.text('32°'), findsWidgets);
     expect(find.text('24°'), findsWidgets);
-    expect(find.byKey(const Key('tideChart')), findsOneWidget);
+    expect(find.byKey(const Key('tideScene')), findsOneWidget);
     // The planner outlook's wind and the live wind tile.
     expect(find.byKey(const Key('windArrow')), findsWidgets);
     expect(find.byKey(const Key('dataTime')), findsOneWidget);
@@ -603,26 +605,14 @@ void main() {
     );
     final scroll = find.byType(Scrollable).first;
 
-    // Hour by hour, from now to the last hour of day 16.
+    // The hours of the day on one clock.
     await tester.scrollUntilVisible(
-      find.byKey(const Key('hourlyStrip')),
+      find.byKey(const Key('hourTimeline')),
       200,
       scrollable: scroll,
     );
-    expect(find.byKey(const Key('hour-0')), findsOneWidget);
-    expect(find.text('Now'), findsWidgets);
-    final hourList = find.descendant(
-      of: find.byKey(const Key('hourlyStrip')),
-      matching: find.byType(Scrollable),
-    );
-    await tester.scrollUntilVisible(
-      find.byKey(const Key('hour-377')),
-      2000,
-      scrollable: hourList,
-    );
-    expect(find.byKey(const Key('hour-377')), findsOneWidget);
 
-    // Swell below the tide chart.
+    // Swell below the timeline.
     await tester.scrollUntilVisible(
       find.byKey(const Key('swellPanel')),
       200,
@@ -630,7 +620,7 @@ void main() {
     );
     expect(
       tester.getTopLeft(find.byKey(const Key('swellHeight'))).dy,
-      greaterThan(tester.getTopLeft(find.byKey(const Key('tideChart'))).dy),
+      greaterThan(tester.getTopLeft(find.byKey(const Key('hourTimeline'))).dy),
     );
     expect(find.text('0.8 m'), findsWidgets);
     expect(find.text('9 s'), findsOneWidget);
@@ -709,7 +699,7 @@ void main() {
         200,
         scrollable: find.byType(Scrollable).first,
       );
-      expect(find.byKey(const Key('hourlyStrip')), findsOneWidget);
+      expect(find.byKey(const Key('hourTimeline')), findsOneWidget);
       expect(tester.takeException(), isNull);
     }
   });

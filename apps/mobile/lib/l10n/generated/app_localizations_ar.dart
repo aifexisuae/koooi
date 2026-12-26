@@ -2052,6 +2052,52 @@ class AppLocalizationsAr extends AppLocalizations {
   String get planCompareNote => 'أعلى رياح وأمواج لكل يوم. المطر أعلى احتمال.';
 
   @override
+  String get planTideUp => 'المد يرتفع';
+
+  @override
+  String get planTideDown => 'المد ينحسر';
+
+  @override
+  String planHourNow(String time) {
+    return 'الآن، $time';
+  }
+
+  @override
+  String planHourAt(String time) {
+    return 'الساعة $time';
+  }
+
+  @override
+  String planInMinutes(int minutes) {
+    return 'بعد $minutes دقيقة';
+  }
+
+  @override
+  String planInHours(int hours, int minutes) {
+    return 'بعد $hours س $minutes د';
+  }
+
+  @override
+  String get planFeeding => 'التغذية';
+
+  @override
+  String planFeedingNext(String time) {
+    return 'التالية $time';
+  }
+
+  @override
+  String get planFeedingNone => 'لا مزيد هذا اليوم';
+
+  @override
+  String get planScrubHint => 'مرّر إصبعك لرؤية أي ساعة.';
+
+  @override
+  String get planTimeOfDay => 'وقت اليوم';
+
+  @override
+  String get planRainShort => 'المطر';
+
+  @override
   String get planTemp => 'الحرارة';
 
   @override

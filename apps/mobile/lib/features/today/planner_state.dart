@@ -129,3 +129,120 @@ List<Tide> tidesOn(LiveConditions c, DateTime date) => [
 /// Whether the tide model covers all of [date] (curve points on it).
 bool tideCoversDay(LiveConditions c, DateTime date) =>
     c.tideCurve.where((p) => dayOf(p.at) == date).length >= 12;
+
+/// The hour being looked at on the selected day, as hours after midnight
+/// (13.5 is 13:30). Null means the default: now for today, noon for a later
+/// day. The tide scene and the hourly timeline share it, and picking another
+/// day or place starts again.
+class PlannerHourNotifier extends Notifier<double?> {
+  @override
+  double? build() {
+    ref.watch(plannerDayOffsetProvider);
+    ref.watch(plannerPlaceProvider);
+    return null;
+  }
+
+  void set(double hour) => state = hour.clamp(0, planLastHour).toDouble();
+}
+
+/// One minute before the next midnight.
+const planLastHour = 24 - 1 / 60;
+
+final plannerHourProvider = NotifierProvider<PlannerHourNotifier, double?>(
+  PlannerHourNotifier.new,
+);
+
+/// The moment shown: the scrubbed hour on the selected day.
+final plannerMomentProvider = Provider<DateTime>((ref) {
+  final date = ref.watch(plannerDateProvider);
+  final hour = ref.watch(plannerHourProvider);
+  if (hour != null) return date.add(Duration(minutes: (hour * 60).round()));
+  final now = ref.watch(nowProvider);
+  return dayOf(now) == date ? now : date.add(const Duration(hours: 12));
+});
+
+/// Hours after midnight of [t] on [date], which may fall outside 0 to 24.
+double hourOn(DateTime date, DateTime t) => t.difference(date).inSeconds / 3600;
+
+/// The forecast hour that holds [t], or null when there is none.
+HourForecast? hourAt(LiveConditions? c, DateTime t) {
+  if (c == null) return null;
+  for (final h in c.hours) {
+    if (!t.isBefore(h.at) && t.difference(h.at) < const Duration(hours: 1)) {
+      return h;
+    }
+  }
+  return null;
+}
+
+/// The modelled sea level at [t], smoothed between the model's points.
+/// Null outside them: the curve is never stretched past the model.
+double? tideLevelAt(LiveConditions c, DateTime t) {
+  final pts = c.tideCurve;
+  for (var i = 0; i + 1 < pts.length; i++) {
+    final a = pts[i];
+    final b = pts[i + 1];
+    if (t.isBefore(a.at) || t.isAfter(b.at)) continue;
+    final span = b.at.difference(a.at).inSeconds;
+    if (span == 0) return a.heightM;
+    final f = t.difference(a.at).inSeconds / span;
+    final before = i == 0 ? a.heightM : pts[i - 1].heightM;
+    final after = i + 2 < pts.length ? pts[i + 2].heightM : b.heightM;
+    // Catmull-Rom: passes through every point the provider gave.
+    return 0.5 *
+        (2 * a.heightM +
+            (b.heightM - before) * f +
+            (2 * before - 5 * a.heightM + 4 * b.heightM - after) * f * f +
+            (3 * a.heightM - before - 3 * b.heightM + after) * f * f * f);
+  }
+  return null;
+}
+
+/// Sea level through [date] as (hour, metres), every ten minutes where the
+/// model has data. Empty inland and past the model.
+List<(double, double)> tideThrough(LiveConditions? c, DateTime date) => [
+  if (c != null)
+    for (var m = 0; m <= 24 * 60; m += 10)
+      if (tideLevelAt(c, date.add(Duration(minutes: m))) case final v?)
+        (m / 60, v),
+];
+
+/// Readings at the hour being looked at. While that is now, the provider's
+/// current readings are used, so every part of the screen agrees.
+class PlannerReadings {
+  const PlannerReadings({
+    this.windKmh,
+    this.windDirDeg,
+    this.waveM,
+    this.rainChancePct,
+    this.tempC,
+    this.weatherCode,
+  });
+  final double? windKmh;
+  final double? windDirDeg;
+  final double? waveM;
+  final double? rainChancePct;
+  final double? tempC;
+  final int? weatherCode;
+}
+
+/// Whether the screen is looking at the present moment.
+final plannerIsNowProvider = Provider<bool>(
+  (ref) =>
+      ref.watch(plannerHourProvider) == null &&
+      dayOf(ref.watch(nowProvider)) == ref.watch(plannerDateProvider),
+);
+
+final plannerReadingsProvider = Provider<PlannerReadings>((ref) {
+  final c = ref.watch(plannerConditionsProvider).value;
+  final h = hourAt(c, ref.watch(plannerMomentProvider));
+  final live = ref.watch(plannerIsNowProvider) ? c : null;
+  return PlannerReadings(
+    windKmh: live?.windKmh ?? h?.windKmh,
+    windDirDeg: live?.windDirDeg ?? h?.windDirDeg,
+    waveM: live?.waveM ?? h?.waveM,
+    rainChancePct: h?.rainChancePct ?? live?.rainChancePct,
+    tempC: live?.tempC ?? h?.tempC,
+    weatherCode: live?.weatherCode ?? h?.weatherCode,
+  );
+});

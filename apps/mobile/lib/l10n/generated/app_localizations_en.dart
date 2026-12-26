@@ -2070,6 +2070,52 @@ class AppLocalizationsEn extends AppLocalizations {
       'Highest wind and waves of each day. Rain is the highest chance.';
 
   @override
+  String get planTideUp => 'Rising tide';
+
+  @override
+  String get planTideDown => 'Falling tide';
+
+  @override
+  String planHourNow(String time) {
+    return 'Now, $time';
+  }
+
+  @override
+  String planHourAt(String time) {
+    return 'At $time';
+  }
+
+  @override
+  String planInMinutes(int minutes) {
+    return 'In $minutes min';
+  }
+
+  @override
+  String planInHours(int hours, int minutes) {
+    return 'In $hours h $minutes min';
+  }
+
+  @override
+  String get planFeeding => 'Feeding';
+
+  @override
+  String planFeedingNext(String time) {
+    return 'Next at $time';
+  }
+
+  @override
+  String get planFeedingNone => 'None left this day';
+
+  @override
+  String get planScrubHint => 'Slide across to check any hour.';
+
+  @override
+  String get planTimeOfDay => 'Time of day';
+
+  @override
+  String get planRainShort => 'Rain';
+
+  @override
   String get planTemp => 'Temperature';
 
   @override

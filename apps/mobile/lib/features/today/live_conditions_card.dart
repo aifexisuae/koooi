@@ -36,9 +36,7 @@ class LiveConditionsCard extends ConsumerWidget {
   }
 
   Widget _conditions(BuildContext context, WidgetRef ref, LiveConditions c) {
-    final l = AppLocalizations.of(context);
-    // No card around it: the "now" block is its own gradient card, like
-    // the top of a weather app.
+    // The tide scene and timeline above already show the hours of today.
     return Padding(
       key: const Key('liveConditions'),
       padding: const EdgeInsetsDirectional.symmetric(
@@ -47,18 +45,7 @@ class LiveConditionsCard extends ConsumerWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Padding(
-            padding: const EdgeInsetsDirectional.only(
-              start: KoooiTokens.space1,
-              bottom: KoooiTokens.space2,
-            ),
-            child: Text(
-              l.liveConditionsTitle,
-              style: Theme.of(context).textTheme.titleMedium
-                  ?.copyWith(fontWeight: FontWeight.w700),
-            ),
-          ),
-          ConditionsPanel(c: c, now: ref.watch(nowProvider)),
+          ConditionsPanel(c: c, now: ref.watch(nowProvider), showNow: false),
         ],
       ),
     );

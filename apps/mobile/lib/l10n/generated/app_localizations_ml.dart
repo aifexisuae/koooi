@@ -2087,6 +2087,52 @@ class AppLocalizationsMl extends AppLocalizations {
       'ഓരോ ദിവസത്തെയും ഏറ്റവും കൂടിയ കാറ്റും തിരമാലയും. മഴ ഏറ്റവും കൂടിയ സാധ്യത.';
 
   @override
+  String get planTideUp => 'വെള്ളം കയറുന്നു';
+
+  @override
+  String get planTideDown => 'വെള്ളം ഇറങ്ങുന്നു';
+
+  @override
+  String planHourNow(String time) {
+    return 'ഇപ്പോൾ, $time';
+  }
+
+  @override
+  String planHourAt(String time) {
+    return '$time-ന്';
+  }
+
+  @override
+  String planInMinutes(int minutes) {
+    return '$minutes മിനിറ്റിൽ';
+  }
+
+  @override
+  String planInHours(int hours, int minutes) {
+    return '$hours മണിക്കൂർ $minutes മിനിറ്റിൽ';
+  }
+
+  @override
+  String get planFeeding => 'തീറ്റ സമയം';
+
+  @override
+  String planFeedingNext(String time) {
+    return 'അടുത്തത് $time';
+  }
+
+  @override
+  String get planFeedingNone => 'ഈ ദിവസം ഇനിയില്ല';
+
+  @override
+  String get planScrubHint => 'ഏതു മണിക്കൂറും കാണാൻ വിരൽ നീക്കുക.';
+
+  @override
+  String get planTimeOfDay => 'ദിവസത്തിലെ സമയം';
+
+  @override
+  String get planRainShort => 'മഴ';
+
+  @override
   String get planTemp => 'താപനില';
 
   @override

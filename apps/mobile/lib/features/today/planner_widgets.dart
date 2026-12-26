@@ -262,17 +262,69 @@ class _DayChip extends StatelessWidget {
   }
 }
 
+/// A danger notice in force, whatever the day. Nothing when there is none.
+class PlanWarning extends ConsumerWidget {
+  const PlanWarning({super.key, this.gapBelow = false});
+  final bool gapBelow;
+
+  static bool inForce(WidgetRef ref) =>
+      (ref.watch(advisoriesProvider).value ?? const <Advisory>[]).any(
+        (a) => a.severity == 'danger',
+      );
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    if (!inForce(ref)) return const SizedBox.shrink();
+    final l = AppLocalizations.of(context);
+    final scheme = Theme.of(context).colorScheme;
+    return Container(
+      key: const Key('planWarning'),
+      margin: EdgeInsetsDirectional.only(
+        bottom: gapBelow ? KoooiTokens.space3 : 0,
+      ),
+      padding: const EdgeInsetsDirectional.all(KoooiTokens.space3),
+      decoration: BoxDecoration(
+        color: scheme.errorContainer,
+        borderRadius: BorderRadius.circular(KoooiTokens.radiusLg),
+      ),
+      child: Row(
+        children: [
+          Icon(Icons.warning_amber_rounded, color: scheme.onErrorContainer),
+          const SizedBox(width: KoooiTokens.space2),
+          Expanded(
+            child: Text(
+              l.planWarning,
+              style: TextStyle(
+                fontWeight: FontWeight.w700,
+                color: scheme.onErrorContainer,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 /// The selected day at a glance: what the forecast says, the moon's
 /// feeding windows in large type, tides when the model covers the day,
 /// and where it all comes from. Warnings come first and outrank the rest.
 class PlanDayOutlook extends ConsumerWidget {
-  const PlanDayOutlook({super.key, this.showActions = true, this.date});
+  const PlanDayOutlook({
+    super.key,
+    this.showActions = true,
+    this.showWarning = true,
+    this.date,
+  });
 
   /// The day to show; the selected day when null.
   final DateTime? date;
 
   /// Compare and details buttons (off on the details screen itself).
   final bool showActions;
+
+  /// Off where [PlanWarning] already leads the screen.
+  final bool showWarning;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -287,8 +339,6 @@ class PlanDayOutlook extends ConsumerWidget {
     final now = ref.watch(nowProvider);
     final point = ref.watch(plannerPointProvider);
     final day = dayForecastFor(c, date);
-    final danger = (ref.watch(advisoriesProvider).value ?? const <Advisory>[])
-        .any((a) => a.severity == 'danger');
     final muted = theme.bodySmall?.copyWith(color: KoooiTokens.textMuted);
     final windows = feedingWindows(
       momentOn(date, now),
@@ -298,37 +348,7 @@ class PlanDayOutlook extends ConsumerWidget {
     final live = isToday && c != null;
 
     final body = <Widget>[];
-    if (danger) {
-      body.add(
-        Container(
-          key: const Key('planWarning'),
-          margin: const EdgeInsetsDirectional.only(bottom: KoooiTokens.space3),
-          padding: const EdgeInsetsDirectional.all(KoooiTokens.space3),
-          decoration: BoxDecoration(
-            color: Theme.of(context).colorScheme.errorContainer,
-            borderRadius: BorderRadius.circular(KoooiTokens.radiusLg),
-          ),
-          child: Row(
-            children: [
-              Icon(
-                Icons.warning_amber_rounded,
-                color: Theme.of(context).colorScheme.onErrorContainer,
-              ),
-              const SizedBox(width: KoooiTokens.space2),
-              Expanded(
-                child: Text(
-                  l.planWarning,
-                  style: TextStyle(
-                    fontWeight: FontWeight.w700,
-                    color: Theme.of(context).colorScheme.onErrorContainer,
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
-      );
-    }
+    if (showWarning) body.add(const PlanWarning(gapBelow: true));
 
     if (c == null) {
       if (!async.isLoading) {
