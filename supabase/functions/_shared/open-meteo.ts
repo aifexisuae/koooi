@@ -48,8 +48,9 @@ export type Conditions = {
   // midnight today). Marine fields are null inland and past the end of
   // the wave model (about 8 to 10 days out).
   hourly: Hour[];
-  // Turning points of the modelled sea level over the next two days, local
-  // wall-clock times. A model, not an official tide table.
+  // Turning points of the modelled sea level for as far as the model goes
+  // (about 10 days), local wall-clock times. A model, not an official tide
+  // table.
   tides: Tide[];
   // The hourly modelled sea level behind those turning points, for a chart.
   tide_curve: { time: string; height_m: number }[];
@@ -75,8 +76,9 @@ export type Hour = {
 /// Days of forecast asked for: the most Open-Meteo gives.
 export const FORECAST_DAYS = 16;
 
-/// Hours of sea level kept for the tide chart and turns.
-const TIDE_HOURS = 48;
+/// Hours of sea level kept for the tide chart and turns: the length of the
+/// provider's tide model. The apps scroll through at least a week of it.
+const TIDE_HOURS = 10 * 24;
 
 export type Tide = { time: string; kind: "high" | "low"; height_m: number };
 

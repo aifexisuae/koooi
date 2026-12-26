@@ -74,7 +74,7 @@ export type ConditionsResponse = {
   /** Every hour of the 16 days, from midnight today. */
   hourly: ConditionsHour[];
   marine: ConditionsMarine | null;
-  /** Modelled, not an official tide table: the next two days only. */
+  /** Modelled, not an official tide table: as far as the model goes (about 10 days). */
   tides: ConditionsTide[];
   tide_curve: { time: string; height_m: number }[];
   /** "Best days this week" (S14-01). Missing on payloads cached before it. */

@@ -1006,7 +1006,7 @@
   "planLive": "Live",
   "planForecastBadge": "Forecast",
   "planUnknown": "Unknown",
-  "planTideNotThisDay": "Tide times are not available for this day. The tide model covers the next two days.",
+  "planTideNotThisDay": "Tide times are not available for this day. The tide model covers a little over a week.",
   "planCompare": "Compare days",
   "planDetails": "Day details",
   "planWarning": "Warning in force. Check official warnings before you plan to go out.",
