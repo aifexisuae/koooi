@@ -20,6 +20,7 @@ import 'data/nav_providers.dart';
 import 'data/notifications_api.dart';
 import 'data/support_api.dart';
 import 'data/events_api.dart';
+import 'data/fish_id_api.dart';
 import 'data/gear_api.dart';
 import 'data/orders_api.dart';
 import 'data/shops_api.dart';
@@ -43,6 +44,7 @@ Future<void> main() async {
   ShopsApi? shops;
   OrdersApi? orders;
   EventsApi? events;
+  FishIdApi? fishId;
   GearApi? gear;
   ChecklistApi? checklists;
   RegulationsApi? regulations;
@@ -61,6 +63,7 @@ Future<void> main() async {
     shops = SupabaseShopsApi(Supabase.instance.client);
     orders = SupabaseOrdersApi(Supabase.instance.client);
     events = SupabaseEventsApi(Supabase.instance.client);
+    fishId = SupabaseFishIdApi(Supabase.instance.client);
     gear = SupabaseGearApi(Supabase.instance.client);
     checklists = SupabaseChecklistApi(Supabase.instance.client);
     regulations = SupabaseRegulationsApi(Supabase.instance.client);
@@ -89,6 +92,7 @@ Future<void> main() async {
         shopsApiProvider.overrideWithValue(shops),
         ordersApiProvider.overrideWithValue(orders),
         eventsApiProvider.overrideWithValue(events),
+        fishIdApiProvider.overrideWithValue(fishId),
         gearApiProvider.overrideWithValue(gear),
         checklistApiProvider.overrideWithValue(checklists),
         regulationsApiProvider.overrideWithValue(regulations),

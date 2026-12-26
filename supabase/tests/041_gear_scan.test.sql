@@ -5,7 +5,7 @@ begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = extensions, public;
 
-select plan(17);
+select plan(18);
 
 insert into auth.users (id, email, aud, role) values
   ('00000000-0000-4000-a121-00000000000a', 'scan-a@example.test', 'authenticated', 'authenticated'),
@@ -33,6 +33,11 @@ select throws_ok($$ select * from public.begin_gear_scan('00000000-0000-4000-a12
 select throws_ok($$ select public.finish_gear_scan(gen_random_uuid(), 'succeeded') $$,
   '42501', null, 'anglers cannot finish a run directly');
 reset role;
+
+-- The stand-in is off, so nobody gets made-up gear.
+select throws_like($$ select * from public.begin_gear_scan('00000000-0000-4000-a121-00000000000a') $$,
+  'no gear scan provider available within budget', 'no provider means no scan, not a made-up one');
+update public.ai_providers set enabled = true where key = 'mock-gear';
 
 -- The paid provider is enabled but has no budgets: the free stand-in runs.
 update public.ai_providers set enabled = true where key = 'anthropic-gear';

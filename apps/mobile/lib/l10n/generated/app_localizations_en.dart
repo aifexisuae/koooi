@@ -448,6 +448,26 @@ class AppLocalizationsEn extends AppLocalizations {
       'Your photo stays private on your phone and in your diary. Fish suggestions are samples for now.';
 
   @override
+  String get logPhotoAiNote =>
+      'Your photo stays private in your diary. To suggest the fish, it is sent to an AI service.';
+
+  @override
+  String get fishIdOff =>
+      'Fish suggestions are not available right now. Choose the species yourself.';
+
+  @override
+  String get fishIdQuota =>
+      'You have used today\'s fish suggestions. Choose the species yourself.';
+
+  @override
+  String get fishIdFailed =>
+      'Could not check the photo. Choose the species yourself, or start over to try again.';
+
+  @override
+  String get fishIdNone =>
+      'No match in our fish list. Choose the species yourself.';
+
+  @override
   String get logPhotoFailed =>
       'Couldn\'t open the camera or photos. Check the app\'s permissions.';
 

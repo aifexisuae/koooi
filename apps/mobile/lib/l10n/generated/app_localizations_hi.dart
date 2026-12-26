@@ -452,6 +452,25 @@ class AppLocalizationsHi extends AppLocalizations {
       'आपकी फ़ोटो आपके फ़ोन और डायरी में निजी रहती है। मछली के सुझाव अभी नमूने हैं।';
 
   @override
+  String get logPhotoAiNote =>
+      'आपकी फ़ोटो आपकी डायरी में निजी रहती है। मछली का सुझाव देने के लिए इसे एक AI सेवा को भेजा जाता है।';
+
+  @override
+  String get fishIdOff =>
+      'मछली के सुझाव अभी उपलब्ध नहीं हैं। प्रजाति खुद चुनें।';
+
+  @override
+  String get fishIdQuota => 'आज के मछली सुझाव पूरे हो गए। प्रजाति खुद चुनें।';
+
+  @override
+  String get fishIdFailed =>
+      'फ़ोटो की जाँच नहीं हो सकी। प्रजाति खुद चुनें, या फिर से शुरू करें।';
+
+  @override
+  String get fishIdNone =>
+      'हमारी मछली सूची में कोई मेल नहीं मिला। प्रजाति खुद चुनें।';
+
+  @override
   String get logPhotoFailed =>
       'कैमरा या फ़ोटो नहीं खुल सके। ऐप की अनुमतियाँ जाँचें।';
 

@@ -897,6 +897,36 @@ abstract class AppLocalizations {
   /// **'Your photo stays private on your phone and in your diary. Fish suggestions are samples for now.'**
   String get logPhotoSampleNote;
 
+  /// No description provided for @logPhotoAiNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Your photo stays private in your diary. To suggest the fish, it is sent to an AI service.'**
+  String get logPhotoAiNote;
+
+  /// No description provided for @fishIdOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Fish suggestions are not available right now. Choose the species yourself.'**
+  String get fishIdOff;
+
+  /// No description provided for @fishIdQuota.
+  ///
+  /// In en, this message translates to:
+  /// **'You have used today\'s fish suggestions. Choose the species yourself.'**
+  String get fishIdQuota;
+
+  /// No description provided for @fishIdFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not check the photo. Choose the species yourself, or start over to try again.'**
+  String get fishIdFailed;
+
+  /// No description provided for @fishIdNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No match in our fish list. Choose the species yourself.'**
+  String get fishIdNone;
+
   /// No description provided for @logPhotoFailed.
   ///
   /// In en, this message translates to:
