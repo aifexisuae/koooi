@@ -1,5 +1,5 @@
 import 'dart:math' as math;
-import 'dart:ui' show lerpDouble;
+import 'dart:ui' show ClipOp, lerpDouble;
 
 import 'package:flutter/services.dart' show HapticFeedback;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -144,7 +144,16 @@ class TideHero extends ConsumerWidget {
     final code =
         ref.watch(plannerReadingsProvider).weatherCode ??
         dayForecastFor(c, date)?.weatherCode;
-    final headline = switch (c?.tideStateAt(moment)) {
+    final level = c == null ? null : tideLevelAt(c, moment);
+    // After the model's last high or low water the curve still says which way
+    // the tide is going.
+    final later = level == null
+        ? null
+        : tideLevelAt(c!, moment.add(const Duration(minutes: 10)));
+    final state =
+        c?.tideStateAt(moment) ??
+        (later == null ? null : (later >= level! ? 'rising' : 'falling'));
+    final headline = switch (state) {
       'rising' => l.planTideUp,
       'falling' => l.planTideDown,
       'high' => l.liveHighTide,
@@ -266,6 +275,25 @@ class TideHero extends ConsumerWidget {
                                     '${fmt.time(next.at)} · '
                                     '\u2066${fmt.number(next.heightM, decimals: 2)} m\u2069',
                                     key: const Key('tideNext'),
+                                    style: theme.titleMedium?.copyWith(
+                                      color: Colors.white,
+                                    ),
+                                  ),
+                                )
+                              else if (level != null ||
+                                  !ref
+                                      .watch(plannerConditionsProvider)
+                                      .isLoading)
+                                _OneLine(
+                                  Text(
+                                    level == null
+                                        ? l.planNoTideData
+                                        : '\u2066${fmt.number(level, decimals: 2)} m\u2069',
+                                    key: Key(
+                                      level == null
+                                          ? 'tideNoData'
+                                          : 'tideLevel',
+                                    ),
                                     style: theme.titleMedium?.copyWith(
                                       color: Colors.white,
                                     ),
@@ -514,6 +542,10 @@ class _TideStripState extends ConsumerState<_TideStrip> {
                                       : fmt.time(at(h.toDouble())),
                                 ),
                             ],
+                            noTide:
+                                ref.watch(plannerConditionsProvider).isLoading
+                                ? null
+                                : l.planNoTideData,
                             palette: context.palette,
                             overlap: widget.overlap,
                             textStyle: Theme.of(context).textTheme.labelMedium!
@@ -609,6 +641,7 @@ class _ScenePainter extends CustomPainter {
     required this.turns,
     required this.windows,
     required this.ticks,
+    required this.noTide,
     required this.palette,
     required this.overlap,
     required this.textStyle,
@@ -627,6 +660,9 @@ class _ScenePainter extends CustomPainter {
   final List<(double, double, String)> turns;
   final List<({double start, double end, bool major})> windows;
   final List<(int, String)> ticks;
+
+  /// Written where the tide model has no data; null while it loads.
+  final String? noTide;
   final KoooiPalette palette;
   final double overlap;
   final TextStyle textStyle;
@@ -653,7 +689,8 @@ class _ScenePainter extends CustomPainter {
     final half = math.max((hi - lo) / 2, 0.15);
     double y(double m) => mid - (m - centre) / half * 42;
 
-    // Where the tide model has no data the water is flat and unlabelled.
+    // Where the tide model has no data the water is faded under a dashed
+    // line that says so, never drawn as a flat tide.
     // Points are ten minutes apart with no gaps, so the index is direct.
     double? level(double h) {
       if (tide.isEmpty || h < tide.first.$1 || h > tide.last.$1) return null;
@@ -713,10 +750,34 @@ class _ScenePainter extends CustomPainter {
     water
       ..lineTo(x((from + 145) / 6), size.height)
       ..close();
-    canvas.drawPath(
-      water,
-      Paint()..color = Color.lerp(palette.aqua700, palette.blue900, 0.45)!,
-    );
+    final waterColour = Color.lerp(palette.aqua700, palette.blue900, 0.45)!;
+    final end = start + 24;
+    final gaps = [
+      if (tide.isEmpty)
+        (start, end)
+      else ...[
+        if (tide.first.$1 > start) (start, math.min(tide.first.$1, end)),
+        if (tide.last.$1 < end) (math.max(tide.last.$1, start), end),
+      ],
+    ];
+    canvas.save();
+    for (final (a, b) in gaps) {
+      canvas.clipRect(
+        Rect.fromLTRB(x(a), 0, x(b), size.height),
+        clipOp: ClipOp.difference,
+      );
+    }
+    canvas.drawPath(water, Paint()..color = waterColour);
+    canvas.restore();
+    for (final (a, b) in gaps) {
+      canvas.save();
+      canvas.clipRect(Rect.fromLTRB(x(a), 0, x(b), size.height));
+      canvas.drawPath(
+        water,
+        Paint()..color = Color.lerp(waterColour, palette.blue900, 0.5)!,
+      );
+      canvas.restore();
+    }
 
     canvas.save();
     canvas.clipPath(water);
@@ -745,6 +806,25 @@ class _ScenePainter extends CustomPainter {
         Offset(x(h.toDouble()), bedTop),
         Paint()..color = Colors.white.withValues(alpha: 0.4),
       );
+    }
+
+    for (final (a, b) in gaps) {
+      final top = surface((a + b) / 2);
+      final dash = Paint()
+        ..color = Colors.white.withValues(alpha: 0.7)
+        ..strokeWidth = 2;
+      // Dashes stay with the hours, so they move with the picture.
+      for (var i = (a * 4).ceil(); i / 4 < b; i++) {
+        final left = i / 4;
+        canvas.drawLine(
+          Offset(x(left), top),
+          Offset(x(math.min(left + 0.13, b)), top),
+          dash,
+        );
+      }
+      if (noTide != null && b - a > 8) {
+        _text(canvas, noTide!, Offset(x((a + b) / 2), top - 26));
+      }
     }
 
     // The sea bed carries the hours, and each day's name at its midnight.

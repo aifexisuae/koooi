@@ -2093,6 +2093,9 @@ class AppLocalizationsMl extends AppLocalizations {
       'ഓരോ ദിവസത്തെയും ഏറ്റവും കൂടിയ കാറ്റും തിരമാലയും. മഴ ഏറ്റവും കൂടിയ സാധ്യത.';
 
   @override
+  String get planNoTideData => 'വേലിയേറ്റ വിവരമില്ല';
+
+  @override
   String get planTideUp => 'വെള്ളം കയറുന്നു';
 
   @override

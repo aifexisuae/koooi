@@ -3765,6 +3765,12 @@ abstract class AppLocalizations {
   /// **'Highest wind and waves of each day. Rain is the highest chance.'**
   String get planCompareNote;
 
+  /// No description provided for @planNoTideData.
+  ///
+  /// In en, this message translates to:
+  /// **'No tide data'**
+  String get planNoTideData;
+
   /// No description provided for @planTideUp.
   ///
   /// In en, this message translates to:

@@ -611,6 +611,7 @@
   "planTripNote": "{date} की यात्रा · {place}",
   "planDaySemantics": "{day}. {details}",
   "planCompareNote": "हर दिन की सबसे तेज़ हवा और ऊँची लहरें। बारिश सबसे अधिक संभावना।",
+  "planNoTideData": "ज्वार का डेटा नहीं है",
   "planTideUp": "ज्वार चढ़ रहा है",
   "planTideDown": "ज्वार उतर रहा है",
   "planHourNow": "अभी, {time}",

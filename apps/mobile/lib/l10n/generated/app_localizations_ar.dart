@@ -2057,6 +2057,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get planCompareNote => 'أعلى رياح وأمواج لكل يوم. المطر أعلى احتمال.';
 
   @override
+  String get planNoTideData => 'لا توجد بيانات للمد';
+
+  @override
   String get planTideUp => 'المد يرتفع';
 
   @override

@@ -2075,6 +2075,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'Highest wind and waves of each day. Rain is the highest chance.';
 
   @override
+  String get planNoTideData => 'No tide data';
+
+  @override
   String get planTideUp => 'Rising tide';
 
   @override

@@ -2081,6 +2081,9 @@ class AppLocalizationsHi extends AppLocalizations {
       'हर दिन की सबसे तेज़ हवा और ऊँची लहरें। बारिश सबसे अधिक संभावना।';
 
   @override
+  String get planNoTideData => 'ज्वार का डेटा नहीं है';
+
+  @override
   String get planTideUp => 'ज्वार चढ़ रहा है';
 
   @override

@@ -611,6 +611,7 @@
   "planTripNote": "{date} യാത്ര · {place}",
   "planDaySemantics": "{day}. {details}",
   "planCompareNote": "ഓരോ ദിവസത്തെയും ഏറ്റവും കൂടിയ കാറ്റും തിരമാലയും. മഴ ഏറ്റവും കൂടിയ സാധ്യത.",
+  "planNoTideData": "വേലിയേറ്റ വിവരമില്ല",
   "planTideUp": "വെള്ളം കയറുന്നു",
   "planTideDown": "വെള്ളം ഇറങ്ങുന്നു",
   "planHourNow": "ഇപ്പോൾ, {time}",
