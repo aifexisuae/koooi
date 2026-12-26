@@ -13,10 +13,11 @@ void main() {
     await pumpAt(tester, 'en');
     expect(find.text('Advisory'), findsOneWidget);
     expect(find.text('Moon and feeding windows'), findsOneWidget);
-    // Two in the moon card, one in the next-window card.
-    expect(find.text('Major'), findsNWidgets(3));
+    // In the planner outlook, the moon card and the next-window card.
+    expect(find.text('Major'), findsWidgets);
+    expect(find.byKey(const Key('planWindows')), findsOneWidget);
     expect(find.byKey(const Key('nextWindow')), findsOneWidget);
-    expect(find.text('Minor'), findsNWidgets(2));
+    expect(find.text('Minor'), findsWidgets);
     await tester.scrollUntilVisible(
       find.text('May be out of date. Check again before you go.'),
       200,

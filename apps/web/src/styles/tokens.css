@@ -114,3 +114,16 @@
   --k-accent: #7ED321;
   --k-accent-100: #ECF8DC;
 }
+
+:root[data-theme="premium"] {
+  --k-color-blue-900: #082B3A;
+  --k-color-blue-700: #007F83;
+  --k-color-blue-500: #1E9AA0;
+  --k-color-blue-100: #D4ECEC;
+  --k-color-blue-50: #F5F9FA;
+  --k-color-aqua-700: #00756F;
+  --k-color-aqua-500: #25C9B7;
+  --k-color-aqua-100: #D5F5F1;
+  --k-accent: #FFB547;
+  --k-accent-100: #FFEBCB;
+}

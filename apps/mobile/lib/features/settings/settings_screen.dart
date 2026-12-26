@@ -11,6 +11,7 @@ String themeName(AppLocalizations l, String id) => switch (id) {
   'electric' => l.themeElectric,
   'indigo' => l.themeIndigo,
   'navy' => l.themeNavy,
+  'premium' => l.themePremium,
   _ => l.themeOcean,
 };
 

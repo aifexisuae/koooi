@@ -57,7 +57,7 @@ void main() {
     expect(
       find.descendant(
         of: find.byKey(const Key('todayHero')),
-        matching: find.text('Today'),
+        matching: find.text('Fishing Planner'),
       ),
       findsOneWidget,
     );
@@ -82,7 +82,7 @@ void main() {
     expect(
       find.descendant(
         of: find.byKey(const Key('todayHero')),
-        matching: find.text('اليوم'),
+        matching: find.text('مخطط الصيد'),
       ),
       findsOneWidget,
     );
@@ -99,7 +99,7 @@ void main() {
     expect(
       find.descendant(
         of: find.byKey(const Key('todayHero')),
-        matching: find.text('आज'),
+        matching: find.text('फ़िशिंग प्लानर'),
       ),
       findsOneWidget,
     );

@@ -23,7 +23,13 @@ IconData _typeIcon(String type) => switch (type) {
 
 /// The "Start trip checklist" button on Today (S14-02).
 class StartChecklistButton extends StatelessWidget {
-  const StartChecklistButton({super.key});
+  const StartChecklistButton({super.key, this.label, this.note});
+
+  /// Button text; "Start trip checklist" when null.
+  final String? label;
+
+  /// Prefills the trip note (the planner passes the day and place).
+  final String? note;
 
   @override
   Widget build(BuildContext context) => Padding(
@@ -34,15 +40,25 @@ class StartChecklistButton extends StatelessWidget {
       key: const Key('startChecklist'),
       style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(56)),
       icon: const Icon(Icons.checklist_rounded),
-      label: Text(AppLocalizations.of(context).checklistStart),
-      onPressed: () => context.push('/checklist'),
+      label: Text(label ?? AppLocalizations.of(context).checklistStart),
+      onPressed: () => context.push(
+        note == null
+            ? '/checklist'
+            : Uri(
+                path: '/checklist',
+                queryParameters: {'note': note},
+              ).toString(),
+      ),
     ),
   );
 }
 
 /// Pick a template and an optional note, then start (signed in only).
 class ChecklistStartScreen extends ConsumerStatefulWidget {
-  const ChecklistStartScreen({super.key});
+  const ChecklistStartScreen({super.key, this.initialNote});
+
+  /// Trip note to start with; the angler can change or clear it.
+  final String? initialNote;
 
   @override
   ConsumerState<ChecklistStartScreen> createState() =>
@@ -50,7 +66,7 @@ class ChecklistStartScreen extends ConsumerStatefulWidget {
 }
 
 class _ChecklistStartScreenState extends ConsumerState<ChecklistStartScreen> {
-  final _note = TextEditingController();
+  late final _note = TextEditingController(text: widget.initialNote);
   List<ChecklistTemplate>? _templates;
   bool _failed = false;
   bool _busy = false;

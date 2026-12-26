@@ -914,6 +914,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get themeNavy => 'नेवी नीला और लाइम';
 
   @override
+  String get themePremium => 'ओशन प्रीमियम (गहरा समुद्र और एम्बर)';
+
+  @override
   String get liveHighTide => 'ज्वार';
 
   @override
@@ -1990,88 +1993,139 @@ class AppLocalizationsHi extends AppLocalizations {
   String get logWeatherFill => 'पूर्वानुमान से भरें';
 
   @override
-  String get weekTitle => 'इस हफ़्ते के सबसे अच्छे दिन';
+  String get tabPlan => 'योजना';
 
   @override
-  String weekRating(String rating) {
-    String _temp0 = intl.Intl.selectLogic(rating, {
-      'excellent': 'बेहतरीन',
-      'good': 'अच्छा',
-      'fair': 'ठीक-ठाक',
-      'other': 'ख़राब',
-    });
-    return '$_temp0';
+  String get plannerTitle => 'फ़िशिंग प्लानर';
+
+  @override
+  String get planPlaceTitle => 'किस जगह के लिए';
+
+  @override
+  String get planMyLocation => 'मेरी जगह';
+
+  @override
+  String get planPublicPlaces => 'सार्वजनिक जगहें';
+
+  @override
+  String get planChangePlace => 'जगह बदलें';
+
+  @override
+  String get planPrevWeek => 'पिछले दिन';
+
+  @override
+  String get planNextWeek => 'अगले दिन';
+
+  @override
+  String get planPickDate => 'तारीख चुनें';
+
+  @override
+  String get planNoData => 'डेटा नहीं';
+
+  @override
+  String planDayUnavailable(int days) {
+    return 'इस दिन का पूर्वानुमान अभी नहीं है। पूर्वानुमान लगभग $days दिन आगे तक मिलता है, लहरों का इससे कम।';
   }
 
   @override
-  String get weekToday => 'आज';
+  String get planOffline =>
+      'पूर्वानुमान अभी उपलब्ध नहीं है (ऑफ़लाइन या बंद)। नीचे चाँद के समय आपके फ़ोन पर निकाले गए हैं।';
 
   @override
-  String weekSwell(String rating) {
-    String _temp0 = intl.Intl.selectLogic(rating, {
-      'excellent': 'शांत लहरें',
-      'good': 'हल्की लहरें',
-      'fair': 'मध्यम लहरें',
-      'other': 'ऊँची लहरें',
-    });
-    return '$_temp0';
+  String get planLive => 'लाइव';
+
+  @override
+  String get planForecastBadge => 'पूर्वानुमान';
+
+  @override
+  String get planUnknown => 'अज्ञात';
+
+  @override
+  String get planTideNotThisDay =>
+      'इस दिन के ज्वार के समय उपलब्ध नहीं हैं। ज्वार मॉडल अगले दो दिन तक ही है।';
+
+  @override
+  String get planCompare => 'दिनों की तुलना';
+
+  @override
+  String get planDetails => 'दिन का विवरण';
+
+  @override
+  String get planWarning =>
+      'चेतावनी लागू है। जाने की योजना से पहले आधिकारिक चेतावनी देखें।';
+
+  @override
+  String get planWindowsNote =>
+      'फ़ीडिंग समय चाँद पर आधारित अनुमान हैं, मछली की गारंटी नहीं।';
+
+  @override
+  String get planChecklistForDay => 'इस दिन की चेकलिस्ट';
+
+  @override
+  String planTripNote(String date, String place) {
+    return '$date की यात्रा · $place';
   }
 
   @override
-  String weekWind(String rating) {
-    String _temp0 = intl.Intl.selectLogic(rating, {
-      'excellent': 'हल्की हवा',
-      'good': 'धीमी हवा',
-      'fair': 'तेज़ हवा',
-      'other': 'बहुत तेज़ हवा',
-    });
-    return '$_temp0';
+  String planDaySemantics(String day, String details) {
+    return '$day. $details';
   }
 
   @override
-  String weekTideTurn(String window) {
-    String _temp0 = intl.Intl.selectLogic(window, {
-      'dawn': 'सुबह ज्वार का बदलाव',
-      'other': 'शाम ज्वार का बदलाव',
-    });
-    return '$_temp0';
+  String get planCompareNote =>
+      'हर दिन की सबसे तेज़ हवा और ऊँची लहरें। बारिश सबसे अधिक संभावना।';
+
+  @override
+  String get planTideUp => 'ज्वार चढ़ रहा है';
+
+  @override
+  String get planTideDown => 'ज्वार उतर रहा है';
+
+  @override
+  String planHourNow(String time) {
+    return 'अभी, $time';
   }
 
   @override
-  String get weekNoPrimeTide => 'सुबह या शाम ज्वार का बदलाव नहीं';
-
-  @override
-  String weekMoonPhase(String phase) {
-    String _temp0 = intl.Intl.selectLogic(phase, {
-      'new': 'अमावस्या',
-      'full': 'पूर्णिमा',
-      'first_quarter': 'शुक्ल पक्ष अष्टमी',
-      'last_quarter': 'कृष्ण पक्ष अष्टमी',
-      'other': 'चंद्र कलाओं के बीच',
-    });
-    return '$_temp0';
+  String planHourAt(String time) {
+    return '$time पर';
   }
 
   @override
-  String weekMoonDays(int days) {
-    String _temp0 = intl.Intl.pluralLogic(
-      days,
-      locale: localeName,
-      other: '$days दिन दूर',
-      one: '1 दिन दूर',
-      zero: 'आज',
-    );
-    return '$_temp0';
+  String planInMinutes(int minutes) {
+    return '$minutes मिनट में';
   }
 
   @override
-  String get weekExplain =>
-      'ज्वार 35%, लहरें 30%, हवा 25% और चाँद 10% से बना स्कोर। सिर्फ़ एक अंदाज़ा, सुरक्षा सलाह नहीं।';
+  String planInHours(int hours, int minutes) {
+    return '$hours घंटे $minutes मिनट में';
+  }
 
   @override
-  String weekDayLabel(String day, String rating) {
-    return '$day: $rating';
+  String get planFeeding => 'भोजन समय';
+
+  @override
+  String planFeedingNext(String time) {
+    return 'अगला $time';
   }
+
+  @override
+  String get planFeedingNone => 'इस दिन और नहीं';
+
+  @override
+  String get planScrubHint => 'कोई भी घंटा देखने के लिए उँगली खिसकाएँ।';
+
+  @override
+  String get planTimeOfDay => 'दिन का समय';
+
+  @override
+  String get planRainShort => 'बारिश';
+
+  @override
+  String get planTemp => 'तापमान';
+
+  @override
+  String get planSourceLine => 'इस जगह का पूर्वानुमान';
 
   @override
   String get checklistStart => 'यात्रा चेकलिस्ट शुरू करें';

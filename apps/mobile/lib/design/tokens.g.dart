@@ -131,4 +131,16 @@ const koooiThemeColors = <String, Map<String, Color>>{
     'accent': Color(0xFF7ED321),
     'accent-100': Color(0xFFECF8DC),
   },
+  'premium': {
+    'blue-900': Color(0xFF082B3A),
+    'blue-700': Color(0xFF007F83),
+    'blue-500': Color(0xFF1E9AA0),
+    'blue-100': Color(0xFFD4ECEC),
+    'blue-50': Color(0xFFF5F9FA),
+    'aqua-700': Color(0xFF00756F),
+    'aqua-500': Color(0xFF25C9B7),
+    'aqua-100': Color(0xFFD5F5F1),
+    'accent': Color(0xFFFFB547),
+    'accent-100': Color(0xFFFFEBCB),
+  },
 };

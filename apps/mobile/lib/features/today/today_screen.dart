@@ -20,13 +20,18 @@ import '../../ui/widgets.dart';
 import '../common/app_bar_actions.dart';
 import '../conditions/sky_card.dart';
 import 'live_conditions_card.dart';
-import 'week_forecast_row.dart';
+import 'planner_state.dart';
+import 'hour_timeline.dart';
+import 'planner_widgets.dart';
+import 'tide_scene.dart';
 import '../trip/checklist_screens.dart';
 import '../trip/trip_screens.dart';
 import '../regulations/regulations_screen.dart';
 
-/// Today (FR-04, doc 04 §4): saved spots, dated lunar windows, separate
-/// weather and tide cards, an advisory banner and a quick log action.
+/// Fishing Planner, the Plan tab (FR-04, planner spec v1.1): pick a day
+/// and a place, see that day's forecast, feeding windows and tides, then
+/// prepare. Today is just the first day. The route stays /today so old
+/// links keep working.
 class TodayScreen extends ConsumerStatefulWidget {
   const TodayScreen({super.key});
 
@@ -71,6 +76,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
     _lastRefresh = DateTime.now();
     ref.invalidate(devicePositionProvider);
     ref.invalidate(liveConditionsProvider);
+    ref.invalidate(conditionsAtProvider);
     ref.invalidate(advisoriesProvider);
     ref.invalidate(regulationsHereProvider);
     await ref
@@ -84,10 +90,15 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
     final l = AppLocalizations.of(context);
     final now = ref.watch(nowProvider);
     final fmt = Fmt(context);
-    final theme = Theme.of(context).textTheme;
-    final live = ref.watch(liveConditionsProvider).value != null;
+    final c = ref.watch(plannerConditionsProvider).value;
+    final live = c != null;
     final prototype = ref.watch(prototypeModeProvider);
-    final sky = ref.watch(skyPointProvider);
+    final sky = ref.watch(plannerPointProvider);
+    final date = ref.watch(plannerDateProvider);
+    final isToday = ref.watch(plannerDayOffsetProvider) == 0;
+    final place = ref.watch(plannerPlaceProvider);
+    final hasHours = c != null && hoursOn(c, date).isNotEmpty;
+    final hasForecast = hasHours || (live && isToday);
     final offset = ref.watch(phoneUtcOffsetProvider);
     // Only real builds list the angler's spots (the prototype shows samples).
     final mySpots = prototype || !ref.watch(realDataProvider)
@@ -95,7 +106,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
         : ref.watch(mySpotsProvider).value ?? const <MySpot>[];
     return KoooiHeroScaffold(
       onRefresh: _refresh,
-      hero: KoooiHero(
+      hero: TideHero(
         leading: const KoooiLogo(),
         actions: [
           IconButton(
@@ -106,44 +117,71 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
           const RegulationsButton(),
           ...commonAppBarActions(context),
         ],
-        child: Column(
-          key: const Key('todayHero'),
-          crossAxisAlignment: CrossAxisAlignment.start,
+        place: Row(
           children: [
-            Text(
-              l.tabToday,
-              style: theme.titleSmall?.copyWith(
-                color: Colors.white.withValues(alpha: 0.85),
-              ),
+            Flexible(
+              child: place == null
+                  ? const _HereLocationPill()
+                  : _LocationPill(
+                      place.label,
+                      key: const Key('planPlacePill'),
+                      icon: place.private
+                          ? Icons.lock_outline
+                          : Icons.place_outlined,
+                      onTap: () => showPlacePicker(context),
+                    ),
             ),
-            Text(
-              fmt.dateLong(now),
-              style: theme.headlineMedium?.copyWith(color: Colors.white),
+            IconButton(
+              key: const Key('planChangePlace'),
+              tooltip: l.planChangePlace,
+              color: Colors.white,
+              icon: const Icon(Icons.edit_location_alt_outlined),
+              onPressed: () => showPlacePicker(context),
             ),
-            const SizedBox(height: KoooiTokens.space3),
-            const _HereLocationPill(),
           ],
         ),
       ),
       children: [
-        _NextWindowCard(
-          now: now,
-          lat: sky.lat,
-          lng: sky.lng,
-          utcOffset: offset,
-        ),
+        if (PlanWarning.inForce(ref)) const PlanWarning(),
+        if (isToday || hasForecast)
+          _SummaryCard(
+            showReadings: hasForecast,
+            window: isToday
+                ? _NextWindow(
+                    now: now,
+                    lat: sky.lat,
+                    lng: sky.lng,
+                    utcOffset: offset,
+                  )
+                : null,
+          ),
+        const PlanDateStrip(),
+        if (hasHours) const HourTimelineCard(),
         const RegulationsBanner(),
-        const WeekForecastRow(),
-        const TripTodayButton(),
-        const StartChecklistButton(),
+        if (isToday) const TripTodayButton(),
+        StartChecklistButton(
+          label: isToday ? null : l.planChecklistForDay,
+          note: l.planTripNote(
+            fmt.date(date),
+            place?.label ??
+                ref.watch(locatedDistrictProvider).value?.name ??
+                l.planMyLocation,
+          ),
+        ),
+        const PlanDayOutlook(showWarning: false),
         const LiveConditionsCard(),
         const PrototypeBanner(),
         // Sample advisory, weather and tides only explain the prototype;
         // real builds show live data or nothing.
-        if (prototype) _AdvisoryBanner(now: now),
-        SkyCard(now: now, lat: sky.lat, lng: sky.lng, utcOffset: offset),
-        if (prototype && !live) const _WeatherCard(),
-        if (prototype && !live) _TideCard(now: now),
+        if (prototype && isToday) _AdvisoryBanner(now: now),
+        SkyCard(
+          now: momentOn(date, now),
+          lat: sky.lat,
+          lng: sky.lng,
+          utcOffset: offset,
+        ),
+        if (prototype && !live && isToday) const _WeatherCard(),
+        if (prototype && !live && isToday) _TideCard(now: now),
         if (prototype) ...[
           GroupLabel(l.savedSpots),
           GroupedList(
@@ -265,10 +303,30 @@ class _LocationPill extends StatelessWidget {
   );
 }
 
-/// The feeding window on now, or the next one today, as the first thing
-/// on the screen. Worked out on the phone from the moon (no data sent).
-class _NextWindowCard extends StatelessWidget {
-  const _NextWindowCard({
+/// The first card, over the water: the next feeding window (today only) and
+/// the readings at the hour being looked at.
+class _SummaryCard extends StatelessWidget {
+  const _SummaryCard({this.window, required this.showReadings});
+  final Widget? window;
+  final bool showReadings;
+
+  @override
+  Widget build(BuildContext context) => Card(
+    child: Padding(
+      padding: const EdgeInsetsDirectional.all(KoooiTokens.space4),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: KoooiTokens.space3,
+        children: [?window, if (showReadings) const HourReadings()],
+      ),
+    ),
+  );
+}
+
+/// The feeding window on now, or the next one. Worked out on the phone from
+/// the moon (no data sent).
+class _NextWindow extends StatelessWidget {
+  const _NextWindow({
     required this.now,
     required this.lat,
     required this.lng,
@@ -284,7 +342,6 @@ class _NextWindowCard extends StatelessWidget {
     final l = AppLocalizations.of(context);
     final fmt = Fmt(context);
     final theme = Theme.of(context).textTheme;
-    final p = context.palette;
     final windows = upcomingWindows(now, lat, lng, utcOffset);
     final current = windows
         .where((w) => !now.isBefore(w.start) && now.isBefore(w.end))
@@ -292,57 +349,59 @@ class _NextWindowCard extends StatelessWidget {
     final next =
         current ?? windows.where((w) => w.start.isAfter(now)).firstOrNull;
     if (next == null) return const SizedBox.shrink();
-    final major = next.kind == WindowKind.major;
-    return Card(
+    final wait = next.start.difference(now).inMinutes;
+    final badge = current != null
+        ? l.windowUntil(fmt.time(next.end))
+        : wait < 60
+        ? l.planInMinutes(wait)
+        : l.planInHours(wait ~/ 60, wait % 60);
+    return Column(
       key: const Key('nextWindow'),
-      child: Padding(
-        padding: const EdgeInsetsDirectional.all(KoooiTokens.space4),
-        child: Row(
-          children: [
-            IconTile(
-              icon: current != null
-                  ? Icons.phishing_rounded
-                  : Icons.schedule_rounded,
-              color: KoooiTokens.colorNeutral900,
-              background: p.accent,
-              size: 60,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          current != null ? l.windowOnNowTitle : l.nextWindowTitle,
+          style: theme.bodyMedium?.copyWith(
+            color: KoooiTokens.textMuted,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+        FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Text(
+            '${fmt.time(next.start)} – ${fmt.time(next.end)}',
+            style: theme.headlineSmall?.copyWith(
+              fontFeatures: const [FontFeature.tabularFigures()],
             ),
-            const SizedBox(width: KoooiTokens.space4),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    current != null ? l.windowOnNowTitle : l.nextWindowTitle,
-                    style: theme.bodyMedium?.copyWith(
-                      color: KoooiTokens.textMuted,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                  Text(
-                    current != null
-                        ? l.windowUntil(fmt.time(next.end))
-                        : l.windowStartsAt(fmt.time(next.start)),
-                    style: theme.titleLarge,
-                  ),
-                  const SizedBox(height: KoooiTokens.space1),
-                  Wrap(
-                    spacing: KoooiTokens.space2,
-                    crossAxisAlignment: WrapCrossAlignment.center,
-                    children: [
-                      WindowKindTag(major: major),
-                      Text(
-                        '${fmt.time(next.start)} – ${fmt.time(next.end)}',
-                        style: const TextStyle(fontWeight: FontWeight.w600),
-                      ),
-                    ],
-                  ),
-                ],
+          ),
+        ),
+        const SizedBox(height: KoooiTokens.space1),
+        Wrap(
+          spacing: KoooiTokens.space2,
+          runSpacing: KoooiTokens.space1,
+          children: [
+            WindowKindTag(major: next.kind == WindowKind.major),
+            Container(
+              padding: const EdgeInsetsDirectional.symmetric(
+                horizontal: KoooiTokens.space2 + 2,
+                vertical: 2,
+              ),
+              decoration: BoxDecoration(
+                color: context.palette.accent,
+                borderRadius: BorderRadius.circular(KoooiTokens.radiusMd),
+              ),
+              child: Text(
+                badge,
+                key: const Key('windowBadge'),
+                style: const TextStyle(
+                  fontWeight: FontWeight.w700,
+                  color: KoooiTokens.colorNeutral900,
+                ),
               ),
             ),
           ],
         ),
-      ),
+      ],
     );
   }
 }

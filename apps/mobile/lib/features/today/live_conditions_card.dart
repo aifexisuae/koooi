@@ -7,33 +7,36 @@ import '../../data/data_providers.dart';
 import '../../design/tokens.g.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../conditions/conditions_panel.dart';
+import 'planner_state.dart';
 
-/// Live forecast (FR-04) when the conditions.open_meteo flag is on. Shows
-/// nothing when the flag is off, offline or without a backend, so the
-/// sample cards below still explain the screen.
+/// Live forecast (FR-04) when the conditions.open_meteo flag is on, for the
+/// place being planned, while today is the selected day. Safety notices
+/// show on every day. Shows no forecast when the flag is off, offline or
+/// without a backend, so the sample cards below still explain the screen.
 class LiveConditionsCard extends ConsumerWidget {
   const LiveConditionsCard({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final notices = ref.watch(advisoriesProvider).value ?? const [];
-    final c = ref.watch(liveConditionsProvider).value;
+    final c = ref.watch(plannerDayOffsetProvider) == 0
+        ? ref.watch(plannerConditionsProvider).value
+        : null;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         for (final a in notices) _AdvisoryCard(a),
         if (c != null) _conditions(context, ref, c),
         // Real builds always point to the official warnings.
-        if (c != null || !ref.watch(prototypeModeProvider))
+        if (ref.watch(plannerConditionsProvider).value != null ||
+            !ref.watch(prototypeModeProvider))
           const OfficialAdvisoriesLink(),
       ],
     );
   }
 
   Widget _conditions(BuildContext context, WidgetRef ref, LiveConditions c) {
-    final l = AppLocalizations.of(context);
-    // No card around it: the "now" block is its own gradient card, like
-    // the top of a weather app.
+    // The tide scene and timeline above already show the hours of today.
     return Padding(
       key: const Key('liveConditions'),
       padding: const EdgeInsetsDirectional.symmetric(
@@ -42,18 +45,7 @@ class LiveConditionsCard extends ConsumerWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Padding(
-            padding: const EdgeInsetsDirectional.only(
-              start: KoooiTokens.space1,
-              bottom: KoooiTokens.space2,
-            ),
-            child: Text(
-              l.liveConditionsTitle,
-              style: Theme.of(context).textTheme.titleMedium
-                  ?.copyWith(fontWeight: FontWeight.w700),
-            ),
-          ),
-          ConditionsPanel(c: c, now: ref.watch(nowProvider)),
+          ConditionsPanel(c: c, now: ref.watch(nowProvider), showNow: false),
         ],
       ),
     );

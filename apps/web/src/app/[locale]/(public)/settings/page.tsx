@@ -30,6 +30,7 @@ export default async function SettingsPage() {
             electric: s.electric,
             indigo: s.indigo,
             navy: s.navy,
+            premium: s.premium,
           }}
         />
       </section>

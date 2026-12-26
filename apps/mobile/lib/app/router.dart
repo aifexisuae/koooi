@@ -20,13 +20,14 @@ import '../features/settings/settings_screen.dart';
 import '../features/shell/home_shell.dart';
 import '../features/shops/shops_screen.dart';
 import '../features/support/support_screen.dart';
+import '../features/today/planner_widgets.dart';
 import '../features/today/today_screen.dart';
 import '../features/trip/checklist_screens.dart';
 import '../features/trip/trip_screens.dart';
 import '../features/regulations/regulations_screen.dart';
 import '../l10n/generated/app_localizations.dart';
 
-/// Five-tab shell: Today, Map, Log catch, Community, Shops (doc 04).
+/// Five-tab shell: Plan (route /today), Map, Log catch, Community, Shops (doc 04).
 /// Detail screens (spot, diary, share, offers, events) open above the shell.
 GoRouter buildRouter() => GoRouter(
   initialLocation: '/today',
@@ -112,12 +113,21 @@ GoRouter buildRouter() => GoRouter(
     ),
     GoRoute(
       path: '/checklist',
-      builder: (context, state) => const ChecklistStartScreen(),
+      builder: (context, state) =>
+          ChecklistStartScreen(initialNote: state.uri.queryParameters['note']),
     ),
     GoRoute(
       path: '/checklist/:id',
       builder: (context, state) =>
           ChecklistScreen(id: state.pathParameters['id']!),
+    ),
+    GoRoute(
+      path: '/today/day/:date',
+      builder: (context, state) {
+        final d = DateTime.tryParse(state.pathParameters['date']!);
+        if (d == null) return const TodayScreen();
+        return PlanDayScreen(date: DateTime(d.year, d.month, d.day));
+      },
     ),
     GoRoute(
       path: '/regulations',
