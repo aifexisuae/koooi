@@ -1043,6 +1043,7 @@
     }
   },
   "planCompareNote": "Highest wind and waves of each day. Rain is the highest chance.",
+  "planNoTideData": "No tide data",
   "planTideUp": "Rising tide",
   "planTideDown": "Falling tide",
   "planHourNow": "Now, {time}",

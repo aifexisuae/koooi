@@ -611,6 +611,7 @@
   "planTripNote": "رحلة {date} · {place}",
   "planDaySemantics": "{day}. {details}",
   "planCompareNote": "أعلى رياح وأمواج لكل يوم. المطر أعلى احتمال.",
+  "planNoTideData": "لا توجد بيانات للمد",
   "planTideUp": "المد يرتفع",
   "planTideDown": "المد ينحسر",
   "planHourNow": "الآن، {time}",

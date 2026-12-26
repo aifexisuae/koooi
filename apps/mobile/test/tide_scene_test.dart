@@ -137,6 +137,7 @@ void main() {
     expect(_text(tester, 'tideWhen'), startsWith('At 1:'));
     expect(_text(tester, 'timelineWhen'), startsWith('At 1:'));
     expect(_text(tester, 'tideHeadline'), 'Rising tide');
+    expect(find.byKey(const Key('tideNoData')), findsNothing);
     final readings = find.byKey(const Key('hourReadings'));
     expect(
       find.descendant(of: readings, matching: find.text('13 km/h')),
@@ -147,10 +148,16 @@ void main() {
       findsOneWidget,
     );
 
+    // Past the last turn, but still on the curve: no "no data" claim.
+    await _tapHour(tester, 14.5);
+    expect(_text(tester, 'tideHeadline'), contains('tide'));
+    expect(find.byKey(const Key('tideNoData')), findsNothing);
+
     // Past the tide model the headline is the weather, not a guess.
     await _tapHour(tester, 20);
     expect(_text(tester, 'tideHeadline'), 'Partly cloudy');
     expect(find.byKey(const Key('tideNext')), findsNothing);
+    expect(_text(tester, 'tideNoData'), 'No tide data');
   });
 
   test('scroll position and hour undo each other', () {
