@@ -2093,6 +2093,28 @@ class AppLocalizationsMl extends AppLocalizations {
       'ഓരോ ദിവസത്തെയും ഏറ്റവും കൂടിയ കാറ്റും തിരമാലയും. മഴ ഏറ്റവും കൂടിയ സാധ്യത.';
 
   @override
+  String get planCustomise => 'കാർഡുകൾ തിരഞ്ഞെടുക്കുക';
+
+  @override
+  String get planCustomiseNote =>
+      'കാർഡുകൾ ഓൺ അല്ലെങ്കിൽ ഓഫ് ചെയ്യുക, ക്രമം മാറ്റാൻ വലിച്ചുനീക്കുക. ഇത് ഈ ഫോണിൽ സൂക്ഷിക്കുന്നു. വേലിയേറ്റ ചിത്രവും സുരക്ഷാ മുന്നറിയിപ്പുകളും മീൻപിടിത്ത നിയമങ്ങളും എപ്പോഴും കാണിക്കും.';
+
+  @override
+  String get planCustomiseReset => 'പഴയ ക്രമത്തിലേക്ക് മടങ്ങുക';
+
+  @override
+  String get planCardDays => '7 ദിവസത്തെ പട്ടിക';
+
+  @override
+  String get planCardTrip => 'യാത്രയും ചെക്ക്‌ലിസ്റ്റും';
+
+  @override
+  String get planCardOutlook => 'ദിവസത്തിന്റെ ചുരുക്കം';
+
+  @override
+  String get planCardForecast => 'വിശദമായ പ്രവചനം';
+
+  @override
   String get planNoTideData => 'വേലിയേറ്റ വിവരമില്ല';
 
   @override

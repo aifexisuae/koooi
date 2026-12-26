@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/providers.dart';
+import '../../data/conditions_api.dart';
 import '../../data/data_providers.dart';
 import '../../data/local_db.dart';
 import '../../data/device_location.dart';
@@ -18,12 +19,14 @@ import '../../ui/brand.dart';
 import '../../ui/labels.dart';
 import '../../ui/widgets.dart';
 import '../common/app_bar_actions.dart';
+import '../conditions/conditions_panel.dart';
 import '../conditions/sky_card.dart';
 import 'live_conditions_card.dart';
 import 'planner_state.dart';
 import 'hour_timeline.dart';
 import 'planner_widgets.dart';
 import 'tide_scene.dart';
+import 'today_cards.dart';
 import '../trip/checklist_screens.dart';
 import '../trip/trip_screens.dart';
 import '../regulations/regulations_screen.dart';
@@ -63,6 +66,9 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
   }
 
   static const _resumeGap = Duration(minutes: 5);
+
+  /// How many of the chosen cards come before the fishing rules.
+  static const _rulesAfter = 3;
 
   @override
   void dispose() {
@@ -104,6 +110,61 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
     final mySpots = prototype || !ref.watch(realDataProvider)
         ? const <MySpot>[]
         : ref.watch(mySpotsProvider).value ?? const <MySpot>[];
+    final cards =
+        ref.watch(todayLayoutProvider).value?.visible ?? TodayCard.values;
+    List<Widget> build(TodayCard card) => switch (card) {
+      TodayCard.window => const [_WindowCard()],
+      TodayCard.days => const [PlanDateStrip()],
+      TodayCard.hours => [if (hasHours) const HourTimelineCard()],
+      TodayCard.trip => [
+        if (isToday) const TripTodayButton(),
+        StartChecklistButton(
+          label: isToday ? null : l.planChecklistForDay,
+          note: l.planTripNote(
+            fmt.date(date),
+            place?.label ??
+                ref.watch(locatedDistrictProvider).value?.name ??
+                l.planMyLocation,
+          ),
+        ),
+      ],
+      TodayCard.outlook => const [PlanDayOutlook(showWarning: false)],
+      TodayCard.forecast => [if (live && isToday) const LiveConditionsCard()],
+      TodayCard.moon => [
+        SkyCard(
+          now: momentOn(date, now),
+          lat: sky.lat,
+          lng: sky.lng,
+          utcOffset: offset,
+        ),
+      ],
+      TodayCard.spots => [
+        if (prototype) ...[
+          GroupLabel(l.savedSpots),
+          GroupedList(
+            children: [
+              for (final id in SampleConditions.savedSpotIds)
+                _SpotTile(spotId: id),
+            ],
+          ),
+        ] else if (mySpots.isNotEmpty) ...[
+          GroupLabel(l.savedSpots),
+          GroupedList(
+            children: [
+              for (final s in mySpots.take(5))
+                GroupedTile(
+                  key: Key('mySpot-${s.id}'),
+                  icon: Icons.lock_outline,
+                  tone: TileTone.blue,
+                  title: s.label,
+                  subtitle: l.mapSpotPrivateNote,
+                  onTap: () => context.push('/my-spot/${s.id}'),
+                ),
+            ],
+          ),
+        ],
+      ],
+    };
     return KoooiHeroScaffold(
       onRefresh: _refresh,
       hero: TideHero(
@@ -142,60 +203,51 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
         ),
       ),
       children: [
+        // Safety first, whatever the person chose to show.
         if (PlanWarning.inForce(ref)) const PlanWarning(),
-        const _WindowCard(),
-        const PlanDateStrip(),
-        if (hasHours) const HourTimelineCard(),
+        if (ref.watch(advisoriesProvider).value?.isNotEmpty ?? false)
+          const SafetyNotices(),
+        ...cards.take(_rulesAfter).expand(build),
         const RegulationsBanner(),
-        if (isToday) const TripTodayButton(),
-        StartChecklistButton(
-          label: isToday ? null : l.planChecklistForDay,
-          note: l.planTripNote(
-            fmt.date(date),
-            place?.label ??
-                ref.watch(locatedDistrictProvider).value?.name ??
-                l.planMyLocation,
-          ),
-        ),
-        const PlanDayOutlook(showWarning: false),
-        const LiveConditionsCard(),
-        const PrototypeBanner(),
+        ...cards.skip(_rulesAfter).expand(build),
         // Sample advisory, weather and tides only explain the prototype;
         // real builds show live data or nothing.
+        const PrototypeBanner(),
         if (prototype && isToday) _AdvisoryBanner(now: now),
-        SkyCard(
-          now: momentOn(date, now),
-          lat: sky.lat,
-          lng: sky.lng,
-          utcOffset: offset,
-        ),
         if (prototype && !live && isToday) const _WeatherCard(),
         if (prototype && !live && isToday) _TideCard(now: now),
-        if (prototype) ...[
-          GroupLabel(l.savedSpots),
-          GroupedList(
-            children: [
-              for (final id in SampleConditions.savedSpotIds)
-                _SpotTile(spotId: id),
-            ],
-          ),
-        ] else if (mySpots.isNotEmpty) ...[
-          GroupLabel(l.savedSpots),
-          GroupedList(
-            children: [
-              for (final s in mySpots.take(5))
-                GroupedTile(
-                  key: Key('mySpot-${s.id}'),
-                  icon: Icons.lock_outline,
-                  tone: TileTone.blue,
-                  title: s.label,
-                  subtitle: l.mapSpotPrivateNote,
-                  onTap: () => context.push('/my-spot/${s.id}'),
-                ),
-            ],
-          ),
-        ],
+        // Real builds always point to the official warnings.
+        if (live || !prototype)
+          OfficialAdvisoriesLink(lat: sky.lat, lng: sky.lng),
+        if (live &&
+            !cards.contains(TodayCard.outlook) &&
+            !(isToday && cards.contains(TodayCard.forecast)))
+          _Source(c),
+        const CustomiseTodayButton(),
       ],
+    );
+  }
+}
+
+/// Where the forecast comes from, when the cards that say so are hidden: the
+/// tide picture still uses it.
+class _Source extends StatelessWidget {
+  const _Source(this.c);
+  final LiveConditions c;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final at = c.sourceTime;
+    return Text(
+      [
+        if (c.tides.isNotEmpty) l.liveTideNote,
+        if (at != null) l.dataTime(Fmt(context).dateTime(at)),
+        c.attribution,
+      ].join('\n'),
+      key: const Key('todaySource'),
+      style: Theme.of(context).textTheme.bodySmall
+          ?.copyWith(color: KoooiTokens.textMuted),
     );
   }
 }

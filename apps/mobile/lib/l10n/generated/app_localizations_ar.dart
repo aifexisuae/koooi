@@ -2057,6 +2057,28 @@ class AppLocalizationsAr extends AppLocalizations {
   String get planCompareNote => 'أعلى رياح وأمواج لكل يوم. المطر أعلى احتمال.';
 
   @override
+  String get planCustomise => 'اختر ما يظهر هنا';
+
+  @override
+  String get planCustomiseNote =>
+      'شغّل البطاقات أو أوقفها، واسحبها لتغيير الترتيب. يُحفظ ذلك على هذا الهاتف. تظهر صورة المد وتحذيرات السلامة وقواعد الصيد دائمًا.';
+
+  @override
+  String get planCustomiseReset => 'العودة إلى الترتيب المعتاد';
+
+  @override
+  String get planCardDays => 'شريط 7 أيام';
+
+  @override
+  String get planCardTrip => 'الرحلة وقائمة التحقق';
+
+  @override
+  String get planCardOutlook => 'ملخص اليوم';
+
+  @override
+  String get planCardForecast => 'التوقعات المفصلة';
+
+  @override
   String get planNoTideData => 'لا توجد بيانات للمد';
 
   @override
