@@ -88,6 +88,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
     final live = ref.watch(liveConditionsProvider).value != null;
     final prototype = ref.watch(prototypeModeProvider);
     final sky = ref.watch(skyPointProvider);
+    final offset = ref.watch(phoneUtcOffsetProvider);
     // Only real builds list the angler's spots (the prototype shows samples).
     final mySpots = prototype || !ref.watch(realDataProvider)
         ? const <MySpot>[]
@@ -125,7 +126,12 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
         ),
       ),
       children: [
-        _NextWindowCard(now: now, lat: sky.lat, lng: sky.lng),
+        _NextWindowCard(
+          now: now,
+          lat: sky.lat,
+          lng: sky.lng,
+          utcOffset: offset,
+        ),
         const RegulationsBanner(),
         const WeekForecastRow(),
         const TripTodayButton(),
@@ -135,7 +141,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
         // Sample advisory, weather and tides only explain the prototype;
         // real builds show live data or nothing.
         if (prototype) _AdvisoryBanner(now: now),
-        SkyCard(now: now, lat: sky.lat, lng: sky.lng),
+        SkyCard(now: now, lat: sky.lat, lng: sky.lng, utcOffset: offset),
         if (prototype && !live) const _WeatherCard(),
         if (prototype && !live) _TideCard(now: now),
         if (prototype) ...[
@@ -266,10 +272,12 @@ class _NextWindowCard extends StatelessWidget {
     required this.now,
     required this.lat,
     required this.lng,
+    required this.utcOffset,
   });
   final DateTime now;
   final double lat;
   final double lng;
+  final Duration utcOffset;
 
   @override
   Widget build(BuildContext context) {
@@ -277,7 +285,7 @@ class _NextWindowCard extends StatelessWidget {
     final fmt = Fmt(context);
     final theme = Theme.of(context).textTheme;
     final p = context.palette;
-    final windows = upcomingWindows(now, lat, lng);
+    final windows = upcomingWindows(now, lat, lng, utcOffset);
     final current = windows
         .where((w) => !now.isBefore(w.start) && now.isBefore(w.end))
         .firstOrNull;

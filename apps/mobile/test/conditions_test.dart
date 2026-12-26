@@ -343,6 +343,29 @@ void main() {
     expect(api.asked.last, (9.93, 76.26));
   });
 
+  test('the fallback place follows the phone time zone', () {
+    expect(fallbackPointFor(const Duration(hours: 4)), dubaiPoint);
+    expect(fallbackPointFor(const Duration(hours: 5, minutes: 30)), kochiPoint);
+    expect(fallbackPointFor(Duration.zero), kochiPoint);
+  });
+
+  testWidgets('a phone in the UAE without location gets a Dubai forecast', (
+    tester,
+  ) async {
+    final api = FakeConditionsApi({'conditions.open_meteo'});
+    await pumpKoooi(
+      tester,
+      utcOffset: const Duration(hours: 4),
+      overrides: [
+        conditionsApiProvider.overrideWithValue(api),
+        deviceLocationProvider.overrideWithValue(
+          FakeDeviceLocation(problem: LocationProblem.deniedForever),
+        ),
+      ],
+    );
+    expect(api.asked.last, (25.20, 55.27));
+  });
+
   testWidgets('Today shows district notices even with the forecast off', (
     tester,
   ) async {
