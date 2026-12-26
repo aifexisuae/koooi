@@ -2075,6 +2075,28 @@ class AppLocalizationsEn extends AppLocalizations {
       'Highest wind and waves of each day. Rain is the highest chance.';
 
   @override
+  String get planCustomise => 'Choose what shows here';
+
+  @override
+  String get planCustomiseNote =>
+      'Turn cards on or off, and drag them to change the order. This is saved on this phone. The tide picture, safety warnings and fishing rules always show.';
+
+  @override
+  String get planCustomiseReset => 'Back to the usual layout';
+
+  @override
+  String get planCardDays => '7-day strip';
+
+  @override
+  String get planCardTrip => 'Trip and checklist';
+
+  @override
+  String get planCardOutlook => 'Day summary';
+
+  @override
+  String get planCardForecast => 'Detailed forecast';
+
+  @override
   String get planNoTideData => 'No tide data';
 
   @override

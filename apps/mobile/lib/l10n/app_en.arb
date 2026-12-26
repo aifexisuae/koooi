@@ -1043,6 +1043,13 @@
     }
   },
   "planCompareNote": "Highest wind and waves of each day. Rain is the highest chance.",
+  "planCustomise": "Choose what shows here",
+  "planCustomiseNote": "Turn cards on or off, and drag them to change the order. This is saved on this phone. The tide picture, safety warnings and fishing rules always show.",
+  "planCustomiseReset": "Back to the usual layout",
+  "planCardDays": "7-day strip",
+  "planCardTrip": "Trip and checklist",
+  "planCardOutlook": "Day summary",
+  "planCardForecast": "Detailed forecast",
   "planNoTideData": "No tide data",
   "planTideUp": "Rising tide",
   "planTideDown": "Falling tide",

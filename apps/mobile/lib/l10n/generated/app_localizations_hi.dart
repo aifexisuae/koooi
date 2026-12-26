@@ -2081,6 +2081,28 @@ class AppLocalizationsHi extends AppLocalizations {
       'हर दिन की सबसे तेज़ हवा और ऊँची लहरें। बारिश सबसे अधिक संभावना।';
 
   @override
+  String get planCustomise => 'यहाँ क्या दिखे, चुनें';
+
+  @override
+  String get planCustomiseNote =>
+      'कार्ड चालू या बंद करें, और क्रम बदलने के लिए खींचें। यह इसी फ़ोन पर सहेजा जाता है। ज्वार का चित्र, सुरक्षा चेतावनियाँ और मछली पकड़ने के नियम हमेशा दिखते हैं।';
+
+  @override
+  String get planCustomiseReset => 'सामान्य क्रम पर लौटें';
+
+  @override
+  String get planCardDays => '7 दिन की पट्टी';
+
+  @override
+  String get planCardTrip => 'यात्रा और चेकलिस्ट';
+
+  @override
+  String get planCardOutlook => 'दिन का सारांश';
+
+  @override
+  String get planCardForecast => 'विस्तृत पूर्वानुमान';
+
+  @override
   String get planNoTideData => 'ज्वार का डेटा नहीं है';
 
   @override

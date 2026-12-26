@@ -9,48 +9,38 @@ import '../conditions/conditions_panel.dart';
 import 'planner_state.dart';
 import 'planner_widgets.dart';
 
-/// Live forecast (FR-04) when the conditions.open_meteo flag is on, for the
-/// place being planned, while today is the selected day. Safety notices
-/// show on every day. Shows no forecast when the flag is off, offline or
-/// without a backend, so the sample cards below still explain the screen.
+/// The full live forecast (FR-04) for the place being planned. Only for
+/// today; the tide scene and timeline already show its hours.
 class LiveConditionsCard extends ConsumerWidget {
   const LiveConditionsCard({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final point = ref.watch(plannerPointProvider);
-    final notices = ref.watch(advisoriesProvider).value ?? const [];
-    final c = ref.watch(plannerDayOffsetProvider) == 0
-        ? ref.watch(plannerConditionsProvider).value
-        : null;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        for (final a in notices) _AdvisoryCard(a),
-        if (c != null) _conditions(context, ref, c),
-        // Real builds always point to the official warnings.
-        if (ref.watch(plannerConditionsProvider).value != null ||
-            !ref.watch(prototypeModeProvider))
-          OfficialAdvisoriesLink(lat: point.lat, lng: point.lng),
-      ],
-    );
-  }
-
-  Widget _conditions(BuildContext context, WidgetRef ref, LiveConditions c) {
-    // The tide scene and timeline above already show the hours of today.
+    final c = ref.watch(plannerConditionsProvider).value;
+    if (c == null) return const SizedBox.shrink();
     return Padding(
       key: const Key('liveConditions'),
       padding: const EdgeInsetsDirectional.symmetric(
         vertical: KoooiTokens.space2,
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          ConditionsPanel(c: c, now: ref.watch(nowProvider), showNow: false),
-        ],
-      ),
+      child: ConditionsPanel(c: c, now: ref.watch(nowProvider), showNow: false),
     );
   }
+}
+
+/// Safety notices for the place being planned, on every day and with the
+/// forecast off too. Takes no room when there are none.
+class SafetyNotices extends ConsumerWidget {
+  const SafetyNotices({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      for (final a in ref.watch(advisoriesProvider).value ?? const [])
+        _AdvisoryCard(a),
+    ],
+  );
 }
 
 /// One safety notice. Danger notices use the error colour.

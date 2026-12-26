@@ -20,6 +20,7 @@ import '../features/settings/settings_screen.dart';
 import '../features/shell/home_shell.dart';
 import '../features/shops/shops_screen.dart';
 import '../features/support/support_screen.dart';
+import '../features/today/today_cards.dart';
 import '../features/today/planner_widgets.dart';
 import '../features/today/today_screen.dart';
 import '../features/trip/checklist_screens.dart';
@@ -120,6 +121,10 @@ GoRouter buildRouter() => GoRouter(
       path: '/checklist/:id',
       builder: (context, state) =>
           ChecklistScreen(id: state.pathParameters['id']!),
+    ),
+    GoRoute(
+      path: '/today/cards',
+      builder: (context, state) => const TodayCardsScreen(),
     ),
     GoRoute(
       path: '/today/day/:date',

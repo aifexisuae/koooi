@@ -3765,6 +3765,48 @@ abstract class AppLocalizations {
   /// **'Highest wind and waves of each day. Rain is the highest chance.'**
   String get planCompareNote;
 
+  /// No description provided for @planCustomise.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose what shows here'**
+  String get planCustomise;
+
+  /// No description provided for @planCustomiseNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn cards on or off, and drag them to change the order. This is saved on this phone. The tide picture, safety warnings and fishing rules always show.'**
+  String get planCustomiseNote;
+
+  /// No description provided for @planCustomiseReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to the usual layout'**
+  String get planCustomiseReset;
+
+  /// No description provided for @planCardDays.
+  ///
+  /// In en, this message translates to:
+  /// **'7-day strip'**
+  String get planCardDays;
+
+  /// No description provided for @planCardTrip.
+  ///
+  /// In en, this message translates to:
+  /// **'Trip and checklist'**
+  String get planCardTrip;
+
+  /// No description provided for @planCardOutlook.
+  ///
+  /// In en, this message translates to:
+  /// **'Day summary'**
+  String get planCardOutlook;
+
+  /// No description provided for @planCardForecast.
+  ///
+  /// In en, this message translates to:
+  /// **'Detailed forecast'**
+  String get planCardForecast;
+
   /// No description provided for @planNoTideData.
   ///
   /// In en, this message translates to:
