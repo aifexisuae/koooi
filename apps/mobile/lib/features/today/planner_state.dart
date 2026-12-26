@@ -119,8 +119,8 @@ List<HourForecast> hoursOn(LiveConditions c, DateTime date) => [
     if (dayOf(h.at) == date) h,
 ];
 
-/// Modelled tide turns on [date]. Empty does not mean no tide: the
-/// provider only sends the next two days.
+/// Modelled tide turns on [date]. Empty does not mean no tide: the model
+/// ends after about 10 days.
 List<Tide> tidesOn(LiveConditions c, DateTime date) => [
   for (final t in c.tides)
     if (dayOf(t.at) == date) t,
@@ -144,6 +144,24 @@ class PlannerHourNotifier extends Notifier<double?> {
 
   void set(double hour) => state = hour.clamp(0, planLastHour).toDouble();
 }
+
+/// Looks at [hour], counted from midnight today, on whichever day it falls.
+/// The day goes first: changing it clears the hour.
+void lookAtHour(WidgetRef ref, double hour) {
+  final h = hour.clamp(0, plannerHours - 1 / 60).toDouble();
+  final day = h ~/ 24;
+  ref.read(plannerDayOffsetProvider.notifier).select(day);
+  ref.read(plannerHourProvider.notifier).set(h - day * 24);
+}
+
+/// Back to the present moment.
+void lookAtNow(WidgetRef ref) {
+  ref.read(plannerDayOffsetProvider.notifier).select(0);
+  ref.invalidate(plannerHourProvider);
+}
+
+/// Every hour that can be looked at, from midnight today.
+const plannerHours = 24 * (planMaxOffset + 1);
 
 /// One minute before the next midnight.
 const planLastHour = 24 - 1 / 60;
@@ -206,6 +224,24 @@ List<(double, double)> tideThrough(LiveConditions? c, DateTime date) => [
       if (tideLevelAt(c, date.add(Duration(minutes: m))) case final v?)
         (m / 60, v),
 ];
+
+/// Sea level for as far as the model goes, as (hours from midnight today,
+/// metres) every ten minutes. Kept, so scrolling does not work it out again.
+final plannerTideProvider = Provider<List<(double, double)>>((ref) {
+  final c = ref.watch(plannerConditionsProvider).value;
+  final today = ref.watch(plannerTodayProvider);
+  if (c == null || c.tideCurve.isEmpty) return const [];
+  final days = c.tideCurve.last.at.difference(today).inDays;
+  return [
+    for (var d = 0; d <= days; d++)
+      for (final (h, m) in tideThrough(
+        c,
+        DateTime(today.year, today.month, today.day + d),
+      ))
+        // Midnight belongs to the day it starts.
+        if (h < 24) (d * 24 + h, m),
+  ];
+});
 
 /// Readings at the hour being looked at. While that is now, the provider's
 /// current readings are used, so every part of the screen agrees.

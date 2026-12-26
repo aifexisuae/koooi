@@ -2042,7 +2042,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get planTideNotThisDay =>
-      'इस दिन के ज्वार के समय उपलब्ध नहीं हैं। ज्वार मॉडल अगले दो दिन तक ही है।';
+      'इस दिन के ज्वार के समय उपलब्ध नहीं हैं। ज्वार मॉडल एक सप्ताह से थोड़ा अधिक समय तक ही है।';
 
   @override
   String get planCompare => 'दिनों की तुलना';

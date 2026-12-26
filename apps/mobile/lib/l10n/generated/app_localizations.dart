@@ -3708,7 +3708,7 @@ abstract class AppLocalizations {
   /// No description provided for @planTideNotThisDay.
   ///
   /// In en, this message translates to:
-  /// **'Tide times are not available for this day. The tide model covers the next two days.'**
+  /// **'Tide times are not available for this day. The tide model covers a little over a week.'**
   String get planTideNotThisDay;
 
   /// No description provided for @planCompare.

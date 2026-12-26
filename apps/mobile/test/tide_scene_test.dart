@@ -1,3 +1,6 @@
+import 'dart:math' as math;
+
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:koooi/app/palette.dart';
 import 'package:koooi/data/conditions_api.dart';
@@ -43,10 +46,43 @@ Future<void> _pump(
   ],
 );
 
+/// Taps the picture at [hour] (from midnight today), which must be on screen.
 Future<void> _tapHour(WidgetTester tester, double hour) async {
   final r = tester.getRect(find.byKey(const Key('tideScene')));
-  await tester.tapAt(Offset(r.left + r.width * hour / 24, r.top + 100));
+  final start = _offset(tester) / (r.width / 24);
+  await tester.tapAt(Offset(r.left + r.width * (hour - start) / 24, r.top + 9));
   await tester.pumpAndSettle();
+}
+
+double _offset(WidgetTester tester) => tester
+    .state<ScrollableState>(
+      find.descendant(
+        of: find.byKey(const Key('tideScene')),
+        matching: find.byType(Scrollable),
+      ),
+    )
+    .position
+    .pixels;
+
+/// [_hourly] with ten days of tides, as get-conditions sends them.
+Map<String, dynamic> _tenDays() {
+  String at(int h) =>
+      _day.add(Duration(hours: h)).toIso8601String().substring(0, 16);
+  return {
+    ..._hourly(),
+    'tide_curve': [
+      for (var h = 0; h < 240; h++)
+        {'time': at(h), 'height_m': 0.5 * math.cos(h * math.pi / 6)},
+    ],
+    'tides': [
+      for (var h = 6; h < 240; h += 6)
+        {
+          'time': at(h),
+          'kind': h % 12 == 0 ? 'high' : 'low',
+          'height_m': h % 12 == 0 ? 0.5 : -0.5,
+        },
+    ],
+  };
 }
 
 String _text(WidgetTester tester, String key) =>
@@ -115,6 +151,50 @@ void main() {
     await _tapHour(tester, 20);
     expect(_text(tester, 'tideHeadline'), 'Partly cloudy');
     expect(find.byKey(const Key('tideNext')), findsNothing);
+  });
+
+  test('scroll position and hour undo each other', () {
+    for (var h = 0.0; h <= plannerHours; h += 0.25) {
+      expect(hourAtSceneStart(sceneStart(h)), closeTo(h, 1e-9));
+      expect(h - sceneStart(h), inInclusiveRange(0, 24));
+    }
+    expect(sceneStart(plannerHours.toDouble()), plannerHours - 24);
+  });
+
+  testWidgets('scrolling right goes through a week of tides', (tester) async {
+    await _pump(tester, payload: _tenDays());
+    final scene = find.byKey(const Key('tideScene'));
+    final day = tester.getSize(scene).width;
+    for (var i = 1; i <= 7; i++) {
+      await tester.timedDrag(
+        scene,
+        Offset(-day * 0.9, 0),
+        const Duration(seconds: 2),
+      );
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('tideNext')), findsOneWidget);
+      expect(_text(tester, 'tideHeadline'), contains('tide'));
+    }
+    final when = _text(tester, 'tideWhen');
+    expect(when, contains('Dec 1'));
+    final container = ProviderScope.containerOf(tester.element(scene));
+    expect(container.read(plannerDayOffsetProvider), greaterThanOrEqualTo(6));
+    // The rest of the page looks at the same hour.
+    expect(when, endsWith(_text(tester, 'timelineWhen')));
+
+    await tester.tap(find.byKey(const Key('tideBackToNow')));
+    await tester.pumpAndSettle();
+    expect(_text(tester, 'tideWhen'), startsWith('Now, 6:30'));
+    expect(_offset(tester), closeTo(sceneStart(6.5) * day / 24, 1));
+    expect(find.byKey(const Key('tideBackToNow')), findsNothing);
+  });
+
+  testWidgets('a tap across midnight picks the next day', (tester) async {
+    await _pump(tester, payload: _tenDays());
+    await _tapHour(tester, 20);
+    await _tapHour(tester, 30);
+    expect(_text(tester, 'tideWhen'), contains('Dec 8'));
+    expect(_text(tester, 'tideWhen'), contains('At 6:0'));
   });
 
   testWidgets('dragging the timeline moves the same hour', (tester) async {

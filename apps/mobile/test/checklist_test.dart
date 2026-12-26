@@ -97,6 +97,8 @@ void main() {
     await tester.scrollUntilVisible(
       find.byKey(const Key('startChecklist')),
       200,
+      // The page, not the tide picture that scrolls sideways in it.
+      scrollable: find.byType(Scrollable).first,
     );
     await tester.tap(find.byKey(const Key('startChecklist')));
     await tester.pumpAndSettle();

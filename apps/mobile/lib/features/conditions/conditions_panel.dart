@@ -277,7 +277,15 @@ class ConditionsPanel extends StatelessWidget {
                 const SizedBox(height: KoooiTokens.space2),
                 _TideNow(c: c, now: now),
                 const SizedBox(height: KoooiTokens.space3),
-                TideChart(curve: c.tideCurve, tides: c.tides, now: now),
+                // Two days fit the width; the planner scrolls through more.
+                TideChart(
+                  curve: c.tideCurve.take(48).toList(),
+                  tides: [
+                    for (final t in c.tides)
+                      if (t.at.difference(c.tideCurve.first.at).inHours < 48) t,
+                  ],
+                  now: now,
+                ),
               ],
             ),
           ),

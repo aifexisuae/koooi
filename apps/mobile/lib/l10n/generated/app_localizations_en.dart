@@ -2036,7 +2036,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get planTideNotThisDay =>
-      'Tide times are not available for this day. The tide model covers the next two days.';
+      'Tide times are not available for this day. The tide model covers a little over a week.';
 
   @override
   String get planCompare => 'Compare days';

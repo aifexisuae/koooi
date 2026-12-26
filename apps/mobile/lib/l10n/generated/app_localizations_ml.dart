@@ -2053,7 +2053,7 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get planTideNotThisDay =>
-      'ഈ ദിവസത്തെ വേലിയേറ്റ സമയം ലഭ്യമല്ല. വേലിയേറ്റ മാതൃക അടുത്ത രണ്ടു ദിവസം മാത്രം.';
+      'ഈ ദിവസത്തെ വേലിയേറ്റ സമയം ലഭ്യമല്ല. വേലിയേറ്റ മാതൃക ഒരാഴ്ചയിൽ അല്പം കൂടുതൽ മാത്രം.';
 
   @override
   String get planCompare => 'ദിവസങ്ങൾ താരതമ്യം ചെയ്യുക';

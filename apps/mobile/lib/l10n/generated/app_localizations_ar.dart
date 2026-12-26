@@ -2019,7 +2019,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get planTideNotThisDay =>
-      'أوقات المد غير متاحة لهذا اليوم. نموذج المد يغطي اليومين التاليين فقط.';
+      'أوقات المد غير متاحة لهذا اليوم. نموذج المد يغطي ما يزيد قليلًا على أسبوع.';
 
   @override
   String get planCompare => 'قارن الأيام';

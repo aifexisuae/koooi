@@ -108,7 +108,7 @@ void main() {
     expect(find.byKey(const Key('planTideMissing')), findsOneWidget);
     // The live "now" block is for today only.
     expect(find.byKey(const Key('liveConditions')), findsNothing);
-    expect(find.byKey(const Key('nextWindow')), findsNothing);
+    expect(find.byKey(const Key('nextWindow')), findsOneWidget);
     expect(find.text('Checklist for this day'), findsOneWidget);
   });
 
@@ -185,7 +185,10 @@ void main() {
       ],
     );
     expect(find.byKey(const Key('planWarning')), findsOneWidget);
-    await tester.tap(find.byKey(const Key('planDay-2026-12-11')));
+    final day = find.byKey(const Key('planDay-2026-12-11'));
+    await tester.ensureVisible(day);
+    await tester.pumpAndSettle();
+    await tester.tap(day);
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('planWarning')), findsOneWidget);
   });

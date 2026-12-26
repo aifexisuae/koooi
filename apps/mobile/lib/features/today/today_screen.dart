@@ -98,7 +98,6 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
     final isToday = ref.watch(plannerDayOffsetProvider) == 0;
     final place = ref.watch(plannerPlaceProvider);
     final hasHours = c != null && hoursOn(c, date).isNotEmpty;
-    final hasForecast = hasHours || (live && isToday);
     final offset = ref.watch(phoneUtcOffsetProvider);
     // Only real builds list the angler's spots (the prototype shows samples).
     final mySpots = prototype || !ref.watch(realDataProvider)
@@ -143,18 +142,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
       ),
       children: [
         if (PlanWarning.inForce(ref)) const PlanWarning(),
-        if (isToday || hasForecast)
-          _SummaryCard(
-            showReadings: hasForecast,
-            window: isToday
-                ? _NextWindow(
-                    now: now,
-                    lat: sky.lat,
-                    lng: sky.lng,
-                    utcOffset: offset,
-                  )
-                : null,
-          ),
+        const _WindowCard(),
         const PlanDateStrip(),
         if (hasHours) const HourTimelineCard(),
         const RegulationsBanner(),
@@ -303,36 +291,46 @@ class _LocationPill extends StatelessWidget {
   );
 }
 
-/// The first card, over the water: the next feeding window (today only) and
-/// the readings at the hour being looked at.
-class _SummaryCard extends StatelessWidget {
-  const _SummaryCard({this.window, required this.showReadings});
-  final Widget? window;
-  final bool showReadings;
+/// The first card, over the water: the next feeding window, counted from now
+/// today and from the hour being looked at on a later day. Always there, so
+/// the page does not jump while the tide scrolls past midnight.
+class _WindowCard extends ConsumerWidget {
+  const _WindowCard();
 
   @override
-  Widget build(BuildContext context) => Card(
-    child: Padding(
-      padding: const EdgeInsetsDirectional.all(KoooiTokens.space4),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: KoooiTokens.space3,
-        children: [?window, if (showReadings) const HourReadings()],
+  Widget build(BuildContext context, WidgetRef ref) {
+    final isToday = ref.watch(plannerDayOffsetProvider) == 0;
+    final point = ref.watch(plannerPointProvider);
+    return Card(
+      child: Padding(
+        padding: const EdgeInsetsDirectional.all(KoooiTokens.space4),
+        child: SizedBox(
+          width: double.infinity,
+          child: _NextWindow(
+            now: ref.watch(isToday ? nowProvider : plannerMomentProvider),
+            isToday: isToday,
+            lat: point.lat,
+            lng: point.lng,
+            utcOffset: ref.watch(phoneUtcOffsetProvider),
+          ),
+        ),
       ),
-    ),
-  );
+    );
+  }
 }
 
-/// The feeding window on now, or the next one. Worked out on the phone from
+/// The feeding window on now, or the next one after [now]. Worked out on the phone from
 /// the moon (no data sent).
 class _NextWindow extends StatelessWidget {
   const _NextWindow({
     required this.now,
+    required this.isToday,
     required this.lat,
     required this.lng,
     required this.utcOffset,
   });
   final DateTime now;
+  final bool isToday;
   final double lat;
   final double lng;
   final Duration utcOffset;
@@ -343,14 +341,18 @@ class _NextWindow extends StatelessWidget {
     final fmt = Fmt(context);
     final theme = Theme.of(context).textTheme;
     final windows = upcomingWindows(now, lat, lng, utcOffset);
-    final current = windows
-        .where((w) => !now.isBefore(w.start) && now.isBefore(w.end))
-        .firstOrNull;
+    final current = isToday
+        ? windows
+              .where((w) => !now.isBefore(w.start) && now.isBefore(w.end))
+              .firstOrNull
+        : null;
     final next =
         current ?? windows.where((w) => w.start.isAfter(now)).firstOrNull;
     if (next == null) return const SizedBox.shrink();
     final wait = next.start.difference(now).inMinutes;
-    final badge = current != null
+    final badge = !isToday
+        ? '${fmt.weekday(next.start)} ${fmt.date(next.start)}'
+        : current != null
         ? l.windowUntil(fmt.time(next.end))
         : wait < 60
         ? l.planInMinutes(wait)
