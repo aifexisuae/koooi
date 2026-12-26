@@ -355,6 +355,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get locationFinding => 'Finding your location…';
 
   @override
+  String get locationNotFound => 'Location not found · tap to retry';
+
+  @override
   String get locationOffTap => 'Location off · tap to allow';
 
   @override
@@ -1464,7 +1467,9 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get officialAdvisories => 'Official sea warnings (INCOIS)';
+  String officialAdvisories(String source) {
+    return 'Official sea warnings ($source)';
+  }
 
   @override
   String get officialAdvisoriesNote =>

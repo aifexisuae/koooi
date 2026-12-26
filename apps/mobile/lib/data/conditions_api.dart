@@ -433,6 +433,7 @@ class Advisory {
     required this.severity,
     required this.title,
     required this.regionName,
+    this.regionCode = '',
     this.body,
   });
 
@@ -441,6 +442,7 @@ class Advisory {
     severity: j['severity'] as String? ?? 'info',
     title: j['title'] as String? ?? '',
     regionName: j['region_name'] as String? ?? '',
+    regionCode: j['region_code'] as String? ?? '',
     body: j['body'] as String?,
   );
 
@@ -448,6 +450,9 @@ class Advisory {
   final String severity;
   final String title;
   final String regionName;
+
+  /// Starts with the country, e.g. IN-KL-EKM.
+  final String regionCode;
   final String? body;
 }
 
@@ -455,7 +460,9 @@ class Advisory {
 abstract class ConditionsApi {
   Future<Set<String>> enabledFlags();
   Future<LiveConditions?> conditions(double lat, double lng);
-  Future<List<Advisory>> advisories(String locale);
+
+  /// Live notices for [regionCode] and the regions it is in; all without it.
+  Future<List<Advisory>> advisories(String locale, {String? regionCode});
 
   /// District for a position; null outside known districts. The position
   /// is used for this lookup only and not stored.
@@ -506,10 +513,10 @@ class SupabaseConditionsApi implements ConditionsApi {
   }
 
   @override
-  Future<List<Advisory>> advisories(String locale) async {
+  Future<List<Advisory>> advisories(String locale, {String? regionCode}) async {
     final rows = (await _client.rpc(
       'get_advisories',
-      params: {'p_locale': locale},
+      params: {'p_locale': locale, 'p_region_code': ?regionCode},
     ) as List).cast<Map<String, dynamic>>();
     return [for (final r in rows) Advisory.fromJson(r)];
   }

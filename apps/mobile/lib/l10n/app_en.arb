@@ -187,6 +187,7 @@
   },
   "nearYou": "Near you",
   "locationFinding": "Finding your location…",
+  "locationNotFound": "Location not found · tap to retry",
   "locationOffTap": "Location off · tap to allow",
   "diary": "Diary",
   "mapSearchHint": "Search places in Malayalam or English",
@@ -716,7 +717,14 @@
       }
     }
   },
-  "officialAdvisories": "Official sea warnings (INCOIS)",
+  "officialAdvisories": "Official sea warnings ({source})",
+  "@officialAdvisories": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
   "officialAdvisoriesNote": "Always check official warnings before going out. Koooi does not say when it is safe.",
   "accessOpen": "Open access",
   "accessPermit": "Permit needed",

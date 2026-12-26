@@ -7,6 +7,7 @@ import '../../app/providers.dart';
 import '../../data/conditions_api.dart';
 import '../../data/data_providers.dart';
 import '../../data/local_db.dart';
+import '../../data/nav.dart';
 import '../../design/tokens.g.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../../prototype/moon.dart';
@@ -25,6 +26,36 @@ final plannerPointProvider = Provider<({double lat, double lng})>((ref) {
   final place = ref.watch(plannerPlaceProvider);
   if (place != null) return (lat: place.lat, lng: place.lng);
   return ref.watch(skyPointProvider);
+});
+
+/// Live safety notices for the place being planned, in the app language.
+/// Empty offline or without a backend; not behind a flag. A notice is only
+/// left out when it is known to be for somewhere else: while the place is
+/// unknown or its district can't be looked up, every notice shows.
+final advisoriesProvider = FutureProvider<List<Advisory>>((ref) async {
+  final api = ref.watch(conditionsApiProvider);
+  if (api == null) return const [];
+  final locale = (await ref.watch(localeProvider.future)).languageCode;
+  final place = ref.watch(plannerPlaceProvider);
+  final at = place != null
+      ? (lat: place.lat, lng: place.lng)
+      : (await ref.watch(devicePositionProvider.future)).position;
+  try {
+    if (at == null) return await api.advisories(locale);
+    final (:district, :known) = await ref.watch(districtAtProvider(at).future);
+    if (!known) return await api.advisories(locale);
+    if (district != null) {
+      return await api.advisories(locale, regionCode: district.code);
+    }
+    // Between districts or out at sea: everything for the country.
+    final country = countryAt(at.lat, at.lng);
+    return [
+      for (final a in await api.advisories(locale))
+        if (country != null && a.regionCode.split('-').first == country) a,
+    ];
+  } on Exception {
+    return const [];
+  }
 });
 
 /// "yyyy-MM-dd" for routes and keys.
@@ -1048,7 +1079,7 @@ class PlanDayScreen extends ConsumerWidget {
             utcOffset: ref.watch(phoneUtcOffsetProvider),
           ),
           const SizedBox(height: KoooiTokens.space2),
-          const OfficialAdvisoriesLink(),
+          OfficialAdvisoriesLink(lat: point.lat, lng: point.lng),
         ],
       ),
     );

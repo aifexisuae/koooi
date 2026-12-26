@@ -359,6 +359,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get locationFinding => 'आपकी जगह ढूँढ रहे हैं…';
 
   @override
+  String get locationNotFound => 'स्थान नहीं मिला · फिर कोशिश के लिए टैप करें';
+
+  @override
   String get locationOffTap => 'लोकेशन बंद है · अनुमति देने के लिए टैप करें';
 
   @override
@@ -1472,7 +1475,9 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get officialAdvisories => 'आधिकारिक समुद्री चेतावनियाँ (INCOIS)';
+  String officialAdvisories(String source) {
+    return 'आधिकारिक समुद्री चेतावनियाँ ($source)';
+  }
 
   @override
   String get officialAdvisoriesNote =>

@@ -3,11 +3,11 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../app/providers.dart';
 import '../../data/conditions_api.dart';
-import '../../data/data_providers.dart';
 import '../../design/tokens.g.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../conditions/conditions_panel.dart';
 import 'planner_state.dart';
+import 'planner_widgets.dart';
 
 /// Live forecast (FR-04) when the conditions.open_meteo flag is on, for the
 /// place being planned, while today is the selected day. Safety notices
@@ -18,6 +18,7 @@ class LiveConditionsCard extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final point = ref.watch(plannerPointProvider);
     final notices = ref.watch(advisoriesProvider).value ?? const [];
     final c = ref.watch(plannerDayOffsetProvider) == 0
         ? ref.watch(plannerConditionsProvider).value
@@ -30,7 +31,7 @@ class LiveConditionsCard extends ConsumerWidget {
         // Real builds always point to the official warnings.
         if (ref.watch(plannerConditionsProvider).value != null ||
             !ref.watch(prototypeModeProvider))
-          const OfficialAdvisoriesLink(),
+          OfficialAdvisoriesLink(lat: point.lat, lng: point.lng),
       ],
     );
   }
