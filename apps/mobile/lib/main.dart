@@ -9,6 +9,7 @@ import 'core/env.dart';
 import 'data/articles_api.dart';
 import 'data/catch_photos.dart';
 import 'data/checklist_api.dart';
+import 'data/recap_ground.dart';
 import 'data/regulations_api.dart';
 import 'data/community_api.dart';
 import 'data/conditions_api.dart';
@@ -28,6 +29,7 @@ import 'features/account/account_providers.dart';
 import 'features/account/auth_repository.dart';
 import 'features/trip/checklist_screens.dart';
 import 'features/regulations/regulations_screen.dart';
+import 'features/trip/recap_screen.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -98,6 +100,9 @@ Future<void> main() async {
         offlineTileStoreProvider.overrideWithValue(tiles),
         mapStyleLoaderProvider.overrideWithValue(
           OpenFreeMapStyleLoader(tiles, KoooiMapClient(tiles)),
+        ),
+        recapGroundLoaderProvider.overrideWithValue(
+          OpenFreeMapGroundLoader(tiles, KoooiMapClient(tiles)),
         ),
       ],
       child: const KoooiApp(),

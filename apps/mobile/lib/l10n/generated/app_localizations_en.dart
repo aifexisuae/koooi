@@ -2793,4 +2793,68 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get placeKochi => 'Kochi';
+
+  @override
+  String get videoCreate => 'Create video story';
+
+  @override
+  String get videoTitle => 'Video story';
+
+  @override
+  String get videoTripTitle => 'My fishing trip';
+
+  @override
+  String get videoMadeWith => 'Made with Koooi';
+
+  @override
+  String get videoLoadingMap => 'Loading the map for your route…';
+
+  @override
+  String get videoNoMap =>
+      'The map for your route could not be loaded. Connect to the internet and try again. Your trip is safe on this phone.';
+
+  @override
+  String get videoRetry => 'Try again';
+
+  @override
+  String get videoTooShort =>
+      'This trip is too short for a video. The area around the start and end is always left out.';
+
+  @override
+  String get videoLength => 'Length';
+
+  @override
+  String get videoPhotos => 'Photos in the video';
+
+  @override
+  String get videoPrivacy =>
+      'The video is made on this phone and only shared when you share it. It shows the shape of your route, the coastline and the times of your photos, so people may recognise the area. The first and last 300 m, place names and coordinates are left out.';
+
+  @override
+  String get videoMake => 'Make and share video';
+
+  @override
+  String get videoShareAgain => 'Share video';
+
+  @override
+  String get videoFailed =>
+      'The video could not be made. Check that the phone has free space and try again.';
+
+  @override
+  String get videoPreview => 'Video preview. Tap to play or pause.';
+
+  @override
+  String videoSeconds(String seconds) {
+    return '$seconds s';
+  }
+
+  @override
+  String videoPhotosFit(String count) {
+    return 'Tap a photo to leave it out. This length has room for $count, catches first, spread over the trip.';
+  }
+
+  @override
+  String videoMaking(String percent) {
+    return 'Making your video: $percent. Keep Koooi open.';
+  }
 }

@@ -35,6 +35,19 @@ void main() {
       expect(trimRouteEnds(_route(3)), isEmpty);
     });
 
+    test('drift at the jetty does not use up the margin', () {
+      // An hour of 50 m GPS jumps beside the mooring, then the trip.
+      final trip = _route(11);
+      final jitter = [
+        for (var i = 0; i < 60; i++)
+          (at: _t0, lat: 9.6 + (i.isEven ? 0 : 0.00045), lng: 76.4),
+      ];
+      expect(
+        trimRouteEnds([...jitter, ...trip]).first.lat,
+        closeTo(9.6 + 2 / 600, 1e-9),
+      );
+    });
+
     test('zero metres keeps everything', () {
       expect(trimRouteEnds(_route(5), metres: 0), hasLength(5));
     });

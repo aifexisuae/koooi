@@ -57,36 +57,30 @@ const _titleS = 2.0;
 const _momentS = 3.5;
 const _endS = 4.0;
 
-/// Drops the first and last [metres] of the route so the video never shows
-/// exactly where the trip started or ended (a jetty, a home). Keeps at least
-/// two points when the route is long enough to have them.
+/// Drops the start and end of the route while it is still within [metres] of
+/// where the trip started or ended, so the video never shows exactly where
+/// that was (a jetty, a home). Measured as distance from that place, not as
+/// path length: GPS drift while waiting at the jetty must not use it up.
 List<RoutePoint> trimRouteEnds(List<RoutePoint> pts, {double metres = 300}) {
-  if (pts.length < 3 || metres <= 0) return pts;
+  if (pts.isEmpty || metres <= 0) return pts;
+  bool near(RoutePoint a, RoutePoint b) =>
+      distanceM(a.lat, a.lng, b.lat, b.lng) < metres;
   var head = 0;
-  var run = 0.0;
-  while (head < pts.length - 1 && run < metres) {
-    run += distanceM(
-      pts[head].lat,
-      pts[head].lng,
-      pts[head + 1].lat,
-      pts[head + 1].lng,
-    );
+  while (head < pts.length && near(pts.first, pts[head])) {
     head++;
   }
   var tail = pts.length - 1;
-  run = 0;
-  while (tail > head && run < metres) {
-    run += distanceM(
-      pts[tail].lat,
-      pts[tail].lng,
-      pts[tail - 1].lat,
-      pts[tail - 1].lng,
-    );
+  while (tail > head && near(pts.last, pts[tail])) {
     tail--;
   }
   if (tail - head < 1) return const [];
   return pts.sublist(head, tail + 1);
 }
+
+/// The most photos and catches a [lengthS] second video has room for; at
+/// least 40% of the flying time stays with the route itself.
+int maxMomentsFor(int lengthS) =>
+    (math.max(0.0, lengthS - _titleS - _endS) * 0.6 / _momentS).floor();
 
 /// Where a moment falls along the route, 0 to 1, by time (photos taken
 /// before the first fix go to the start).
@@ -147,9 +141,7 @@ List<RecapScene> planRecap({
 }) {
   final total = lengthS.toDouble();
   final flyS = math.max(0.0, total - _titleS - _endS);
-  // Leave at least 40% of the flying time for the route itself.
-  final maxMoments = (flyS * 0.6 / _momentS).floor();
-  final picked = pickMoments(moments, maxMoments);
+  final picked = pickMoments(moments, maxMomentsFor(lengthS));
   final routeS = flyS - picked.length * _momentS;
 
   final scenes = <RecapScene>[

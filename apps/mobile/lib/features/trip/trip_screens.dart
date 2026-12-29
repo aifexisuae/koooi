@@ -333,7 +333,7 @@ class _TripLiveScreenState extends ConsumerState<TripLiveScreen> {
         ref.watch(_tripPhotosProvider(rec.trackId)).value ??
         const <TripPhoto>[];
     final catches = catchesBetween(
-      ref.watch(_draftsProvider).value ?? const [],
+      ref.watch(tripDraftsProvider).value ?? const [],
       rec.startedAt,
       DateTime.now(),
     );
@@ -441,7 +441,7 @@ class _TripLiveScreenState extends ConsumerState<TripLiveScreen> {
   }
 }
 
-final _draftsProvider = StreamProvider<List<CatchDraft>>(
+final tripDraftsProvider = StreamProvider<List<CatchDraft>>(
   (ref) => ref.watch(localDbProvider).watchDrafts(),
 );
 
@@ -456,19 +456,17 @@ typedef TripDetails = ({
   List<TripPhoto> photos,
 });
 
-final _tripProvider = FutureProvider.autoDispose.family<TripDetails?, int>((
-  ref,
-  id,
-) async {
-  final db = ref.watch(localDbProvider);
-  final track = await db.trackById(id);
-  if (track == null) return null;
-  return (
-    track: track,
-    points: await db.pointsOf(id),
-    photos: await db.tripPhotosOf(id),
-  );
-});
+final tripDetailsProvider = FutureProvider.autoDispose
+    .family<TripDetails?, int>((ref, id) async {
+      final db = ref.watch(localDbProvider);
+      final track = await db.trackById(id);
+      if (track == null) return null;
+      return (
+        track: track,
+        points: await db.pointsOf(id),
+        photos: await db.tripPhotosOf(id),
+      );
+    });
 
 /// The point of [points] closest in time to [at] (to pin a catch, which
 /// has no position of its own, onto the route).
@@ -492,7 +490,7 @@ class TripSummaryScreen extends ConsumerWidget {
     final l = AppLocalizations.of(context);
     final fmt = Fmt(context);
     final theme = Theme.of(context).textTheme;
-    final trip = ref.watch(_tripProvider(trackId));
+    final trip = ref.watch(tripDetailsProvider(trackId));
     return Scaffold(
       appBar: AppBar(
         flexibleSpace: const HeroGradient(),
@@ -514,7 +512,7 @@ class TripSummaryScreen extends ConsumerWidget {
                   ? DateTime.now()
                   : lastSignOfLife(t.track, t.points, t.photos));
           final catches = catchesBetween(
-            ref.watch(_draftsProvider).value ?? const [],
+            ref.watch(tripDraftsProvider).value ?? const [],
             t.track.startedAt,
             end,
           );
@@ -574,6 +572,7 @@ class TripSummaryScreen extends ConsumerWidget {
               if (!recording && !cutShort) ...[
                 const SizedBox(height: KoooiTokens.space3),
                 _ShareTrip(
+                  trackId: trackId,
                   photos: t.photos,
                   text: l.tripShareText(
                     tripClock(end.difference(t.track.startedAt)),
@@ -676,7 +675,7 @@ class _InterruptedCard extends ConsumerWidget {
                 await ref
                     .read(trackRecorderProvider.notifier)
                     .finishInterrupted(track);
-                ref.invalidate(_tripProvider(track.id));
+                ref.invalidate(tripDetailsProvider(track.id));
               },
               child: Text(l.tripFinish),
             ),
@@ -713,7 +712,12 @@ final shareTripProvider =
 /// What to do with a finished trip: a Community post (the text, never the
 /// route) or the phone's share sheet with the photos.
 class _ShareTrip extends ConsumerWidget {
-  const _ShareTrip({required this.text, required this.photos});
+  const _ShareTrip({
+    required this.trackId,
+    required this.text,
+    required this.photos,
+  });
+  final int trackId;
   final String text;
   final List<TripPhoto> photos;
 
@@ -758,6 +762,17 @@ class _ShareTrip extends ConsumerWidget {
               l.tripShareTitle,
               style: Theme.of(context).textTheme.titleMedium,
             ),
+            if (flagOn(ref, 'trip.video'))
+              FilledButton.icon(
+                key: const Key('tripCreateVideo'),
+                style: FilledButton.styleFrom(
+                  backgroundColor: KoooiTokens.colorSun400,
+                  foregroundColor: KoooiTokens.colorNeutral900,
+                ),
+                icon: const Icon(Icons.movie_creation_outlined),
+                label: Text(l.videoCreate),
+                onPressed: () => context.push('/trip/$trackId/video'),
+              ),
             FilledButton.icon(
               key: const Key('tripPostCommunity'),
               icon: const Icon(Icons.forum_outlined),

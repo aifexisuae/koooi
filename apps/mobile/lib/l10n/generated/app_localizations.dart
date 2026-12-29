@@ -4916,6 +4916,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Kochi'**
   String get placeKochi;
+
+  /// No description provided for @videoCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create video story'**
+  String get videoCreate;
+
+  /// No description provided for @videoTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Video story'**
+  String get videoTitle;
+
+  /// No description provided for @videoTripTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My fishing trip'**
+  String get videoTripTitle;
+
+  /// No description provided for @videoMadeWith.
+  ///
+  /// In en, this message translates to:
+  /// **'Made with Koooi'**
+  String get videoMadeWith;
+
+  /// No description provided for @videoLoadingMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading the map for your route…'**
+  String get videoLoadingMap;
+
+  /// No description provided for @videoNoMap.
+  ///
+  /// In en, this message translates to:
+  /// **'The map for your route could not be loaded. Connect to the internet and try again. Your trip is safe on this phone.'**
+  String get videoNoMap;
+
+  /// No description provided for @videoRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get videoRetry;
+
+  /// No description provided for @videoTooShort.
+  ///
+  /// In en, this message translates to:
+  /// **'This trip is too short for a video. The area around the start and end is always left out.'**
+  String get videoTooShort;
+
+  /// No description provided for @videoLength.
+  ///
+  /// In en, this message translates to:
+  /// **'Length'**
+  String get videoLength;
+
+  /// No description provided for @videoPhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos in the video'**
+  String get videoPhotos;
+
+  /// No description provided for @videoPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'The video is made on this phone and only shared when you share it. It shows the shape of your route, the coastline and the times of your photos, so people may recognise the area. The first and last 300 m, place names and coordinates are left out.'**
+  String get videoPrivacy;
+
+  /// No description provided for @videoMake.
+  ///
+  /// In en, this message translates to:
+  /// **'Make and share video'**
+  String get videoMake;
+
+  /// No description provided for @videoShareAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Share video'**
+  String get videoShareAgain;
+
+  /// No description provided for @videoFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The video could not be made. Check that the phone has free space and try again.'**
+  String get videoFailed;
+
+  /// No description provided for @videoPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Video preview. Tap to play or pause.'**
+  String get videoPreview;
+
+  /// No description provided for @videoSeconds.
+  ///
+  /// In en, this message translates to:
+  /// **'{seconds} s'**
+  String videoSeconds(String seconds);
+
+  /// No description provided for @videoPhotosFit.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a photo to leave it out. This length has room for {count}, catches first, spread over the trip.'**
+  String videoPhotosFit(String count);
+
+  /// No description provided for @videoMaking.
+  ///
+  /// In en, this message translates to:
+  /// **'Making your video: {percent}. Keep Koooi open.'**
+  String videoMaking(String percent);
 }
 
 class _AppLocalizationsDelegate

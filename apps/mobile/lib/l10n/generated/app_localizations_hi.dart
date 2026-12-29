@@ -2795,4 +2795,68 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get placeKochi => 'कोच्चि';
+
+  @override
+  String get videoCreate => 'वीडियो स्टोरी बनाएँ';
+
+  @override
+  String get videoTitle => 'वीडियो स्टोरी';
+
+  @override
+  String get videoTripTitle => 'मेरी मछली पकड़ने की यात्रा';
+
+  @override
+  String get videoMadeWith => 'Koooi से बनाया गया';
+
+  @override
+  String get videoLoadingMap => 'आपके रास्ते का नक्शा लोड हो रहा है…';
+
+  @override
+  String get videoNoMap =>
+      'आपके रास्ते का नक्शा लोड नहीं हो सका। इंटरनेट से जुड़कर फिर कोशिश करें। आपकी यात्रा इस फ़ोन में सुरक्षित है।';
+
+  @override
+  String get videoRetry => 'फिर कोशिश करें';
+
+  @override
+  String get videoTooShort =>
+      'यह यात्रा वीडियो के लिए बहुत छोटी है। शुरुआत और अंत के आसपास का हिस्सा हमेशा छोड़ा जाता है।';
+
+  @override
+  String get videoLength => 'लंबाई';
+
+  @override
+  String get videoPhotos => 'वीडियो की तस्वीरें';
+
+  @override
+  String get videoPrivacy =>
+      'वीडियो इसी फ़ोन पर बनता है और आपके साझा करने पर ही बाहर जाता है। इसमें आपके रास्ते का आकार, तट और तस्वीरों का समय दिखता है, इसलिए लोग इलाका पहचान सकते हैं। पहले और आखिरी 300 मीटर, जगहों के नाम और निर्देशांक नहीं दिखते।';
+
+  @override
+  String get videoMake => 'वीडियो बनाएँ और साझा करें';
+
+  @override
+  String get videoShareAgain => 'वीडियो साझा करें';
+
+  @override
+  String get videoFailed =>
+      'वीडियो नहीं बन सका। देखें कि फ़ोन में जगह खाली है, फिर कोशिश करें।';
+
+  @override
+  String get videoPreview => 'वीडियो की झलक। चलाने या रोकने के लिए टैप करें।';
+
+  @override
+  String videoSeconds(String seconds) {
+    return '$seconds से.';
+  }
+
+  @override
+  String videoPhotosFit(String count) {
+    return 'हटाने के लिए तस्वीर पर टैप करें। इस लंबाई में $count की जगह है; पहले पकड़, पूरी यात्रा में फैली हुई।';
+  }
+
+  @override
+  String videoMaking(String percent) {
+    return 'वीडियो बन रहा है: $percent. Koooi खुला रखें।';
+  }
 }

@@ -24,6 +24,7 @@ import '../features/today/today_cards.dart';
 import '../features/today/planner_widgets.dart';
 import '../features/today/today_screen.dart';
 import '../features/trip/checklist_screens.dart';
+import '../features/trip/recap_screen.dart';
 import '../features/trip/trip_screens.dart';
 import '../features/regulations/regulations_screen.dart';
 import '../l10n/generated/app_localizations.dart';
@@ -149,6 +150,11 @@ GoRouter buildRouter() => GoRouter(
     GoRoute(
       path: '/trip/live',
       builder: (context, state) => const TripLiveScreen(),
+    ),
+    GoRoute(
+      path: '/trip/:id/video',
+      builder: (context, state) =>
+          RecapScreen(trackId: int.tryParse(state.pathParameters['id']!) ?? -1),
     ),
     GoRoute(
       path: '/trip/:id',

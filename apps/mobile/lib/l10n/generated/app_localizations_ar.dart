@@ -2770,4 +2770,68 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get placeKochi => 'كوتشي';
+
+  @override
+  String get videoCreate => 'أنشئ قصة فيديو';
+
+  @override
+  String get videoTitle => 'قصة فيديو';
+
+  @override
+  String get videoTripTitle => 'رحلة صيدي';
+
+  @override
+  String get videoMadeWith => 'صُنع باستخدام Koooi';
+
+  @override
+  String get videoLoadingMap => 'جارٍ تحميل خريطة مسارك…';
+
+  @override
+  String get videoNoMap =>
+      'تعذّر تحميل خريطة مسارك. اتصل بالإنترنت وحاول مرة أخرى. رحلتك محفوظة على هذا الهاتف.';
+
+  @override
+  String get videoRetry => 'حاول مرة أخرى';
+
+  @override
+  String get videoTooShort =>
+      'هذه الرحلة قصيرة جدًا لإنشاء فيديو. تُستبعد دائمًا المنطقة المحيطة بالبداية والنهاية.';
+
+  @override
+  String get videoLength => 'المدة';
+
+  @override
+  String get videoPhotos => 'الصور في الفيديو';
+
+  @override
+  String get videoPrivacy =>
+      'يُنشأ الفيديو على هذا الهاتف ولا يُرسل إلا عندما تشاركه. يعرض شكل مسارك والساحل وأوقات صورك، لذا قد يتعرف الناس على المنطقة. تُستبعد أول وآخر 300 متر وأسماء الأماكن والإحداثيات.';
+
+  @override
+  String get videoMake => 'أنشئ الفيديو وشاركه';
+
+  @override
+  String get videoShareAgain => 'شارك الفيديو';
+
+  @override
+  String get videoFailed =>
+      'تعذّر إنشاء الفيديو. تأكد من وجود مساحة خالية في الهاتف وحاول مرة أخرى.';
+
+  @override
+  String get videoPreview => 'معاينة الفيديو. انقر للتشغيل أو الإيقاف المؤقت.';
+
+  @override
+  String videoSeconds(String seconds) {
+    return '$seconds ث';
+  }
+
+  @override
+  String videoPhotosFit(String count) {
+    return 'انقر على صورة لاستبعادها. تتسع هذه المدة لعدد $count، الصيد أولًا، موزعة على الرحلة.';
+  }
+
+  @override
+  String videoMaking(String percent) {
+    return 'جارٍ إنشاء الفيديو: $percent. أبقِ Koooi مفتوحًا.';
+  }
 }
