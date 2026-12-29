@@ -29,6 +29,9 @@ import '../../ui/labels.dart';
 /// Numbers and units stay left to right in every language.
 const _ltr = TextDirection.ltr;
 
+/// Metres to feet, which many boat crews use for the sea.
+const _mToFt = 3.28084;
+
 /// km/h to knots.
 const _kmhToKn = 0.539957;
 
@@ -191,7 +194,10 @@ class ConditionsPanel extends StatelessWidget {
     String n(double v, [int d = 0]) => fmt.number(v, decimals: d);
     final today = c.days.isEmpty ? null : c.days.first;
     final hasSwell =
-        c.swellM != null || c.swellPeriodS != null || c.swellDirDeg != null;
+        c.waveM != null ||
+        c.swellM != null ||
+        c.swellPeriodS != null ||
+        c.swellDirDeg != null;
 
     final tiles = <Widget>[
       if (c.windKmh != null)
@@ -302,7 +308,7 @@ class ConditionsPanel extends StatelessWidget {
         ],
         if (hasSwell) ...[
           const SizedBox(height: KoooiTokens.space5),
-          _SectionTitle(Icons.surfing_rounded, l.swellTitle),
+          _SectionTitle(Icons.surfing_rounded, l.seaTitle),
           const SizedBox(height: KoooiTokens.space2),
           SwellPanel(c: c, now: now),
         ],
@@ -886,7 +892,7 @@ class WindArrow extends StatelessWidget {
 }
 
 /// The days ahead, one card each: day, moon phase, sky, low and high on a
-/// shared scale, and the day's highest swell. The coloured edge is the
+/// shared scale, and the day's highest waves. The coloured edge is the
 /// sea state from the day's highest waves (green calm, amber moderate, red
 /// rough); days past the wave model have a plain edge.
 class ForecastStrip extends StatelessWidget {
@@ -907,8 +913,8 @@ class ForecastStrip extends StatelessWidget {
     final hi = temps.isEmpty ? 1.0 : temps.reduce(math.max);
     final upcoming = days.where((d) => !d.date.isBefore(today));
     final gap =
-        upcoming.any((d) => d.swellMaxM != null) &&
-        upcoming.any((d) => d.swellMaxM == null);
+        upcoming.any((d) => (d.waveMaxM ?? d.swellMaxM) != null) &&
+        upcoming.any((d) => (d.waveMaxM ?? d.swellMaxM) == null);
     return Column(
       key: const Key('forecastStrip'),
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1179,7 +1185,8 @@ class _DayCard extends StatelessWidget {
                       const SizedBox(width: 3),
                       Flexible(
                         child: Text(
-                          d.swellMaxM == null ? '–' : '${n(d.swellMaxM, 1)} m',
+                          seaM == null ? '–' : '${n(seaM, 1)} m',
+                          textDirection: _ltr,
                           maxLines: 1,
                           style: numbers.copyWith(
                             fontSize: 13,
@@ -1189,9 +1196,9 @@ class _DayCard extends StatelessWidget {
                       ),
                     ],
                   ),
-                  if (d.swellPeriodMaxS != null)
+                  if ((d.wavePeriodMaxS ?? d.swellPeriodMaxS) != null)
                     Text(
-                      '${n(d.swellPeriodMaxS)} s',
+                      '${n(d.wavePeriodMaxS ?? d.swellPeriodMaxS)} s',
                       textDirection: _ltr,
                       style: numbers.copyWith(
                         fontSize: 11,
@@ -1280,7 +1287,7 @@ Widget _towards(double fromDeg, {double size = 13, Color? colour}) =>
 Widget _fit(Widget child) => FittedBox(fit: BoxFit.scaleDown, child: child);
 
 /// Hour by hour from now to the end of the forecast, scrolled sideways on
-/// glass pills: sky, temperature, wind and swell. The current hour is lit
+/// glass pills: sky, temperature, wind and waves. The current hour is lit
 /// in the accent colour; a date marks each midnight.
 class HourlyStrip extends StatelessWidget {
   const HourlyStrip({
@@ -1405,7 +1412,7 @@ class HourlyStrip extends StatelessWidget {
                       ],
                     ),
                   ),
-                if (h.swellM != null)
+                if ((h.waveM ?? h.swellM) case final sea?)
                   _fit(
                     Row(
                       mainAxisSize: MainAxisSize.min,
@@ -1413,7 +1420,7 @@ class HourlyStrip extends StatelessWidget {
                         Icon(Icons.waves, size: 11, color: soft),
                         const SizedBox(width: 2),
                         Text(
-                          '${n(h.swellM, 1)} m',
+                          '${n(sea, 1)} m',
                           textDirection: _ltr,
                           style: small,
                         ),
@@ -1429,7 +1436,9 @@ class HourlyStrip extends StatelessWidget {
   }
 }
 
-/// Swell now on a deep-water card: height as a bold number, period, and a
+/// The sea now on a deep-water card: wave height (what a boat feels: wind
+/// waves and swell together) as a bold number, the swell part under it, the
+/// swell period, and a
 /// compass rose whose needle swings to where the swell travels.
 class SwellPanel extends StatelessWidget {
   const SwellPanel({super.key, required this.c, required this.now});
@@ -1475,9 +1484,9 @@ class SwellPanel extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      if (c.swellM != null)
+                      if (c.waveM != null || c.swellM != null)
                         Column(
-                          key: const Key('swellHeight'),
+                          key: const Key('seaHeight'),
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Row(
@@ -1486,7 +1495,9 @@ class SwellPanel extends StatelessWidget {
                                 const SizedBox(width: 6),
                                 Flexible(
                                   child: Text(
-                                    l.swellHeight,
+                                    c.waveM == null
+                                        ? l.swellHeight
+                                        : l.waveHeight,
                                     style: TextStyle(
                                       color: soft,
                                       fontWeight: FontWeight.w600,
@@ -1499,7 +1510,7 @@ class SwellPanel extends StatelessWidget {
                               TextSpan(
                                 children: [
                                   TextSpan(
-                                    text: n(c.swellM, 1),
+                                    text: n(c.waveM ?? c.swellM, 1),
                                     style: const TextStyle(
                                       fontSize: 48,
                                       height: 1.1,
@@ -1508,8 +1519,9 @@ class SwellPanel extends StatelessWidget {
                                     ),
                                   ),
                                   TextSpan(
-                                    text: ' m',
-                                    style: TextStyle(fontSize: 20, color: soft),
+                                    text:
+                                        ' m · ${n((c.waveM ?? c.swellM)! * _mToFt, 1)} ft',
+                                    style: TextStyle(fontSize: 16, color: soft),
                                   ),
                                 ],
                               ),
@@ -1519,9 +1531,11 @@ class SwellPanel extends StatelessWidget {
                                 fontFeatures: _tabular,
                               ),
                             ),
-                            if (c.waveM != null)
+                            if (c.waveM != null && c.swellM != null)
                               Text(
-                                '${l.liveWaves} ${n(c.waveM, 1)} m',
+                                // Isolated, so Arabic keeps the number before its unit.
+                                '${l.swellHeight} \u2066${n(c.swellM, 1)} m\u2069',
+                                key: const Key('swellHeight'),
                                 style: TextStyle(color: soft, fontSize: 12),
                               ),
                           ],

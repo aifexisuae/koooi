@@ -2732,4 +2732,65 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get gearPickDate => 'Pick a date';
+
+  @override
+  String get tripShareTitle => 'Share this trip';
+
+  @override
+  String get tripShareCommunity => 'Post to Community';
+
+  @override
+  String get tripShareApps => 'Share with photos';
+
+  @override
+  String get tripShareIntro =>
+      'Community posts are text only for now. Share with photos sends them through another app, such as WhatsApp. Your route is never included.';
+
+  @override
+  String get tripShareNote =>
+      'Only this text and the district are posted. Your route, photos and exact position stay on this phone.';
+
+  @override
+  String tripShareText(String duration, String distance, String catches) {
+    return 'My fishing trip: $duration h, $distance, catches: $catches.';
+  }
+
+  @override
+  String get tripLast => 'Your last trip';
+
+  @override
+  String get tripAll => 'All trips';
+
+  @override
+  String get tripInterrupted => 'This trip was not ended';
+
+  @override
+  String get tripInterruptedBody =>
+      'Koooi was closed while it was recording. Everything recorded until then is safe. Carry on, or save the trip as finished.';
+
+  @override
+  String get tripResume => 'Carry on recording';
+
+  @override
+  String get tripFinish => 'Save as finished';
+
+  @override
+  String get tripGpsWeak => 'Weak GPS, not recording yet';
+
+  @override
+  String get seaTitle => 'Waves and swell';
+
+  @override
+  String get waveHeight => 'Wave height';
+
+  @override
+  String forecastElsewhere(String place) {
+    return 'Your position isn\'t available. These readings are for $place.';
+  }
+
+  @override
+  String get placeDubai => 'Dubai';
+
+  @override
+  String get placeKochi => 'Kochi';
 }

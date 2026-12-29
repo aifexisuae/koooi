@@ -293,6 +293,23 @@ final liveConditionsProvider = FutureProvider<LiveConditions?>((ref) async {
   }
 });
 
+/// Where the forecast is for when the phone's position isn't known: the
+/// first saved spot, or the fallback city. Null when it is for here (or the
+/// position is still being read).
+typedef ForecastElsewhere = ({String? spot, bool dubai});
+
+final forecastElsewhereProvider = Provider<ForecastElsewhere?>((ref) {
+  final fix = ref.watch(devicePositionProvider).value;
+  if (fix == null || fix.position != null) return null;
+  final spots = ref.watch(realDataProvider)
+      ? ref.watch(mySpotsProvider).value ?? const <MySpot>[]
+      : const <MySpot>[];
+  return (
+    spot: spots.firstOrNull?.label,
+    dubai: ref.watch(fallbackPointProvider) == dubaiPoint,
+  );
+});
+
 /// Where Today's moon and sun times are for: the phone, else the first
 /// saved spot, else the default point. Worked out on the phone only.
 final skyPointProvider = Provider<({double lat, double lng})>((ref) {

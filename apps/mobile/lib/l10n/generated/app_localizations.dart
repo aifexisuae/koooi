@@ -4808,6 +4808,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Pick a date'**
   String get gearPickDate;
+
+  /// No description provided for @tripShareTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Share this trip'**
+  String get tripShareTitle;
+
+  /// No description provided for @tripShareCommunity.
+  ///
+  /// In en, this message translates to:
+  /// **'Post to Community'**
+  String get tripShareCommunity;
+
+  /// No description provided for @tripShareApps.
+  ///
+  /// In en, this message translates to:
+  /// **'Share with photos'**
+  String get tripShareApps;
+
+  /// No description provided for @tripShareIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Community posts are text only for now. Share with photos sends them through another app, such as WhatsApp. Your route is never included.'**
+  String get tripShareIntro;
+
+  /// No description provided for @tripShareNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Only this text and the district are posted. Your route, photos and exact position stay on this phone.'**
+  String get tripShareNote;
+
+  /// No description provided for @tripShareText.
+  ///
+  /// In en, this message translates to:
+  /// **'My fishing trip: {duration} h, {distance}, catches: {catches}.'**
+  String tripShareText(String duration, String distance, String catches);
+
+  /// No description provided for @tripLast.
+  ///
+  /// In en, this message translates to:
+  /// **'Your last trip'**
+  String get tripLast;
+
+  /// No description provided for @tripAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All trips'**
+  String get tripAll;
+
+  /// No description provided for @tripInterrupted.
+  ///
+  /// In en, this message translates to:
+  /// **'This trip was not ended'**
+  String get tripInterrupted;
+
+  /// No description provided for @tripInterruptedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Koooi was closed while it was recording. Everything recorded until then is safe. Carry on, or save the trip as finished.'**
+  String get tripInterruptedBody;
+
+  /// No description provided for @tripResume.
+  ///
+  /// In en, this message translates to:
+  /// **'Carry on recording'**
+  String get tripResume;
+
+  /// No description provided for @tripFinish.
+  ///
+  /// In en, this message translates to:
+  /// **'Save as finished'**
+  String get tripFinish;
+
+  /// No description provided for @tripGpsWeak.
+  ///
+  /// In en, this message translates to:
+  /// **'Weak GPS, not recording yet'**
+  String get tripGpsWeak;
+
+  /// No description provided for @seaTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Waves and swell'**
+  String get seaTitle;
+
+  /// No description provided for @waveHeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Wave height'**
+  String get waveHeight;
+
+  /// No description provided for @forecastElsewhere.
+  ///
+  /// In en, this message translates to:
+  /// **'Your position isn\'t available. These readings are for {place}.'**
+  String forecastElsewhere(String place);
+
+  /// No description provided for @placeDubai.
+  ///
+  /// In en, this message translates to:
+  /// **'Dubai'**
+  String get placeDubai;
+
+  /// No description provided for @placeKochi.
+  ///
+  /// In en, this message translates to:
+  /// **'Kochi'**
+  String get placeKochi;
 }
 
 class _AppLocalizationsDelegate

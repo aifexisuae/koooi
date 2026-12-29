@@ -1413,5 +1413,25 @@
     }
   },
   "gearSaveFailed": "Could not save. Check your connection and try again.",
-  "gearPickDate": "Pick a date"
+  "gearPickDate": "Pick a date",
+  "tripShareTitle": "Share this trip",
+  "tripShareCommunity": "Post to Community",
+  "tripShareApps": "Share with photos",
+  "tripShareIntro": "Community posts are text only for now. Share with photos sends them through another app, such as WhatsApp. Your route is never included.",
+  "tripShareNote": "Only this text and the district are posted. Your route, photos and exact position stay on this phone.",
+  "tripShareText": "My fishing trip: {duration} h, {distance}, catches: {catches}.",
+  "@tripShareText": {"placeholders": {"duration": {"type": "String"}, "distance": {"type": "String"}, "catches": {"type": "String"}}},
+  "tripLast": "Your last trip",
+  "tripAll": "All trips",
+  "tripInterrupted": "This trip was not ended",
+  "tripInterruptedBody": "Koooi was closed while it was recording. Everything recorded until then is safe. Carry on, or save the trip as finished.",
+  "tripResume": "Carry on recording",
+  "tripFinish": "Save as finished",
+  "tripGpsWeak": "Weak GPS, not recording yet",
+  "seaTitle": "Waves and swell",
+  "waveHeight": "Wave height",
+  "forecastElsewhere": "Your position isn't available. These readings are for {place}.",
+  "@forecastElsewhere": {"placeholders": {"place": {"type": "String"}}},
+  "placeDubai": "Dubai",
+  "placeKochi": "Kochi"
 }

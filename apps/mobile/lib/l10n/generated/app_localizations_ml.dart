@@ -2751,4 +2751,65 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get gearPickDate => 'തീയതി തിരഞ്ഞെടുക്കുക';
+
+  @override
+  String get tripShareTitle => 'ഈ യാത്ര പങ്കുവയ്ക്കുക';
+
+  @override
+  String get tripShareCommunity => 'കമ്മ്യൂണിറ്റിയിൽ പോസ്റ്റ് ചെയ്യുക';
+
+  @override
+  String get tripShareApps => 'ഫോട്ടോകളോടെ പങ്കുവയ്ക്കുക';
+
+  @override
+  String get tripShareIntro =>
+      'കമ്മ്യൂണിറ്റി പോസ്റ്റിൽ ഇപ്പോൾ എഴുത്ത് മാത്രം. ഫോട്ടോകൾ വാട്സാപ്പ് പോലുള്ള മറ്റൊരു ആപ്പ് വഴി അയയ്ക്കാം. നിങ്ങളുടെ റൂട്ട് ഒരിക്കലും ഉൾപ്പെടുത്തില്ല.';
+
+  @override
+  String get tripShareNote =>
+      'ഈ എഴുത്തും ജില്ലയും മാത്രമേ പോസ്റ്റ് ചെയ്യൂ. റൂട്ടും ഫോട്ടോകളും കൃത്യമായ സ്ഥാനവും ഈ ഫോണിൽ തന്നെ ഇരിക്കും.';
+
+  @override
+  String tripShareText(String duration, String distance, String catches) {
+    return 'എന്റെ മീൻപിടിത്ത യാത്ര: $duration മണിക്കൂർ, $distance, മീനുകൾ: $catches.';
+  }
+
+  @override
+  String get tripLast => 'നിങ്ങളുടെ അവസാന യാത്ര';
+
+  @override
+  String get tripAll => 'എല്ലാ യാത്രകളും';
+
+  @override
+  String get tripInterrupted => 'ഈ യാത്ര അവസാനിപ്പിച്ചിട്ടില്ല';
+
+  @override
+  String get tripInterruptedBody =>
+      'റെക്കോർഡ് ചെയ്യുന്നതിനിടെ Koooi അടഞ്ഞു. അതുവരെ രേഖപ്പെടുത്തിയതെല്ലാം സുരക്ഷിതമാണ്. തുടരുക, അല്ലെങ്കിൽ യാത്ര പൂർത്തിയായതായി സേവ് ചെയ്യുക.';
+
+  @override
+  String get tripResume => 'റെക്കോർഡിംഗ് തുടരുക';
+
+  @override
+  String get tripFinish => 'പൂർത്തിയായതായി സേവ് ചെയ്യുക';
+
+  @override
+  String get tripGpsWeak => 'ജിപിഎസ് ദുർബലം, ഇപ്പോൾ റെക്കോർഡ് ചെയ്യുന്നില്ല';
+
+  @override
+  String get seaTitle => 'തിരമാലയും സ്വെല്ലും';
+
+  @override
+  String get waveHeight => 'തിരമാല ഉയരം';
+
+  @override
+  String forecastElsewhere(String place) {
+    return 'നിങ്ങളുടെ സ്ഥാനം ലഭ്യമല്ല. ഈ വിവരങ്ങൾ $place എന്ന സ്ഥലത്തിന്റേതാണ്.';
+  }
+
+  @override
+  String get placeDubai => 'ദുബായ്';
+
+  @override
+  String get placeKochi => 'കൊച്ചി';
 }

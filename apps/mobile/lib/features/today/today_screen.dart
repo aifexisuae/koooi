@@ -203,6 +203,33 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
         ),
       ),
       children: [
+        // Never pass another place's sea off as the one the angler is on.
+        if (live && !prototype && place == null)
+          if (ref.watch(forecastElsewhereProvider) case final e?)
+            Container(
+              key: const Key('forecastElsewhere'),
+              padding: const EdgeInsetsDirectional.all(KoooiTokens.space3),
+              decoration: BoxDecoration(
+                color: KoooiTokens.colorSun100,
+                borderRadius: BorderRadius.circular(KoooiTokens.radiusLg),
+              ),
+              child: Row(
+                spacing: KoooiTokens.space2,
+                children: [
+                  const Icon(
+                    Icons.location_off_outlined,
+                    color: KoooiTokens.warning,
+                  ),
+                  Expanded(
+                    child: Text(
+                      l.forecastElsewhere(
+                        e.spot ?? (e.dubai ? l.placeDubai : l.placeKochi),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
         // Safety first, whatever the person chose to show.
         if (PlanWarning.inForce(ref)) const PlanWarning(),
         if (ref.watch(advisoriesProvider).value?.isNotEmpty ?? false)

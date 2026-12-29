@@ -8,6 +8,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../app/providers.dart';
 import '../l10n/generated/app_localizations.dart';
 import 'data_providers.dart';
+import 'device_location.dart';
 import 'local_db.dart';
 import 'map_tiles.dart';
 import 'nav.dart';
@@ -42,8 +43,22 @@ class _Flag extends Notifier<bool> {
   void set(bool v) => state = v;
 }
 
+/// Keeps trying when the GPS stream fails: at sea a cold start can take
+/// minutes, and giving up would end a recording silently. A refusal stops
+/// after a few tries, so the permission question isn't asked forever.
+Duration? gpsRetry(int count, Object error) {
+  final refused =
+      error is LocationException &&
+      (error.problem == LocationProblem.denied ||
+          error.problem == LocationProblem.deniedForever);
+  if (refused && count >= 5) return null;
+  return Duration(seconds: count >= 5 ? 30 : 1 << count);
+}
+
 /// Live GPS while the map is open or a track is recording.
-final navFixProvider = StreamProvider.autoDispose<NavFix>((ref) {
+final navFixProvider = StreamProvider.autoDispose<NavFix>(retry: gpsRetry, (
+  ref,
+) {
   final background = ref.watch(backgroundGpsProvider);
   final locale = ref.read(localeProvider).value ?? const Locale('ml');
   return ref
@@ -125,9 +140,24 @@ class Recording {
   final double distanceM;
 }
 
+/// When a trip that was never ended was last active: its last GPS point or
+/// photo, else its start.
+DateTime lastSignOfLife(
+  Track track,
+  List<TrackPoint> points,
+  List<TripPhoto> photos,
+) => [
+  track.startedAt,
+  if (points.isNotEmpty) points.last.at,
+  if (photos.isNotEmpty) photos.last.takenAt,
+].reduce((a, b) => a.isAfter(b) ? a : b);
+
 final trackRecorderProvider = NotifierProvider<TrackRecorder, Recording?>(
   TrackRecorder.new,
 );
+
+/// Fixes less accurate than this are not recorded.
+const worstTrackAccuracyM = 50.0;
 
 /// Records the route at sea: a point when the boat has moved 15 m or a
 /// minute has passed, ignoring fixes worse than 50 m. Points are written
@@ -138,7 +168,7 @@ class TrackRecorder extends Notifier<Recording?> {
 
   static const _minMoveM = 15.0;
   static const _maxGap = Duration(minutes: 1);
-  static const _worstAccuracyM = 50.0;
+  static const _worstAccuracyM = worstTrackAccuracyM;
 
   @override
   Recording? build() {
@@ -157,8 +187,49 @@ class TrackRecorder extends Notifier<Recording?> {
       points: const [],
       distanceM: 0,
     );
+    _listen();
+  }
+
+  /// Carries on with a trip that was cut short because the phone closed the
+  /// app.
+  Future<void> resume(Track track) async {
+    if (state != null) return;
+    final db = ref.read(localDbProvider);
+    final pts = await db.pointsOf(track.id);
+    if (state != null) return;
+    await db.reopenTrack(track.id);
+    final path = [for (final p in pts) (lat: p.lat, lng: p.lng)];
+    _last = pts.isEmpty
+        ? null
+        : NavFix(lat: pts.last.lat, lng: pts.last.lng, at: pts.last.at);
+    state = Recording(
+      trackId: track.id,
+      startedAt: track.startedAt,
+      points: path,
+      distanceM: pathLengthM(path),
+    );
+    _listen();
+  }
+
+  /// Saves a trip that was cut short, ending it at its last sign of life.
+  Future<void> finishInterrupted(Track track) async {
+    if (state?.trackId == track.id) return;
+    final db = ref.read(localDbProvider);
+    final pts = await db.pointsOf(track.id);
+    final photos = await db.tripPhotosOf(track.id);
+    await db.finishTrack(
+      track.id,
+      lastSignOfLife(track, pts, photos),
+      pathLengthM([for (final p in pts) (lat: p.lat, lng: p.lng)]),
+    );
+  }
+
+  void _listen() {
     ref.read(backgroundGpsProvider.notifier).set(true);
-    _sub = ref.listen(navFixProvider, (_, next) {
+    // On the container, not `ref.listen`: Riverpod pauses a provider's own
+    // subscriptions while no visible widget watches it, which stopped the
+    // recording on every screen that doesn't show the trip.
+    _sub = ref.container.listen(navFixProvider, (_, next) {
       final fix = next.value;
       if (fix != null) _add(fix);
     }, fireImmediately: true);

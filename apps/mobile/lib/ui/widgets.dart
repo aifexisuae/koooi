@@ -1,5 +1,4 @@
-import 'dart:io';
-
+import '../data/catch_photos.dart';
 import '../app/palette.dart';
 
 import 'package:material_ui/material_ui.dart';
@@ -155,7 +154,7 @@ class LocalPhoto extends StatelessWidget {
       ),
     );
     final image = Image.file(
-      File(path),
+      photoFile(path),
       fit: BoxFit.cover,
       cacheWidth: size == null ? 1200 : (size! * 3).round(),
       errorBuilder: (_, _, _) => fallback,

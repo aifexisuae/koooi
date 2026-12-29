@@ -1,15 +1,21 @@
+import 'dart:io';
+
 import 'package:drift/drift.dart' show DatabaseConnection, Value;
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:koooi/app/providers.dart';
+import 'package:koooi/data/catch_photos.dart';
 import 'package:koooi/data/data_providers.dart';
+import 'package:koooi/data/device_location.dart';
 import 'package:koooi/data/local_db.dart';
 import 'package:koooi/data/nav.dart';
+import 'package:koooi/data/nav_providers.dart';
 import 'package:koooi/features/trip/trip_screens.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'conditions_test.dart' show FakeConditionsApi, FakeDeviceLocation;
+import 'live_community_test.dart' show FakeCommunityApi;
 import 'test_app.dart';
 
 NavFix _fix(double lat, double lng, int s) => NavFix(
@@ -81,7 +87,7 @@ void main() {
       gps.fixes.add(_fix(9.6 + 1 / 60, 76.4, 40));
       await tester.pumpAndSettle();
       expect(find.text('1.9 km'), findsOneWidget);
-      expect(find.text('GPS ±5 m'), findsOneWidget);
+      expect(find.textContaining('GPS ±5 m · '), findsOneWidget);
 
       await tester.tap(find.byKey(const Key('tripAddPhoto')));
       await tester.pumpAndSettle();
@@ -153,6 +159,213 @@ void main() {
         '1',
       );
       expect(find.text('Pearl spot'), findsOneWidget);
+    });
+
+    // A trip records whatever screen is open: Riverpod pauses providers that
+    // no visible widget watches, which used to stop it.
+    for (final where in ['/log', '/community', '/shops', '/map', '/settings']) {
+      testWidgets('keeps recording on $where', (tester) async {
+        final gps = FakeDeviceLocation(at: (lat: 25.3, lng: 55));
+        final db = await pumpKoooi(
+          tester,
+          route: '/trip',
+          overrides: [
+            prototypeModeProvider.overrideWithValue(false),
+            conditionsApiProvider.overrideWithValue(
+              FakeConditionsApi({'trip.tracker'}),
+            ),
+            deviceLocationProvider.overrideWithValue(gps),
+          ],
+        );
+        await tester.tap(find.byKey(const Key('tripStart')));
+        await tester.pumpAndSettle();
+        final router = GoRouter.of(
+          tester.element(find.byType(Navigator).first),
+        );
+        if (where == '/settings') {
+          router.push(where);
+        } else {
+          router.go(where);
+        }
+        await tester.pumpAndSettle();
+        for (var i = 0; i < 5; i++) {
+          gps.fixes.add(_fix(25.3 + i / 60, 55, i));
+          await tester.pump(const Duration(seconds: 1));
+        }
+        expect(await db.select(db.trackPoints).get(), hasLength(5));
+        if (where != '/settings') {
+          // And there is a way back to it.
+          await tester.tap(find.byKey(const Key('tripStrip')));
+          await tester.pumpAndSettle();
+          expect(find.byKey(const Key('tripLive')), findsOneWidget);
+        }
+      });
+    }
+
+    Future<LocalDb> cutShort(WidgetTester tester, FakeDeviceLocation gps) =>
+        pumpKoooi(
+          tester,
+          overrides: [
+            prototypeModeProvider.overrideWithValue(false),
+            conditionsApiProvider.overrideWithValue(
+              FakeConditionsApi({'trip.tracker'}),
+            ),
+            deviceLocationProvider.overrideWithValue(gps),
+          ],
+          seed: (db) async {
+            final start = DateTime(2026, 12, 15, 6);
+            final id = await db.startTrack('Offshore', start);
+            for (var i = 0; i < 3; i++) {
+              await db.addTrackPoint(
+                TrackPointsCompanion.insert(
+                  trackId: id,
+                  at: start.add(Duration(minutes: 30 * i)),
+                  lat: 25.3 + i / 60,
+                  lng: 55,
+                ),
+              );
+            }
+          },
+        );
+
+    Future<void> openLast(WidgetTester tester) async {
+      final tile = find.byKey(const Key('lastTrip'));
+      await tester.scrollUntilVisible(
+        tile,
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.ensureVisible(tile);
+      await tester.pumpAndSettle();
+      await tester.tap(tile);
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('a trip cut short is offered on Plan and can be saved', (
+      tester,
+    ) async {
+      final gps = FakeDeviceLocation(at: (lat: 25.3, lng: 55));
+      final db = await cutShort(tester, gps);
+      await openLast(tester);
+      expect(find.byKey(const Key('tripInterrupted')), findsOneWidget);
+      // Ends at the last point, not now.
+      expect(find.text('1:00'), findsOneWidget);
+      expect(find.text('3.7 km'), findsOneWidget);
+      expect(find.byKey(const Key('tripShare')), findsNothing);
+
+      await tester.tap(find.byKey(const Key('tripFinish')));
+      await tester.pumpAndSettle();
+      final t = (await db.select(db.tracks).get()).single;
+      expect(t.endedAt, DateTime(2026, 12, 15, 7));
+      expect(t.distanceM, closeTo(3706, 5));
+      expect(find.byKey(const Key('tripInterrupted')), findsNothing);
+      expect(find.byKey(const Key('tripShare')), findsOneWidget);
+    });
+
+    testWidgets('a trip cut short can be carried on', (tester) async {
+      final gps = FakeDeviceLocation(at: (lat: 25.3, lng: 55));
+      final db = await cutShort(tester, gps);
+      await openLast(tester);
+      await tester.tap(find.byKey(const Key('tripResume')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('tripLive')), findsOneWidget);
+      expect(gps.backgroundRequested, isTrue);
+      gps.fixes.add(
+        NavFix(
+          lat: 25.3 + 3 / 60,
+          lng: 55,
+          at: DateTime(2026, 12, 15, 8),
+          accuracyM: 5,
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('5.6 km'), findsOneWidget);
+      expect(await db.select(db.tracks).get(), hasLength(1));
+      expect(await db.select(db.trackPoints).get(), hasLength(4));
+    });
+
+    testWidgets('a finished trip goes to Community or other apps', (
+      tester,
+    ) async {
+      final community = FakeCommunityApi();
+      final shared = <(String, List<String>)>[];
+      late int id;
+      await pumpKoooi(
+        tester,
+        overrides: [
+          prototypeModeProvider.overrideWithValue(false),
+          communityApiProvider.overrideWithValue(community),
+          liveCommunityProvider.overrideWithValue(true),
+          signedInUidProvider.overrideWithValue('u1'),
+          shareTripProvider.overrideWithValue(
+            (text, photos) async => shared.add((text, photos)),
+          ),
+        ],
+        seed: (db) async {
+          final start = DateTime(2026, 12, 15, 6);
+          id = await db.startTrack('Secret reef', start);
+          await db.finishTrack(id, start.add(const Duration(hours: 3)), 5200);
+        },
+      );
+      GoRouter.of(tester.element(find.byType(Navigator).first))
+          .push('/trip/$id');
+      await tester.pumpAndSettle();
+      const text = 'My fishing trip: 3:00 h, 5.2 km, catches: 0.';
+      await tester.tap(find.byKey(const Key('tripShareApps')));
+      expect(shared.single.$1, text);
+
+      await tester.tap(find.byKey(const Key('tripPostCommunity')));
+      await tester.pumpAndSettle();
+      expect(find.text(text), findsOneWidget);
+      await tester.tap(find.byKey(const Key('storyDistrict')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Ernakulam').last);
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('storyPost')));
+      await tester.pumpAndSettle();
+      // The trip name may give a spot away, so it is never in the text.
+      expect(community.stories, [(text, 'IN-KL-EKM')]);
+      expect(find.text('Your story is posted.'), findsOneWidget);
+    });
+
+    testWidgets('says so when the forecast is for another place', (
+      tester,
+    ) async {
+      await pumpKoooi(
+        tester,
+        utcOffset: const Duration(hours: 4),
+        overrides: [
+          prototypeModeProvider.overrideWithValue(false),
+          conditionsApiProvider.overrideWithValue(
+            FakeConditionsApi({'conditions.open_meteo'}),
+          ),
+          deviceLocationProvider.overrideWithValue(FakeDeviceLocation()),
+        ],
+      );
+      await tester.scrollUntilVisible(
+        find.byKey(const Key('forecastElsewhere')),
+        100,
+        scrollable: find.byType(Scrollable).first,
+      );
+      expect(find.textContaining('readings are for Dubai'), findsOneWidget);
+    });
+
+    test('GPS keeps being retried, a refusal does not', () {
+      expect(gpsRetry(100, Exception('no fix')), const Duration(seconds: 30));
+      const refused = LocationException(LocationProblem.deniedForever);
+      expect(gpsRetry(1, refused), isNotNull);
+      expect(gpsRetry(5, refused), isNull);
+    });
+
+    test('a photo is found after iOS moves the app folder', () {
+      final dir = Directory.systemTemp.createTempSync('koooi');
+      addTearDown(() => dir.deleteSync(recursive: true));
+      File('${dir.path}/a.jpg').writeAsStringSync('x');
+      expect(
+        photoFile('/old/container/catch_photos/a.jpg', folder: dir.path).path,
+        '${dir.path}/a.jpg',
+      );
+      expect(photoFile('/old/b.jpg', folder: dir.path).path, '/old/b.jpg');
     });
 
     testWidgets('a missing trip says so', (tester) async {
