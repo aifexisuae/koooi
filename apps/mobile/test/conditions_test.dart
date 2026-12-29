@@ -313,7 +313,7 @@ void main() {
         deviceLocationProvider.overrideWithValue(gps),
       ],
     );
-    expect(find.text('Near Ernakulam'), findsOneWidget);
+    expect(find.text('Near Ernakulam'), findsNWidgets(2));
     expect(api.asked.last, (10.0, 76.3));
     expect(api.located.single.$3, 'en');
     expect(find.byKey(const Key('liveUpdated')), findsOneWidget);
@@ -347,7 +347,7 @@ void main() {
         placeNamerProvider.overrideWithValue(namer),
       ],
     );
-    expect(find.text('Al Bateen, Abu Dhabi'), findsOneWidget);
+    expect(find.text('Al Bateen, Abu Dhabi'), findsNWidgets(2));
     expect(find.text('Forecast for Al Bateen, Abu Dhabi'), findsOneWidget);
     // Only the rough position is looked up.
     expect(namer.asked.toSet(), {(24.46, 54.35, 'en')});
@@ -367,7 +367,9 @@ void main() {
         ),
       ],
     );
-    expect(find.text('Near \u206651.5°, -0.1°\u2069'), findsOneWidget);
+    // The pill at the top and the day card.
+    expect(find.text('Near \u206651.5°, -0.1°\u2069'), findsNWidgets(2));
+    expect(find.text('Forecast near \u206651.5°, -0.1°\u2069'), findsOneWidget);
   });
 
   test('Place names skip blanks and repeats', () {
@@ -377,6 +379,9 @@ void main() {
       'Al Bateen, Abu Dhabi',
     );
     expect(placeNameFrom(['', null, ' ']), isNull);
+    expect(placeNameFrom(['Sector', 'Dubai', 'Dubai']), 'Dubai');
+    expect(placeNameFrom(['9 القطاع', 'دبي']), 'دبي');
+    expect(placeNameFrom(['Sector 21', 'Noida']), 'Sector 21, Noida');
   });
 
   testWidgets('The time on Today moves on', (tester) async {

@@ -4911,6 +4911,12 @@ abstract class AppLocalizations {
   /// **'Forecast for {place}'**
   String forecastFor(String place);
 
+  /// No description provided for @forecastNear.
+  ///
+  /// In en, this message translates to:
+  /// **'Forecast near {place}'**
+  String forecastNear(String place);
+
   /// No description provided for @placeDubai.
   ///
   /// In en, this message translates to:

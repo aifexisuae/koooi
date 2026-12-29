@@ -1434,6 +1434,8 @@
   "@forecastElsewhere": {"placeholders": {"place": {"type": "String"}}},
   "forecastFor": "Forecast for {place}",
   "@forecastFor": {"placeholders": {"place": {"type": "String"}}},
+  "forecastNear": "Forecast near {place}",
+  "@forecastNear": {"placeholders": {"place": {"type": "String"}}},
   "placeDubai": "Dubai",
   "placeKochi": "Kochi",
   "videoCreate": "Create video story",

@@ -802,6 +802,7 @@
   "waveHeight": "ارتفاع الموج",
   "forecastElsewhere": "موقعك غير متاح. هذه القراءات لـ {place}.",
   "forecastFor": "التوقعات لـ {place}",
+  "forecastNear": "التوقعات بالقرب من {place}",
   "placeDubai": "دبي",
   "placeKochi": "كوتشي",
   "videoCreate": "أنشئ قصة فيديو",

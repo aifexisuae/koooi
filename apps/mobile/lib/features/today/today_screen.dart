@@ -23,6 +23,7 @@ import '../common/app_bar_actions.dart';
 import '../conditions/conditions_panel.dart';
 import '../conditions/sky_card.dart';
 import 'live_conditions_card.dart';
+import 'place_label.dart';
 import 'planner_state.dart';
 import 'hour_timeline.dart';
 import 'planner_widgets.dart';
@@ -132,9 +133,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
           label: isToday ? null : l.planChecklistForDay,
           note: l.planTripNote(
             fmt.date(date),
-            place?.label ??
-                ref.watch(locatedDistrictProvider).value?.name ??
-                l.planMyLocation,
+            forecastPlace(context, ref)?.name ?? l.planMyLocation,
           ),
         ),
       ],
@@ -331,7 +330,7 @@ class _HereLocationPill extends ConsumerWidget {
       );
     }
     return _LocationPill(
-      hereName(context, ref) ?? l.nearYou,
+      herePlace(context, ref)?.text(l) ?? l.nearYou,
       key: const Key('locationHere'),
       icon: Icons.my_location,
     );
