@@ -2812,4 +2812,69 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get placeKochi => 'കൊച്ചി';
+
+  @override
+  String get videoCreate => 'വീഡിയോ സ്റ്റോറി ഉണ്ടാക്കുക';
+
+  @override
+  String get videoTitle => 'വീഡിയോ സ്റ്റോറി';
+
+  @override
+  String get videoTripTitle => 'എന്റെ മീൻപിടിത്ത യാത്ര';
+
+  @override
+  String get videoMadeWith => 'Koooi ഉപയോഗിച്ച് നിർമ്മിച്ചത്';
+
+  @override
+  String get videoLoadingMap => 'നിങ്ങളുടെ റൂട്ടിന്റെ മാപ്പ് ലോഡ് ചെയ്യുന്നു…';
+
+  @override
+  String get videoNoMap =>
+      'റൂട്ടിന്റെ മാപ്പ് ലോഡ് ചെയ്യാനായില്ല. ഇന്റർനെറ്റിൽ കണക്റ്റ് ചെയ്ത് വീണ്ടും ശ്രമിക്കുക. നിങ്ങളുടെ യാത്ര ഈ ഫോണിൽ സുരക്ഷിതമാണ്.';
+
+  @override
+  String get videoRetry => 'വീണ്ടും ശ്രമിക്കുക';
+
+  @override
+  String get videoTooShort =>
+      'ഈ യാത്ര വീഡിയോയ്ക്ക് വളരെ ചെറുതാണ്. തുടക്കത്തിന്റെയും അവസാനത്തിന്റെയും ചുറ്റുമുള്ള ഭാഗം എപ്പോഴും ഒഴിവാക്കും.';
+
+  @override
+  String get videoLength => 'ദൈർഘ്യം';
+
+  @override
+  String get videoPhotos => 'വീഡിയോയിലെ ഫോട്ടോകൾ';
+
+  @override
+  String get videoPrivacy =>
+      'വീഡിയോ ഈ ഫോണിൽ തന്നെ ഉണ്ടാക്കുന്നു; നിങ്ങൾ പങ്കുവയ്ക്കുമ്പോൾ മാത്രമേ പുറത്തുപോകൂ. റൂട്ടിന്റെ ആകൃതിയും തീരവും ഫോട്ടോകളുടെ സമയവും കാണിക്കുന്നതിനാൽ ആളുകൾ സ്ഥലം തിരിച്ചറിഞ്ഞേക്കാം. ആദ്യത്തെയും അവസാനത്തെയും 300 മീറ്ററും സ്ഥലപ്പേരുകളും കോർഡിനേറ്റുകളും ഒഴിവാക്കും.';
+
+  @override
+  String get videoMake => 'വീഡിയോ ഉണ്ടാക്കി പങ്കുവയ്ക്കുക';
+
+  @override
+  String get videoShareAgain => 'വീഡിയോ പങ്കുവയ്ക്കുക';
+
+  @override
+  String get videoFailed =>
+      'വീഡിയോ ഉണ്ടാക്കാനായില്ല. ഫോണിൽ സ്ഥലമുണ്ടോ എന്ന് നോക്കി വീണ്ടും ശ്രമിക്കുക.';
+
+  @override
+  String get videoPreview =>
+      'വീഡിയോ പ്രിവ്യൂ. പ്ലേ ചെയ്യാനോ നിർത്താനോ ടാപ്പ് ചെയ്യുക.';
+
+  @override
+  String videoSeconds(String seconds) {
+    return '$seconds സെ.';
+  }
+
+  @override
+  String videoPhotosFit(String count) {
+    return 'ഒഴിവാക്കാൻ ഫോട്ടോയിൽ ടാപ്പ് ചെയ്യുക. ഈ ദൈർഘ്യത്തിൽ $count എണ്ണം ചേരും; മീനുകൾ ആദ്യം, യാത്രയിലുടനീളം.';
+  }
+
+  @override
+  String videoMaking(String percent) {
+    return 'വീഡിയോ ഉണ്ടാക്കുന്നു: $percent. Koooi തുറന്നുവയ്ക്കുക.';
+  }
 }

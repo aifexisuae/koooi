@@ -1,6 +1,9 @@
+import 'dart:io';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:path_provider/path_provider.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import 'app/app.dart';
@@ -9,6 +12,7 @@ import 'core/env.dart';
 import 'data/articles_api.dart';
 import 'data/catch_photos.dart';
 import 'data/checklist_api.dart';
+import 'data/recap_ground.dart';
 import 'data/regulations_api.dart';
 import 'data/community_api.dart';
 import 'data/conditions_api.dart';
@@ -28,6 +32,7 @@ import 'features/account/account_providers.dart';
 import 'features/account/auth_repository.dart';
 import 'features/trip/checklist_screens.dart';
 import 'features/regulations/regulations_screen.dart';
+import 'features/trip/recap_screen.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -98,6 +103,16 @@ Future<void> main() async {
         offlineTileStoreProvider.overrideWithValue(tiles),
         mapStyleLoaderProvider.overrideWithValue(
           OpenFreeMapStyleLoader(tiles, KoooiMapClient(tiles)),
+        ),
+        recapGroundLoaderProvider.overrideWithValue(
+          SatelliteGroundLoader(
+            tiles,
+            KoooiMapClient(tiles),
+            // The phone may clear this when it runs low on space.
+            cacheFolder: () async => Directory(
+              '${(await getApplicationCacheDirectory()).path}/satellite',
+            ).create(recursive: true),
+          ),
         ),
       ],
       child: const KoooiApp(),
