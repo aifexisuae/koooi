@@ -801,6 +801,7 @@
   "seaTitle": "लहरें और स्वेल",
   "waveHeight": "लहर की ऊँचाई",
   "forecastElsewhere": "आपका स्थान उपलब्ध नहीं है। ये जानकारी {place} की है।",
+  "forecastFor": "{place} का पूर्वानुमान",
   "placeDubai": "दुबई",
   "placeKochi": "कोच्चि",
   "videoCreate": "वीडियो स्टोरी बनाएँ",

@@ -801,6 +801,7 @@
   "seaTitle": "തിരമാലയും സ്വെല്ലും",
   "waveHeight": "തിരമാല ഉയരം",
   "forecastElsewhere": "നിങ്ങളുടെ സ്ഥാനം ലഭ്യമല്ല. ഈ വിവരങ്ങൾ {place} എന്ന സ്ഥലത്തിന്റേതാണ്.",
+  "forecastFor": "{place}: കാലാവസ്ഥാ പ്രവചനം",
   "placeDubai": "ദുബായ്",
   "placeKochi": "കൊച്ചി",
   "videoCreate": "വീഡിയോ സ്റ്റോറി ഉണ്ടാക്കുക",

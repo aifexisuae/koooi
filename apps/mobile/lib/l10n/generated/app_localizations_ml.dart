@@ -2808,6 +2808,11 @@ class AppLocalizationsMl extends AppLocalizations {
   }
 
   @override
+  String forecastFor(String place) {
+    return '$place: കാലാവസ്ഥാ പ്രവചനം';
+  }
+
+  @override
   String get placeDubai => 'ദുബായ്';
 
   @override

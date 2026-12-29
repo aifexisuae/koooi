@@ -2,6 +2,7 @@ import 'dart:math' as math;
 import 'dart:async';
 
 import 'package:koooi/data/device_location.dart';
+import 'package:koooi/data/place_namer.dart';
 import 'package:koooi/data/nav.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:koooi/app/providers.dart';
@@ -95,6 +96,18 @@ class FakeConditionsApi implements ConditionsApi {
       'district_name': 'Thiruvananthapuram',
     }),
   ];
+}
+
+class FakePlaceNamer implements PlaceNamer {
+  FakePlaceNamer(this.name);
+  final String? name;
+  final asked = <(double, double, String)>[];
+
+  @override
+  Future<String?> nameAt(double lat, double lng, String language) async {
+    asked.add((lat, lng, language));
+    return name;
+  }
 }
 
 class FakeDeviceLocation implements DeviceLocation {
@@ -320,7 +333,8 @@ void main() {
     expect(api.asked.length, greaterThan(before));
   });
 
-  testWidgets('Today abroad says near you', (tester) async {
+  testWidgets('Today names the place the forecast is for', (tester) async {
+    final namer = FakePlaceNamer('Al Bateen, Abu Dhabi');
     await pumpKoooi(
       tester,
       overrides: [
@@ -328,11 +342,53 @@ void main() {
           FakeConditionsApi({'conditions.open_meteo'}),
         ),
         deviceLocationProvider.overrideWithValue(
-          FakeDeviceLocation(at: (lat: 51.5, lng: -0.12)),
+          FakeDeviceLocation(at: (lat: 24.45678, lng: 54.34567)),
+        ),
+        placeNamerProvider.overrideWithValue(namer),
+      ],
+    );
+    expect(find.text('Al Bateen, Abu Dhabi'), findsOneWidget);
+    expect(find.text('Forecast for Al Bateen, Abu Dhabi'), findsOneWidget);
+    // Only the rough position is looked up.
+    expect(namer.asked.toSet(), {(24.46, 54.35, 'en')});
+  });
+
+  testWidgets('A place without a name shows its rough position', (
+    tester,
+  ) async {
+    await pumpKoooi(
+      tester,
+      overrides: [
+        conditionsApiProvider.overrideWithValue(
+          FakeConditionsApi({'conditions.open_meteo'}),
+        ),
+        deviceLocationProvider.overrideWithValue(
+          FakeDeviceLocation(at: (lat: 51.52, lng: -0.12)),
         ),
       ],
     );
-    expect(find.text('Near you'), findsOneWidget);
+    expect(find.text('Near \u206651.5°, -0.1°\u2069'), findsOneWidget);
+  });
+
+  test('Place names skip blanks and repeats', () {
+    expect(placeNameFrom(['', 'Abu Dhabi', 'Abu Dhabi']), 'Abu Dhabi');
+    expect(
+      placeNameFrom(['Al Bateen', 'Abu Dhabi', 'Abu Dhabi Emirate']),
+      'Al Bateen, Abu Dhabi',
+    );
+    expect(placeNameFrom(['', null, ' ']), isNull);
+  });
+
+  testWidgets('The time on Today moves on', (tester) async {
+    var clock = DateTime(2026, 12, 7, 6, 30);
+    await pumpKoooi(tester, clock: () => clock);
+    String when() =>
+        tester.widget<Text>(find.byKey(const Key('tideWhen'))).data!;
+    expect(when(), contains('6:30'));
+    clock = DateTime(2026, 12, 7, 8, 15);
+    await tester.pump(const Duration(minutes: 1));
+    await tester.pumpAndSettle();
+    expect(when(), contains('8:15'));
   });
 
   testWidgets('Today offers settings when location is blocked', (tester) async {

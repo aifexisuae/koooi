@@ -4905,6 +4905,12 @@ abstract class AppLocalizations {
   /// **'Your position isn\'t available. These readings are for {place}.'**
   String forecastElsewhere(String place);
 
+  /// No description provided for @forecastFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Forecast for {place}'**
+  String forecastFor(String place);
+
   /// No description provided for @placeDubai.
   ///
   /// In en, this message translates to:

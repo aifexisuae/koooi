@@ -11,6 +11,7 @@ import '../../data/conditions_api.dart';
 import '../../data/data_providers.dart';
 import '../../data/local_db.dart';
 import '../../data/device_location.dart';
+import '../../data/place_namer.dart';
 import '../../design/tokens.g.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../../prototype/moon.dart';
@@ -48,6 +49,7 @@ class TodayScreen extends ConsumerStatefulWidget {
 
 class _TodayScreenState extends ConsumerState<TodayScreen> {
   Timer? _timer;
+  Timer? _clock;
   AppLifecycleListener? _lifecycle;
   DateTime _lastRefresh = DateTime.now();
 
@@ -55,11 +57,17 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
   void initState() {
     super.initState();
     _timer = Timer.periodic(TodayScreen.refreshEvery, (_) => _refresh());
+    // The time shown as "now" moves on, and catches up on coming back.
+    _clock = Timer.periodic(
+      const Duration(minutes: 1),
+      (_) => ref.invalidate(nowProvider),
+    );
     // Coming back to the app refreshes only if the data is a few minutes
     // old: closing a system dialog (permission, location accuracy) also
     // "resumes" the app and must not open the dialog again in a loop.
     _lifecycle = AppLifecycleListener(
       onResume: () {
+        ref.invalidate(nowProvider);
         if (DateTime.now().difference(_lastRefresh) >= _resumeGap) _refresh();
       },
     );
@@ -73,6 +81,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
   @override
   void dispose() {
     _timer?.cancel();
+    _clock?.cancel();
     _lifecycle?.dispose();
     super.dispose();
   }
@@ -82,6 +91,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
     _lastRefresh = DateTime.now();
     ref.invalidate(devicePositionProvider);
     ref.invalidate(districtAtProvider);
+    ref.invalidate(placeNameProvider);
     ref.invalidate(liveConditionsProvider);
     ref.invalidate(conditionsAtProvider);
     ref.invalidate(advisoriesProvider);
@@ -279,9 +289,9 @@ class _Source extends StatelessWidget {
   }
 }
 
-/// Where Today is for: the phone's district, "near you" abroad, or a
-/// tap-to-allow hint when location is off. Before any position, the
-/// prototype keeps its sample district.
+/// Where Today is for: the name of the phone's place, or a tap-to-allow hint when
+/// location is off. Before any position, the prototype keeps its sample
+/// district.
 class _HereLocationPill extends ConsumerWidget {
   const _HereLocationPill();
 
@@ -290,7 +300,6 @@ class _HereLocationPill extends ConsumerWidget {
     final l = AppLocalizations.of(context);
     final locale = Localizations.localeOf(context);
     final fix = ref.watch(devicePositionProvider).value;
-    final district = ref.watch(locatedDistrictProvider).value;
     if (fix == null) {
       return _LocationPill(l.locationFinding);
     }
@@ -322,7 +331,7 @@ class _HereLocationPill extends ConsumerWidget {
       );
     }
     return _LocationPill(
-      district == null ? l.nearYou : l.nearDistrict(district.name),
+      hereName(context, ref) ?? l.nearYou,
       key: const Key('locationHere'),
       icon: Icons.my_location,
     );
@@ -368,6 +377,8 @@ class _LocationPill extends StatelessWidget {
         Flexible(
           child: Text(
             text,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
             style: const TextStyle(
               color: Colors.white,
               fontWeight: FontWeight.w600,
