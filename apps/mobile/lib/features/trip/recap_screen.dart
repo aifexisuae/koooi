@@ -9,7 +9,6 @@ import 'package:share_plus/share_plus.dart';
 import '../../data/catch_photos.dart';
 import '../../data/data_providers.dart';
 import '../../data/local_db.dart';
-import '../../data/map_tiles.dart';
 import '../../data/nav.dart';
 import '../../data/nav_providers.dart';
 import '../../data/recap_ground.dart';
@@ -91,7 +90,7 @@ class _RecapBodyState extends ConsumerState<_RecapBody>
   late final List<String> _photoPaths;
   final _left = <String>{};
   final _images = <String, ui.Image>{};
-  var _ground = const <GroundLayer>[];
+  var _ground = const RecapGround([], '');
   var _length = defaultRecapLength;
   var _stage = _Stage.loading;
   var _started = false;
@@ -143,7 +142,7 @@ class _RecapBodyState extends ConsumerState<_RecapBody>
   }
 
   void _freeImages() {
-    for (final g in _ground) {
+    for (final g in _ground.layers) {
       g.dispose();
     }
     for (final i in _images.values) {
@@ -169,7 +168,7 @@ class _RecapBodyState extends ConsumerState<_RecapBody>
       final geo = RecapGeometry(_route, const []);
       final ground = await loader.load(geo.frame, geo.half);
       if (!mounted) {
-        for (final g in ground) {
+        for (final g in ground.layers) {
           g.dispose();
         }
         return;
@@ -238,7 +237,7 @@ class _RecapBodyState extends ConsumerState<_RecapBody>
       lengthS: length,
       duration: _end.difference(track.startedAt),
       distanceM: metres,
-      ground: _ground,
+      ground: _ground.layers,
       photos: _images,
       texts: (
         title: l.videoTripTitle,
@@ -248,7 +247,7 @@ class _RecapBodyState extends ConsumerState<_RecapBody>
         catchesLabel: l.tripCatches,
         catches: '${_catches.length}',
         madeWith: l.videoMadeWith,
-        attribution: openFreeMapAttribution,
+        attribution: _ground.attribution,
         clock: tripClock,
         distance: (m) => '${fmt.number(m / 1000)} km',
       ),

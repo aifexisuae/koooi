@@ -1,6 +1,9 @@
+import 'dart:io';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:path_provider/path_provider.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import 'app/app.dart';
@@ -102,7 +105,14 @@ Future<void> main() async {
           OpenFreeMapStyleLoader(tiles, KoooiMapClient(tiles)),
         ),
         recapGroundLoaderProvider.overrideWithValue(
-          OpenFreeMapGroundLoader(tiles, KoooiMapClient(tiles)),
+          SatelliteGroundLoader(
+            tiles,
+            KoooiMapClient(tiles),
+            // The phone may clear this when it runs low on space.
+            cacheFolder: () async => Directory(
+              '${(await getApplicationCacheDirectory()).path}/satellite',
+            ).create(recursive: true),
+          ),
         ),
       ],
       child: const KoooiApp(),

@@ -5,9 +5,12 @@ import 'dart:ui' as ui;
 
 import 'package:drift/drift.dart' show Value;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
 import 'package:koooi/app/providers.dart';
 import 'package:koooi/data/data_providers.dart';
 import 'package:koooi/data/local_db.dart';
+import 'package:koooi/data/map_tiles.dart';
 import 'package:koooi/data/recap_ground.dart';
 import 'package:koooi/data/trip_recap.dart';
 import 'package:koooi/data/video_encoder.dart';
@@ -51,10 +54,10 @@ class _FakeGround implements RecapGroundLoader {
   double? half;
 
   @override
-  Future<List<GroundLayer>> load(GroundFrame frame, double routeHalf) async {
+  Future<RecapGround> load(GroundFrame frame, double routeHalf) async {
     if (!online) throw Exception('offline');
     half = routeHalf;
-    return const [];
+    return const RecapGround([], '© map');
   }
 }
 
@@ -119,6 +122,62 @@ void main() {
       shapes[MapShape.water]!.getBounds(),
       const Rect.fromLTRB(0.25, 0.25, 0.75, 0.75),
     );
+  });
+
+  group('satellite ground', () {
+    late Directory dir;
+    late Uint8List picture;
+    setUp(() async {
+      dir = Directory.systemTemp.createTempSync('koooi');
+      final rec = ui.PictureRecorder();
+      Canvas(rec).drawColor(const Color(0xFFCCBB99), BlendMode.src);
+      final image = await rec.endRecording().toImage(4, 4);
+      final data = await image.toByteData(format: ui.ImageByteFormat.png);
+      picture = data!.buffer.asUint8List();
+    });
+    tearDown(() => dir.deleteSync(recursive: true));
+
+    Future<(RecapGround, int)> load({required bool online}) async {
+      var asked = 0;
+      final client = MockClient((r) async {
+        if (r.url.host == openFreeMapHost) {
+          return r.url.path == '/planet'
+              ? http.Response(
+                  '{"tiles":["https://$openFreeMapHost/planet/w/{z}/{x}/{y}.pbf"]}',
+                  200,
+                )
+              : http.Response('', 204);
+        }
+        asked++;
+        return online
+            ? http.Response.bytes(picture, 200)
+            : http.Response('busy', 429);
+      });
+      final ground = await SatelliteGroundLoader(
+        OfflineTileStore(() async => dir),
+        client,
+        cacheFolder: () async => dir,
+      ).load(GroundFrame(25, 55), 2000);
+      for (final l in ground.layers) {
+        l.dispose();
+      }
+      return (ground, asked);
+    }
+
+    test('credits the pictures and keeps them on the phone', () async {
+      final (first, asked) = await load(online: true);
+      expect(first.layers, hasLength(3));
+      expect(first.attribution, contains('EOX IT Services GmbH'));
+      expect(first.attribution, contains('OpenStreetMap'));
+      expect(asked, greaterThan(0));
+      expect((await load(online: true)).$2, 0);
+    });
+
+    test('uses the drawn map when the pictures are not available', () async {
+      final (ground, _) = await load(online: false);
+      expect(ground.layers, hasLength(3));
+      expect(ground.attribution, openFreeMapAttribution);
+    });
   });
 
   test('ground positions match their square', () {

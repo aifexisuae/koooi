@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 import 'dart:math' as math;
 import 'dart:typed_data';
 import 'dart:ui' as ui;
@@ -68,113 +69,234 @@ enum MapShape { water, green, sand, road }
 /// Shapes of one tile, in tile units (0 to 1 across the tile).
 typedef TileShapes = Map<MapShape, ui.Path>;
 
-/// Loads the tiles a video needs and draws them into [GroundLayer]s.
-abstract class RecapGroundLoader {
-  /// Far then near layers. Throws when the map can't be reached.
-  Future<List<GroundLayer>> load(GroundFrame frame, double routeHalf);
+/// The ground for one video, and the credit its sources ask for.
+class RecapGround {
+  const RecapGround(this.layers, this.attribution);
+  final List<GroundLayer> layers;
+  final String attribution;
 }
 
-class OpenFreeMapGroundLoader implements RecapGroundLoader {
-  OpenFreeMapGroundLoader(this.store, this.client);
+/// Loads the tiles a video needs and draws them into [GroundLayer]s.
+abstract class RecapGroundLoader {
+  /// Widest layer first. Throws when the map can't be reached.
+  Future<RecapGround> load(GroundFrame frame, double routeHalf);
+}
+
+/// Satellite pictures of the whole world without clouds: Sentinel-2
+/// cloudless 2016 by EOX. The 2016 edition is CC BY 4.0, so it may be used in
+/// videos people share as long as the credit is shown. Later editions are not
+/// for commercial use: don't switch without a licence.
+const _satelliteUrl =
+    'https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g';
+const satelliteAttribution =
+    'EOxCloudless https://cloudless.eox.at by EOX IT Services GmbH '
+    '(Contains modified Copernicus Sentinel data 2016), CC BY 4.0';
+
+/// Satellite pictures with the coastline from the app's own map
+/// (OpenFreeMap); just the drawn map when the pictures can't be loaded.
+class SatelliteGroundLoader implements RecapGroundLoader {
+  SatelliteGroundLoader(this.store, this.client, {this.cacheFolder});
   final OfflineTileStore store;
   final http.Client client;
 
-  /// Enough for a sharp coast without a long download.
-  static const maxTilesPerLayer = 48;
-  static const _px = 2560;
+  /// Keeps satellite tiles on the phone, to go easy on the free server.
+  final Future<Directory> Function()? cacheFolder;
 
   @override
-  Future<List<GroundLayer>> load(GroundFrame frame, double routeHalf) async {
+  Future<RecapGround> load(GroundFrame frame, double routeHalf) async {
     final template = await store.tileTemplate(client);
     if (template == null) throw Exception('map not reachable');
-    // Far enough out that the coast on the horizon is there too.
-    final far = await _layer(frame, math.max(routeHalf * 6, 60000), template);
-    final near = await _layer(frame, routeHalf * 1.5 + 1000, template);
-    return [far, near];
+    final cache = await cacheFolder?.call();
+    // Wide enough for the horizon, then sharper around the route.
+    final sizes = [
+      (half: math.max(routeHalf * 12, 90000.0), px: 2048),
+      (half: math.max(routeHalf * 4, 20000.0), px: 2048),
+      (half: routeHalf * 1.2 + 2500, px: 3072),
+    ];
+    final layers = <GroundLayer>[];
+    var satellite = true;
+    try {
+      for (final s in sizes) {
+        final shapes = await _shapes(frame, s.half, template);
+        final pictures = satellite
+            ? await _pictures(frame, s.half, cache)
+            : null;
+        if (pictures == null) satellite = false;
+        layers.add(
+          await drawGround(
+            frame,
+            s.half,
+            shapes.zoom,
+            shapes.tiles,
+            px: s.px,
+            satellite: pictures,
+          ),
+        );
+        for (final i in pictures?.tiles.values ?? const <ui.Image>[]) {
+          i.dispose();
+        }
+      }
+    } on Object {
+      for (final l in layers) {
+        l.dispose();
+      }
+      rethrow;
+    }
+    return RecapGround(
+      layers,
+      satellite
+          ? '$satelliteAttribution · $openFreeMapAttribution'
+          : openFreeMapAttribution,
+    );
   }
 
-  Future<GroundLayer> _layer(
+  /// The tiles covering the square at the sharpest zoom that needs at most
+  /// [most] of them.
+  static ({int zoom, List<(int, int)> keys}) _cover(
+    GroundFrame frame,
+    double half,
+    int most,
+  ) {
+    final a = frame.square(half);
+    ({int zoom, List<(int, int)> keys})? best;
+    for (var z = 4; z <= 13; z++) {
+      final keys = [
+        for (final k in tilesInArea(
+          south: a.south,
+          west: a.west,
+          north: a.north,
+          east: a.east,
+          minZoom: z,
+          maxZoom: z,
+        ))
+          (k.x, k.y),
+      ];
+      if (best != null && keys.length > most) break;
+      best = (zoom: z, keys: keys);
+    }
+    return best!;
+  }
+
+  /// Runs [job] for every key, a few at a time.
+  static Future<void> _each(
+    List<(int, int)> keys,
+    int parallel,
+    Future<void> Function((int, int)) job,
+  ) async {
+    var next = 0;
+    Future<void> worker() async {
+      while (next < keys.length) {
+        await job(keys[next++]);
+      }
+    }
+
+    await Future.wait([for (var i = 0; i < parallel; i++) worker()]);
+  }
+
+  Future<({int zoom, Map<(int, int), TileShapes> tiles})> _shapes(
     GroundFrame frame,
     double half,
     String template,
   ) async {
-    final a = frame.square(half);
-    var zoom = 4;
-    for (var z = 4; z <= 13; z++) {
-      final n = countTiles(
-        south: a.south,
-        west: a.west,
-        north: a.north,
-        east: a.east,
-        minZoom: z,
-        maxZoom: z,
-      );
-      if (n > maxTilesPerLayer) break;
-      zoom = z;
-    }
-    final keys = tilesInArea(
-      south: a.south,
-      west: a.west,
-      north: a.north,
-      east: a.east,
-      minZoom: zoom,
-      maxZoom: zoom,
-    ).toList();
+    final area = _cover(frame, half, 48);
     final tiles = <(int, int), TileShapes>{};
-    var next = 0;
     // OpenFreeMap asks for at most 4 requests at a time.
-    Future<void> worker() async {
-      while (next < keys.length) {
-        final k = keys[next++];
-        final res = await client
-            .get(
-              Uri.parse(
-                template
-                    .replaceAll('{z}', '${k.z}')
-                    .replaceAll('{x}', '${k.x}')
-                    .replaceAll('{y}', '${k.y}'),
-              ),
-            )
-            .timeout(const Duration(seconds: 20));
-        if (res.statusCode == 200) {
-          tiles[(k.x, k.y)] = readTileShapes(res.bodyBytes);
-        } else if (res.statusCode != 204 && res.statusCode != 404) {
-          throw http.ClientException('map tile ${res.statusCode}');
-        }
+    await _each(area.keys, 4, (k) async {
+      final res = await client
+          .get(
+            Uri.parse(
+              template
+                  .replaceAll('{z}', '${area.zoom}')
+                  .replaceAll('{x}', '${k.$1}')
+                  .replaceAll('{y}', '${k.$2}'),
+            ),
+          )
+          .timeout(const Duration(seconds: 20));
+      if (res.statusCode == 200) {
+        tiles[k] = readTileShapes(res.bodyBytes);
+      } else if (res.statusCode != 204 && res.statusCode != 404) {
+        throw http.ClientException('map tile ${res.statusCode}');
       }
-    }
+    });
+    return (zoom: area.zoom, tiles: tiles);
+  }
 
-    await Future.wait([for (var i = 0; i < 4; i++) worker()]);
-    return drawGround(frame, half, zoom, tiles, px: _px);
+  /// Null when any picture is missing: a patchwork looks worse than the
+  /// drawn map.
+  Future<SatelliteTiles?> _pictures(
+    GroundFrame frame,
+    double half,
+    Directory? cache,
+  ) async {
+    final area = _cover(frame, half, 170);
+    final tiles = <(int, int), ui.Image>{};
+    try {
+      await _each(area.keys, 6, (k) async {
+        final name = '${area.zoom}_${k.$1}_${k.$2}.jpg';
+        final file = cache == null ? null : File('${cache.path}/$name');
+        Uint8List bytes;
+        if (file != null && file.existsSync()) {
+          bytes = await file.readAsBytes();
+        } else {
+          final res = await client
+              .get(Uri.parse('$_satelliteUrl/${area.zoom}/${k.$2}/${k.$1}.jpg'))
+              .timeout(const Duration(seconds: 20));
+          if (res.statusCode != 200) {
+            throw http.ClientException('satellite tile ${res.statusCode}');
+          }
+          bytes = res.bodyBytes;
+        }
+        final codec = await ui.instantiateImageCodec(bytes);
+        tiles[k] = (await codec.getNextFrame()).image;
+        codec.dispose();
+        // Only kept once it is known to be a picture.
+        if (file != null && !file.existsSync()) await file.writeAsBytes(bytes);
+      });
+      return (zoom: area.zoom, tiles: tiles);
+    } on Exception {
+      for (final i in tiles.values) {
+        i.dispose();
+      }
+      return null;
+    }
   }
 }
 
-/// Land seen from above: sand, green areas and main roads, with a pale
-/// shallow-water edge along the coast.
+typedef SatelliteTiles = ({int zoom, Map<(int, int), ui.Image> tiles});
+
+/// Ground seen from above. With [satellite], the real pictures: solid on
+/// land, see-through where the sea is deep so the video's waves show. Without,
+/// drawn land: sand, green areas and main roads, with a pale shallow-water
+/// edge along the coast.
 Future<GroundLayer> drawGround(
   GroundFrame frame,
   double half,
   int zoom,
   Map<(int, int), TileShapes> tiles, {
   int px = 2560,
+  SatelliteTiles? satellite,
 }) async {
   final size = px.toDouble();
   final scale = size / (2 * half);
   final n = 1 << zoom;
-  final rec = ui.PictureRecorder();
-  final c = ui.Canvas(rec);
-  final bounds = ui.Rect.fromLTWH(0, 0, size, size);
-  c.saveLayer(bounds, ui.Paint());
-  for (final MapEntry(key: (x, y), value: shapes) in tiles.entries) {
+  // Whole pixels, so there are no hairline gaps between tiles.
+  ui.Rect box(int x, int y, int n) {
     final tl = frame.fromWorld(x / n, y / n);
     final br = frame.fromWorld((x + 1) / n, (y + 1) / n);
-    // Whole pixels, so there are no hairline gaps between tiles.
-    final r = ui.Rect.fromLTRB(
+    return ui.Rect.fromLTRB(
       ((tl.dx + half) * scale).roundToDouble(),
       ((half - tl.dy) * scale).roundToDouble(),
       ((br.dx + half) * scale).roundToDouble(),
       ((half - br.dy) * scale).roundToDouble(),
     );
+  }
+
+  final rec = ui.PictureRecorder();
+  final c = ui.Canvas(rec);
+  final bounds = ui.Rect.fromLTWH(0, 0, size, size);
+  c.saveLayer(bounds, ui.Paint());
+  for (final MapEntry(key: (x, y), value: shapes) in tiles.entries) {
+    final r = box(x, y, n);
     if (!r.overlaps(bounds) || r.isEmpty) continue;
     c.save();
     c.clipRect(r, doAntiAlias: false);
@@ -205,20 +327,64 @@ Future<GroundLayer> drawGround(
 
   final rec2 = ui.PictureRecorder();
   final c2 = ui.Canvas(rec2);
-  // Shallow water glows along the coast, wider first.
-  for (final (blur, alpha) in const [(26.0, 0.55), (8.0, 0.75)]) {
-    c2.drawImage(
-      land,
-      ui.Offset.zero,
+  if (satellite != null) {
+    final sn = 1 << satellite.zoom;
+    void pictures() {
+      for (final MapEntry(key: (x, y), value: i) in satellite.tiles.entries) {
+        c2.drawImageRect(
+          i,
+          ui.Rect.fromLTWH(0, 0, i.width.toDouble(), i.height.toDouble()),
+          box(x, y, sn),
+          ui.Paint()
+            ..filterQuality = ui.FilterQuality.medium
+            // Bright desert is close to white in the pictures; bring it down
+            // so white text and the route stay readable.
+            ..colorFilter = const ui.ColorFilter.mode(
+              ui.Color(0xFFE2DDD6),
+              ui.BlendMode.modulate,
+            ),
+        );
+      }
+    }
+
+    // Deep water is near black in the pictures. Let it through as the video's
+    // own blue sea with waves, and keep what is lighter: shallows, reefs and
+    // sandbanks, a little brighter.
+    c2.saveLayer(
+      bounds,
       ui.Paint()
-        ..imageFilter = ui.ImageFilter.blur(sigmaX: blur, sigmaY: blur)
-        ..colorFilter = ui.ColorFilter.mode(
-          KoooiTokens.colorAqua500.withValues(alpha: alpha),
-          ui.BlendMode.srcIn,
-        ),
+        ..colorFilter = const ui.ColorFilter.matrix([
+          1.5, 0, 0, 0, 0, //
+          0, 1.5, 0, 0, 0, //
+          0, 0, 1.5, 0, 0, //
+          0, 1.6, 0.8, 0, -89, //
+        ]),
     );
+    pictures();
+    c2.restore();
+    // The same pictures again, only where there is land.
+    c2.saveLayer(bounds, ui.Paint());
+    c2.drawImage(land, ui.Offset.zero, ui.Paint());
+    c2.saveLayer(bounds, ui.Paint()..blendMode = ui.BlendMode.srcIn);
+    pictures();
+    c2.restore();
+    c2.restore();
+  } else {
+    // Shallow water glows along the coast, wider first.
+    for (final (blur, alpha) in const [(26.0, 0.55), (8.0, 0.75)]) {
+      c2.drawImage(
+        land,
+        ui.Offset.zero,
+        ui.Paint()
+          ..imageFilter = ui.ImageFilter.blur(sigmaX: blur, sigmaY: blur)
+          ..colorFilter = ui.ColorFilter.mode(
+            KoooiTokens.colorAqua500.withValues(alpha: alpha),
+            ui.BlendMode.srcIn,
+          ),
+      );
+    }
+    c2.drawImage(land, ui.Offset.zero, ui.Paint());
   }
-  c2.drawImage(land, ui.Offset.zero, ui.Paint());
   final pic2 = rec2.endRecording();
   final img = await pic2.toImage(px, px);
   pic2.dispose();

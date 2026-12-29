@@ -90,8 +90,12 @@ class RecapGeometry {
     // Close enough to feel fast, never so close that a long trip races past.
     final extent = half * 2;
     final pace = flyS == 0 ? 0.0 : length / flyS * 1.2;
-    flyDistance = math.max(extent * 0.28, pace).clamp(500.0, extent + 500);
-    wideDistance = extent * 2.2 + 600;
+    // Satellite detail is about 10 m; any closer and it only gets blurry.
+    flyDistance = math.max(
+      math.max(extent * 0.28, pace).clamp(500.0, extent + 500),
+      3000,
+    );
+    wideDistance = math.max(extent * 2.2 + 600, flyDistance);
     final far = path.reduce(
       (a, b) => (a - path.first).distance > (b - path.first).distance ? a : b,
     );
@@ -774,8 +778,8 @@ class RecapPainter {
     _text(
       canvas,
       x.attribution,
-      const Offset(360, 1248),
-      size: 17,
+      const Offset(360, 1240),
+      size: 14.5,
       alpha: 0.85,
     );
   }
