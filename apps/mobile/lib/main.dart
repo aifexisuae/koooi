@@ -7,6 +7,7 @@ import 'app/app.dart';
 import 'app/providers.dart';
 import 'core/env.dart';
 import 'data/articles_api.dart';
+import 'data/catch_photos.dart';
 import 'data/checklist_api.dart';
 import 'data/regulations_api.dart';
 import 'data/community_api.dart';
@@ -30,6 +31,8 @@ import 'features/regulations/regulations_screen.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
+  await initPhotoFolder();
 
   // Sign-in needs Supabase settings from env.json; without them the app runs
   // in guest mode and the account screen says sign-in is not available yet.

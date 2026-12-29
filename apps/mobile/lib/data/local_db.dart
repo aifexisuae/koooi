@@ -303,6 +303,12 @@ class LocalDb extends _$LocalDb {
         TracksCompanion(endedAt: Value(at), distanceM: Value(distanceM)),
       );
 
+  /// Marks a track as still being recorded.
+  Future<void> reopenTrack(int id) =>
+      (update(tracks)..where((t) => t.id.equals(id))).write(
+        const TracksCompanion(endedAt: Value(null)),
+      );
+
   Stream<List<Track>> watchTracks() => (select(
     tracks,
   )..orderBy([(t) => OrderingTerm.desc(t.startedAt)])).watch();

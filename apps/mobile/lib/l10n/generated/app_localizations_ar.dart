@@ -2709,4 +2709,65 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get gearPickDate => 'اختر تاريخًا';
+
+  @override
+  String get tripShareTitle => 'شارك هذه الرحلة';
+
+  @override
+  String get tripShareCommunity => 'انشر في المجتمع';
+
+  @override
+  String get tripShareApps => 'شارك مع الصور';
+
+  @override
+  String get tripShareIntro =>
+      'منشورات المجتمع نصية فقط حاليًا. تُرسل الصور عبر تطبيق آخر مثل واتساب. لا يُرفق مسارك أبدًا.';
+
+  @override
+  String get tripShareNote =>
+      'يُنشر هذا النص والمنطقة فقط. يبقى مسارك وصورك وموقعك الدقيق على هذا الهاتف.';
+
+  @override
+  String tripShareText(String duration, String distance, String catches) {
+    return 'رحلة صيدي: $duration ساعة، $distance، الصيد: $catches.';
+  }
+
+  @override
+  String get tripLast => 'رحلتك الأخيرة';
+
+  @override
+  String get tripAll => 'كل الرحلات';
+
+  @override
+  String get tripInterrupted => 'لم تُنهَ هذه الرحلة';
+
+  @override
+  String get tripInterruptedBody =>
+      'أُغلق Koooi أثناء التسجيل. كل ما سُجّل حتى ذلك الحين محفوظ. تابع، أو احفظ الرحلة كمنتهية.';
+
+  @override
+  String get tripResume => 'تابع التسجيل';
+
+  @override
+  String get tripFinish => 'احفظها كمنتهية';
+
+  @override
+  String get tripGpsWeak => 'إشارة GPS ضعيفة، لا يُسجَّل المسار الآن';
+
+  @override
+  String get seaTitle => 'الأمواج والموج المتضخم';
+
+  @override
+  String get waveHeight => 'ارتفاع الموج';
+
+  @override
+  String forecastElsewhere(String place) {
+    return 'موقعك غير متاح. هذه القراءات لـ $place.';
+  }
+
+  @override
+  String get placeDubai => 'دبي';
+
+  @override
+  String get placeKochi => 'كوتشي';
 }

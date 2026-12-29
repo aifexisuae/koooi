@@ -80,7 +80,7 @@ class TracksScreen extends ConsumerWidget {
                       ),
                   ],
                 ),
-                onTap: () => _trackAction(context, ref, t, 'show'),
+                onTap: () => _trackAction(context, ref, t, 'summary'),
               ),
             ),
           const SizedBox(height: KoooiTokens.space4),

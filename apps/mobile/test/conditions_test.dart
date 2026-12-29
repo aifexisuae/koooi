@@ -712,12 +712,14 @@ void main() {
       tester.getTopLeft(find.byKey(const Key('swellHeight'))).dy,
       greaterThan(tester.getTopLeft(find.byKey(const Key('hourTimeline'))).dy),
     );
-    expect(find.text('0.8 m'), findsWidgets);
+    // The full wave height leads (what a boat feels); swell is its part.
+    expect(find.textContaining('1.2 m · 3.9 ft'), findsOneWidget);
+    expect(find.textContaining('Swell height'), findsOneWidget);
     expect(find.text('9 s'), findsOneWidget);
     expect(find.byKey(const Key('swellArrow')), findsOneWidget);
     expect(find.text('NW'), findsWidgets);
 
-    // All 16 days, each with its highest swell.
+    // All 16 days, each with its highest waves.
     await tester.scrollUntilVisible(
       find.byKey(const Key('forecastDay-0')),
       200,
@@ -741,12 +743,12 @@ void main() {
       expect(dayTop, inInclusiveRange(top, top + 2 * 76.0));
     }
 
-    // Day 9 is the last the wave model reaches; day 13 has no swell.
+    // Day 9 is the last the wave model reaches; day 13 has none.
     await showDay(8);
     expect(
       find.descendant(
         of: find.byKey(const Key('forecastDay-8')),
-        matching: find.text('1.7 m'),
+        matching: find.text('1.4 m'),
       ),
       findsOneWidget,
     );

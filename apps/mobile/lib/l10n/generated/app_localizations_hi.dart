@@ -2734,4 +2734,65 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get gearPickDate => 'तारीख चुनें';
+
+  @override
+  String get tripShareTitle => 'यह यात्रा साझा करें';
+
+  @override
+  String get tripShareCommunity => 'कम्युनिटी में पोस्ट करें';
+
+  @override
+  String get tripShareApps => 'तस्वीरों के साथ साझा करें';
+
+  @override
+  String get tripShareIntro =>
+      'कम्युनिटी पोस्ट में अभी सिर्फ़ लिखा हुआ जाता है। तस्वीरें WhatsApp जैसे दूसरे ऐप से भेजें। आपका रास्ता कभी शामिल नहीं होता।';
+
+  @override
+  String get tripShareNote =>
+      'सिर्फ़ यह लिखा हुआ और ज़िला पोस्ट होगा। आपका रास्ता, तस्वीरें और सटीक स्थान इसी फ़ोन में रहेंगे।';
+
+  @override
+  String tripShareText(String duration, String distance, String catches) {
+    return 'मेरी मछली पकड़ने की यात्रा: $duration घंटे, $distance, पकड़: $catches.';
+  }
+
+  @override
+  String get tripLast => 'आपकी पिछली यात्रा';
+
+  @override
+  String get tripAll => 'सभी यात्राएँ';
+
+  @override
+  String get tripInterrupted => 'यह यात्रा समाप्त नहीं की गई';
+
+  @override
+  String get tripInterruptedBody =>
+      'रिकॉर्डिंग के दौरान Koooi बंद हो गया। तब तक का सब कुछ सुरक्षित है। जारी रखें, या यात्रा को पूरी हुई मानकर सहेजें।';
+
+  @override
+  String get tripResume => 'रिकॉर्डिंग जारी रखें';
+
+  @override
+  String get tripFinish => 'पूरी हुई मानकर सहेजें';
+
+  @override
+  String get tripGpsWeak => 'GPS कमज़ोर है, अभी रिकॉर्ड नहीं हो रहा';
+
+  @override
+  String get seaTitle => 'लहरें और स्वेल';
+
+  @override
+  String get waveHeight => 'लहर की ऊँचाई';
+
+  @override
+  String forecastElsewhere(String place) {
+    return 'आपका स्थान उपलब्ध नहीं है। ये जानकारी $place की है।';
+  }
+
+  @override
+  String get placeDubai => 'दुबई';
+
+  @override
+  String get placeKochi => 'कोच्चि';
 }

@@ -176,12 +176,20 @@ class _OffshorePanelState extends ConsumerState<OffshorePanel> {
                             backgroundColor: KoooiTokens.danger,
                           ),
                           onPressed: () async {
+                            final id = rec.trackId;
+                            final router = GoRouter.of(context);
                             await ref
                                 .read(trackRecorderProvider.notifier)
                                 .stop();
                             if (context.mounted) {
                               ScaffoldMessenger.of(context).showSnackBar(
-                                SnackBar(content: Text(l.trackSaved)),
+                                SnackBar(
+                                  content: Text(l.trackSaved),
+                                  action: SnackBarAction(
+                                    label: l.tripSummaryTitle,
+                                    onPressed: () => router.push('/trip/$id'),
+                                  ),
+                                ),
                               );
                             }
                           },

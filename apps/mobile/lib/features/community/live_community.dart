@@ -171,16 +171,8 @@ class _LiveCommunityScreenState extends ConsumerState<LiveCommunityScreen> {
 
   Future<void> _compose() async {
     final l = AppLocalizations.of(context);
-    final posted = await showModalBottomSheet<bool>(
-      context: context,
-      isScrollControlled: true,
-      builder: (context) => _ComposeSheet(
-        api: _api,
-        locale: _locale,
-        hereDistrict: ref.read(locatedDistrictProvider).value?.code,
-      ),
-    );
-    if (posted ?? false) {
+    final posted = await composeStory(context, ref);
+    if (posted) {
       _say(l.communityStoryPosted);
       await _load();
     }
@@ -560,12 +552,37 @@ class _CommentsSheetState extends State<_CommentsSheet> {
   }
 }
 
+/// Opens the box for writing a story, starting with [text]. True once posted.
+Future<bool> composeStory(
+  BuildContext context,
+  WidgetRef ref, {
+  String text = '',
+  String? note,
+}) async {
+  final api = ref.read(communityApiProvider);
+  if (api == null) return false;
+  final posted = await showModalBottomSheet<bool>(
+    context: context,
+    isScrollControlled: true,
+    builder: (context) => _ComposeSheet(
+      api: api,
+      locale: Localizations.localeOf(context).languageCode,
+      hereDistrict: ref.read(locatedDistrictProvider).value?.code,
+      text: text,
+      note: note,
+    ),
+  );
+  return posted ?? false;
+}
+
 /// A text story for one district's feed.
 class _ComposeSheet extends StatefulWidget {
   const _ComposeSheet({
     required this.api,
     required this.locale,
     this.hereDistrict,
+    this.text = '',
+    this.note,
   });
   final CommunityApi api;
   final String locale;
@@ -573,12 +590,18 @@ class _ComposeSheet extends StatefulWidget {
   /// District the phone is in, preselected when it is in the list.
   final String? hereDistrict;
 
+  /// What the text box starts with.
+  final String text;
+
+  /// Said above the button, such as what stays private.
+  final String? note;
+
   @override
   State<_ComposeSheet> createState() => _ComposeSheetState();
 }
 
 class _ComposeSheetState extends State<_ComposeSheet> {
-  final _text = TextEditingController();
+  late final _text = TextEditingController(text: widget.text);
   List<DistrictChoice>? _districts;
   String? _district;
   bool _busy = false;
@@ -661,6 +684,10 @@ class _ComposeSheetState extends State<_ComposeSheet> {
             decoration: InputDecoration(hintText: l.newPostHint),
             onChanged: (_) => setState(() {}),
           ),
+          if (widget.note != null) ...[
+            const SizedBox(height: KoooiTokens.space2),
+            Text(widget.note!, style: Theme.of(context).textTheme.bodySmall),
+          ],
           const SizedBox(height: KoooiTokens.space3),
           FilledButton(
             key: const Key('storyPost'),
