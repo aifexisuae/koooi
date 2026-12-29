@@ -133,7 +133,10 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
           label: isToday ? null : l.planChecklistForDay,
           note: l.planTripNote(
             fmt.date(date),
-            forecastPlace(context, ref)?.name ?? l.planMyLocation,
+            // Saved with the checklist, so never finer than the district.
+            place?.label ??
+                ref.watch(locatedDistrictProvider).value?.name ??
+                l.planMyLocation,
           ),
         ),
       ],
