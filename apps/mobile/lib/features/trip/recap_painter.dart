@@ -261,10 +261,13 @@ class RecapPainter {
     final off = look - boat;
     final reach = distance * 0.22;
     if (off.distance > reach) look = boat + off * (reach / off.distance);
+    final heading = g.startHeading - 0.45 + 1.1 * t / story.lengthS;
+    // The wide view sits a little high, clear of the numbers below it.
+    final wide = Offset(math.sin(heading), math.cos(heading)) * (-0.3 * g.half);
     return RecapCamera(
-      target: Offset.lerp(Offset.zero, look, close)!,
+      target: Offset.lerp(wide, look, close)!,
       distance: distance,
-      heading: g.startHeading - 0.45 + 1.1 * t / story.lengthS,
+      heading: heading,
       pitch: ui.lerpDouble(0.98, 0.56, close)!,
     );
   }
@@ -697,7 +700,8 @@ class RecapPainter {
         ..shader = ui.Gradient.linear(
           const Offset(0, 960),
           const Offset(0, 1280),
-          const [Color(0x00031830), Color(0xCC031830)],
+          const [Color(0x00031830), Color(0x99031830), Color(0xD9031830)],
+          const [0, 0.4, 1],
         ),
     );
 
@@ -778,8 +782,9 @@ class RecapPainter {
     _text(
       canvas,
       x.attribution,
-      const Offset(360, 1240),
-      size: 14.5,
+      const Offset(360, 1234),
+      size: 14,
+      maxLines: 3,
       alpha: 0.85,
     );
   }
@@ -857,6 +862,7 @@ class RecapPainter {
     bool ltr = false,
     bool pill = false,
     double maxW = 640,
+    int maxLines = 2,
   }) {
     if (alpha <= 0.01) return;
     // Arabic reads right to left; everything here is centred.
@@ -875,15 +881,19 @@ class RecapPainter {
               ? null
               : [
                   Shadow(
-                    color: Color.fromRGBO(3, 24, 48, 0.55 * alpha),
-                    blurRadius: 10,
+                    color: Color.fromRGBO(3, 24, 48, 0.7 * alpha),
+                    blurRadius: 14,
+                  ),
+                  Shadow(
+                    color: Color.fromRGBO(3, 24, 48, 0.45 * alpha),
+                    blurRadius: 3,
                   ),
                 ],
         ),
       ),
       textAlign: TextAlign.center,
       textDirection: rtl ? TextDirection.rtl : TextDirection.ltr,
-      maxLines: 2,
+      maxLines: maxLines,
       ellipsis: '…',
     )..layout(maxWidth: maxW);
     final r = Rect.fromCenter(center: center, width: p.width, height: p.height);

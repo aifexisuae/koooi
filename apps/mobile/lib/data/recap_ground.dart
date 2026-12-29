@@ -116,7 +116,7 @@ class SatelliteGroundLoader implements RecapGroundLoader {
     final layers = <GroundLayer>[];
     var satellite = true;
     try {
-      for (final s in sizes) {
+      for (final (i, s) in sizes.indexed) {
         final shapes = await _shapes(frame, s.half, template);
         final pictures = satellite
             ? await _pictures(frame, s.half, cache)
@@ -130,6 +130,8 @@ class SatelliteGroundLoader implements RecapGroundLoader {
             shapes.tiles,
             px: s.px,
             satellite: pictures,
+            // The sharper layer inside this one, drawn on top of it.
+            innerHalf: i + 1 < sizes.length ? sizes[i + 1].half : null,
           ),
         );
         for (final i in pictures?.tiles.values ?? const <ui.Image>[]) {
@@ -275,6 +277,7 @@ Future<GroundLayer> drawGround(
   Map<(int, int), TileShapes> tiles, {
   int px = 2560,
   SatelliteTiles? satellite,
+  double? innerHalf,
 }) async {
   final size = px.toDouble();
   final scale = size / (2 * half);
@@ -347,25 +350,65 @@ Future<GroundLayer> drawGround(
       }
     }
 
+    // Sea of the layers must not add up where they overlap, or their square
+    // edges show: each fades out just where the wider one fades in.
+    void square(ui.Canvas c, double half, ui.BlendMode mode) {
+      final side = half * 2 * scale * 0.9;
+      c.saveLayer(bounds, ui.Paint()..blendMode = mode);
+      c.drawRect(
+        ui.Rect.fromCenter(center: bounds.center, width: side, height: side),
+        ui.Paint()
+          ..maskFilter = ui.MaskFilter.blur(
+            ui.BlurStyle.normal,
+            half * scale * 0.03,
+          ),
+      );
+      c.restore();
+    }
+
     // Deep water is near black in the pictures. Let it through as the video's
     // own blue sea with waves, and keep what is lighter: shallows, reefs and
     // sandbanks, a little brighter.
+    c2.saveLayer(bounds, ui.Paint());
     c2.saveLayer(
       bounds,
       ui.Paint()
         ..colorFilter = const ui.ColorFilter.matrix([
-          1.5, 0, 0, 0, 0, //
-          0, 1.5, 0, 0, 0, //
-          0, 0, 1.5, 0, 0, //
-          0, 1.6, 0.8, 0, -89, //
+          1.2, 0, 0, 0, 0, //
+          0, 1.2, 0, 0, 0, //
+          0, 0, 1.2, 0, 0, //
+          0, 2.0, 1.0, 0, -165, //
         ]),
     );
     pictures();
     c2.restore();
-    // The same pictures again, only where there is land.
+    square(c2, half, ui.BlendMode.dstIn);
+    if (innerHalf != null) square(c2, innerHalf, ui.BlendMode.dstOut);
+    c2.restore();
+    // The same pictures again, only where there is land. Land built after
+    // the pictures were taken is still water in them: water is much bluer
+    // than it is red, unlike ground, trees or shade, and becomes plain sand.
     c2.saveLayer(bounds, ui.Paint());
-    c2.drawImage(land, ui.Offset.zero, ui.Paint());
-    c2.saveLayer(bounds, ui.Paint()..blendMode = ui.BlendMode.srcIn);
+    c2.drawImage(
+      land,
+      ui.Offset.zero,
+      ui.Paint()
+        ..colorFilter = const ui.ColorFilter.mode(
+          ui.Color(0xFFC9BA98),
+          ui.BlendMode.srcIn,
+        ),
+    );
+    c2.saveLayer(
+      bounds,
+      ui.Paint()
+        ..blendMode = ui.BlendMode.srcATop
+        ..colorFilter = const ui.ColorFilter.matrix([
+          1, 0, 0, 0, 0, //
+          0, 1, 0, 0, 0, //
+          0, 0, 1, 0, 0, //
+          21, -7.35, -13.65, 0, 507, //
+        ]),
+    );
     pictures();
     c2.restore();
     c2.restore();
