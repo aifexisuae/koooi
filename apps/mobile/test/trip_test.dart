@@ -21,7 +21,7 @@ import 'test_app.dart';
 NavFix _fix(double lat, double lng, int s) => NavFix(
   lat: lat,
   lng: lng,
-  at: DateTime(2026, 12, 15, 6, 0, s),
+  at: DateTime.now().add(Duration(seconds: s)),
   accuracyM: 5,
 );
 
@@ -80,6 +80,19 @@ void main() {
       expect(find.byKey(const Key('tripLive')), findsOneWidget);
       expect(gps.backgroundRequested, isTrue);
       expect(find.text('Waiting for GPS…'), findsOneWidget);
+
+      // Yesterday's position, which iOS sends first, is not part of the trip.
+      gps.fixes.add(
+        NavFix(
+          lat: 9,
+          lng: 76,
+          at: DateTime.now().subtract(const Duration(hours: 5)),
+          accuracyM: 5,
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('0.0 km'), findsOneWidget);
+      expect(await db.select(db.trackPoints).get(), isEmpty);
 
       // About 1.85 km north (one minute of latitude).
       gps.fixes.add(_fix(9.6, 76.4, 1));
@@ -271,12 +284,7 @@ void main() {
       expect(find.byKey(const Key('tripLive')), findsOneWidget);
       expect(gps.backgroundRequested, isTrue);
       gps.fixes.add(
-        NavFix(
-          lat: 25.3 + 3 / 60,
-          lng: 55,
-          at: DateTime(2026, 12, 15, 8),
-          accuracyM: 5,
-        ),
+        NavFix(lat: 25.3 + 3 / 60, lng: 55, at: DateTime.now(), accuracyM: 5),
       );
       await tester.pumpAndSettle();
       expect(find.text('5.6 km'), findsOneWidget);

@@ -165,8 +165,10 @@ const worstTrackAccuracyM = 50.0;
 class TrackRecorder extends Notifier<Recording?> {
   ProviderSubscription<AsyncValue<NavFix>>? _sub;
   NavFix? _last;
+  DateTime? _listeningSince;
 
   static const _minMoveM = 15.0;
+  static const _oldestFirstFix = Duration(seconds: 30);
   static const _maxGap = Duration(minutes: 1);
   static const _worstAccuracyM = worstTrackAccuracyM;
 
@@ -225,6 +227,7 @@ class TrackRecorder extends Notifier<Recording?> {
   }
 
   void _listen() {
+    _listeningSince = DateTime.now();
     ref.read(backgroundGpsProvider.notifier).set(true);
     // On the container, not `ref.listen`: Riverpod pauses a provider's own
     // subscriptions while no visible widget watches it, which stopped the
@@ -239,6 +242,12 @@ class TrackRecorder extends Notifier<Recording?> {
     final rec = state;
     if (rec == null) return;
     if ((fix.accuracyM ?? 0) > _worstAccuracyM) return;
+    // The phone hands over its last known position first, which can be hours
+    // old: it is not part of this trip.
+    final since = _listeningSince;
+    if (since != null && fix.at.isBefore(since.subtract(_oldestFirstFix))) {
+      return;
+    }
     final last = _last;
     var step = 0.0;
     if (last != null) {

@@ -22,7 +22,7 @@ NavFix fix(
 }) => NavFix(
   lat: lat,
   lng: lng,
-  at: DateTime(2026, 12, 12, 6, 0, s),
+  at: DateTime.now().add(Duration(seconds: s)),
   accuracyM: 5,
   speedMs: speed,
   courseDeg: course,
