@@ -16,6 +16,7 @@ import '../../data/nav_providers.dart';
 import '../../design/tokens.g.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../../ui/labels.dart';
+import 'map_sheet.dart';
 import 'offshore.dart';
 
 /// One marker on the real map: a public place or one of the angler's own
@@ -64,13 +65,17 @@ class TileMapView extends ConsumerStatefulWidget {
     required this.selectedId,
     required this.onSelect,
     this.selectedCard,
+    this.topInset = 0,
   });
   final List<MapPin> pins;
   final String? selectedId;
   final ValueChanged<MapPin?> onSelect;
 
-  /// The card for the tapped pin, shown above the offshore panel.
+  /// The card for the tapped pin, shown in the sheet.
   final Widget? selectedCard;
+
+  /// Space covered by the search bar floating over the map.
+  final double topInset;
 
   @override
   ConsumerState<TileMapView> createState() => _TileMapViewState();
@@ -305,21 +310,15 @@ class _TileMapViewState extends ConsumerState<TileMapView> {
                       point: LatLng(p.lat, p.lng),
                       width: KoooiTokens.touchTargetMin,
                       height: KoooiTokens.touchTargetMin,
-                      alignment: Alignment.topCenter,
                       child: Semantics(
                         button: true,
                         label: p.label,
                         child: GestureDetector(
                           key: Key('tilePin-${p.id}'),
                           onTap: () => onSelect(p),
-                          child: Icon(
-                            p.private ? Icons.lock : Icons.location_on,
-                            size: p.id == widget.selectedId ? 40 : 32,
-                            color: p.id == widget.selectedId
-                                ? KoooiTokens.danger
-                                : p.private
-                                ? palette.secondary
-                                : palette.primary,
+                          child: _PinBadge(
+                            private: p.private,
+                            selected: p.id == widget.selectedId,
                           ),
                         ),
                       ),
@@ -361,24 +360,27 @@ class _TileMapViewState extends ConsumerState<TileMapView> {
               // Visible attribution, as the tile providers require.
               Align(
                 alignment: Alignment.topLeft,
-                child: ColoredBox(
-                  color: const Color(0xCCFFFFFF),
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 6,
-                      vertical: 2,
-                    ),
-                    child: Text(
-                      [
-                        hasStyle
-                            ? openFreeMapAttribution
-                            : '© OpenStreetMap contributors',
-                        if (overlays.depth) 'GEBCO',
-                        if (overlays.seamarks) 'OpenSeaMap',
-                      ].join(' · '),
-                      style: const TextStyle(
-                        fontSize: 10,
-                        color: KoooiTokens.colorNeutral900,
+                child: Padding(
+                  padding: EdgeInsets.only(top: widget.topInset),
+                  child: ColoredBox(
+                    color: const Color(0xCCFFFFFF),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 6,
+                        vertical: 2,
+                      ),
+                      child: Text(
+                        [
+                          hasStyle
+                              ? openFreeMapAttribution
+                              : '© OpenStreetMap contributors',
+                          if (overlays.depth) 'GEBCO',
+                          if (overlays.seamarks) 'OpenSeaMap',
+                        ].join(' · '),
+                        style: const TextStyle(
+                          fontSize: 10,
+                          color: KoooiTokens.colorNeutral900,
+                        ),
                       ),
                     ),
                   ),
@@ -388,7 +390,7 @@ class _TileMapViewState extends ConsumerState<TileMapView> {
           ),
           // Map tools, top right.
           Positioned(
-            top: 28,
+            top: widget.topInset + 28,
             right: 12,
             child: Column(
               children: [
@@ -413,12 +415,6 @@ class _TileMapViewState extends ConsumerState<TileMapView> {
                       zoom: _map.camera.zoom,
                     );
                   },
-                ),
-                _MapTool(
-                  key: const Key('tracksButton'),
-                  icon: Icons.route_outlined,
-                  tooltip: l.tracksTitle,
-                  onPressed: () => openTracks(context),
                 ),
                 if (rec != null && rec.points.isNotEmpty)
                   _MapTool(
@@ -446,23 +442,13 @@ class _TileMapViewState extends ConsumerState<TileMapView> {
             ),
           ),
           Positioned(
-            left: KoooiTokens.space3,
-            right: KoooiTokens.space3,
-            bottom: KoooiTokens.space3,
+            left: 0,
+            right: 0,
+            bottom: 0,
             child: Directionality(
-              // The panel reads in the app language; only the map is LTR.
+              // The sheet reads in the app language; only the map is LTR.
               textDirection: appDirection,
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  if (widget.selectedCard != null) ...[
-                    widget.selectedCard!,
-                    const SizedBox(height: KoooiTokens.space2),
-                  ],
-                  const OffshorePanel(),
-                ],
-              ),
+              child: MapSheet(selectedCard: widget.selectedCard),
             ),
           ),
         ],
@@ -502,6 +488,40 @@ class _BoatMarker extends StatelessWidget {
         size: 34,
         color: p.primary,
         shadows: const [Shadow(blurRadius: 4, color: Colors.white)],
+      ),
+    );
+  }
+}
+
+/// Round pin: a lock for the angler's own spots, a hook for public places.
+class _PinBadge extends StatelessWidget {
+  const _PinBadge({required this.private, required this.selected});
+  final bool private;
+  final bool selected;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.palette;
+    final size = selected ? 44.0 : 36.0;
+    return Center(
+      child: Container(
+        width: size,
+        height: size,
+        decoration: BoxDecoration(
+          color: selected
+              ? KoooiTokens.danger
+              : private
+              ? p.secondary
+              : p.primary,
+          shape: BoxShape.circle,
+          border: Border.all(color: Colors.white, width: 3),
+          boxShadow: const [BoxShadow(blurRadius: 6, color: Colors.black26)],
+        ),
+        child: Icon(
+          private ? Icons.lock : Icons.phishing,
+          size: size * 0.5,
+          color: Colors.white,
+        ),
       ),
     );
   }

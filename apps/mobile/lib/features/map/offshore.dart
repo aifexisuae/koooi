@@ -32,7 +32,10 @@ const _ltr = TextDirection.ltr;
 /// course, distance and bearing to the target, and the record, mark and
 /// SOS buttons. Large type for reading on a moving boat in sun.
 class OffshorePanel extends ConsumerStatefulWidget {
-  const OffshorePanel({super.key});
+  const OffshorePanel({super.key, this.instruments = true});
+
+  /// Position, speed and course above the buttons.
+  final bool instruments;
 
   @override
   ConsumerState<OffshorePanel> createState() => _OffshorePanelState();
@@ -77,22 +80,13 @@ class _OffshorePanelState extends ConsumerState<OffshorePanel> {
 
     final speed = fix?.speedKnots;
     final course = fix?.courseDeg;
-    return Material(
+    return KeyedSubtree(
       key: const Key('offshorePanel'),
-      elevation: 6,
-      color: KoooiTokens.colorWhite,
-      borderRadius: BorderRadius.circular(KoooiTokens.radiusXl),
-      child: Padding(
-        padding: const EdgeInsetsDirectional.fromSTEB(
-          KoooiTokens.space4,
-          KoooiTokens.space3,
-          KoooiTokens.space4,
-          KoooiTokens.space3,
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (widget.instruments) ...[
             InkWell(
               key: const Key('navPosition'),
               borderRadius: BorderRadius.circular(KoooiTokens.radiusMd),
@@ -158,72 +152,72 @@ class _OffshorePanelState extends ConsumerState<OffshorePanel> {
               _TargetRow(target: target, fix: fix),
             ],
             const SizedBox(height: KoooiTokens.space3),
-            Row(
-              children: [
-                Expanded(
-                  child: rec == null
-                      ? FilledButton.tonalIcon(
-                          key: const Key('trackStart'),
-                          onPressed: () => ref
-                              .read(trackRecorderProvider.notifier)
-                              .start(_trackName(DateTime.now())),
-                          icon: const Icon(Icons.fiber_manual_record),
-                          label: Text(l.trackStart, maxLines: 1),
-                        )
-                      : FilledButton.icon(
-                          key: const Key('trackStop'),
-                          style: FilledButton.styleFrom(
-                            backgroundColor: KoooiTokens.danger,
-                          ),
-                          onPressed: () async {
-                            final id = rec.trackId;
-                            final router = GoRouter.of(context);
-                            await ref
-                                .read(trackRecorderProvider.notifier)
-                                .stop();
-                            if (context.mounted) {
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                SnackBar(
-                                  content: Text(l.trackSaved),
-                                  action: SnackBarAction(
-                                    label: l.tripSummaryTitle,
-                                    onPressed: () => router.push('/trip/$id'),
-                                  ),
-                                ),
-                              );
-                            }
-                          },
-                          icon: const Icon(Icons.stop),
-                          label: Text(l.trackStop, maxLines: 1),
-                        ),
-                ),
-                const SizedBox(width: KoooiTokens.space2),
-                IconButton.filledTonal(
-                  key: const Key('markSpot'),
-                  tooltip: l.waypointMark,
-                  onPressed: fix == null ? null : () => _mark(fix),
-                  icon: const Icon(Icons.add_location_alt_outlined),
-                ),
-                const SizedBox(width: KoooiTokens.space2),
-                FilledButton(
-                  key: const Key('sosButton'),
-                  style: FilledButton.styleFrom(
-                    backgroundColor: KoooiTokens.danger,
-                    padding: const EdgeInsets.symmetric(horizontal: 20),
-                  ),
-                  onPressed: () => showSosSheet(context),
-                  child: Text(
-                    l.sosButton,
-                    style: const TextStyle(
-                      fontWeight: FontWeight.w900,
-                      letterSpacing: 1,
-                    ),
-                  ),
-                ),
-              ],
-            ),
           ],
-        ),
+          Row(
+            children: [
+              Expanded(
+                child: rec == null
+                    ? FilledButton.tonalIcon(
+                        key: const Key('trackStart'),
+                        onPressed: () => ref
+                            .read(trackRecorderProvider.notifier)
+                            .start(_trackName(DateTime.now())),
+                        icon: const Icon(Icons.fiber_manual_record),
+                        label: Text(l.trackStart, maxLines: 1),
+                      )
+                    : FilledButton.icon(
+                        key: const Key('trackStop'),
+                        style: FilledButton.styleFrom(
+                          backgroundColor: KoooiTokens.danger,
+                        ),
+                        onPressed: () async {
+                          final id = rec.trackId;
+                          final router = GoRouter.of(context);
+                          await ref.read(trackRecorderProvider.notifier).stop();
+                          if (context.mounted) {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(
+                                content: Text(l.trackSaved),
+                                // Goes by itself, so it never stays over SOS.
+                                persist: false,
+                                action: SnackBarAction(
+                                  label: l.tripSummaryTitle,
+                                  onPressed: () => router.push('/trip/$id'),
+                                ),
+                              ),
+                            );
+                          }
+                        },
+                        icon: const Icon(Icons.stop),
+                        label: Text(l.trackStop, maxLines: 1),
+                      ),
+              ),
+              const SizedBox(width: KoooiTokens.space2),
+              IconButton.filledTonal(
+                key: const Key('markSpot'),
+                tooltip: l.waypointMark,
+                onPressed: fix == null ? null : () => _mark(fix),
+                icon: const Icon(Icons.add_location_alt_outlined),
+              ),
+              const SizedBox(width: KoooiTokens.space2),
+              FilledButton(
+                key: const Key('sosButton'),
+                style: FilledButton.styleFrom(
+                  backgroundColor: KoooiTokens.danger,
+                  padding: const EdgeInsets.symmetric(horizontal: 20),
+                ),
+                onPressed: () => showSosSheet(context),
+                child: Text(
+                  l.sosButton,
+                  style: const TextStyle(
+                    fontWeight: FontWeight.w900,
+                    letterSpacing: 1,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ],
       ),
     );
   }

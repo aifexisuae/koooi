@@ -3153,6 +3153,66 @@ abstract class AppLocalizations {
   /// **'Duration'**
   String get tripDuration;
 
+  /// No description provided for @mapModeFishing.
+  ///
+  /// In en, this message translates to:
+  /// **'Fishing'**
+  String get mapModeFishing;
+
+  /// No description provided for @mapModeBoating.
+  ///
+  /// In en, this message translates to:
+  /// **'Boating'**
+  String get mapModeBoating;
+
+  /// No description provided for @mapModeWeather.
+  ///
+  /// In en, this message translates to:
+  /// **'Weather'**
+  String get mapModeWeather;
+
+  /// No description provided for @mapMySpots.
+  ///
+  /// In en, this message translates to:
+  /// **'My spots'**
+  String get mapMySpots;
+
+  /// No description provided for @mapMySpotsNote.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =0{None saved yet. Press and hold the map to add one.} one{1 place, only you can see it} other{{n} places, only you can see them}}'**
+  String mapMySpotsNote(int n);
+
+  /// No description provided for @mapWeatherHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Forecast for your position now.'**
+  String get mapWeatherHere;
+
+  /// No description provided for @mapWeatherNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No forecast right now. Try again when online.'**
+  String get mapWeatherNone;
+
+  /// No description provided for @mapTide.
+  ///
+  /// In en, this message translates to:
+  /// **'Tide'**
+  String get mapTide;
+
+  /// No description provided for @mapSheetMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Show more'**
+  String get mapSheetMore;
+
+  /// No description provided for @mapSheetLess.
+  ///
+  /// In en, this message translates to:
+  /// **'Show less'**
+  String get mapSheetLess;
+
   /// No description provided for @mapLayers.
   ///
   /// In en, this message translates to:

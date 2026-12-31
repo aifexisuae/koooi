@@ -9,6 +9,7 @@ import '../../design/tokens.g.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../../ui/labels.dart';
 import '../../ui/brand.dart';
+import 'map_sheet.dart';
 import 'tile_map_view.dart';
 
 /// Pins for the real map: published public places, then the angler's own
@@ -51,8 +52,7 @@ bool _matchesWater(String filter, String water) =>
 /// The live map (FR-02): search, water-type filter, public places and the
 /// angler's private spots on real tiles, a list view, and a card per pin.
 class LiveMap extends ConsumerStatefulWidget {
-  const LiveMap({super.key, required this.showList});
-  final bool showList;
+  const LiveMap({super.key});
 
   @override
   ConsumerState<LiveMap> createState() => _LiveMapState();
@@ -62,11 +62,16 @@ class _LiveMapState extends ConsumerState<LiveMap> {
   String _query = '';
   String? _water;
   String? _selectedId;
+  bool _list = false;
 
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final all = ref.watch(livePinsProvider);
+    final mine = ref.watch(showMySpotsProvider);
+    final all = [
+      for (final p in ref.watch(livePinsProvider))
+        if (mine || _list || !p.private) p,
+    ];
     final q = _query.toLowerCase();
     final pins = [
       for (final p in all)
@@ -77,25 +82,41 @@ class _LiveMapState extends ConsumerState<LiveMap> {
           p,
     ];
     final selected = pins.where((p) => p.id == _selectedId).firstOrNull;
-    return Column(
+    final search = Column(
+      mainAxisSize: MainAxisSize.min,
       children: [
         Padding(
-          padding: const EdgeInsetsDirectional.fromSTEB(
-            KoooiTokens.space4,
-            KoooiTokens.space2,
-            KoooiTokens.space4,
-            0,
+          padding: const EdgeInsetsDirectional.symmetric(
+            horizontal: KoooiTokens.space4,
           ),
-          child: TextField(
-            key: const Key('liveMapSearch'),
-            decoration: InputDecoration(
-              prefixIcon: const Icon(Icons.search),
-              hintText: l.mapSearchHint,
+          child: Material(
+            elevation: 4,
+            shadowColor: const Color(0x550F1B33),
+            color: KoooiTokens.colorWhite,
+            borderRadius: BorderRadius.circular(KoooiTokens.radiusX2xl),
+            child: TextField(
+              key: const Key('liveMapSearch'),
+              textAlignVertical: TextAlignVertical.center,
+              decoration: InputDecoration(
+                filled: false,
+                border: InputBorder.none,
+                enabledBorder: InputBorder.none,
+                focusedBorder: InputBorder.none,
+                prefixIcon: const Icon(Icons.search),
+                hintText: l.mapSearchHint,
+                hintMaxLines: 1,
+                suffixIcon: IconButton(
+                  key: const Key('mapListToggle'),
+                  tooltip: _list ? l.mapShowMap : l.mapShowList,
+                  icon: Icon(_list ? Icons.map_outlined : Icons.view_list),
+                  onPressed: () => setState(() => _list = !_list),
+                ),
+              ),
+              onChanged: (v) => setState(() {
+                _query = v.trim();
+                _selectedId = null;
+              }),
             ),
-            onChanged: (v) => setState(() {
-              _query = v.trim();
-              _selectedId = null;
-            }),
           ),
         ),
         SizedBox(
@@ -104,7 +125,7 @@ class _LiveMapState extends ConsumerState<LiveMap> {
             scrollDirection: Axis.horizontal,
             padding: const EdgeInsetsDirectional.symmetric(
               horizontal: KoooiTokens.space4,
-              vertical: KoooiTokens.space2,
+              vertical: KoooiTokens.space1,
             ),
             children: [
               _chip(l.filterAll, _water == null, () => _water = null),
@@ -117,26 +138,43 @@ class _LiveMapState extends ConsumerState<LiveMap> {
             ],
           ),
         ),
-        Expanded(
-          child: widget.showList
-              ? (pins.isEmpty
-                    ? ListView(
-                        padding: const EdgeInsetsDirectional.all(
-                          KoooiTokens.space4,
-                        ),
-                        children: [EmptyState(title: l.mapNoResults)],
-                      )
-                    : _PinList(pins: pins))
-              : TileMapView(
-                  key: const Key('realMap'),
-                  pins: pins,
-                  selectedId: _selectedId,
-                  onSelect: (p) => setState(() => _selectedId = p?.id),
-                  selectedCard: selected == null
-                      ? null
-                      : PinCard(pin: selected),
-                ),
+      ],
+    );
+    if (_list) {
+      return SafeArea(
+        bottom: false,
+        child: Column(
+          children: [
+            const SizedBox(height: KoooiTokens.space2),
+            search,
+            Expanded(
+              child: pins.isEmpty
+                  ? ListView(
+                      padding: const EdgeInsetsDirectional.all(
+                        KoooiTokens.space4,
+                      ),
+                      children: [EmptyState(title: l.mapNoResults)],
+                    )
+                  : _PinList(pins: pins),
+            ),
+          ],
         ),
+      );
+    }
+    final top = MediaQuery.paddingOf(context).top + KoooiTokens.space2;
+    return Stack(
+      children: [
+        Positioned.fill(
+          child: TileMapView(
+            key: const Key('realMap'),
+            pins: pins,
+            topInset: top + 108,
+            selectedId: _selectedId,
+            onSelect: (p) => setState(() => _selectedId = p?.id),
+            selectedCard: selected == null ? null : PinCard(pin: selected),
+          ),
+        ),
+        PositionedDirectional(top: top, start: 0, end: 0, child: search),
       ],
     );
   }
@@ -154,7 +192,7 @@ class _LiveMapState extends ConsumerState<LiveMap> {
   );
 }
 
-/// The card shown above the map for the tapped pin.
+/// Details of the tapped pin, shown in the map's sheet.
 class PinCard extends ConsumerWidget {
   const PinCard({super.key, required this.pin});
   final MapPin pin;
@@ -162,12 +200,10 @@ class PinCard extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
-    return Card(
+    return KeyedSubtree(
       key: Key('pinCard-${pin.id}'),
-      elevation: 3,
-      color: KoooiTokens.colorWhite,
       child: Padding(
-        padding: const EdgeInsetsDirectional.all(KoooiTokens.space4),
+        padding: EdgeInsets.zero,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,
