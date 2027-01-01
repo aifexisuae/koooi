@@ -2982,4 +2982,87 @@ class AppLocalizationsHi extends AppLocalizations {
   String videoMaking(String percent) {
     return 'वीडियो बन रहा है: $percent. Koooi खुला रखें।';
   }
+
+  @override
+  String get diaryCollection => 'संग्रह';
+
+  @override
+  String collectionProgress(int caught, int total) {
+    return '$total में से $caught मछलियाँ पकड़ीं';
+  }
+
+  @override
+  String get collectionEverywhere => 'हर जगह';
+
+  @override
+  String get collectionAll => 'सभी';
+
+  @override
+  String get collectionCaught => 'पकड़ी हुई';
+
+  @override
+  String get collectionNotCaught => 'अभी नहीं पकड़ी';
+
+  @override
+  String get collectionSearch => 'मछली खोजें';
+
+  @override
+  String get collectionNoMatch => 'कोई मछली नहीं मिली.';
+
+  @override
+  String collectionCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count बार पकड़ी',
+      one: '1 बार पकड़ी',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String collectionNoPlace(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count कैच में जगह नहीं है, इसलिए वे केवल हर जगह में गिने जाते हैं.',
+      one: '1 कैच में जगह नहीं है, इसलिए वह केवल हर जगह में गिना जाता है.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get collectionFirst => 'पहली बार';
+
+  @override
+  String get collectionLatest => 'पिछली बार';
+
+  @override
+  String get collectionLongest => 'सबसे लंबी';
+
+  @override
+  String get collectionHeaviest => 'सबसे भारी';
+
+  @override
+  String get collectionLivesIn => 'रहने की जगह';
+
+  @override
+  String get collectionRelease => 'यह मछली दबाव में है। कृपया इसे छोड़ दें।';
+
+  @override
+  String get collectionSaved => 'ऑफ़लाइन. यह पिछली बार लोड हुआ संग्रह है.';
+
+  @override
+  String get collectionFailed => 'संग्रह लोड नहीं हुआ';
+
+  @override
+  String get collectionFailedBody => 'कनेक्शन जाँचें और फिर कोशिश करें.';
+
+  @override
+  String get collectionSignIn => 'मछली संग्रह शुरू करने के लिए साइन इन करें';
+
+  @override
+  String get collectionSignInBody =>
+      'आपकी पकड़ी हर किस्म की मछली एक कार्ड भरती है. इसे सिर्फ़ आप देख सकते हैं.';
 }

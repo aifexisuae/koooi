@@ -1118,5 +1118,27 @@
       "boat": "Boat",
       "other": "Other"
     }
+  },
+  "collectionPage": {
+    "title": "My fish collection",
+    "off": "The collection is not available yet.",
+    "progress": "{caught} of {total} fish caught",
+    "everywhere": "Everywhere",
+    "all": "All",
+    "caught": "Caught",
+    "notCaught": "Not caught yet",
+    "search": "Search fish",
+    "noMatch": "No fish match.",
+    "first": "First catch",
+    "latest": "Latest catch",
+    "longest": "Longest",
+    "heaviest": "Heaviest",
+    "failed": "Couldn't load your collection",
+    "failedBody": "Check your connection and try again.",
+    "count": "Catches: {count}",
+    "noPlace": "Catches with no place: {count}. They count only under Everywhere.",
+    "region": "Region",
+    "show": "Show",
+    "apply": "Apply"
   }
 }
