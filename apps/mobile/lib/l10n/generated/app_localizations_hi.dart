@@ -369,6 +369,10 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
+  String get rangeNote =>
+      'हवा और लहरें कई पूर्वानुमानों में सबसे कम से सबसे ज़्यादा तक दिखाई गई हैं। सबसे ज़्यादा के हिसाब से तैयारी करें; समुद्र इससे भी ज़्यादा उग्र हो सकता है।';
+
+  @override
   String get tideUnavailable => 'इस जगह के लिए ज्वार डेटा उपलब्ध नहीं है।';
 
   @override

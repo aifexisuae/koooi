@@ -62,3 +62,56 @@ test("a day when the sun does not rise or set has no times", () => {
     ["2027-03-01T06:58", "2027-03-01T16:55"],
   ]);
 });
+
+test("wind and waves carry the lowest and highest of several forecasts", () => {
+  const time = stamps(48, 60);
+  const flat = (v: number | null, n = 48) => time.map((_, i) => (i < n ? v : null));
+  const p = normaliseConditions(
+    {
+      current: { time: "2027-01-01T05:45", wind_speed_10m: 15 },
+      hourly: { time, wind_speed_10m: flat(12) },
+      daily: { time: ["2027-01-01", "2027-01-02"], wind_speed_10m_max: [16, 17] },
+    },
+    {
+      current: { wave_height: 0.6 },
+      hourly: { time, wave_height: flat(0.5) },
+      daily: { time: ["2027-01-01", "2027-01-02"], wave_height_max: [0.6, 0.6] },
+    },
+    new Date(START),
+    {
+      wind: { hourly: { time, wind_speed_10m_icon_seamless: flat(20), wind_speed_10m_gfs_seamless: flat(10, 30) } },
+      // All zeros is a land cell, not a calm sea.
+      wave: { hourly: { time, wave_height_ecmwf_wam025: flat(1.8), wave_height_ncep_gfswave025: flat(0) } },
+    },
+  );
+  assert.deepEqual([p.current.wind_kmh, p.current.wind_low_kmh, p.current.wind_high_kmh], [15, 10, 20]);
+  assert.deepEqual([p.marine?.wave_m, p.marine?.wave_low_m, p.marine?.wave_high_m], [0.6, 0.6, 1.8]);
+  assert.deepEqual([p.hourly[40].wind_low_kmh, p.hourly[40].wind_high_kmh], [12, 20]);
+  assert.deepEqual([p.hourly[3].wave_low_m, p.hourly[3].wave_high_m], [0.5, 1.8]);
+  assert.deepEqual([p.daily[0].wind_max_low_kmh, p.daily[0].wind_max_high_kmh], [10, 20]);
+  // The second day has only 6 hours of one forecast, which can't lower it.
+  assert.deepEqual([p.daily[1].wind_max_low_kmh, p.daily[1].wind_max_high_kmh], [17, 20]);
+  assert.equal(p.daily[1].wave_height_max_high_m, 1.8);
+
+  const short = normaliseConditions(
+    { daily: { time: ["2027-01-02"], wind_speed_10m_max: [17] }, hourly: { time, wind_speed_10m: flat(12) } },
+    null,
+    new Date(START),
+    { wind: { hourly: { time, wind_speed_10m_icon_seamless: flat(25, 30) } }, wave: null },
+  );
+  // A forecast that ends partway still raises the day to its highest hour.
+  assert.deepEqual([short.daily[0].wind_max_low_kmh, short.daily[0].wind_max_high_kmh], [17, 25]);
+});
+
+test("without the other forecasts the range is the default value", () => {
+  const time = stamps(24, 60);
+  const p = normaliseConditions(
+    { current: { wind_speed_10m: 9 }, hourly: { time, wind_speed_10m: time.map(() => 9) } },
+    null,
+    new Date(START),
+    { wind: null, wave: { hourly: { time, wave_height_ecmwf_wam: time.map(() => 1) } } },
+  );
+  assert.deepEqual([p.current.wind_low_kmh, p.current.wind_high_kmh], [9, 9]);
+  assert.equal(p.marine, null);
+  assert.equal(p.hourly[0].wave_high_m, null);
+});

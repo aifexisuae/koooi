@@ -32,6 +32,10 @@ const _ltr = TextDirection.ltr;
 /// Metres to feet, which many boat crews use for the sea.
 const metresToFeet = 3.28084;
 
+/// The same range in another unit.
+Spread? spreadTimes(Spread? s, double by) =>
+    s == null ? null : (low: s.low * by, high: s.high * by);
+
 /// km/h to knots.
 const _kmhToKn = 0.539957;
 
@@ -205,8 +209,9 @@ class ConditionsPanel extends StatelessWidget {
           key: const Key('metricWind'),
           icon: Icons.air,
           label: l.liveWind,
-          value: '${n(c.windKmh!)} km/h',
-          detail: '${n(c.windKmh! * _kmhToKn)} kn',
+          value: '${fmt.spread(c.windKmh, c.windSpread)} km/h',
+          detail:
+              '${fmt.spread(c.windKmh! * _kmhToKn, spreadTimes(c.windSpread, _kmhToKn))} kn',
           trailing: c.windDirDeg == null
               ? null
               : WindArrow(degrees: c.windDirDeg!, compact: true),
@@ -216,7 +221,7 @@ class ConditionsPanel extends StatelessWidget {
           key: const Key('metricWaves'),
           icon: Icons.waves,
           label: l.liveWaves,
-          value: '${n(c.waveM!, 1)} m',
+          value: '${fmt.spread(c.waveM, c.waveSpread, decimals: 1)} m',
           detail: c.wavePeriodS == null
               ? null
               : '${l.liveWavePeriod} ${n(c.wavePeriodS!)} s',
@@ -264,7 +269,7 @@ class ConditionsPanel extends StatelessWidget {
             c: c,
             today: today,
             now: now,
-            seaState: c.waveM == null ? null : seaStateKey(c.waveM!),
+            seaState: c.waveHighM == null ? null : seaStateKey(c.waveHighM!),
           ),
         if (showNow && tiles.isNotEmpty) ...[
           const SizedBox(height: KoooiTokens.space3),
@@ -323,6 +328,8 @@ class ConditionsPanel extends StatelessWidget {
           ),
         ],
         const SizedBox(height: KoooiTokens.space3),
+        if (c.hasSpread)
+          Text(l.rangeNote, key: const Key('rangeNote'), style: muted),
         if (c.tides.isNotEmpty) Text(l.liveTideNote, style: muted),
         if (c.sourceTime != null)
           Text(
@@ -505,7 +512,7 @@ class _SkyHero extends StatelessWidget {
                           ltr: true,
                           icon: Icons.air,
                           text:
-                              '${n(c.windKmh!)} km/h'
+                              '${fmt.spread(c.windKmh, c.windSpread)} km/h'
                               '${c.windDirDeg == null ? '' : ' ${compass(c.windDirDeg!)}'}',
                         ),
                       if (c.rainChancePct != null)
@@ -1084,7 +1091,9 @@ class _DayCard extends StatelessWidget {
     final d = day;
     String n(double? v, [int dp = 0]) =>
         v == null ? '–' : fmt.number(v, decimals: dp);
-    final seaM = d.waveMaxM ?? d.swellMaxM;
+    // The colour goes by the highest forecast: better to expect too much sea
+    // than too little.
+    final seaM = d.waveHighM ?? d.swellMaxM;
     final sea = seaM == null ? null : seaStateKey(seaM);
     final edge = sea == null
         ? KoooiTokens.colorNeutral300
@@ -1198,7 +1207,7 @@ class _DayCard extends StatelessWidget {
             ),
             const SizedBox(width: 10),
             SizedBox(
-              width: 54,
+              width: 64,
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.end,
@@ -1210,13 +1219,18 @@ class _DayCard extends StatelessWidget {
                       Icon(Icons.waves, size: 12, color: p.aqua700),
                       const SizedBox(width: 3),
                       Flexible(
-                        child: Text(
-                          seaM == null ? '–' : '${n(seaM, 1)} m',
-                          textDirection: _ltr,
-                          maxLines: 1,
-                          style: numbers.copyWith(
-                            fontSize: 13,
-                            fontWeight: FontWeight.w800,
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Text(
+                            seaM == null
+                                ? '–'
+                                : '${fmt.spread(d.waveMaxM ?? seaM, d.waveSpread, decimals: 1)} m',
+                            textDirection: _ltr,
+                            maxLines: 1,
+                            style: numbers.copyWith(
+                              fontSize: 13,
+                              fontWeight: FontWeight.w800,
+                            ),
                           ),
                         ),
                       ),
@@ -1434,7 +1448,11 @@ class HourlyStrip extends StatelessWidget {
                         else
                           Icon(Icons.air, size: 11, color: soft),
                         const SizedBox(width: 2),
-                        Text(n(h.windKmh), textDirection: _ltr, style: small),
+                        Text(
+                          fmt.spread(h.windKmh, h.windSpread),
+                          textDirection: _ltr,
+                          style: small,
+                        ),
                       ],
                     ),
                   ),
@@ -1446,7 +1464,7 @@ class HourlyStrip extends StatelessWidget {
                         Icon(Icons.waves, size: 11, color: soft),
                         const SizedBox(width: 2),
                         Text(
-                          '${n(sea, 1)} m',
+                          '${fmt.spread(sea, h.waveSpread, decimals: 1)} m',
                           textDirection: _ltr,
                           style: small,
                         ),
@@ -1536,9 +1554,13 @@ class SwellPanel extends StatelessWidget {
                               TextSpan(
                                 children: [
                                   TextSpan(
-                                    text: n(c.waveM ?? c.swellM, 1),
-                                    style: const TextStyle(
-                                      fontSize: 48,
+                                    text: fmt.spread(
+                                      c.waveM ?? c.swellM,
+                                      c.waveSpread,
+                                      decimals: 1,
+                                    ),
+                                    style: TextStyle(
+                                      fontSize: c.waveSpread == null ? 48 : 32,
                                       height: 1.1,
                                       fontWeight: FontWeight.w800,
                                       letterSpacing: -1.5,
@@ -1546,7 +1568,7 @@ class SwellPanel extends StatelessWidget {
                                   ),
                                   TextSpan(
                                     text:
-                                        ' m · ${n((c.waveM ?? c.swellM)! * metresToFeet, 1)} ft',
+                                        ' m · ${fmt.spread((c.waveM ?? c.swellM)! * metresToFeet, spreadTimes(c.waveSpread, metresToFeet), decimals: 1)}\u00a0ft',
                                     style: TextStyle(fontSize: 16, color: soft),
                                   ),
                                 ],

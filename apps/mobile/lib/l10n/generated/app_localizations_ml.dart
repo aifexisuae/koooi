@@ -373,6 +373,10 @@ class AppLocalizationsMl extends AppLocalizations {
   }
 
   @override
+  String get rangeNote =>
+      'കാറ്റും തിരമാലയും പല പ്രവചനങ്ങളിലെ ഏറ്റവും കുറഞ്ഞതു മുതൽ കൂടിയതു വരെ കാണിക്കുന്നു. കൂടിയതിന് തയ്യാറെടുക്കുക; കടൽ അതിലും പ്രക്ഷുബ്ധമാകാം.';
+
+  @override
   String get tideUnavailable => 'ഈ സ്ഥലത്തിന് വേലിയേറ്റ വിവരം ലഭ്യമല്ല.';
 
   @override

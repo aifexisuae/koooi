@@ -899,15 +899,22 @@ class HourReadings extends ConsumerWidget {
       (
         Icons.air,
         l.liveWind,
-        n(wind, ' km/h'),
+        fmt.spread(wind, r.windSpread, unit: ' km/h'),
         wind == null || r.windDirDeg == null ? null : compass(r.windDirDeg!),
       ),
       if (wave != null || c.waveM != null)
         (
           Icons.waves,
           l.liveWaves,
-          n(wave == null ? null : wave * metresToFeet, ' ft', 1),
-          wave == null ? null : n(wave, ' m', 1),
+          fmt.spread(
+            wave == null ? null : wave * metresToFeet,
+            spreadTimes(r.waveSpread, metresToFeet),
+            decimals: 1,
+            unit: ' ft',
+          ),
+          wave == null
+              ? null
+              : fmt.spread(wave, r.waveSpread, decimals: 1, unit: ' m'),
         ),
       (
         Icons.water_drop_outlined,
@@ -960,6 +967,9 @@ class _CardReadings extends StatelessWidget {
     final across = MediaQuery.textScalerOf(context).scale(14) > 18
         ? 2
         : items.length;
+    // A range takes more room than a single reading, so it gets more.
+    int share(String value) => value.length.clamp(6, 10);
+    final shares = items.fold(0, (sum, x) => sum + share(x.$3));
     final muted = theme.bodySmall?.copyWith(color: KoooiTokens.textMuted);
     return LayoutBuilder(
       key: const Key('hourReadings'),
@@ -967,8 +977,13 @@ class _CardReadings extends StatelessWidget {
         runSpacing: KoooiTokens.space3,
         children: [
           for (final (icon, label, value, more) in items)
-            SizedBox(
-              width: box.maxWidth / across,
+            Container(
+              width: across == 2
+                  ? box.maxWidth / 2
+                  : box.maxWidth * share(value) / shares,
+              padding: const EdgeInsetsDirectional.only(
+                end: KoooiTokens.space2,
+              ),
               child: Semantics(
                 label: [label, value, ?more].join(' '),
                 excludeSemantics: true,

@@ -314,6 +314,7 @@ class _Source extends StatelessWidget {
     final at = c.sourceTime;
     return Text(
       [
+        if (c.hasSpread) l.rangeNote,
         if (c.tides.isNotEmpty) l.liveTideNote,
         if (at != null) l.dataTime(Fmt(context).dateTime(at)),
         c.attribution,

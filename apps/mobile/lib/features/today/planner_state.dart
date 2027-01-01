@@ -265,6 +265,8 @@ final plannerTideProvider = Provider<List<(double, double)>>((ref) {
 class PlannerReadings {
   const PlannerReadings({
     this.windKmh,
+    this.windSpread,
+    this.waveSpread,
     this.windDirDeg,
     this.waveM,
     this.rainChancePct,
@@ -272,6 +274,8 @@ class PlannerReadings {
     this.weatherCode,
   });
   final double? windKmh;
+  final Spread? windSpread;
+  final Spread? waveSpread;
   final double? windDirDeg;
   final double? waveM;
   final double? rainChancePct;
@@ -292,6 +296,9 @@ final plannerReadingsProvider = Provider<PlannerReadings>((ref) {
   final live = ref.watch(plannerIsNowProvider) ? c : null;
   return PlannerReadings(
     windKmh: live?.windKmh ?? h?.windKmh,
+    // Each range goes with the reading it is shown for.
+    windSpread: live?.windKmh != null ? live!.windSpread : h?.windSpread,
+    waveSpread: live?.waveM != null ? live!.waveSpread : h?.waveSpread,
     windDirDeg: live?.windDirDeg ?? h?.windDirDeg,
     waveM: live?.waveM ?? h?.waveM,
     rainChancePct: h?.rainChancePct ?? live?.rainChancePct,

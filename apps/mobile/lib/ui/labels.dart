@@ -1,6 +1,7 @@
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../data/conditions_api.dart' show Spread;
 import '../l10n/generated/app_localizations.dart';
 import '../prototype/models.dart';
 import '../prototype/moon.dart';
@@ -81,6 +82,17 @@ class Fmt {
     decimalDigits: decimals,
     // Just under zero would otherwise read "-0".
   ).format(num.parse(n.toStringAsFixed(decimals)) == 0 ? 0 : n);
+
+  /// "0.6–1.6", or one number when the forecasts agree once rounded or there
+  /// is only [v]. Lowest first; show it left to right in every language.
+  /// A missing value is a dash without its [unit].
+  String spread(double? v, Spread? s, {int decimals = 0, String unit = ''}) {
+    if (v == null) return '–';
+    final low = number(s?.low ?? v, decimals: decimals);
+    final high = number(s?.high ?? v, decimals: decimals);
+    return low == high ? '$high$unit' : '$low–$high$unit';
+  }
+
   String percent(double f) => NumberFormat.percentPattern(_locale).format(f);
 }
 

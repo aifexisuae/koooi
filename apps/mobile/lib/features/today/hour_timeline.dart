@@ -50,6 +50,8 @@ class HourTimelineCard extends ConsumerWidget {
         fmt.time(date.add(Duration(minutes: (x * 60 + 1e-6).floor())));
     String unit(double? v, String u, [int d = 0]) =>
         v == null ? '–' : '\u2066${fmt.number(v, decimals: d)} $u\u2069';
+    String span(double? v, Spread? s, String u, [int d = 0]) =>
+        v == null ? '–' : '\u2066${fmt.spread(v, s, decimals: d)} $u\u2069';
     final inBand = bands
         .where((b) => hour >= b.start && hour < b.end)
         .firstOrNull;
@@ -69,8 +71,9 @@ class HourTimelineCard extends ConsumerWidget {
       return out;
     }
 
-    final wind = values((x) => x.windKmh);
-    final waves = values((x) => x.waveM);
+    // The bars show the highest forecast.
+    final wind = values((x) => x.windHighKmh);
+    final waves = values((x) => x.waveHighM);
     final rain = values((x) => x.rainChancePct);
     final weather = [
       if (r.tempC != null) unit(r.tempC, '°C'),
@@ -126,7 +129,7 @@ class HourTimelineCard extends ConsumerWidget {
                       icon: Icons.air,
                       label: l.liveWind,
                       value:
-                          '${unit(r.windKmh, 'km/h')}'
+                          '${span(r.windKmh, r.windSpread, 'km/h')}'
                           '${r.windDirDeg == null ? '' : ' ${compass(r.windDirDeg!)}'}',
                       height: 56,
                       painter: _BarPainter(hour, wind, p.blue500, 20),
@@ -135,7 +138,7 @@ class HourTimelineCard extends ConsumerWidget {
                     _Lane(
                       icon: Icons.waves,
                       label: l.liveWaves,
-                      value: unit(r.waveM, 'm', 1),
+                      value: span(r.waveM, r.waveSpread, 'm', 1),
                       height: 48,
                       painter: _BarPainter(hour, waves, p.aqua700, 1.5),
                     ),

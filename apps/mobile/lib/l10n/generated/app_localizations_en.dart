@@ -367,6 +367,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get rangeNote =>
+      'Wind and waves show the lowest to highest of several forecasts. Plan for the highest, and expect it can still be rougher.';
+
+  @override
   String get tideUnavailable => 'Tide data is not available for this place.';
 
   @override

@@ -306,8 +306,16 @@ class _WeatherNow extends ConsumerWidget {
     String n(double? v, String unit, [int d = 0]) =>
         v == null ? '–' : '${fmt.number(v, decimals: d)}$unit';
     final items = [
-      (Icons.air, l.liveWind, n(c.windKmh, ' km/h')),
-      (Icons.waves, l.liveWaves, n(c.waveM, ' m', 1)),
+      (
+        Icons.air,
+        l.liveWind,
+        fmt.spread(c.windKmh, c.windSpread, unit: ' km/h'),
+      ),
+      (
+        Icons.waves,
+        l.liveWaves,
+        fmt.spread(c.waveM, c.waveSpread, decimals: 1, unit: ' m'),
+      ),
       (Icons.swap_vert, l.mapTide, tide == null ? '–' : l.tideState(tide)),
       (Icons.thermostat, l.liveAir, n(c.tempC, ' °C')),
     ];
@@ -329,6 +337,8 @@ class _WeatherNow extends ConsumerWidget {
                       fit: BoxFit.scaleDown,
                       child: Text(
                         value,
+                        // Lowest first in Arabic too.
+                        textDirection: TextDirection.ltr,
                         style: Theme.of(context).textTheme.titleMedium
                             ?.copyWith(fontWeight: FontWeight.w800),
                       ),
