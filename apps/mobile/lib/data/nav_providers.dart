@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../app/providers.dart';
 import '../l10n/generated/app_localizations.dart';
+import 'catch_sync.dart' show newClientUuid;
 import 'data_providers.dart';
 import 'device_location.dart';
 import 'local_db.dart';
@@ -183,7 +184,13 @@ class TrackRecorder extends Notifier<Recording?> {
   Future<void> start(String name) async {
     if (state != null) return;
     final now = DateTime.now();
-    final id = await ref.read(localDbProvider).startTrack(name, now);
+    // Signed in: the trip's times (never the route) go to the diary.
+    final uid = ref.read(realDataProvider)
+        ? ref.read(signedInUidProvider)
+        : null;
+    final id = await ref
+        .read(localDbProvider)
+        .startTrack(name, now, ownerId: uid, clientUuid: newClientUuid());
     _last = null;
     state = Recording(
       trackId: id,
@@ -192,7 +199,12 @@ class TrackRecorder extends Notifier<Recording?> {
       distanceM: 0,
     );
     _listen();
+    _sync();
   }
+
+  /// Sends the trip's times in the background; without a signal they wait
+  /// on the phone for the next sync.
+  void _sync() => unawaited(ref.read(syncControllerProvider.notifier).sync());
 
   /// Carries on with a trip that was cut short because the phone closed the
   /// app.
@@ -226,6 +238,7 @@ class TrackRecorder extends Notifier<Recording?> {
       lastSignOfLife(track, pts, photos),
       pathLengthM([for (final p in pts) (lat: p.lat, lng: p.lng)]),
     );
+    _sync();
   }
 
   void _listen() {
@@ -289,5 +302,6 @@ class TrackRecorder extends Notifier<Recording?> {
     await ref
         .read(localDbProvider)
         .finishTrack(rec.trackId, DateTime.now(), rec.distanceM);
+    _sync();
   }
 }

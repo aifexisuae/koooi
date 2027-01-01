@@ -582,6 +582,59 @@ class $CatchDraftsTable extends CatchDrafts
     type: DriftSqlType.double,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _waterTypeMeta = const VerificationMeta(
+    'waterType',
+  );
+  @override
+  late final GeneratedColumn<String> waterType = GeneratedColumn<String>(
+    'water_type',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _areaLatMeta = const VerificationMeta(
+    'areaLat',
+  );
+  @override
+  late final GeneratedColumn<double> areaLat = GeneratedColumn<double>(
+    'area_lat',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _areaLngMeta = const VerificationMeta(
+    'areaLng',
+  );
+  @override
+  late final GeneratedColumn<double> areaLng = GeneratedColumn<double>(
+    'area_lng',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _trackIdMeta = const VerificationMeta(
+    'trackId',
+  );
+  @override
+  late final GeneratedColumn<int> trackId = GeneratedColumn<int>(
+    'track_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _tripIdMeta = const VerificationMeta('tripId');
+  @override
+  late final GeneratedColumn<String> tripId = GeneratedColumn<String>(
+    'trip_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -616,6 +669,11 @@ class $CatchDraftsTable extends CatchDrafts
     windKmh,
     windDirDeg,
     waveM,
+    waterType,
+    areaLat,
+    areaLng,
+    trackId,
+    tripId,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -846,6 +904,36 @@ class $CatchDraftsTable extends CatchDrafts
         waveM.isAcceptableOrUnknown(data['wave_m']!, _waveMMeta),
       );
     }
+    if (data.containsKey('water_type')) {
+      context.handle(
+        _waterTypeMeta,
+        waterType.isAcceptableOrUnknown(data['water_type']!, _waterTypeMeta),
+      );
+    }
+    if (data.containsKey('area_lat')) {
+      context.handle(
+        _areaLatMeta,
+        areaLat.isAcceptableOrUnknown(data['area_lat']!, _areaLatMeta),
+      );
+    }
+    if (data.containsKey('area_lng')) {
+      context.handle(
+        _areaLngMeta,
+        areaLng.isAcceptableOrUnknown(data['area_lng']!, _areaLngMeta),
+      );
+    }
+    if (data.containsKey('track_id')) {
+      context.handle(
+        _trackIdMeta,
+        trackId.isAcceptableOrUnknown(data['track_id']!, _trackIdMeta),
+      );
+    }
+    if (data.containsKey('trip_id')) {
+      context.handle(
+        _tripIdMeta,
+        tripId.isAcceptableOrUnknown(data['trip_id']!, _tripIdMeta),
+      );
+    }
     return context;
   }
 
@@ -983,6 +1071,26 @@ class $CatchDraftsTable extends CatchDrafts
         DriftSqlType.double,
         data['${effectivePrefix}wave_m'],
       ),
+      waterType: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}water_type'],
+      ),
+      areaLat: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}area_lat'],
+      ),
+      areaLng: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}area_lng'],
+      ),
+      trackId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}track_id'],
+      ),
+      tripId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}trip_id'],
+      ),
     );
   }
 
@@ -1039,6 +1147,15 @@ class CatchDraft extends DataClass implements Insertable<CatchDraft> {
   final double? windKmh;
   final double? windDirDeg;
   final double? waveM;
+  final String? waterType;
+  final double? areaLat;
+  final double? areaLng;
+
+  /// The recorded trip on this phone that this catch belongs to.
+  final int? trackId;
+
+  /// The same trip's id on the server, once known.
+  final String? tripId;
   const CatchDraft({
     required this.id,
     this.speciesId,
@@ -1072,6 +1189,11 @@ class CatchDraft extends DataClass implements Insertable<CatchDraft> {
     this.windKmh,
     this.windDirDeg,
     this.waveM,
+    this.waterType,
+    this.areaLat,
+    this.areaLng,
+    this.trackId,
+    this.tripId,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -1154,6 +1276,21 @@ class CatchDraft extends DataClass implements Insertable<CatchDraft> {
     if (!nullToAbsent || waveM != null) {
       map['wave_m'] = Variable<double>(waveM);
     }
+    if (!nullToAbsent || waterType != null) {
+      map['water_type'] = Variable<String>(waterType);
+    }
+    if (!nullToAbsent || areaLat != null) {
+      map['area_lat'] = Variable<double>(areaLat);
+    }
+    if (!nullToAbsent || areaLng != null) {
+      map['area_lng'] = Variable<double>(areaLng);
+    }
+    if (!nullToAbsent || trackId != null) {
+      map['track_id'] = Variable<int>(trackId);
+    }
+    if (!nullToAbsent || tripId != null) {
+      map['trip_id'] = Variable<String>(tripId);
+    }
     return map;
   }
 
@@ -1233,6 +1370,21 @@ class CatchDraft extends DataClass implements Insertable<CatchDraft> {
       waveM: waveM == null && nullToAbsent
           ? const Value.absent()
           : Value(waveM),
+      waterType: waterType == null && nullToAbsent
+          ? const Value.absent()
+          : Value(waterType),
+      areaLat: areaLat == null && nullToAbsent
+          ? const Value.absent()
+          : Value(areaLat),
+      areaLng: areaLng == null && nullToAbsent
+          ? const Value.absent()
+          : Value(areaLng),
+      trackId: trackId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(trackId),
+      tripId: tripId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(tripId),
     );
   }
 
@@ -1274,6 +1426,11 @@ class CatchDraft extends DataClass implements Insertable<CatchDraft> {
       windKmh: serializer.fromJson<double?>(json['windKmh']),
       windDirDeg: serializer.fromJson<double?>(json['windDirDeg']),
       waveM: serializer.fromJson<double?>(json['waveM']),
+      waterType: serializer.fromJson<String?>(json['waterType']),
+      areaLat: serializer.fromJson<double?>(json['areaLat']),
+      areaLng: serializer.fromJson<double?>(json['areaLng']),
+      trackId: serializer.fromJson<int?>(json['trackId']),
+      tripId: serializer.fromJson<String?>(json['tripId']),
     );
   }
   @override
@@ -1312,6 +1469,11 @@ class CatchDraft extends DataClass implements Insertable<CatchDraft> {
       'windKmh': serializer.toJson<double?>(windKmh),
       'windDirDeg': serializer.toJson<double?>(windDirDeg),
       'waveM': serializer.toJson<double?>(waveM),
+      'waterType': serializer.toJson<String?>(waterType),
+      'areaLat': serializer.toJson<double?>(areaLat),
+      'areaLng': serializer.toJson<double?>(areaLng),
+      'trackId': serializer.toJson<int?>(trackId),
+      'tripId': serializer.toJson<String?>(tripId),
     };
   }
 
@@ -1348,6 +1510,11 @@ class CatchDraft extends DataClass implements Insertable<CatchDraft> {
     Value<double?> windKmh = const Value.absent(),
     Value<double?> windDirDeg = const Value.absent(),
     Value<double?> waveM = const Value.absent(),
+    Value<String?> waterType = const Value.absent(),
+    Value<double?> areaLat = const Value.absent(),
+    Value<double?> areaLng = const Value.absent(),
+    Value<int?> trackId = const Value.absent(),
+    Value<String?> tripId = const Value.absent(),
   }) => CatchDraft(
     id: id ?? this.id,
     speciesId: speciesId.present ? speciesId.value : this.speciesId,
@@ -1385,6 +1552,11 @@ class CatchDraft extends DataClass implements Insertable<CatchDraft> {
     windKmh: windKmh.present ? windKmh.value : this.windKmh,
     windDirDeg: windDirDeg.present ? windDirDeg.value : this.windDirDeg,
     waveM: waveM.present ? waveM.value : this.waveM,
+    waterType: waterType.present ? waterType.value : this.waterType,
+    areaLat: areaLat.present ? areaLat.value : this.areaLat,
+    areaLng: areaLng.present ? areaLng.value : this.areaLng,
+    trackId: trackId.present ? trackId.value : this.trackId,
+    tripId: tripId.present ? tripId.value : this.tripId,
   );
   CatchDraft copyWithCompanion(CatchDraftsCompanion data) {
     return CatchDraft(
@@ -1438,6 +1610,11 @@ class CatchDraft extends DataClass implements Insertable<CatchDraft> {
           ? data.windDirDeg.value
           : this.windDirDeg,
       waveM: data.waveM.present ? data.waveM.value : this.waveM,
+      waterType: data.waterType.present ? data.waterType.value : this.waterType,
+      areaLat: data.areaLat.present ? data.areaLat.value : this.areaLat,
+      areaLng: data.areaLng.present ? data.areaLng.value : this.areaLng,
+      trackId: data.trackId.present ? data.trackId.value : this.trackId,
+      tripId: data.tripId.present ? data.tripId.value : this.tripId,
     );
   }
 
@@ -1475,7 +1652,12 @@ class CatchDraft extends DataClass implements Insertable<CatchDraft> {
           ..write('airTempC: $airTempC, ')
           ..write('windKmh: $windKmh, ')
           ..write('windDirDeg: $windDirDeg, ')
-          ..write('waveM: $waveM')
+          ..write('waveM: $waveM, ')
+          ..write('waterType: $waterType, ')
+          ..write('areaLat: $areaLat, ')
+          ..write('areaLng: $areaLng, ')
+          ..write('trackId: $trackId, ')
+          ..write('tripId: $tripId')
           ..write(')'))
         .toString();
   }
@@ -1514,6 +1696,11 @@ class CatchDraft extends DataClass implements Insertable<CatchDraft> {
     windKmh,
     windDirDeg,
     waveM,
+    waterType,
+    areaLat,
+    areaLng,
+    trackId,
+    tripId,
   ]);
   @override
   bool operator ==(Object other) =>
@@ -1550,7 +1737,12 @@ class CatchDraft extends DataClass implements Insertable<CatchDraft> {
           other.airTempC == this.airTempC &&
           other.windKmh == this.windKmh &&
           other.windDirDeg == this.windDirDeg &&
-          other.waveM == this.waveM);
+          other.waveM == this.waveM &&
+          other.waterType == this.waterType &&
+          other.areaLat == this.areaLat &&
+          other.areaLng == this.areaLng &&
+          other.trackId == this.trackId &&
+          other.tripId == this.tripId);
 }
 
 class CatchDraftsCompanion extends UpdateCompanion<CatchDraft> {
@@ -1586,6 +1778,11 @@ class CatchDraftsCompanion extends UpdateCompanion<CatchDraft> {
   final Value<double?> windKmh;
   final Value<double?> windDirDeg;
   final Value<double?> waveM;
+  final Value<String?> waterType;
+  final Value<double?> areaLat;
+  final Value<double?> areaLng;
+  final Value<int?> trackId;
+  final Value<String?> tripId;
   const CatchDraftsCompanion({
     this.id = const Value.absent(),
     this.speciesId = const Value.absent(),
@@ -1619,6 +1816,11 @@ class CatchDraftsCompanion extends UpdateCompanion<CatchDraft> {
     this.windKmh = const Value.absent(),
     this.windDirDeg = const Value.absent(),
     this.waveM = const Value.absent(),
+    this.waterType = const Value.absent(),
+    this.areaLat = const Value.absent(),
+    this.areaLng = const Value.absent(),
+    this.trackId = const Value.absent(),
+    this.tripId = const Value.absent(),
   });
   CatchDraftsCompanion.insert({
     this.id = const Value.absent(),
@@ -1653,6 +1855,11 @@ class CatchDraftsCompanion extends UpdateCompanion<CatchDraft> {
     this.windKmh = const Value.absent(),
     this.windDirDeg = const Value.absent(),
     this.waveM = const Value.absent(),
+    this.waterType = const Value.absent(),
+    this.areaLat = const Value.absent(),
+    this.areaLng = const Value.absent(),
+    this.trackId = const Value.absent(),
+    this.tripId = const Value.absent(),
   }) : caughtAt = Value(caughtAt),
        createdAt = Value(createdAt);
   static Insertable<CatchDraft> custom({
@@ -1688,6 +1895,11 @@ class CatchDraftsCompanion extends UpdateCompanion<CatchDraft> {
     Expression<double>? windKmh,
     Expression<double>? windDirDeg,
     Expression<double>? waveM,
+    Expression<String>? waterType,
+    Expression<double>? areaLat,
+    Expression<double>? areaLng,
+    Expression<int>? trackId,
+    Expression<String>? tripId,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
@@ -1722,6 +1934,11 @@ class CatchDraftsCompanion extends UpdateCompanion<CatchDraft> {
       if (windKmh != null) 'wind_kmh': windKmh,
       if (windDirDeg != null) 'wind_dir_deg': windDirDeg,
       if (waveM != null) 'wave_m': waveM,
+      if (waterType != null) 'water_type': waterType,
+      if (areaLat != null) 'area_lat': areaLat,
+      if (areaLng != null) 'area_lng': areaLng,
+      if (trackId != null) 'track_id': trackId,
+      if (tripId != null) 'trip_id': tripId,
     });
   }
 
@@ -1758,6 +1975,11 @@ class CatchDraftsCompanion extends UpdateCompanion<CatchDraft> {
     Value<double?>? windKmh,
     Value<double?>? windDirDeg,
     Value<double?>? waveM,
+    Value<String?>? waterType,
+    Value<double?>? areaLat,
+    Value<double?>? areaLng,
+    Value<int?>? trackId,
+    Value<String?>? tripId,
   }) {
     return CatchDraftsCompanion(
       id: id ?? this.id,
@@ -1792,6 +2014,11 @@ class CatchDraftsCompanion extends UpdateCompanion<CatchDraft> {
       windKmh: windKmh ?? this.windKmh,
       windDirDeg: windDirDeg ?? this.windDirDeg,
       waveM: waveM ?? this.waveM,
+      waterType: waterType ?? this.waterType,
+      areaLat: areaLat ?? this.areaLat,
+      areaLng: areaLng ?? this.areaLng,
+      trackId: trackId ?? this.trackId,
+      tripId: tripId ?? this.tripId,
     );
   }
 
@@ -1894,6 +2121,21 @@ class CatchDraftsCompanion extends UpdateCompanion<CatchDraft> {
     if (waveM.present) {
       map['wave_m'] = Variable<double>(waveM.value);
     }
+    if (waterType.present) {
+      map['water_type'] = Variable<String>(waterType.value);
+    }
+    if (areaLat.present) {
+      map['area_lat'] = Variable<double>(areaLat.value);
+    }
+    if (areaLng.present) {
+      map['area_lng'] = Variable<double>(areaLng.value);
+    }
+    if (trackId.present) {
+      map['track_id'] = Variable<int>(trackId.value);
+    }
+    if (tripId.present) {
+      map['trip_id'] = Variable<String>(tripId.value);
+    }
     return map;
   }
 
@@ -1931,7 +2173,12 @@ class CatchDraftsCompanion extends UpdateCompanion<CatchDraft> {
           ..write('airTempC: $airTempC, ')
           ..write('windKmh: $windKmh, ')
           ..write('windDirDeg: $windDirDeg, ')
-          ..write('waveM: $waveM')
+          ..write('waveM: $waveM, ')
+          ..write('waterType: $waterType, ')
+          ..write('areaLat: $areaLat, ')
+          ..write('areaLng: $areaLng, ')
+          ..write('trackId: $trackId, ')
+          ..write('tripId: $tripId')
           ..write(')'))
         .toString();
   }
@@ -2881,6 +3128,66 @@ class $TracksTable extends Tracks with TableInfo<$TracksTable, Track> {
     requiredDuringInsert: false,
     defaultValue: const Constant(0),
   );
+  static const VerificationMeta _clientUuidMeta = const VerificationMeta(
+    'clientUuid',
+  );
+  @override
+  late final GeneratedColumn<String> clientUuid = GeneratedColumn<String>(
+    'client_uuid',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _ownerIdMeta = const VerificationMeta(
+    'ownerId',
+  );
+  @override
+  late final GeneratedColumn<String> ownerId = GeneratedColumn<String>(
+    'owner_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _serverIdMeta = const VerificationMeta(
+    'serverId',
+  );
+  @override
+  late final GeneratedColumn<String> serverId = GeneratedColumn<String>(
+    'server_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _syncStateMeta = const VerificationMeta(
+    'syncState',
+  );
+  @override
+  late final GeneratedColumn<String> syncState = GeneratedColumn<String>(
+    'sync_state',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('local'),
+  );
+  static const VerificationMeta _pendingDeleteMeta = const VerificationMeta(
+    'pendingDelete',
+  );
+  @override
+  late final GeneratedColumn<bool> pendingDelete = GeneratedColumn<bool>(
+    'pending_delete',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("pending_delete" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -2888,6 +3195,11 @@ class $TracksTable extends Tracks with TableInfo<$TracksTable, Track> {
     startedAt,
     endedAt,
     distanceM,
+    clientUuid,
+    ownerId,
+    serverId,
+    syncState,
+    pendingDelete,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -2932,6 +3244,39 @@ class $TracksTable extends Tracks with TableInfo<$TracksTable, Track> {
         distanceM.isAcceptableOrUnknown(data['distance_m']!, _distanceMMeta),
       );
     }
+    if (data.containsKey('client_uuid')) {
+      context.handle(
+        _clientUuidMeta,
+        clientUuid.isAcceptableOrUnknown(data['client_uuid']!, _clientUuidMeta),
+      );
+    }
+    if (data.containsKey('owner_id')) {
+      context.handle(
+        _ownerIdMeta,
+        ownerId.isAcceptableOrUnknown(data['owner_id']!, _ownerIdMeta),
+      );
+    }
+    if (data.containsKey('server_id')) {
+      context.handle(
+        _serverIdMeta,
+        serverId.isAcceptableOrUnknown(data['server_id']!, _serverIdMeta),
+      );
+    }
+    if (data.containsKey('sync_state')) {
+      context.handle(
+        _syncStateMeta,
+        syncState.isAcceptableOrUnknown(data['sync_state']!, _syncStateMeta),
+      );
+    }
+    if (data.containsKey('pending_delete')) {
+      context.handle(
+        _pendingDeleteMeta,
+        pendingDelete.isAcceptableOrUnknown(
+          data['pending_delete']!,
+          _pendingDeleteMeta,
+        ),
+      );
+    }
     return context;
   }
 
@@ -2961,6 +3306,26 @@ class $TracksTable extends Tracks with TableInfo<$TracksTable, Track> {
         DriftSqlType.double,
         data['${effectivePrefix}distance_m'],
       )!,
+      clientUuid: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}client_uuid'],
+      ),
+      ownerId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}owner_id'],
+      ),
+      serverId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}server_id'],
+      ),
+      syncState: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}sync_state'],
+      )!,
+      pendingDelete: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}pending_delete'],
+      )!,
     );
   }
 
@@ -2976,12 +3341,24 @@ class Track extends DataClass implements Insertable<Track> {
   final DateTime startedAt;
   final DateTime? endedAt;
   final double distanceM;
+  final String? clientUuid;
+  final String? ownerId;
+  final String? serverId;
+
+  /// local (never sent), pending, synced or failed.
+  final String syncState;
+  final bool pendingDelete;
   const Track({
     required this.id,
     required this.name,
     required this.startedAt,
     this.endedAt,
     required this.distanceM,
+    this.clientUuid,
+    this.ownerId,
+    this.serverId,
+    required this.syncState,
+    required this.pendingDelete,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -2993,6 +3370,17 @@ class Track extends DataClass implements Insertable<Track> {
       map['ended_at'] = Variable<DateTime>(endedAt);
     }
     map['distance_m'] = Variable<double>(distanceM);
+    if (!nullToAbsent || clientUuid != null) {
+      map['client_uuid'] = Variable<String>(clientUuid);
+    }
+    if (!nullToAbsent || ownerId != null) {
+      map['owner_id'] = Variable<String>(ownerId);
+    }
+    if (!nullToAbsent || serverId != null) {
+      map['server_id'] = Variable<String>(serverId);
+    }
+    map['sync_state'] = Variable<String>(syncState);
+    map['pending_delete'] = Variable<bool>(pendingDelete);
     return map;
   }
 
@@ -3005,6 +3393,17 @@ class Track extends DataClass implements Insertable<Track> {
           ? const Value.absent()
           : Value(endedAt),
       distanceM: Value(distanceM),
+      clientUuid: clientUuid == null && nullToAbsent
+          ? const Value.absent()
+          : Value(clientUuid),
+      ownerId: ownerId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(ownerId),
+      serverId: serverId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(serverId),
+      syncState: Value(syncState),
+      pendingDelete: Value(pendingDelete),
     );
   }
 
@@ -3019,6 +3418,11 @@ class Track extends DataClass implements Insertable<Track> {
       startedAt: serializer.fromJson<DateTime>(json['startedAt']),
       endedAt: serializer.fromJson<DateTime?>(json['endedAt']),
       distanceM: serializer.fromJson<double>(json['distanceM']),
+      clientUuid: serializer.fromJson<String?>(json['clientUuid']),
+      ownerId: serializer.fromJson<String?>(json['ownerId']),
+      serverId: serializer.fromJson<String?>(json['serverId']),
+      syncState: serializer.fromJson<String>(json['syncState']),
+      pendingDelete: serializer.fromJson<bool>(json['pendingDelete']),
     );
   }
   @override
@@ -3030,6 +3434,11 @@ class Track extends DataClass implements Insertable<Track> {
       'startedAt': serializer.toJson<DateTime>(startedAt),
       'endedAt': serializer.toJson<DateTime?>(endedAt),
       'distanceM': serializer.toJson<double>(distanceM),
+      'clientUuid': serializer.toJson<String?>(clientUuid),
+      'ownerId': serializer.toJson<String?>(ownerId),
+      'serverId': serializer.toJson<String?>(serverId),
+      'syncState': serializer.toJson<String>(syncState),
+      'pendingDelete': serializer.toJson<bool>(pendingDelete),
     };
   }
 
@@ -3039,12 +3448,22 @@ class Track extends DataClass implements Insertable<Track> {
     DateTime? startedAt,
     Value<DateTime?> endedAt = const Value.absent(),
     double? distanceM,
+    Value<String?> clientUuid = const Value.absent(),
+    Value<String?> ownerId = const Value.absent(),
+    Value<String?> serverId = const Value.absent(),
+    String? syncState,
+    bool? pendingDelete,
   }) => Track(
     id: id ?? this.id,
     name: name ?? this.name,
     startedAt: startedAt ?? this.startedAt,
     endedAt: endedAt.present ? endedAt.value : this.endedAt,
     distanceM: distanceM ?? this.distanceM,
+    clientUuid: clientUuid.present ? clientUuid.value : this.clientUuid,
+    ownerId: ownerId.present ? ownerId.value : this.ownerId,
+    serverId: serverId.present ? serverId.value : this.serverId,
+    syncState: syncState ?? this.syncState,
+    pendingDelete: pendingDelete ?? this.pendingDelete,
   );
   Track copyWithCompanion(TracksCompanion data) {
     return Track(
@@ -3053,6 +3472,15 @@ class Track extends DataClass implements Insertable<Track> {
       startedAt: data.startedAt.present ? data.startedAt.value : this.startedAt,
       endedAt: data.endedAt.present ? data.endedAt.value : this.endedAt,
       distanceM: data.distanceM.present ? data.distanceM.value : this.distanceM,
+      clientUuid: data.clientUuid.present
+          ? data.clientUuid.value
+          : this.clientUuid,
+      ownerId: data.ownerId.present ? data.ownerId.value : this.ownerId,
+      serverId: data.serverId.present ? data.serverId.value : this.serverId,
+      syncState: data.syncState.present ? data.syncState.value : this.syncState,
+      pendingDelete: data.pendingDelete.present
+          ? data.pendingDelete.value
+          : this.pendingDelete,
     );
   }
 
@@ -3063,13 +3491,29 @@ class Track extends DataClass implements Insertable<Track> {
           ..write('name: $name, ')
           ..write('startedAt: $startedAt, ')
           ..write('endedAt: $endedAt, ')
-          ..write('distanceM: $distanceM')
+          ..write('distanceM: $distanceM, ')
+          ..write('clientUuid: $clientUuid, ')
+          ..write('ownerId: $ownerId, ')
+          ..write('serverId: $serverId, ')
+          ..write('syncState: $syncState, ')
+          ..write('pendingDelete: $pendingDelete')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode => Object.hash(id, name, startedAt, endedAt, distanceM);
+  int get hashCode => Object.hash(
+    id,
+    name,
+    startedAt,
+    endedAt,
+    distanceM,
+    clientUuid,
+    ownerId,
+    serverId,
+    syncState,
+    pendingDelete,
+  );
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -3078,7 +3522,12 @@ class Track extends DataClass implements Insertable<Track> {
           other.name == this.name &&
           other.startedAt == this.startedAt &&
           other.endedAt == this.endedAt &&
-          other.distanceM == this.distanceM);
+          other.distanceM == this.distanceM &&
+          other.clientUuid == this.clientUuid &&
+          other.ownerId == this.ownerId &&
+          other.serverId == this.serverId &&
+          other.syncState == this.syncState &&
+          other.pendingDelete == this.pendingDelete);
 }
 
 class TracksCompanion extends UpdateCompanion<Track> {
@@ -3087,12 +3536,22 @@ class TracksCompanion extends UpdateCompanion<Track> {
   final Value<DateTime> startedAt;
   final Value<DateTime?> endedAt;
   final Value<double> distanceM;
+  final Value<String?> clientUuid;
+  final Value<String?> ownerId;
+  final Value<String?> serverId;
+  final Value<String> syncState;
+  final Value<bool> pendingDelete;
   const TracksCompanion({
     this.id = const Value.absent(),
     this.name = const Value.absent(),
     this.startedAt = const Value.absent(),
     this.endedAt = const Value.absent(),
     this.distanceM = const Value.absent(),
+    this.clientUuid = const Value.absent(),
+    this.ownerId = const Value.absent(),
+    this.serverId = const Value.absent(),
+    this.syncState = const Value.absent(),
+    this.pendingDelete = const Value.absent(),
   });
   TracksCompanion.insert({
     this.id = const Value.absent(),
@@ -3100,6 +3559,11 @@ class TracksCompanion extends UpdateCompanion<Track> {
     required DateTime startedAt,
     this.endedAt = const Value.absent(),
     this.distanceM = const Value.absent(),
+    this.clientUuid = const Value.absent(),
+    this.ownerId = const Value.absent(),
+    this.serverId = const Value.absent(),
+    this.syncState = const Value.absent(),
+    this.pendingDelete = const Value.absent(),
   }) : name = Value(name),
        startedAt = Value(startedAt);
   static Insertable<Track> custom({
@@ -3108,6 +3572,11 @@ class TracksCompanion extends UpdateCompanion<Track> {
     Expression<DateTime>? startedAt,
     Expression<DateTime>? endedAt,
     Expression<double>? distanceM,
+    Expression<String>? clientUuid,
+    Expression<String>? ownerId,
+    Expression<String>? serverId,
+    Expression<String>? syncState,
+    Expression<bool>? pendingDelete,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
@@ -3115,6 +3584,11 @@ class TracksCompanion extends UpdateCompanion<Track> {
       if (startedAt != null) 'started_at': startedAt,
       if (endedAt != null) 'ended_at': endedAt,
       if (distanceM != null) 'distance_m': distanceM,
+      if (clientUuid != null) 'client_uuid': clientUuid,
+      if (ownerId != null) 'owner_id': ownerId,
+      if (serverId != null) 'server_id': serverId,
+      if (syncState != null) 'sync_state': syncState,
+      if (pendingDelete != null) 'pending_delete': pendingDelete,
     });
   }
 
@@ -3124,6 +3598,11 @@ class TracksCompanion extends UpdateCompanion<Track> {
     Value<DateTime>? startedAt,
     Value<DateTime?>? endedAt,
     Value<double>? distanceM,
+    Value<String?>? clientUuid,
+    Value<String?>? ownerId,
+    Value<String?>? serverId,
+    Value<String>? syncState,
+    Value<bool>? pendingDelete,
   }) {
     return TracksCompanion(
       id: id ?? this.id,
@@ -3131,6 +3610,11 @@ class TracksCompanion extends UpdateCompanion<Track> {
       startedAt: startedAt ?? this.startedAt,
       endedAt: endedAt ?? this.endedAt,
       distanceM: distanceM ?? this.distanceM,
+      clientUuid: clientUuid ?? this.clientUuid,
+      ownerId: ownerId ?? this.ownerId,
+      serverId: serverId ?? this.serverId,
+      syncState: syncState ?? this.syncState,
+      pendingDelete: pendingDelete ?? this.pendingDelete,
     );
   }
 
@@ -3152,6 +3636,21 @@ class TracksCompanion extends UpdateCompanion<Track> {
     if (distanceM.present) {
       map['distance_m'] = Variable<double>(distanceM.value);
     }
+    if (clientUuid.present) {
+      map['client_uuid'] = Variable<String>(clientUuid.value);
+    }
+    if (ownerId.present) {
+      map['owner_id'] = Variable<String>(ownerId.value);
+    }
+    if (serverId.present) {
+      map['server_id'] = Variable<String>(serverId.value);
+    }
+    if (syncState.present) {
+      map['sync_state'] = Variable<String>(syncState.value);
+    }
+    if (pendingDelete.present) {
+      map['pending_delete'] = Variable<bool>(pendingDelete.value);
+    }
     return map;
   }
 
@@ -3162,7 +3661,12 @@ class TracksCompanion extends UpdateCompanion<Track> {
           ..write('name: $name, ')
           ..write('startedAt: $startedAt, ')
           ..write('endedAt: $endedAt, ')
-          ..write('distanceM: $distanceM')
+          ..write('distanceM: $distanceM, ')
+          ..write('clientUuid: $clientUuid, ')
+          ..write('ownerId: $ownerId, ')
+          ..write('serverId: $serverId, ')
+          ..write('syncState: $syncState, ')
+          ..write('pendingDelete: $pendingDelete')
           ..write(')'))
         .toString();
   }
@@ -4548,6 +5052,11 @@ typedef $$CatchDraftsTableCreateCompanionBuilder =
       Value<double?> windKmh,
       Value<double?> windDirDeg,
       Value<double?> waveM,
+      Value<String?> waterType,
+      Value<double?> areaLat,
+      Value<double?> areaLng,
+      Value<int?> trackId,
+      Value<String?> tripId,
     });
 typedef $$CatchDraftsTableUpdateCompanionBuilder =
     CatchDraftsCompanion Function({
@@ -4583,6 +5092,11 @@ typedef $$CatchDraftsTableUpdateCompanionBuilder =
       Value<double?> windKmh,
       Value<double?> windDirDeg,
       Value<double?> waveM,
+      Value<String?> waterType,
+      Value<double?> areaLat,
+      Value<double?> areaLng,
+      Value<int?> trackId,
+      Value<String?> tripId,
     });
 
 class $$CatchDraftsTableFilterComposer
@@ -4751,6 +5265,31 @@ class $$CatchDraftsTableFilterComposer
 
   ColumnFilters<double> get waveM => $composableBuilder(
     column: $table.waveM,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get waterType => $composableBuilder(
+    column: $table.waterType,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get areaLat => $composableBuilder(
+    column: $table.areaLat,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get areaLng => $composableBuilder(
+    column: $table.areaLng,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get trackId => $composableBuilder(
+    column: $table.trackId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get tripId => $composableBuilder(
+    column: $table.tripId,
     builder: (column) => ColumnFilters(column),
   );
 }
@@ -4923,6 +5462,31 @@ class $$CatchDraftsTableOrderingComposer
     column: $table.waveM,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<String> get waterType => $composableBuilder(
+    column: $table.waterType,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get areaLat => $composableBuilder(
+    column: $table.areaLat,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get areaLng => $composableBuilder(
+    column: $table.areaLng,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get trackId => $composableBuilder(
+    column: $table.trackId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get tripId => $composableBuilder(
+    column: $table.tripId,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$CatchDraftsTableAnnotationComposer
@@ -5047,6 +5611,21 @@ class $$CatchDraftsTableAnnotationComposer
 
   GeneratedColumn<double> get waveM =>
       $composableBuilder(column: $table.waveM, builder: (column) => column);
+
+  GeneratedColumn<String> get waterType =>
+      $composableBuilder(column: $table.waterType, builder: (column) => column);
+
+  GeneratedColumn<double> get areaLat =>
+      $composableBuilder(column: $table.areaLat, builder: (column) => column);
+
+  GeneratedColumn<double> get areaLng =>
+      $composableBuilder(column: $table.areaLng, builder: (column) => column);
+
+  GeneratedColumn<int> get trackId =>
+      $composableBuilder(column: $table.trackId, builder: (column) => column);
+
+  GeneratedColumn<String> get tripId =>
+      $composableBuilder(column: $table.tripId, builder: (column) => column);
 }
 
 class $$CatchDraftsTableTableManager
@@ -5112,6 +5691,11 @@ class $$CatchDraftsTableTableManager
                 Value<double?> windKmh = const Value.absent(),
                 Value<double?> windDirDeg = const Value.absent(),
                 Value<double?> waveM = const Value.absent(),
+                Value<String?> waterType = const Value.absent(),
+                Value<double?> areaLat = const Value.absent(),
+                Value<double?> areaLng = const Value.absent(),
+                Value<int?> trackId = const Value.absent(),
+                Value<String?> tripId = const Value.absent(),
               }) => CatchDraftsCompanion(
                 id: id,
                 speciesId: speciesId,
@@ -5145,6 +5729,11 @@ class $$CatchDraftsTableTableManager
                 windKmh: windKmh,
                 windDirDeg: windDirDeg,
                 waveM: waveM,
+                waterType: waterType,
+                areaLat: areaLat,
+                areaLng: areaLng,
+                trackId: trackId,
+                tripId: tripId,
               ),
           createCompanionCallback:
               ({
@@ -5180,6 +5769,11 @@ class $$CatchDraftsTableTableManager
                 Value<double?> windKmh = const Value.absent(),
                 Value<double?> windDirDeg = const Value.absent(),
                 Value<double?> waveM = const Value.absent(),
+                Value<String?> waterType = const Value.absent(),
+                Value<double?> areaLat = const Value.absent(),
+                Value<double?> areaLng = const Value.absent(),
+                Value<int?> trackId = const Value.absent(),
+                Value<String?> tripId = const Value.absent(),
               }) => CatchDraftsCompanion.insert(
                 id: id,
                 speciesId: speciesId,
@@ -5213,6 +5807,11 @@ class $$CatchDraftsTableTableManager
                 windKmh: windKmh,
                 windDirDeg: windDirDeg,
                 waveM: waveM,
+                waterType: waterType,
+                areaLat: areaLat,
+                areaLng: areaLng,
+                trackId: trackId,
+                tripId: tripId,
               ),
           withReferenceMapper: (p0) => p0
               .map(
@@ -5725,6 +6324,11 @@ typedef $$TracksTableCreateCompanionBuilder = TracksCompanion Function({
   required DateTime startedAt,
   Value<DateTime?> endedAt,
   Value<double> distanceM,
+  Value<String?> clientUuid,
+  Value<String?> ownerId,
+  Value<String?> serverId,
+  Value<String> syncState,
+  Value<bool> pendingDelete,
 });
 typedef $$TracksTableUpdateCompanionBuilder = TracksCompanion Function({
   Value<int> id,
@@ -5732,6 +6336,11 @@ typedef $$TracksTableUpdateCompanionBuilder = TracksCompanion Function({
   Value<DateTime> startedAt,
   Value<DateTime?> endedAt,
   Value<double> distanceM,
+  Value<String?> clientUuid,
+  Value<String?> ownerId,
+  Value<String?> serverId,
+  Value<String> syncState,
+  Value<bool> pendingDelete,
 });
 
 final class $$TracksTableReferences
@@ -5805,6 +6414,31 @@ class $$TracksTableFilterComposer extends Composer<_$LocalDb, $TracksTable> {
 
   ColumnFilters<double> get distanceM => $composableBuilder(
     column: $table.distanceM,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get clientUuid => $composableBuilder(
+    column: $table.clientUuid,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get ownerId => $composableBuilder(
+    column: $table.ownerId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get serverId => $composableBuilder(
+    column: $table.serverId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get syncState => $composableBuilder(
+    column: $table.syncState,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get pendingDelete => $composableBuilder(
+    column: $table.pendingDelete,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -5891,6 +6525,31 @@ class $$TracksTableOrderingComposer extends Composer<_$LocalDb, $TracksTable> {
     column: $table.distanceM,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<String> get clientUuid => $composableBuilder(
+    column: $table.clientUuid,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get ownerId => $composableBuilder(
+    column: $table.ownerId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get serverId => $composableBuilder(
+    column: $table.serverId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get syncState => $composableBuilder(
+    column: $table.syncState,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get pendingDelete => $composableBuilder(
+    column: $table.pendingDelete,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$TracksTableAnnotationComposer
@@ -5916,6 +6575,25 @@ class $$TracksTableAnnotationComposer
 
   GeneratedColumn<double> get distanceM =>
       $composableBuilder(column: $table.distanceM, builder: (column) => column);
+
+  GeneratedColumn<String> get clientUuid => $composableBuilder(
+    column: $table.clientUuid,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get ownerId =>
+      $composableBuilder(column: $table.ownerId, builder: (column) => column);
+
+  GeneratedColumn<String> get serverId =>
+      $composableBuilder(column: $table.serverId, builder: (column) => column);
+
+  GeneratedColumn<String> get syncState =>
+      $composableBuilder(column: $table.syncState, builder: (column) => column);
+
+  GeneratedColumn<bool> get pendingDelete => $composableBuilder(
+    column: $table.pendingDelete,
+    builder: (column) => column,
+  );
 
   Expression<T> trackPointsRefs<T extends Object>(
     Expression<T> Function($$TrackPointsTableAnnotationComposer a) f,
@@ -6001,12 +6679,22 @@ class $$TracksTableTableManager
                 Value<DateTime> startedAt = const Value.absent(),
                 Value<DateTime?> endedAt = const Value.absent(),
                 Value<double> distanceM = const Value.absent(),
+                Value<String?> clientUuid = const Value.absent(),
+                Value<String?> ownerId = const Value.absent(),
+                Value<String?> serverId = const Value.absent(),
+                Value<String> syncState = const Value.absent(),
+                Value<bool> pendingDelete = const Value.absent(),
               }) => TracksCompanion(
                 id: id,
                 name: name,
                 startedAt: startedAt,
                 endedAt: endedAt,
                 distanceM: distanceM,
+                clientUuid: clientUuid,
+                ownerId: ownerId,
+                serverId: serverId,
+                syncState: syncState,
+                pendingDelete: pendingDelete,
               ),
           createCompanionCallback:
               ({
@@ -6015,12 +6703,22 @@ class $$TracksTableTableManager
                 required DateTime startedAt,
                 Value<DateTime?> endedAt = const Value.absent(),
                 Value<double> distanceM = const Value.absent(),
+                Value<String?> clientUuid = const Value.absent(),
+                Value<String?> ownerId = const Value.absent(),
+                Value<String?> serverId = const Value.absent(),
+                Value<String> syncState = const Value.absent(),
+                Value<bool> pendingDelete = const Value.absent(),
               }) => TracksCompanion.insert(
                 id: id,
                 name: name,
                 startedAt: startedAt,
                 endedAt: endedAt,
                 distanceM: distanceM,
+                clientUuid: clientUuid,
+                ownerId: ownerId,
+                serverId: serverId,
+                syncState: syncState,
+                pendingDelete: pendingDelete,
               ),
           withReferenceMapper: (p0) => p0
               .map(

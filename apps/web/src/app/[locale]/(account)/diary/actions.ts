@@ -28,6 +28,24 @@ function scaled(form: FormData, key: string, factor: number): number | null | "b
   return Math.round(n * factor);
 }
 
+const WATER_TYPES = ["sea", "backwater", "river", "lake", "reservoir", "pond", "canal"];
+
+/**
+ * The rough area the browser sent, rounded again here so an exact position
+ * can never be stored. Only for a catch without a saved spot.
+ */
+function areaFrom(form: FormData): { lat: number; lng: number } | null {
+  if (text(form, "spot", 40)) return null;
+  const read = (key: string, max: number) => {
+    const raw = text(form, key, 20);
+    const n = raw === null ? NaN : Number(raw);
+    return Number.isFinite(n) && Math.abs(n) <= max ? Math.round(n * 10) / 10 : null;
+  };
+  const lat = read("area_lat", 90);
+  const lng = read("area_lng", 180);
+  return lat === null || lng === null ? null : { lat, lng };
+}
+
 /** datetime-local value plus the browser offset (minutes, as JS reports). */
 function parseLocal(value: string, offsetRaw: FormDataEntryValue | null): Date {
   const m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})$/.exec(value);
@@ -63,6 +81,8 @@ export async function saveCatch(form: FormData): Promise<void> {
     redirect(`/${locale}/diary?error=invalid`);
   }
 
+  const water = text(form, "water", 20);
+  const area = areaFrom(form);
   const supabase = await createClient();
   const { error } = await supabase.rpc("save_catch", {
     p_client_uuid: clientUuid,
@@ -74,6 +94,9 @@ export async function saveCatch(form: FormData): Promise<void> {
     p_story: text(form, "story", 2000) ?? undefined,
     p_released: form.get("released") === "on",
     p_spot_id: text(form, "spot", 40) ?? undefined,
+    p_water_type: water && WATER_TYPES.includes(water) ? water : undefined,
+    p_lat: area?.lat,
+    p_lng: area?.lng,
   });
   redirect(`/${locale}/diary?${error ? "error=save" : "saved=1"}`);
 }

@@ -215,6 +215,10 @@ class _TripStartScreenState extends ConsumerState<TripStartScreen> {
           ),
           const SizedBox(height: KoooiTokens.space3),
           Text(l.tripPrivateNote, style: theme.bodySmall),
+          if (ref.watch(realDataProvider)) ...[
+            const SizedBox(height: KoooiTokens.space2),
+            Text(l.tripTimesNote, style: theme.bodySmall),
+          ],
         ],
       ),
     );

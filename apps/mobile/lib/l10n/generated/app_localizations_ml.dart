@@ -676,6 +676,13 @@ class AppLocalizationsMl extends AppLocalizations {
   String get logNoSpot => 'സേവ് ചെയ്ത സ്ഥലമില്ല';
 
   @override
+  String get logUseArea => 'എന്റെ ഏകദേശ പ്രദേശം ഉപയോഗിക്കുക';
+
+  @override
+  String get logUseAreaHelp =>
+      'ഏകദേശം 11 കി.മീ. ആയി ചുരുക്കിയത്, ജില്ല കണ്ടെത്താൻ മാത്രം. കൃത്യമായ സ്ഥാനം ഈ ഫോണിൽ തന്നെ.';
+
+  @override
   String get logSaveCatch => 'മീൻപിടിത്തം സേവ് ചെയ്യുക';
 
   @override
@@ -1700,6 +1707,10 @@ class AppLocalizationsMl extends AppLocalizations {
   @override
   String get tripPrivateNote =>
       'ഈ റൂട്ടും ഫോട്ടോകളും നിങ്ങൾക്ക് മാത്രമേ കാണാനാകൂ. അവ ഈ ഫോണിൽ തന്നെ സൂക്ഷിക്കുന്നു.';
+
+  @override
+  String get tripTimesNote =>
+      'യാത്ര തുടങ്ങിയതും അവസാനിച്ചതുമായ സമയവും നിങ്ങളുടെ സ്വകാര്യ ഡയറിയിൽ സൂക്ഷിക്കും. റൂട്ട് സൂക്ഷിക്കില്ല.';
 
   @override
   String get tripEndConfirm => 'ഈ യാത്ര അവസാനിപ്പിക്കണോ?';

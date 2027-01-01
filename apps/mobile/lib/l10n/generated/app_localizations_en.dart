@@ -665,6 +665,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get logNoSpot => 'No saved spot';
 
   @override
+  String get logUseArea => 'Use my rough area';
+
+  @override
+  String get logUseAreaHelp =>
+      'Rounded to about 11 km, only to find the district. Your exact position stays on this phone.';
+
+  @override
   String get logSaveCatch => 'Save catch';
 
   @override
@@ -1681,6 +1688,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get tripPrivateNote =>
       'Only you can see this route and its photos. They are kept on this phone.';
+
+  @override
+  String get tripTimesNote =>
+      'The trip\'s start and end times are also saved to your private diary. The route isn\'t.';
 
   @override
   String get tripEndConfirm => 'End this trip?';

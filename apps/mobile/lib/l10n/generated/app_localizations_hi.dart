@@ -666,6 +666,13 @@ class AppLocalizationsHi extends AppLocalizations {
   String get logNoSpot => 'कोई सेव जगह नहीं';
 
   @override
+  String get logUseArea => 'मेरा मोटा इलाका इस्तेमाल करें';
+
+  @override
+  String get logUseAreaHelp =>
+      'लगभग 11 किमी तक गोल किया गया, सिर्फ़ ज़िला पता करने के लिए। आपकी सटीक जगह इसी फ़ोन में रहती है।';
+
+  @override
   String get logSaveCatch => 'पकड़ सेव करें';
 
   @override
@@ -1685,6 +1692,10 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get tripPrivateNote =>
       'यह रास्ता और इसकी तस्वीरें सिर्फ़ आप देख सकते हैं। ये इसी फ़ोन में रहती हैं।';
+
+  @override
+  String get tripTimesNote =>
+      'ट्रिप शुरू और ख़त्म होने का समय आपकी निजी डायरी में भी सहेजा जाता है। रास्ता नहीं।';
 
   @override
   String get tripEndConfirm => 'यह यात्रा समाप्त करें?';

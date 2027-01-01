@@ -10,6 +10,7 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 
 import { gearProviders } from "../_shared/gear-scan-providers.ts";
 import { imageType } from "../_shared/image-type.ts";
+import { stripMetadata } from "../_shared/strip-metadata.ts";
 
 const MAX_BYTES = 5 * 1024 * 1024;
 const json = (status: number, body: unknown) =>
@@ -54,11 +55,14 @@ Deno.serve(async (req) => {
     return json(400, { error: "image_required" });
   }
   if (body.image_base64.length > Math.ceil(MAX_BYTES * 1.4)) return json(413, { error: "image_too_large" });
-  const image = decode(body.image_base64);
-  if (!image) return json(400, { error: "image_invalid" });
-  if (image.length > MAX_BYTES) return json(413, { error: "image_too_large" });
-  const mimeType = imageType(image);
+  const original = decode(body.image_base64);
+  if (!original) return json(400, { error: "image_invalid" });
+  if (original.length > MAX_BYTES) return json(413, { error: "image_too_large" });
+  const mimeType = imageType(original);
   if (!mimeType) return json(415, { error: "unsupported_type" });
+  // The provider gets the picture only: no GPS position, time or device.
+  const image = stripMetadata(original, mimeType);
+  if (!image) return json(415, { error: "unsupported_type" });
 
   const admin = createClient(url, serviceKey);
   const { data: begun, error: beginError } = await admin

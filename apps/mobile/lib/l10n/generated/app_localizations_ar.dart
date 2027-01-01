@@ -657,6 +657,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get logNoSpot => 'لا يوجد موقع محفوظ';
 
   @override
+  String get logUseArea => 'استخدام منطقتي التقريبية';
+
+  @override
+  String get logUseAreaHelp =>
+      'مقرّبة إلى نحو 11 كم، لمعرفة المنطقة الإدارية فقط. يبقى موقعك الدقيق على هذا الهاتف.';
+
+  @override
   String get logSaveCatch => 'احفظ الصيد';
 
   @override
@@ -1664,6 +1671,10 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get tripPrivateNote =>
       'أنت وحدك ترى هذا المسار وصوره. تُحفظ على هذا الهاتف.';
+
+  @override
+  String get tripTimesNote =>
+      'يُحفظ أيضًا وقت بدء الرحلة وانتهائها في يومياتك الخاصة. أما المسار فلا يُحفظ.';
 
   @override
   String get tripEndConfirm => 'إنهاء هذه الرحلة؟';

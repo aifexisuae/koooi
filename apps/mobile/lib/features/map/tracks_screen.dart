@@ -8,6 +8,7 @@ import 'package:share_plus/share_plus.dart';
 
 import '../../app/palette.dart';
 import '../../app/providers.dart';
+import '../../data/data_providers.dart';
 import '../../data/local_db.dart';
 import '../../data/nav.dart';
 import '../../data/nav_providers.dart';
@@ -149,6 +150,7 @@ class TracksScreen extends ConsumerWidget {
         final photos = await db.tripPhotosOf(t.id);
         await db.deleteTrack(t.id);
         await deleteTripPhotoFiles(photos);
+        await ref.read(syncControllerProvider.notifier).sync();
       case 'gpx':
         final pts = await db.pointsOf(t.id);
         final marks = ref.read(waypointsProvider).value ?? const <Waypoint>[];

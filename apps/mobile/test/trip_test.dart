@@ -413,6 +413,51 @@ void main() {
       expect(await db.select(db.tripPhotos).get(), isEmpty);
     });
 
+    test('upgrading from schema 7 keeps trips and catches', () async {
+      final raw = NativeDatabase.memory(
+        setup: (db) {
+          db
+            ..execute(
+              'CREATE TABLE tracks (id INTEGER PRIMARY KEY AUTOINCREMENT, '
+              'name TEXT NOT NULL, started_at INTEGER NOT NULL, '
+              'ended_at INTEGER, distance_m REAL NOT NULL DEFAULT 0)',
+            )
+            ..execute(
+              'CREATE TABLE catch_drafts (id INTEGER PRIMARY KEY '
+              'AUTOINCREMENT, species_id TEXT, spot_id TEXT, '
+              'caught_at INTEGER NOT NULL, weight_kg REAL, length_cm REAL, '
+              'bait TEXT, note TEXT, released INTEGER NOT NULL DEFAULT 0, '
+              'is_private INTEGER NOT NULL DEFAULT 1, '
+              'has_photo INTEGER NOT NULL DEFAULT 0, '
+              'created_at INTEGER NOT NULL, client_uuid TEXT, owner_id TEXT, '
+              'server_id TEXT, server_version INTEGER, '
+              "sync_state TEXT NOT NULL DEFAULT 'local', "
+              'pending_delete INTEGER NOT NULL DEFAULT 0, species_name TEXT, '
+              'photo_path TEXT, photo_client_uuid TEXT, '
+              'photo_uploaded INTEGER NOT NULL DEFAULT 0, hook_size TEXT, '
+              'technique TEXT, depth_m REAL, water_temp_c REAL, '
+              'tide_state TEXT, weather_code INTEGER, air_temp_c REAL, '
+              'wind_kmh REAL, wind_dir_deg REAL, wave_m REAL)',
+            )
+            ..execute("INSERT INTO tracks (name, started_at) VALUES ('old', 1)")
+            ..execute(
+              'INSERT INTO catch_drafts (caught_at, created_at, weight_kg) '
+              'VALUES (1, 1, 2.5)',
+            )
+            ..execute('PRAGMA user_version = 7');
+        },
+      );
+      final db = LocalDb(
+        DatabaseConnection(raw, closeStreamsSynchronously: true),
+      );
+      addTearDown(db.close);
+      final old = (await db.watchTracks().first).single;
+      expect(old.syncState, 'local', reason: 'old trips stay on the phone');
+      final row = (await db.watchDrafts().first).single;
+      expect(row.weightKg, 2.5);
+      expect(row.waterType, isNull);
+    });
+
     test('upgrading from schema 6 adds the trip photos table', () async {
       final raw = NativeDatabase.memory(
         setup: (db) {
@@ -422,6 +467,7 @@ void main() {
             'name TEXT NOT NULL, started_at INTEGER NOT NULL, '
             'ended_at INTEGER, distance_m REAL NOT NULL DEFAULT 0)',
           );
+          db.execute('CREATE TABLE catch_drafts (id INTEGER PRIMARY KEY)');
           db.execute('PRAGMA user_version = 6');
         },
       );

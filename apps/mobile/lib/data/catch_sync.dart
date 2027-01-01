@@ -5,6 +5,7 @@ import 'package:crypto/crypto.dart';
 import 'package:drift/drift.dart' show Value;
 
 import 'catch_photos.dart' show deleteCatchPhoto, photoFile;
+import 'device_location.dart' show roundedArea;
 import 'diary_api.dart';
 import 'local_db.dart';
 
@@ -56,8 +57,9 @@ String photoMimeType(String path) {
 
 /// Offline-first sync of one angler's diary.
 ///
-/// 1. Push rows queued on the phone (`save_catch` with the row's client
-///    uuid and last known version; `delete_catch` for deletions).
+/// 1. Push trips (`save_trip`: times only, never the route), then catches
+///    queued on the phone (`save_catch` with the row's client uuid and last
+///    known version; `delete_catch` for deletions).
 /// 2. Pull changes since the last pull (`list_my_catches`, `list_my_spots`).
 ///
 /// The server decides; on a version conflict the server copy wins and is
@@ -87,6 +89,7 @@ class CatchSync {
   Future<SyncOutcome> run() async {
     var fullPull = false;
     try {
+      await _pushTrips();
       for (final row in await db.unsyncedFor(ownerId)) {
         fullPull = await _push(row) || fullPull;
       }
@@ -98,6 +101,58 @@ class CatchSync {
       return SyncOutcome.synced;
     } on Exception {
       return SyncOutcome.offline;
+    }
+  }
+
+  /// Trips go first, so that their catches can name them. A trip the server
+  /// refuses never holds up the catches; it is tried again next time.
+  Future<void> _pushTrips() async {
+    for (final t in await db.tracksToSync(ownerId)) {
+      try {
+        if (t.pendingDelete) {
+          await api.deleteTrip(t.serverId!);
+          await db.dropTrack(t.id);
+          continue;
+        }
+        final catches = await db.catchesOfTrack(t.id);
+        final id = await api.saveTrip(
+          TripUpload(
+            clientUuid: t.clientUuid!,
+            startedAt: t.startedAt,
+            endedAt: t.endedAt,
+            zeroCatch: t.endedAt != null && catches.isEmpty,
+          ),
+        );
+        // The trip may have ended, or been deleted, while this was sent.
+        final now = await db.trackById(t.id);
+        await db.updateTrack(
+          t.id,
+          TracksCompanion(
+            serverId: Value(id),
+            syncState: Value(
+              now?.endedAt == t.endedAt && now?.pendingDelete == false
+                  ? 'synced'
+                  : 'pending',
+            ),
+          ),
+        );
+        // Catches that reached the server before their trip did.
+        for (final c in catches) {
+          if (c.tripId == id) continue;
+          await db.updateDraft(
+            c.id,
+            CatchDraftsCompanion(
+              tripId: Value(id),
+              syncState: const Value('pending'),
+            ),
+          );
+        }
+      } on Exception {
+        await db.updateTrack(
+          t.id,
+          const TracksCompanion(syncState: Value('failed')),
+        );
+      }
     }
   }
 
@@ -120,6 +175,11 @@ class CatchSync {
           story: row.note,
           released: row.released,
           spotId: row.spotId,
+          waterType: row.waterType,
+          area: row.areaLat == null || row.areaLng == null
+              ? null
+              : roundedArea((lat: row.areaLat!, lng: row.areaLng!)),
+          tripId: row.tripId,
           baseVersion: row.serverVersion,
         ),
       );
@@ -252,6 +312,10 @@ class CatchSync {
         bait: Value(r.bait),
         note: Value(r.story),
         released: Value(r.released),
+        waterType: Value(r.waterType),
+        areaLat: Value(r.lat),
+        areaLng: Value(r.lng),
+        tripId: Value(r.tripId),
         clientUuid: Value(r.clientUuid),
         ownerId: Value(ownerId),
         serverId: Value(r.id),

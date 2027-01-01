@@ -312,6 +312,7 @@ async function EventEditor({
                   x.flag_outside && m.flagOutside,
                   x.flag_late_log && m.flagLate,
                   x.flag_duplicate && m.flagDuplicate,
+                  x.edited_at && m.flagEdited,
                 ].filter(Boolean) as string[];
                 return (
                   <li key={x.id} className={card}>
