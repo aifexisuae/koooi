@@ -2202,6 +2202,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get planTimeOfDay => 'Time of day';
 
   @override
+  String get planStripWaves => 'Highest waves each day, in feet';
+
+  @override
+  String get planStripWind => 'Strongest wind each day, in km/h';
+
+  @override
   String get planRainShort => 'Rain';
 
   @override

@@ -30,7 +30,7 @@ import '../../ui/labels.dart';
 const _ltr = TextDirection.ltr;
 
 /// Metres to feet, which many boat crews use for the sea.
-const _mToFt = 3.28084;
+const metresToFeet = 3.28084;
 
 /// km/h to knots.
 const _kmhToKn = 0.539957;
@@ -1546,7 +1546,7 @@ class SwellPanel extends StatelessWidget {
                                   ),
                                   TextSpan(
                                     text:
-                                        ' m · ${n((c.waveM ?? c.swellM)! * _mToFt, 1)} ft',
+                                        ' m · ${n((c.waveM ?? c.swellM)! * metresToFeet, 1)} ft',
                                     style: TextStyle(fontSize: 16, color: soft),
                                   ),
                                 ],

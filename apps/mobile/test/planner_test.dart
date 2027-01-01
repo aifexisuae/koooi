@@ -90,6 +90,15 @@ void main() {
     expect(find.byKey(const Key('planTides')), findsOneWidget);
   });
 
+  testWidgets('day bars show waves in feet, or wind inland', (tester) async {
+    await pumpPlanner(tester);
+    expect(find.text('Highest waves each day, in feet'), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
+    // The plain sample has wind for two days and no daily waves.
+    await pumpPlanner(tester, payload: sample);
+    expect(find.text('Strongest wind each day, in km/h'), findsOneWidget);
+  });
+
   testWidgets('picking a later day changes every section', (tester) async {
     await pumpPlanner(tester, payload: weekPayload);
     await tester.tap(find.byKey(const Key('planDay-2026-12-08')));
@@ -251,7 +260,10 @@ void main() {
       tester.view.physicalSize = const Size(320 * 2.0, 640 * 2.0);
       tester.view.devicePixelRatio = 2.0;
       await tester.pumpAndSettle();
-      await tester.tap(find.byKey(const Key('planDay-2026-12-08')));
+      final day = find.byKey(const Key('planDay-2026-12-08'));
+      await tester.ensureVisible(day);
+      await tester.pumpAndSettle();
+      await tester.tap(day);
       await tester.pumpAndSettle();
       await tester.ensureVisible(find.byKey(const Key('planDetails')));
       await tester.pumpAndSettle();

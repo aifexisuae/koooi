@@ -2207,6 +2207,12 @@ class AppLocalizationsHi extends AppLocalizations {
   String get planTimeOfDay => 'दिन का समय';
 
   @override
+  String get planStripWaves => 'हर दिन की सबसे ऊँची लहरें, फ़ुट में';
+
+  @override
+  String get planStripWind => 'हर दिन की सबसे तेज़ हवा, km/h में';
+
+  @override
   String get planRainShort => 'बारिश';
 
   @override
