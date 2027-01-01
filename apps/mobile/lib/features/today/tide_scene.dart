@@ -6,7 +6,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/palette.dart';
-import '../../app/providers.dart';
 import '../../data/conditions_api.dart';
 import '../../design/tokens.g.dart';
 import '../../l10n/generated/app_localizations.dart';
@@ -135,7 +134,7 @@ class TideHero extends ConsumerWidget {
     final c = ref.watch(plannerConditionsProvider).value;
     final date = ref.watch(plannerDateProvider);
     final moment = ref.watch(plannerMomentProvider);
-    final now = ref.watch(nowProvider);
+    final now = ref.watch(plannerNowProvider);
     final isNow = ref.watch(plannerIsNowProvider);
     final hour = hourOn(date, moment);
     final sun = sunHours(c, date);
@@ -368,10 +367,10 @@ final _dayBandsProvider =
       final point = ref.watch(plannerPointProvider);
       return feedingBands(
         DateTime(today.year, today.month, today.day + offset),
-        ref.watch(nowProvider),
+        ref.watch(plannerNowProvider),
         point.lat,
         point.lng,
-        ref.watch(phoneUtcOffsetProvider),
+        ref.watch(plannerUtcOffsetProvider),
       );
     });
 

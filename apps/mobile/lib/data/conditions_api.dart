@@ -27,6 +27,7 @@ class LiveConditions {
     this.week = const [],
     this.sourceTime,
     this.fetchedAt,
+    this.utcOffset,
   });
 
   factory LiveConditions.fromJson(Map<String, dynamic> j) {
@@ -40,6 +41,10 @@ class LiveConditions {
     // Provider times are local wall-clock times without an offset.
     String? hm(Object? v) =>
         v is String && v.length >= 16 ? v.substring(11, 16) : null;
+    final utcOffset = switch (j['utc_offset_seconds']) {
+      final num s => Duration(seconds: s.round()),
+      _ => null,
+    };
     return LiveConditions(
       attribution: j['attribution'] as String? ?? '',
       tempC: _n(current['temp_c']),
@@ -119,7 +124,8 @@ class LiveConditions {
           if (w is Map && DateTime.tryParse('${w['date']}') != null)
             WeekDayScore.fromJson(w.cast<String, dynamic>()),
       ],
-      sourceTime: DateTime.tryParse('${j['fetched_at']}')?.toLocal(),
+      sourceTime: _onClock(DateTime.tryParse('${j['fetched_at']}'), utcOffset),
+      utcOffset: utcOffset,
     );
   }
 
@@ -198,11 +204,16 @@ class LiveConditions {
     ];
   }
 
-  /// When the provider's data was fetched (shared cache), if known.
+  /// When the provider's data was fetched (shared cache), if known, on the
+  /// place's clock.
   final DateTime? sourceTime;
 
   /// When the app received this forecast (for "updated … ago").
   final DateTime? fetchedAt;
+
+  /// The place's own time zone, which every wall-clock time here is in.
+  /// Null on payloads cached before the server sent it.
+  final Duration? utcOffset;
 
   LiveConditions stamped(DateTime at) => LiveConditions(
     attribution: attribution,
@@ -227,7 +238,16 @@ class LiveConditions {
     week: week,
     sourceTime: sourceTime,
     fetchedAt: at,
+    utcOffset: utcOffset,
   );
+}
+
+/// An instant as wall-clock time at [offset] from UTC, like every other time
+/// in the forecast; on the phone's clock when the offset isn't known.
+DateTime? _onClock(DateTime? t, Duration? offset) {
+  if (t == null || offset == null) return t?.toLocal();
+  final w = t.toUtc().add(offset);
+  return DateTime(w.year, w.month, w.day, w.hour, w.minute, w.second);
 }
 
 double? _n(Object? v) => v is num ? v.toDouble() : null;

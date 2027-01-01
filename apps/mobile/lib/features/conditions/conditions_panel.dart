@@ -854,8 +854,16 @@ class _Metric extends StatelessWidget {
 
 /// An arrow showing where the wind blows to, with the bearing it comes from.
 class WindArrow extends StatelessWidget {
-  const WindArrow({super.key, required this.degrees, this.compact = false});
+  const WindArrow({
+    super.key,
+    required this.degrees,
+    this.compact = false,
+    this.waves = false,
+  });
   final double degrees;
+
+  /// Waves rather than wind: read out as such.
+  final bool waves;
 
   /// Arrow only (in the wind tile); the label is read out to screen readers.
   final bool compact;
@@ -863,7 +871,10 @@ class WindArrow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final label = l.liveWindFrom(degrees.round().toString());
+    final from = degrees.round().toString();
+    final label = waves
+        ? '${l.liveWaves}: ${l.swellFrom(from)}'
+        : l.liveWindFrom(from);
     final arrow = Transform.rotate(
       // Icons.navigation points north; wind from N blows south.
       angle: (degrees + 180) * math.pi / 180,
@@ -1064,7 +1075,7 @@ class _DayCard extends StatelessWidget {
         ? KoooiTokens.colorNeutral300
         : seaStateColour(sea);
     final span = hi - lo == 0 ? 1 : hi - lo;
-    final moonAt = DateTime(d.date.year, d.date.month, d.date.day, 21);
+    final moonAt = moonMomentOf(d.date);
     final moon = moonIlluminationAt(moonAt);
     const numbers = TextStyle(fontFeatures: _tabular);
     return Semantics(

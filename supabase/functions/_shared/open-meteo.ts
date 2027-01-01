@@ -3,13 +3,15 @@
 // before launch). Returns one normalised payload so the provider can be
 // swapped without changing the apps.
 
-import { scoreWeek, WEEK_DAYS, type WeekDay } from "./fishing-week.ts";
+import { scoreWeek, type WeekDay } from "./fishing-week.ts";
 
 export type Conditions = {
   source: "open-meteo";
   attribution: string;
   fetched_at: string;
   timezone: string;
+  // The place's offset from UTC now: every wall-clock time here is in it.
+  utc_offset_seconds: number | null;
   current: {
     temp_c: number | null;
     wind_kmh: number | null;
@@ -82,18 +84,55 @@ const TIDE_HOURS = 10 * 24;
 
 export type Tide = { time: string; kind: "high" | "low"; height_m: number };
 
-// High and low water from an hourly sea level series: a point higher (or
-// lower) than both neighbours, ignoring flat wiggles under 5 cm.
+/// Smallest rise or fall that counts as a tide, in metres.
+const TIDE_STEP_M = 0.05;
+
+// High and low water from a sea level series, highs and lows alternating: a
+// turn counts once the water has moved 5 cm back from it, so ripples and
+// short pauses on the way up or down are not turns. The model's levels are
+// whole centimetres, so the top of a tide is often several equal readings:
+// the middle one is the time given.
 export function tideTurns(times: unknown[], levels: unknown[]): Tide[] {
   const out: Tide[] = [];
-  for (let i = 1; i < levels.length - 1; i++) {
-    const [a, b, c] = [num(levels[i - 1]), num(levels[i]), num(levels[i + 1])];
-    if (a === null || b === null || c === null) continue;
-    const kind = b > a && b >= c ? "high" : b < a && b <= c ? "low" : null;
-    if (!kind) continue;
-    const prev = out[out.length - 1];
-    if (prev && Math.abs(prev.height_m - b) < 0.05) continue;
-    out.push({ time: String(times[i]), kind, height_m: Math.round(b * 100) / 100 });
+  type Peak = { from: number; to: number; level: number };
+  let high: Peak | null = null;
+  let low: Peak | null = null;
+  let start = 0;
+  // Which turn is being looked for; null until the first 5 cm of movement.
+  let seeking: "high" | "low" | null = null;
+  const add = (kind: "high" | "low", p: Peak) => {
+    // Water already turning at the first reading: its real turn was earlier.
+    if (p.from === start) return;
+    const mid = Math.floor((p.from + p.to) / 2);
+    out.push({ time: String(times[mid]), kind, height_m: Math.round(p.level * 100) / 100 });
+  };
+  for (let i = 0; i < levels.length; i++) {
+    const h = num(levels[i]);
+    if (h === null) {
+      // A gap in the model: start again after it.
+      high = low = seeking = null;
+      continue;
+    }
+    const here: Peak = { from: i, to: i, level: h };
+    if (high === null || low === null) {
+      start = i;
+      high = here;
+      low = { ...here };
+      continue;
+    }
+    if (h > high.level) high = here;
+    else if (h === high.level && high.to === i - 1) high.to = i;
+    if (h < low.level) low = { ...here };
+    else if (h === low.level && low.to === i - 1) low.to = i;
+    if (seeking !== "low" && high.level - h >= TIDE_STEP_M) {
+      add("high", high);
+      seeking = "low";
+      low = { ...here };
+    } else if (seeking !== "high" && h - low.level >= TIDE_STEP_M) {
+      add("low", low);
+      seeking = "high";
+      high = { ...here };
+    }
   }
   return out;
 }
@@ -137,6 +176,8 @@ export async function fetchConditions(lat: number, lng: number, timeoutMs = 6000
     `https://marine-api.open-meteo.com/v1/marine?${at}` +
       `&current=${MARINE_FIELDS},sea_surface_temperature` +
       `&hourly=${MARINE_FIELDS},sea_level_height_msl` +
+      // Every 15 minutes, for the times of high and low water.
+      "&minutely_15=sea_level_height_msl" +
       "&daily=wave_height_max,wave_period_max,wave_direction_dominant" +
       ",swell_wave_height_max,swell_wave_period_max,swell_wave_direction_dominant",
     timeoutMs,
@@ -159,9 +200,13 @@ export function normaliseConditions(forecast: Json, marine: Json | null, now: Da
   const at = (key: string, i: number | undefined, src: Json) => (i === undefined ? null : num(arr(src[key])[i]));
   const seaTimes = arr(mh.time).slice(0, TIDE_HOURS);
   const seaLevels = arr(mh.sea_level_height_msl).slice(0, TIDE_HOURS);
-  const weekTides = marine && arr(mh.sea_level_height_msl).some((v) => num(v) !== null)
-    ? tideTurns(arr(mh.time).slice(0, WEEK_DAYS * 24), arr(mh.sea_level_height_msl).slice(0, WEEK_DAYS * 24))
-    : null;
+  // Turns from the 15-minute levels; from the hourly ones if those are missing.
+  const fine = (marine?.minutely_15 ?? {}) as Json;
+  const fineLevels = arr(fine.sea_level_height_msl).slice(0, TIDE_HOURS * 4);
+  const tides = fineLevels.some((v) => num(v) !== null)
+    ? tideTurns(arr(fine.time), fineLevels)
+    : tideTurns(seaTimes, seaLevels);
+  const hasTide = seaLevels.some((v) => num(v) !== null);
   const days = arr(daily.time).map((d, i) => {
     const m = mDay.get(String(d));
     return {
@@ -187,6 +232,7 @@ export function normaliseConditions(forecast: Json, marine: Json | null, now: Da
     attribution: "Weather data by Open-Meteo.com (CC BY 4.0)",
     fetched_at: now.toISOString(),
     timezone: typeof forecast.timezone === "string" ? forecast.timezone : "UTC",
+    utc_offset_seconds: num(forecast.utc_offset_seconds),
     current: {
       temp_c: num(cur.temperature_2m),
       wind_kmh: num(cur.wind_speed_10m),
@@ -225,8 +271,8 @@ export function normaliseConditions(forecast: Json, marine: Json | null, now: Da
           sea_temp_c: num(mcur.sea_surface_temperature),
         }
         : null,
-    tides: tideTurns(seaTimes, seaLevels),
+    tides,
     tide_curve: tideCurve(seaTimes, seaLevels),
-    week: scoreWeek(days, weekTides),
+    week: scoreWeek(days, hasTide ? tides : null),
   };
 }

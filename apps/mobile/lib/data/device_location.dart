@@ -28,6 +28,11 @@ abstract class DeviceLocation {
   /// [LocationException] when location can't be read.
   Future<DevicePosition> current();
 
+  /// Current position if it can be read without asking for anything; null
+  /// otherwise. Never opens a permission dialog, so it is safe to call each
+  /// time the app comes back to the foreground.
+  Future<DevicePosition?> currentIfAllowed();
+
   /// Opens the phone's settings for this app (to allow location).
   Future<void> openSettings();
 
@@ -44,6 +49,8 @@ class NoDeviceLocation implements DeviceLocation {
   @override
   Future<DevicePosition> current() async =>
       throw const LocationException(LocationProblem.unavailable);
+  @override
+  Future<DevicePosition?> currentIfAllowed() async => null;
   @override
   Future<void> openSettings() async {}
   @override
@@ -103,6 +110,21 @@ class GeolocatorDeviceLocation implements DeviceLocation {
         return (lat: last.latitude, lng: last.longitude);
       }
       throw const LocationException(LocationProblem.unavailable);
+    }
+  }
+
+  @override
+  Future<DevicePosition?> currentIfAllowed() async {
+    try {
+      if (!await Geolocator.isLocationServiceEnabled()) return null;
+      final permission = await Geolocator.checkPermission();
+      if (permission != LocationPermission.always &&
+          permission != LocationPermission.whileInUse) {
+        return null;
+      }
+      return await current();
+    } on Exception {
+      return null;
     }
   }
 

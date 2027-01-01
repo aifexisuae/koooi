@@ -150,6 +150,11 @@ enum MoonPhase {
   );
 }
 
+/// The moment a calendar day's moon phase is given for: that evening, so
+/// every card names the same phase for the same day.
+DateTime moonMomentOf(DateTime day) =>
+    DateTime(day.year, day.month, day.day, 21);
+
 MoonPhase moonPhaseAt(DateTime when) {
   final p = moonIlluminationAt(when).phase;
   return MoonPhase.values[((p * 8) + 0.5).floor() % 8];

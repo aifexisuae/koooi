@@ -68,6 +68,23 @@ final plannerConditionsProvider = FutureProvider<LiveConditions?>((ref) async {
   );
 });
 
+/// The time zone of the place being planned, which the whole screen uses: the
+/// forecast's own, else (offline, or an older forecast) the phone's.
+final plannerUtcOffsetProvider = Provider<Duration>(
+  (ref) =>
+      ref.watch(plannerConditionsProvider).value?.utcOffset ??
+      ref.watch(phoneUtcOffsetProvider),
+);
+
+/// The time now at the place being planned, on its own clock.
+final plannerNowProvider = Provider<DateTime>(
+  (ref) => wallClockAt(
+    ref.watch(nowProvider),
+    ref.watch(phoneUtcOffsetProvider),
+    ref.watch(plannerUtcOffsetProvider),
+  ),
+);
+
 /// Midnight of [d].
 DateTime dayOf(DateTime d) => DateTime(d.year, d.month, d.day);
 
@@ -75,7 +92,7 @@ DateTime dayOf(DateTime d) => DateTime(d.year, d.month, d.day);
 /// the place's own time zone), else the phone's date.
 final plannerTodayProvider = Provider<DateTime>((ref) {
   final c = ref.watch(plannerConditionsProvider).value;
-  final now = ref.watch(nowProvider);
+  final now = ref.watch(plannerNowProvider);
   final first = c == null || c.days.isEmpty ? null : c.days.first.date;
   return dayOf(first ?? now);
 });
@@ -175,7 +192,7 @@ final plannerMomentProvider = Provider<DateTime>((ref) {
   final date = ref.watch(plannerDateProvider);
   final hour = ref.watch(plannerHourProvider);
   if (hour != null) return date.add(Duration(minutes: (hour * 60).round()));
-  final now = ref.watch(nowProvider);
+  final now = ref.watch(plannerNowProvider);
   return dayOf(now) == date ? now : date.add(const Duration(hours: 12));
 });
 
@@ -266,7 +283,7 @@ class PlannerReadings {
 final plannerIsNowProvider = Provider<bool>(
   (ref) =>
       ref.watch(plannerHourProvider) == null &&
-      dayOf(ref.watch(nowProvider)) == ref.watch(plannerDateProvider),
+      dayOf(ref.watch(plannerNowProvider)) == ref.watch(plannerDateProvider),
 );
 
 final plannerReadingsProvider = Provider<PlannerReadings>((ref) {

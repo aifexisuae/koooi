@@ -69,12 +69,42 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
     _lifecycle = AppLifecycleListener(
       onResume: () {
         ref.invalidate(nowProvider);
-        if (DateTime.now().difference(_lastRefresh) >= _resumeGap) _refresh();
+        if (DateTime.now().difference(_lastRefresh) >= _resumeGap) {
+          _refresh();
+        } else {
+          _refreshIfMoved();
+        }
       },
     );
   }
 
   static const _resumeGap = Duration(minutes: 5);
+
+  /// Further than this from the last position counts as somewhere else. The
+  /// place name is looked up to about 1 km.
+  static const _movedKm = 1.0;
+  bool _checkingMove = false;
+
+  /// Coming back soon after the last refresh: refreshes only when the phone
+  /// has moved, or can now be located when it couldn't be (location allowed
+  /// in Settings). Reads the position without ever asking for permission, so
+  /// it can't reopen a dialog whose closing resumed the app.
+  Future<void> _refreshIfMoved() async {
+    final before = ref.read(devicePositionProvider);
+    if (_checkingMove || before.isLoading) return;
+    _checkingMove = true;
+    try {
+      final at = await ref.read(deviceLocationProvider).currentIfAllowed();
+      if (!mounted || at == null) return;
+      final was = before.value?.position;
+      if (was == null ||
+          distanceKm(was.lat, was.lng, at.lat, at.lng) >= _movedKm) {
+        await _refresh();
+      }
+    } finally {
+      _checkingMove = false;
+    }
+  }
 
   /// How many of the chosen cards come before the fishing rules.
   static const _rulesAfter = 3;
@@ -106,7 +136,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
   Widget build(BuildContext context) {
     final ref = this.ref;
     final l = AppLocalizations.of(context);
-    final now = ref.watch(nowProvider);
+    final now = ref.watch(plannerNowProvider);
     final fmt = Fmt(context);
     final c = ref.watch(plannerConditionsProvider).value;
     final live = c != null;
@@ -116,7 +146,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
     final isToday = ref.watch(plannerDayOffsetProvider) == 0;
     final place = ref.watch(plannerPlaceProvider);
     final hasHours = c != null && hoursOn(c, date).isNotEmpty;
-    final offset = ref.watch(phoneUtcOffsetProvider);
+    final offset = ref.watch(plannerUtcOffsetProvider);
     // Only real builds list the angler's spots (the prototype shows samples).
     final mySpots = prototype || !ref.watch(realDataProvider)
         ? const <MySpot>[]
@@ -408,11 +438,13 @@ class _WindowCard extends ConsumerWidget {
         child: SizedBox(
           width: double.infinity,
           child: _NextWindow(
-            now: ref.watch(isToday ? nowProvider : plannerMomentProvider),
+            now: ref.watch(
+              isToday ? plannerNowProvider : plannerMomentProvider,
+            ),
             isToday: isToday,
             lat: point.lat,
             lng: point.lng,
-            utcOffset: ref.watch(phoneUtcOffsetProvider),
+            utcOffset: ref.watch(plannerUtcOffsetProvider),
           ),
         ),
       ),

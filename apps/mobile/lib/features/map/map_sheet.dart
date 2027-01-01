@@ -296,7 +296,13 @@ class _WeatherNow extends ConsumerWidget {
             : Text(l.mapWeatherNone),
       );
     }
-    final tide = c.tideStateAt(ref.watch(nowProvider));
+    final tide = c.tideStateAt(
+      wallClockAt(
+        ref.watch(nowProvider),
+        ref.watch(phoneUtcOffsetProvider),
+        c.utcOffset ?? ref.watch(phoneUtcOffsetProvider),
+      ),
+    );
     String n(double? v, String unit, [int d = 0]) =>
         v == null ? '–' : '${fmt.number(v, decimals: d)}$unit';
     final items = [

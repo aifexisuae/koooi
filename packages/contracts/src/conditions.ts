@@ -68,6 +68,8 @@ export type ConditionsResponse = {
   attribution: string;
   fetched_at: string;
   timezone: string;
+  /** The place's offset from UTC. Missing on payloads cached before it. */
+  utc_offset_seconds?: number | null;
   current: ConditionsCurrent;
   /** Today and the next 15 days. */
   daily: ConditionsDay[];

@@ -51,5 +51,21 @@ final phoneUtcOffsetProvider = Provider<Duration>(
   (ref) => DateTime.now().timeZoneOffset,
 );
 
+/// [now] on the phone's clock as the wall-clock time at a place whose time
+/// zone is [place]: the forecast's tides and hours are in that zone.
+DateTime wallClockAt(DateTime now, Duration phone, Duration place) {
+  if (place == phone) return now;
+  // Shifted as UTC fields, so the phone's daylight saving can't interfere.
+  final w = DateTime.utc(
+    now.year,
+    now.month,
+    now.day,
+    now.hour,
+    now.minute,
+    now.second,
+  ).add(place - phone);
+  return DateTime(w.year, w.month, w.day, w.hour, w.minute, w.second);
+}
+
 /// Prototype mode (sample data, device-only drafts). Overridable in tests.
 final prototypeModeProvider = Provider<bool>((ref) => Env.prototypeMode);

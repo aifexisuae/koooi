@@ -22,7 +22,7 @@ class SkyCard extends StatelessWidget {
   final double lat;
   final double lng;
 
-  /// The phone's time zone; times are shown as wall-clock times in it.
+  /// The place's time zone; times are shown as wall-clock times in it.
   final Duration utcOffset;
 
   @override
@@ -38,6 +38,7 @@ class SkyCard extends StatelessWidget {
     );
     final muted = Theme.of(context).textTheme.bodySmall
         ?.copyWith(color: KoooiTokens.textMuted);
+    final moon = moonMomentOf(now);
     String t(DateTime? d) => d == null ? l.skyNone : fmt.time(d);
     return SectionCard(
       key: const Key('skyCard'),
@@ -48,7 +49,7 @@ class SkyCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            '${l.moon(moonPhase(now))} · ${l.moonLit(fmt.percent(moonIllumination(now)))}',
+            '${l.moon(moonPhase(moon))} · ${l.moonLit(fmt.percent(moonIllumination(moon)))}',
             style: const TextStyle(color: KoooiTokens.textMuted),
           ),
           const SizedBox(height: KoooiTokens.space2),

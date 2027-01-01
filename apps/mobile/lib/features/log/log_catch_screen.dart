@@ -127,7 +127,9 @@ class _LogCatchScreenState extends ConsumerState<LogCatchScreen> {
     if (_waterTemp.text.isEmpty && c.seaTempC != null) {
       _waterTemp.text = c.seaTempC!.toStringAsFixed(1);
     }
-    _tide ??= c.tideStateAt(caught);
+    // The tide times are on the place's clock.
+    final phone = ref.read(phoneUtcOffsetProvider);
+    _tide ??= c.tideStateAt(wallClockAt(caught, phone, c.utcOffset ?? phone));
     _weather ??= _Weather.from(c);
   }
 
