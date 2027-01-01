@@ -20,7 +20,7 @@ create function pg_temp.claims(p_sub uuid, p_aal text default 'aal1') returns vo
 $$;
 
 -- Reference data ----------------------------------------------------------------------
-select is((select count(*)::int from public.regions where level = 'district' and centroid is not null), 14, 'every Kerala district has a centre');
+select is((select count(*)::int from public.regions where level = 'district' and code like 'IN-KL-%' and centroid is not null), 14, 'every Kerala district has a centre');
 select is((select r.code from public.public_places p join public.regions r on r.id = p.region_id where p.slug = 'fort-kochi'), 'IN-KL-EKM',
   'public place locality derived (Fort Kochi is in Ernakulam)');
 

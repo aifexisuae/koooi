@@ -104,7 +104,41 @@ class AppLocalizationsAr extends AppLocalizations {
   String get displayName => 'اسم العرض';
 
   @override
-  String get homeDistrict => 'منطقتك';
+  String get homeLocation => 'موقع السكن';
+
+  @override
+  String get homeFromHere => 'من موقعك الحالي. اضغط لتغييره.';
+
+  @override
+  String get homePrivacy =>
+      'أي مدينة في العالم. نحفظ المدينة فقط، وليس موقعك الدقيق أبدًا.';
+
+  @override
+  String get homeUseHere => 'استخدم موقعي الحالي';
+
+  @override
+  String get homeSearch => 'ابحث عن بلدة أو مدينة';
+
+  @override
+  String get homeSearchHint => 'بلدة أو مدينة أو منطقة';
+
+  @override
+  String get homeSearchNone =>
+      'لم نعثر على أماكن. تحقق من الكتابة أو جرّب مدينة قريبة.';
+
+  @override
+  String get homeSearchFailed => 'البحث لا يعمل الآن. حاول مجددًا.';
+
+  @override
+  String get homeLocationOff =>
+      'الموقع متوقف لتطبيق Koooi. فعّله من إعدادات الهاتف أو ابحث أدناه.';
+
+  @override
+  String get homeHereFailed =>
+      'لم نتمكن من معرفة المدينة التي أنت فيها. ابحث عنها أدناه.';
+
+  @override
+  String get homeOpenSettings => 'فتح الإعدادات';
 
   @override
   String get appLanguage => 'لغة التطبيق';
@@ -179,7 +213,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get errorNameRequired => 'أدخل اسمًا للعرض (حتى 60 حرفًا).';
 
   @override
-  String get errorDistrictRequired => 'اختر منطقتك.';
+  String get errorHomeRequired => 'اختر موقع سكنك.';
 
   @override
   String get errorTermsRequired => 'يُرجى قبول شروط الاستخدام وإشعار الخصوصية.';
