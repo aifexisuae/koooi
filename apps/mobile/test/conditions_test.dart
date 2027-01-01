@@ -501,20 +501,52 @@ void main() {
     );
   });
 
+  test('the moon of a day is the same whatever zone the phone is in', () {
+    // 9 PM on 1 January in New York.
+    expect(
+      moonMomentOf(DateTime(2027), const Duration(hours: -5)),
+      DateTime.utc(2027, 1, 2, 2),
+    );
+  });
+
+  testWidgets('a little under zero is not written as -0', (tester) async {
+    late Fmt fmt;
+    await tester.pumpWidget(
+      Localizations(
+        locale: const Locale('en'),
+        delegates: AppLocalizations.localizationsDelegates,
+        child: Builder(
+          builder: (context) {
+            fmt = Fmt(context);
+            return const SizedBox();
+          },
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(fmt.number(-0.4, decimals: 0), '0');
+    expect(fmt.number(-0.04), '0.0');
+    expect(fmt.number(-0.6, decimals: 0), '-1');
+    expect(fmt.number(-1.12, decimals: 2), '-1.12');
+  });
+
   testWidgets('the moon card names the phase the day list gives', (
     tester,
   ) async {
+    const india = Duration(hours: 5, minutes: 30);
     // The first day on which the phase name changes before 9 PM.
     final start = Iterable<DateTime>.generate(
       30,
       (i) => DateTime(2027, 1, 1 + i, 0, 30),
-    ).firstWhere((d) => moonPhaseAt(d) != moonPhaseAt(moonMomentOf(d)));
+    ).firstWhere((d) => moonPhaseAt(d) != moonPhaseAt(moonMomentOf(d, india)));
     await pumpKoooi(tester, now: start);
     final l = AppLocalizations.of(tester.element(find.byType(SkyCard)));
     expect(
       find.descendant(
         of: find.byType(SkyCard),
-        matching: find.textContaining(l.moon(moonPhaseAt(moonMomentOf(start)))),
+        matching: find.textContaining(
+          l.moon(moonPhaseAt(moonMomentOf(start, india))),
+        ),
       ),
       findsOneWidget,
     );

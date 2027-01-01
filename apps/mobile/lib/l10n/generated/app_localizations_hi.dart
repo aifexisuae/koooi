@@ -335,8 +335,7 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get tideUnavailable =>
-      'अंतर्देशीय जल के लिए ज्वार डेटा उपलब्ध नहीं है।';
+  String get tideUnavailable => 'इस जगह के लिए ज्वार डेटा उपलब्ध नहीं है।';
 
   @override
   String get savedSpots => 'आपकी जगहें';

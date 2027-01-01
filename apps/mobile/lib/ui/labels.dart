@@ -79,7 +79,8 @@ class Fmt {
   String number(num n, {int decimals = 1}) => NumberFormat.decimalPatternDigits(
     locale: _locale,
     decimalDigits: decimals,
-  ).format(n);
+    // Just under zero would otherwise read "-0".
+  ).format(num.parse(n.toStringAsFixed(decimals)) == 0 ? 0 : n);
   String percent(double f) => NumberFormat.percentPattern(_locale).format(f);
 }
 

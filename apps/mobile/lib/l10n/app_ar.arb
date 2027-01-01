@@ -97,7 +97,7 @@
   "tideHigh": "مد",
   "tideLow": "جزر",
   "tideStation": "المحطة: {name}",
-  "tideUnavailable": "بيانات المد غير متاحة للمياه الداخلية.",
+  "tideUnavailable": "بيانات المد غير متاحة لهذا المكان.",
   "savedSpots": "أماكنك",
   "privateSpot": "خاص",
   "logCatchCta": "سجّل صيدًا",

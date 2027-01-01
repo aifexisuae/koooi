@@ -38,7 +38,7 @@ class SkyCard extends StatelessWidget {
     );
     final muted = Theme.of(context).textTheme.bodySmall
         ?.copyWith(color: KoooiTokens.textMuted);
-    final moon = moonMomentOf(now);
+    final moon = moonMomentOf(now, utcOffset);
     String t(DateTime? d) => d == null ? l.skyNone : fmt.time(d);
     return SectionCard(
       key: const Key('skyCard'),

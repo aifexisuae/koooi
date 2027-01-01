@@ -332,7 +332,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get tideUnavailable => 'Tide data is not available for inland waters.';
+  String get tideUnavailable => 'Tide data is not available for this place.';
 
   @override
   String get savedSpots => 'Your spots';

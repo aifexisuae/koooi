@@ -329,7 +329,7 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get tideUnavailable => 'بيانات المد غير متاحة للمياه الداخلية.';
+  String get tideUnavailable => 'بيانات المد غير متاحة لهذا المكان.';
 
   @override
   String get savedSpots => 'أماكنك';

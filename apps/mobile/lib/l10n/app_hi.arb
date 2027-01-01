@@ -97,7 +97,7 @@
   "tideHigh": "ज्वार",
   "tideLow": "भाटा",
   "tideStation": "स्टेशन: {name}",
-  "tideUnavailable": "अंतर्देशीय जल के लिए ज्वार डेटा उपलब्ध नहीं है।",
+  "tideUnavailable": "इस जगह के लिए ज्वार डेटा उपलब्ध नहीं है।",
   "savedSpots": "आपकी जगहें",
   "privateSpot": "निजी",
   "logCatchCta": "पकड़ दर्ज करें",
