@@ -93,6 +93,8 @@ final mapOverlaysProvider =
 class MapOverlaysController extends Notifier<MapOverlays> {
   @override
   MapOverlays build() => (depth: false, seamarks: false);
+  void set({required bool depth, required bool seamarks}) =>
+      state = (depth: depth, seamarks: seamarks);
   void toggleDepth() => state = (depth: !state.depth, seamarks: state.seamarks);
   void toggleSeamarks() =>
       state = (depth: state.depth, seamarks: !state.seamarks);

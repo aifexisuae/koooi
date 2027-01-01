@@ -1689,6 +1689,46 @@ class AppLocalizationsHi extends AppLocalizations {
   String get tripDuration => 'अवधि';
 
   @override
+  String get mapModeFishing => 'मछली पकड़ना';
+
+  @override
+  String get mapModeBoating => 'नौकायन';
+
+  @override
+  String get mapModeWeather => 'मौसम';
+
+  @override
+  String get mapMySpots => 'मेरी जगहें';
+
+  @override
+  String mapMySpotsNote(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n जगहें, सिर्फ़ आप देख सकते हैं',
+      one: '1 जगह, सिर्फ़ आप देख सकते हैं',
+      zero: 'अभी कोई जगह सेव नहीं है। जोड़ने के लिए मैप को दबाकर रखें।',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get mapWeatherHere => 'आपकी जगह का अभी का पूर्वानुमान।';
+
+  @override
+  String get mapWeatherNone =>
+      'अभी पूर्वानुमान नहीं है। ऑनलाइन होने पर फिर कोशिश करें।';
+
+  @override
+  String get mapTide => 'ज्वार';
+
+  @override
+  String get mapSheetMore => 'ज़्यादा दिखाएँ';
+
+  @override
+  String get mapSheetLess => 'कम दिखाएँ';
+
+  @override
   String get mapLayers => 'मानचित्र परतें';
 
   @override

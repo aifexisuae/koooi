@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart' show SystemUiOverlayStyle;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -9,6 +10,7 @@ import '../../design/tokens.g.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../../ui/brand.dart';
 import '../../ui/labels.dart';
+import '../../ui/scenes.dart';
 import '../common/app_bar_actions.dart';
 import '../learn/learn_screen.dart';
 
@@ -188,87 +190,113 @@ class _LiveCommunityScreenState extends ConsumerState<LiveCommunityScreen> {
       _ => all,
     };
     return Scaffold(
-      appBar: AppBar(
-        flexibleSpace: const HeroGradient(),
-        title: Text(l.tabCommunity),
-        actions: [learnButton(context), ...commonAppBarActions(context)],
-      ),
-      floatingActionButton: FloatingActionButton.extended(
-        key: const Key('composeStory'),
-        heroTag: null,
-        onPressed: _compose,
-        icon: const Icon(Icons.edit_outlined),
-        label: Text(l.newPost),
-      ),
-      body: RefreshIndicator(
-        onRefresh: _load,
-        child: ListView(
-          key: const Key('liveCommunity'),
-          padding: const EdgeInsetsDirectional.fromSTEB(
-            KoooiTokens.space4,
-            KoooiTokens.space2,
-            KoooiTokens.space4,
-            96,
-          ),
-          children: [
-            Card(
-              color: context.palette.blue100,
-              child: ListTile(
-                leading: const Icon(Icons.emoji_events_outlined),
-                title: Text(l.clubsAndEvents),
-                trailing: const Icon(Icons.chevron_right),
-                onTap: () => context.push('/events'),
+      body: AnnotatedRegion<SystemUiOverlayStyle>(
+        value: SystemUiOverlayStyle.light,
+        child: RefreshIndicator(
+          onRefresh: _load,
+          child: ListView(
+            key: const Key('liveCommunity'),
+            padding: const EdgeInsetsDirectional.only(
+              bottom: KoooiTokens.space8,
+            ),
+            children: [
+              SceneHeader(
+                title: l.tabCommunity,
+                actions: [
+                  learnButton(context),
+                  ...commonAppBarActions(context),
+                ],
+                scene: SeaScenePainter(context.palette),
+                sceneHeight: 84,
               ),
-            ),
-            const SizedBox(height: KoooiTokens.space3),
-            Wrap(
-              spacing: KoooiTokens.space2,
-              children: [
-                for (final (f, label) in [
-                  (_LiveFeed.all, l.feedAll),
-                  (_LiveFeed.following, l.feedFollowing),
-                  (_LiveFeed.catches, l.feedCatches),
-                  (_LiveFeed.stories, l.feedStories),
-                ])
-                  ChoiceChip(
-                    label: Text(label),
-                    selected: _feed == f,
-                    onSelected: (_) {
-                      final reload =
-                          (f == _LiveFeed.following) !=
-                          (_feed == _LiveFeed.following);
-                      setState(() => _feed = f);
-                      if (reload) _load();
-                    },
-                  ),
-              ],
-            ),
-            const SizedBox(height: KoooiTokens.space3),
-            if (_failed)
-              EmptyState(title: l.errorGeneric)
-            else if (_posts == null)
-              const Center(child: CircularProgressIndicator())
-            else if (posts.isEmpty)
-              EmptyState(title: l.feedEmpty),
-            for (final p in posts)
               Padding(
-                padding: const EdgeInsetsDirectional.only(
-                  bottom: KoooiTokens.space3,
+                padding: const EdgeInsetsDirectional.fromSTEB(
+                  KoooiTokens.space4,
+                  KoooiTokens.space3,
+                  KoooiTokens.space4,
+                  0,
                 ),
-                child: _LivePostCard(
-                  post: p,
-                  photoUrls: [
-                    for (final x in p.photos)
-                      if (_photos[x] != null) _photos[x]!,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    FilledButton.icon(
+                      key: const Key('composeStory'),
+                      style: FilledButton.styleFrom(
+                        backgroundColor: context.palette.accent,
+                        foregroundColor: KoooiTokens.colorNeutral900,
+                        minimumSize: const Size.fromHeight(
+                          KoooiTokens.touchTargetMin,
+                        ),
+                      ),
+                      onPressed: _compose,
+                      icon: const Icon(Icons.edit_outlined),
+                      label: Text(l.newPost),
+                    ),
+                    const SizedBox(height: KoooiTokens.space3),
+                    Card(
+                      child: ListTile(
+                        leading: const ToneTile(
+                          Icons.emoji_events_outlined,
+                          TileTone.sun,
+                        ),
+                        title: Text(l.clubsAndEvents),
+                        trailing: const Icon(Icons.chevron_right),
+                        onTap: () => context.push('/events'),
+                      ),
+                    ),
+                    const SizedBox(height: KoooiTokens.space3),
+                    Wrap(
+                      spacing: KoooiTokens.space2,
+                      children: [
+                        for (final (f, label) in [
+                          (_LiveFeed.all, l.feedAll),
+                          (_LiveFeed.following, l.feedFollowing),
+                          (_LiveFeed.catches, l.feedCatches),
+                          (_LiveFeed.stories, l.feedStories),
+                        ])
+                          ChoiceChip(
+                            label: Text(label),
+                            selected: _feed == f,
+                            onSelected: (_) {
+                              final reload =
+                                  (f == _LiveFeed.following) !=
+                                  (_feed == _LiveFeed.following);
+                              setState(() => _feed = f);
+                              if (reload) _load();
+                            },
+                          ),
+                      ],
+                    ),
+                    const SizedBox(height: KoooiTokens.space3),
+                    if (_failed)
+                      EmptyState(title: l.errorGeneric)
+                    else if (_posts == null)
+                      const Center(child: CircularProgressIndicator())
+                    else if (posts.isEmpty)
+                      EmptyState(title: l.feedEmpty),
+                    for (final p in posts)
+                      Padding(
+                        padding: const EdgeInsetsDirectional.only(
+                          bottom: KoooiTokens.space3,
+                        ),
+                        child: _LivePostCard(
+                          post: p,
+                          photoUrls: [
+                            for (final x in p.photos)
+                              if (_photos[x] != null) _photos[x]!,
+                          ],
+                          onLike: () => _like(p),
+                          onComments: () => _openComments(p),
+                          onFollow: () => _follow(p),
+                          onReport: () => _report('post', p.id),
+                          onBlock: () => _block('post', p.id),
+                        ),
+                      ),
                   ],
-                  onLike: () => _like(p),
-                  onComments: () => _openComments(p),
-                  onFollow: () => _follow(p),
-                  onReport: () => _report('post', p.id),
-                  onBlock: () => _block('post', p.id),
                 ),
               ),
-          ],
+            ],
+          ),
         ),
       ),
     );

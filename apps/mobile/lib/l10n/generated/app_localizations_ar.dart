@@ -1668,6 +1668,45 @@ class AppLocalizationsAr extends AppLocalizations {
   String get tripDuration => 'المدة';
 
   @override
+  String get mapModeFishing => 'الصيد';
+
+  @override
+  String get mapModeBoating => 'الإبحار';
+
+  @override
+  String get mapModeWeather => 'الطقس';
+
+  @override
+  String get mapMySpots => 'أماكني';
+
+  @override
+  String mapMySpotsNote(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n أماكن لا يراها غيرك',
+      one: 'مكان واحد لا يراه غيرك',
+      zero: 'لا أماكن محفوظة بعد. اضغط مطولاً على الخريطة للإضافة.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get mapWeatherHere => 'التوقعات الحالية لموقعك.';
+
+  @override
+  String get mapWeatherNone => 'لا تتوفر توقعات الآن. حاول مجدداً عند الاتصال.';
+
+  @override
+  String get mapTide => 'المد والجزر';
+
+  @override
+  String get mapSheetMore => 'عرض المزيد';
+
+  @override
+  String get mapSheetLess => 'عرض أقل';
+
+  @override
   String get mapLayers => 'طبقات الخريطة';
 
   @override

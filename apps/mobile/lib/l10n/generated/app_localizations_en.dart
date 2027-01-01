@@ -1683,6 +1683,45 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tripDuration => 'Duration';
 
   @override
+  String get mapModeFishing => 'Fishing';
+
+  @override
+  String get mapModeBoating => 'Boating';
+
+  @override
+  String get mapModeWeather => 'Weather';
+
+  @override
+  String get mapMySpots => 'My spots';
+
+  @override
+  String mapMySpotsNote(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n places, only you can see them',
+      one: '1 place, only you can see it',
+      zero: 'None saved yet. Press and hold the map to add one.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get mapWeatherHere => 'Forecast for your position now.';
+
+  @override
+  String get mapWeatherNone => 'No forecast right now. Try again when online.';
+
+  @override
+  String get mapTide => 'Tide';
+
+  @override
+  String get mapSheetMore => 'Show more';
+
+  @override
+  String get mapSheetLess => 'Show less';
+
+  @override
   String get mapLayers => 'Map layers';
 
   @override
