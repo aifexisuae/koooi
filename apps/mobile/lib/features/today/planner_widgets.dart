@@ -15,6 +15,7 @@ import '../../ui/brand.dart';
 import '../../ui/labels.dart';
 import '../conditions/conditions_panel.dart';
 import '../conditions/sky_card.dart';
+import 'place_label.dart';
 import 'planner_state.dart';
 
 /// Fishing Planner pieces (spec v1.1 §3-4). They only show what the
@@ -494,7 +495,6 @@ class PlanDayOutlook extends ConsumerWidget {
       );
     }
 
-    final place = ref.watch(plannerPlaceProvider);
     return Card(
       key: const Key('planOutlook'),
       child: Padding(
@@ -514,7 +514,12 @@ class PlanDayOutlook extends ConsumerWidget {
                           fontWeight: FontWeight.w800,
                         ),
                       ),
-                      Text(place?.label ?? l.planMyLocation, style: muted),
+                      Text(
+                        forecastPlace(context, ref)?.text(l) ??
+                            l.planMyLocation,
+                        key: const Key('planDayPlace'),
+                        style: muted,
+                      ),
                     ],
                   ),
                 ),

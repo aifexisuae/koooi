@@ -7,6 +7,7 @@ import '../../design/tokens.g.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../conditions/conditions_panel.dart';
 import 'planner_state.dart';
+import 'place_label.dart';
 import 'planner_widgets.dart';
 
 /// The full live forecast (FR-04) for the place being planned. Only for
@@ -16,6 +17,7 @@ class LiveConditionsCard extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
     final c = ref.watch(plannerConditionsProvider).value;
     if (c == null) return const SizedBox.shrink();
     return Padding(
@@ -23,7 +25,29 @@ class LiveConditionsCard extends ConsumerWidget {
       padding: const EdgeInsetsDirectional.symmetric(
         vertical: KoooiTokens.space2,
       ),
-      child: ConditionsPanel(c: c, now: ref.watch(nowProvider), showNow: false),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: KoooiTokens.space2,
+        children: [
+          if (forecastPlace(context, ref) case final place?)
+            Row(
+              key: const Key('forecastPlace'),
+              spacing: KoooiTokens.space1,
+              children: [
+                const Icon(Icons.place_outlined, size: 18),
+                Expanded(
+                  child: Text(
+                    place.near
+                        ? l.forecastNear(place.name)
+                        : l.forecastFor(place.name),
+                    style: Theme.of(context).textTheme.titleSmall,
+                  ),
+                ),
+              ],
+            ),
+          ConditionsPanel(c: c, now: ref.watch(nowProvider), showNow: false),
+        ],
+      ),
     );
   }
 }

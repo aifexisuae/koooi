@@ -27,6 +27,7 @@ import 'data/support_api.dart';
 import 'data/events_api.dart';
 import 'data/gear_api.dart';
 import 'data/orders_api.dart';
+import 'data/place_namer.dart';
 import 'data/shops_api.dart';
 import 'features/account/account_providers.dart';
 import 'features/account/auth_repository.dart';
@@ -87,6 +88,7 @@ Future<void> main() async {
         deviceLocationProvider.overrideWithValue(
           const GeolocatorDeviceLocation(),
         ),
+        placeNamerProvider.overrideWithValue(const PhonePlaceNamer()),
         communityApiProvider.overrideWithValue(community),
         articlesApiProvider.overrideWithValue(articles),
         notificationsApiProvider.overrideWithValue(notifications),

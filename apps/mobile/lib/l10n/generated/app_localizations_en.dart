@@ -2789,6 +2789,16 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String forecastFor(String place) {
+    return 'Forecast for $place';
+  }
+
+  @override
+  String forecastNear(String place) {
+    return 'Forecast near $place';
+  }
+
+  @override
   String get placeDubai => 'Dubai';
 
   @override

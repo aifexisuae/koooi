@@ -1,11 +1,13 @@
 import AVFoundation
 import Accelerate
+import CoreLocation
 import Flutter
 import UIKit
 
 @main
 @objc class AppDelegate: FlutterAppDelegate, FlutterImplicitEngineDelegate {
   private var video: VideoFileWriter?
+  private var places: PlaceNamer?
 
   override func application(
     _ application: UIApplication,
@@ -18,6 +20,42 @@ import UIKit
     GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
     if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "KoooiVideo") {
       video = VideoFileWriter(messenger: registrar.messenger())
+    }
+    if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "KoooiPlace") {
+      places = PlaceNamer(messenger: registrar.messenger())
+    }
+  }
+}
+
+/// Names a rough position with Apple's lookup, smallest area first. Dart
+/// side: lib/data/place_namer.dart.
+final class PlaceNamer {
+  private let channel: FlutterMethodChannel
+
+  init(messenger: FlutterBinaryMessenger) {
+    channel = FlutterMethodChannel(name: "koooi/place", binaryMessenger: messenger)
+    channel.setMethodCallHandler { call, result in
+      guard call.method == "nameAt" else { return result(FlutterMethodNotImplemented) }
+      guard let args = call.arguments as? [String: Any],
+        let lat = args["lat"] as? Double,
+        let lng = args["lng"] as? Double,
+        let language = args["language"] as? String
+      else { return result(FlutterError(code: "place", message: "arguments", details: nil)) }
+      let geocoder = CLGeocoder()
+      geocoder.reverseGeocodeLocation(
+        CLLocation(latitude: lat, longitude: lng),
+        preferredLocale: Locale(identifier: language)
+      ) { [geocoder] marks, error in
+        _ = geocoder  // Kept until the answer comes.
+        DispatchQueue.main.async {
+          if let mark = marks?.first {
+            // Sea names are left out: they are often one name for a whole gulf.
+            result([mark.subLocality ?? "", mark.locality ?? "", mark.administrativeArea ?? ""])
+          } else {
+            result(FlutterError(code: "place", message: error?.localizedDescription, details: nil))
+          }
+        }
+      }
     }
   }
 }
