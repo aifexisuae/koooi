@@ -1,5 +1,5 @@
 // identify-fish Edge Function (FR-05). POST multipart form: `image` (file,
-// at most 8 MB), optional `catch_id` and `region`. Requires a signed-in user.
+// JPEG, PNG or WebP, at most 5 MB), optional `catch_id` and `region`. Requires a signed-in user.
 // Flow: begin_identification (kill switch, quota, budget, provider choice)
 // -> provider call with timeout -> finish_identification (candidates are
 // filtered to approved species). Returns { run_id }; the app then reads the
@@ -7,9 +7,11 @@
 // to confirm; nothing is auto-assigned.
 import { createClient } from "npm:@supabase/supabase-js@2";
 
-import { providers } from "../_shared/fish-id-providers.ts";
+import { type CatalogueFish, providers } from "../_shared/fish-id-providers.ts";
+import { imageType } from "../_shared/image-type.ts";
 
-const MAX_BYTES = 8 * 1024 * 1024;
+// Under the AI provider's own limit; the app sends about 1 to 3 MB.
+const MAX_BYTES = 5 * 1024 * 1024;
 const json = (status: number, body: unknown) =>
   new Response(JSON.stringify(body), {
     status,
@@ -35,7 +37,9 @@ Deno.serve(async (req) => {
   const file = form?.get("image");
   if (!(file instanceof File)) return json(400, { error: "image_required" });
   if (file.size > MAX_BYTES) return json(413, { error: "image_too_large" });
-  if (!/^image\/(jpeg|png|webp|heic)$/.test(file.type)) return json(415, { error: "unsupported_type" });
+  const image = new Uint8Array(await file.arrayBuffer());
+  const mimeType = imageType(image);
+  if (!mimeType) return json(415, { error: "unsupported_type" });
   const catchId = form?.get("catch_id")?.toString() || null;
   const region = form?.get("region")?.toString() || null;
 
@@ -52,25 +56,30 @@ Deno.serve(async (req) => {
   const started = Date.now();
   try {
     if (!provider) throw new Error("provider_not_installed");
-    const { data: species } = await admin.rpc("list_species", { p_locale: "en", p_region_code: region });
-    const catalogue = (species ?? []).map((s: { slug: string }) => s.slug);
+    const { data: species, error: speciesError } = await admin
+      .rpc("list_species", { p_locale: "en", p_region_code: region });
+    if (speciesError) throw new Error("catalogue_failed");
+    const catalogue = (species ?? []) as CatalogueFish[];
     const candidates = await Promise.race([
       provider({
-        image: new Uint8Array(await file.arrayBuffer()),
+        image,
+        mimeType,
         model: begun.model,
         timeoutMs: begun.timeout_ms,
         catalogue,
       }),
       new Promise<never>((_, reject) => setTimeout(() => reject(new Error("timeout")), begun.timeout_ms)),
     ]);
-    await admin.rpc("finish_identification", {
+    const { error: finishError } = await admin.rpc("finish_identification", {
       p_run_id: begun.run_id,
       p_status: "succeeded",
       p_candidates: candidates,
       p_latency_ms: Date.now() - started,
     });
+    if (finishError) throw new Error("store_failed");
     return json(200, { run_id: begun.run_id });
   } catch (e) {
+    console.error("identify-fish", begun.provider_key, e instanceof Error ? e.message : "unknown");
     const code = e instanceof Error && e.message === "timeout" ? "timeout" : "provider_error";
     await admin.rpc("finish_identification", {
       p_run_id: begun.run_id,

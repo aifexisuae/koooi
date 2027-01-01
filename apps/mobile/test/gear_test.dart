@@ -159,6 +159,7 @@ void main() {
     FakeGearApi? api,
     bool scanOn = false,
     String locale = 'en',
+    bool cameraRefused = false,
   }) async {
     final fake =
         api ?? FakeGearApi(gear: [_reel, _rod], upkeep: List.of(_upkeep));
@@ -173,7 +174,9 @@ void main() {
           (ref) async => scanOn ? {'gear.ai_scan'} : <String>{},
         ),
         gearPhotoPickerProvider.overrideWithValue(
-          ({required camera}) async => (bytes: _png, mimeType: 'image/png'),
+          ({required camera}) async => cameraRefused
+              ? throw Exception('camera_access_denied')
+              : (bytes: _png, mimeType: 'image/png'),
         ),
       ],
     );
@@ -318,6 +321,16 @@ void main() {
       find.text("You have used today's scans. Try again tomorrow."),
       findsOneWidget,
     );
+    expect(find.byKey(const Key('addByHand')), findsOneWidget);
+  });
+
+  testWidgets('a refused camera says so', (tester) async {
+    await open(tester, api: FakeGearApi(), scanOn: true, cameraRefused: true);
+    await tester.tap(find.byKey(const Key('scanGear')));
+    await settle(tester);
+    await tester.tap(find.byKey(const Key('shutter')));
+    await settle(tester);
+    expect(find.textContaining("Couldn't open the camera"), findsOneWidget);
     expect(find.byKey(const Key('addByHand')), findsOneWidget);
   });
 

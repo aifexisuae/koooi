@@ -445,6 +445,24 @@ class AppLocalizationsAr extends AppLocalizations {
       'تبقى صورتك خاصة على هاتفك وفي مذكرتك. اقتراحات الأسماك نماذج حاليًا.';
 
   @override
+  String get logPhotoAiNote =>
+      'تبقى صورتك خاصة في مذكرتك. لاقتراح نوع السمكة، تُرسل إلى خدمة ذكاء اصطناعي.';
+
+  @override
+  String get fishIdOff => 'اقتراحات الأسماك غير متاحة الآن. اختر النوع بنفسك.';
+
+  @override
+  String get fishIdQuota => 'استخدمت اقتراحات الأسماك لليوم. اختر النوع بنفسك.';
+
+  @override
+  String get fishIdFailed =>
+      'تعذّر فحص الصورة. اختر النوع بنفسك، أو ابدأ من جديد للمحاولة مرة أخرى.';
+
+  @override
+  String get fishIdNone =>
+      'لا يوجد تطابق في قائمة الأسماك لدينا. اختر النوع بنفسك.';
+
+  @override
   String get logPhotoFailed =>
       'تعذّر فتح الكاميرا أو الصور. تحقّق من أذونات التطبيق.';
 

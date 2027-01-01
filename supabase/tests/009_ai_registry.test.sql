@@ -5,7 +5,7 @@ begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = extensions, public;
 
-select plan(20);
+select plan(23);
 
 insert into auth.users (id, email, aud, role) values
   ('00000000-0000-4000-a000-00000000000a', 'anu@example.test', 'authenticated', 'authenticated'),
@@ -21,7 +21,12 @@ $$;
 
 update public.app_config set value = '2' where key = 'ai.fish_id.daily_quota_per_user';
 
-select is((select provider_key from public.begin_identification('00000000-0000-4000-a000-00000000000a')), 'mock', 'stand-in provider used by default');
+select is((select enabled from public.ai_providers where key = 'mock'), false, 'made-up results are off by default');
+select is((select enabled from public.ai_providers where key = 'anthropic-fish'), false, 'Claude vision provider starts switched off');
+select throws_ok($$ select * from public.begin_identification('00000000-0000-4000-a000-00000000000a') $$, 'P0001', 'no fish ID provider available within budget',
+  'no provider means no suggestions, not made-up ones');
+update public.ai_providers set enabled = true where key = 'mock';
+select is((select provider_key from public.begin_identification('00000000-0000-4000-a000-00000000000a')), 'mock', 'stand-in provider can be switched on for tests');
 
 -- A paid provider with a higher priority but no budget is skipped.
 insert into public.ai_providers (key, capability, display_name, model, enabled, priority, cost_per_call_minor)

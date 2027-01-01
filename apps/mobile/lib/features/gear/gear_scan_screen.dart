@@ -33,8 +33,16 @@ class _GearScanScreenState extends ConsumerState<GearScanScreen> {
 
   Future<void> _capture({required bool camera}) async {
     final l = AppLocalizations.of(context);
-    final photo = await ref.read(gearPhotoPickerProvider)(camera: camera);
-    if (photo == null || !mounted) return;
+    final GearPhoto? picked;
+    try {
+      picked = await ref.read(gearPhotoPickerProvider)(camera: camera);
+    } on Exception {
+      // Camera or gallery refused (permission, no camera).
+      if (mounted) setState(() => _problem = l.logPhotoFailed);
+      return;
+    }
+    if (picked == null || !mounted) return;
+    final photo = picked;
     final api = ref.read(gearApiProvider);
     if (api == null) return;
     setState(() {

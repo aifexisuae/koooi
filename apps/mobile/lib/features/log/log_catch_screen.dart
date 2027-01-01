@@ -11,6 +11,7 @@ import '../conditions/conditions_panel.dart'
 import '../../data/catch_photos.dart';
 import '../../data/catch_sync.dart';
 import '../../data/data_providers.dart';
+import '../../data/fish_id_api.dart';
 import '../../data/local_db.dart';
 import '../../design/tokens.g.dart';
 import '../../l10n/generated/app_localizations.dart';
@@ -22,12 +23,11 @@ import '../../ui/brand.dart';
 
 enum _Step { photo, identifying, suggestions, pick, details }
 
-/// Sample AI candidates (FR-06): up to three catalogue species with scores.
-/// Phase 3 calls the provider registry behind quotas and budgets instead.
-const _sampleCandidates = <(String, double)>[
-  ('pearl-spot', 0.82),
-  ('milkfish', 0.09),
-  ('flathead-mullet', 0.05),
+/// Sample suggestions, shown only to guests in the prototype (with a badge).
+const _sampleCandidates = <FishCandidate>[
+  (slug: 'pearl-spot', confidence: 0.82),
+  (slug: 'milkfish', confidence: 0.09),
+  (slug: 'flathead-mullet', confidence: 0.05),
 ];
 
 /// Log catch (doc 04 §4): photo, AI suggestions the angler confirms,
@@ -43,6 +43,14 @@ class _LogCatchScreenState extends ConsumerState<LogCatchScreen> {
   _Step _step = _Step.photo;
   bool _hasPhoto = false;
   String? _photoPath;
+  List<FishCandidate> _candidates = const [];
+  bool _sampleSuggestions = false;
+
+  /// Why there are no suggestions; shown above the species list.
+  String? _pickNote;
+
+  /// Counts photos, so an answer for an abandoned photo is ignored.
+  var _photoRun = 0;
   String? _speciesId;
   String? _spotId;
   bool _spotChosen = false;
@@ -87,6 +95,10 @@ class _LogCatchScreenState extends ConsumerState<LogCatchScreen> {
     _step = _Step.photo;
     _hasPhoto = false;
     _photoPath = null;
+    _candidates = const [];
+    _sampleSuggestions = false;
+    _pickNote = null;
+    _photoRun++;
     _speciesId = null;
     _caughtAt = null;
     _released = false;
@@ -132,13 +144,49 @@ class _LogCatchScreenState extends ConsumerState<LogCatchScreen> {
       return;
     }
     if (path == null || !mounted) return;
+    final run = ++_photoRun;
     setState(() {
       _hasPhoto = true;
       _photoPath = path;
+      _pickNote = null;
       _step = _Step.identifying;
     });
-    await Future<void>.delayed(const Duration(milliseconds: 900));
-    if (mounted) setState(() => _step = _Step.suggestions);
+    final l = AppLocalizations.of(context);
+    final api = ref.read(realDataProvider) ? ref.read(fishIdApiProvider) : null;
+    final sample = api == null && ref.read(prototypeModeProvider);
+    var found = const <FishCandidate>[];
+    String? note;
+    if (sample) {
+      await Future<void>.delayed(const Duration(milliseconds: 900));
+      found = _sampleCandidates;
+    } else if (api == null) {
+      note = l.fishIdOff;
+    } else {
+      try {
+        found = await api.identify(path);
+      } on FishIdException catch (e) {
+        note = switch (e.problem) {
+          FishIdProblem.off => l.fishIdOff,
+          FishIdProblem.quota => l.fishIdQuota,
+          FishIdProblem.failed => l.fishIdFailed,
+        };
+      } on Exception {
+        note = l.fishIdFailed;
+      }
+    }
+    if (!mounted || run != _photoRun) return;
+    // The phone's species list can be older than the server's.
+    final known = ref.read(speciesCatalogueProvider);
+    found = [
+      for (final c in found)
+        if (known.containsKey(c.slug)) c,
+    ];
+    setState(() {
+      _candidates = found;
+      _sampleSuggestions = sample;
+      _pickNote = found.isEmpty ? note ?? l.fishIdNone : null;
+      _step = found.isEmpty ? _Step.pick : _Step.suggestions;
+    });
   }
 
   void _choose(String? speciesId) => setState(() {
@@ -286,7 +334,9 @@ class _LogCatchScreenState extends ConsumerState<LogCatchScreen> {
       ),
       const SizedBox(height: KoooiTokens.space2),
       Text(
-        l.logPhotoSampleNote,
+        !ref.watch(realDataProvider) && ref.watch(prototypeModeProvider)
+            ? l.logPhotoSampleNote
+            : l.logPhotoAiNote,
         textAlign: TextAlign.center,
         style: Theme.of(context).textTheme.bodySmall,
       ),
@@ -322,13 +372,13 @@ class _LogCatchScreenState extends ConsumerState<LogCatchScreen> {
                 style: Theme.of(context).textTheme.titleLarge,
               ),
             ),
-            const SampleBadge(),
+            if (_sampleSuggestions) const SampleBadge(),
           ],
         ),
         const SizedBox(height: KoooiTokens.space1),
         Text(l.logAiDisclaimer),
         const SizedBox(height: KoooiTokens.space3),
-        for (final (id, score) in _sampleCandidates)
+        for (final (slug: id, confidence: score) in _candidates)
           Padding(
             padding: const EdgeInsetsDirectional.only(
               bottom: KoooiTokens.space2,
@@ -368,6 +418,12 @@ class _LogCatchScreenState extends ConsumerState<LogCatchScreen> {
   Widget _picker(AppLocalizations l) => ListView(
     padding: const EdgeInsetsDirectional.all(KoooiTokens.space4),
     children: [
+      if (_pickNote != null) ...[
+        if (_photoPath != null) LocalPhoto(path: _photoPath!),
+        const SizedBox(height: KoooiTokens.space3),
+        Text(_pickNote!, key: const Key('pickNote')),
+        const SizedBox(height: KoooiTokens.space3),
+      ],
       Text(l.logPickSpecies, style: Theme.of(context).textTheme.titleLarge),
       const SizedBox(height: KoooiTokens.space3),
       for (final s in ref.watch(speciesListProvider))
