@@ -363,14 +363,14 @@ isOneToOne: false
                   ]
                 },"event_entries": {
                   Row: {
-                    "catch_id": string,"caught_at": string,"event_id": string,"flag_duplicate": boolean,"flag_late_log": boolean,"flag_outside": boolean,"id": string,"length_mm": number | null,"review_reason": string | null,"review_state": string,"reviewed_at": string | null,"reviewed_by": string | null,"species_id": string | null,"submitted_at": string,"user_id": string,"weight_g": number | null
+                    "catch_id": string,"caught_at": string,"edited_at": string | null,"event_id": string,"flag_duplicate": boolean,"flag_late_log": boolean,"flag_outside": boolean,"id": string,"length_mm": number | null,"review_reason": string | null,"review_state": string,"reviewed_at": string | null,"reviewed_by": string | null,"species_id": string | null,"submitted_at": string,"user_id": string,"weight_g": number | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "catch_id": string,"caught_at": string,"event_id": string,"flag_duplicate"?: boolean,"flag_late_log"?: boolean,"flag_outside"?: boolean,"id"?: string,"length_mm"?: number | null,"review_reason"?: string | null,"review_state"?: string,"reviewed_at"?: string | null,"reviewed_by"?: string | null,"species_id"?: string | null,"submitted_at"?: string,"user_id": string,"weight_g"?: number | null
+                    "catch_id": string,"caught_at": string,"edited_at"?: string | null,"event_id": string,"flag_duplicate"?: boolean,"flag_late_log"?: boolean,"flag_outside"?: boolean,"id"?: string,"length_mm"?: number | null,"review_reason"?: string | null,"review_state"?: string,"reviewed_at"?: string | null,"reviewed_by"?: string | null,"species_id"?: string | null,"submitted_at"?: string,"user_id": string,"weight_g"?: number | null
                   }
                   Update: {
-                    "catch_id"?: string,"caught_at"?: string,"event_id"?: string,"flag_duplicate"?: boolean,"flag_late_log"?: boolean,"flag_outside"?: boolean,"id"?: string,"length_mm"?: number | null,"review_reason"?: string | null,"review_state"?: string,"reviewed_at"?: string | null,"reviewed_by"?: string | null,"species_id"?: string | null,"submitted_at"?: string,"user_id"?: string,"weight_g"?: number | null
+                    "catch_id"?: string,"caught_at"?: string,"edited_at"?: string | null,"event_id"?: string,"flag_duplicate"?: boolean,"flag_late_log"?: boolean,"flag_outside"?: boolean,"id"?: string,"length_mm"?: number | null,"review_reason"?: string | null,"review_state"?: string,"reviewed_at"?: string | null,"reviewed_by"?: string | null,"species_id"?: string | null,"submitted_at"?: string,"user_id"?: string,"weight_g"?: number | null
                   }
                   Relationships: [
                     {
@@ -1716,7 +1716,7 @@ isOneToOne: false
                            },
 "event_review_queue":
 { Args: { "p_event": string }; Returns: {
-              "caught_at": string,"entrant_name": string,"flag_duplicate": boolean,"flag_late_log": boolean,"flag_outside": boolean,"id": string,"is_mine": boolean,"length_mm": number,"photos": number,"review_reason": string,"review_state": string,"species_name": string,"submitted_at": string,"weight_g": number
+              "caught_at": string,"edited_at": string,"entrant_name": string,"flag_duplicate": boolean,"flag_late_log": boolean,"flag_outside": boolean,"id": string,"is_mine": boolean,"length_mm": number,"photos": number,"review_reason": string,"review_state": string,"species_name": string,"submitted_at": string,"weight_g": number
             }[]
                            },
 "expire_orders":
@@ -1885,7 +1885,7 @@ isOneToOne: false
             }[]
                            },
 "my_diary_stats":
-{ Args: { "p_from"?: string,"p_locale"?: string }; Returns: Json
+{ Args: { "p_from"?: string,"p_locale"?: string,"p_time_zone"?: string }; Returns: Json
                            },
 "my_entries":
 { Args: { "p_event"?: string,"p_locale"?: string }; Returns: {

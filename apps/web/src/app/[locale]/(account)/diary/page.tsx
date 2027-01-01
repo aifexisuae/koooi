@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { cookies, headers } from "next/headers";
 import Link from "next/link";
 import { Suspense } from "react";
 
@@ -7,6 +8,9 @@ import { requireUser } from "@/lib/auth";
 import { authEnabled } from "@/lib/supabase/config";
 import { createClient } from "@/lib/supabase/server";
 
+import { AreaField } from "./area-field";
+import { BrowserTimeZone } from "./browser-time-zone";
+import { pickTimeZone, TIME_ZONE_COOKIE } from "./time-zone";
 import { deleteCatch, publishCatch, saveCatch } from "./actions";
 import { DiaryInsights, type Insights } from "./insights";
 import { TimezoneField } from "./timezone-field";
@@ -55,8 +59,13 @@ async function DiaryBody({
   const locale = await getLocale();
   const t = await getMessages();
   const d = t.diaryPage;
+  const waterTypes = t.organiserPortal.waterTypes;
   await requireUser(locale);
   const supabase = await createClient();
+  const timeZone = pickTimeZone(
+    (await cookies()).get(TIME_ZONE_COOKIE)?.value,
+    (await headers()).get("x-vercel-ip-timezone"),
+  );
   const [
     { data: catches },
     { data: stats },
@@ -67,7 +76,7 @@ async function DiaryBody({
     { data: myPosts },
   ] = await Promise.all([
     supabase.rpc("list_my_catches", { p_locale: locale }),
-    supabase.rpc("my_diary_stats", { p_locale: locale }),
+    supabase.rpc("my_diary_stats", { p_locale: locale, p_time_zone: timeZone }),
     supabase.rpc("list_species", { p_locale: locale }),
     supabase.rpc("list_my_spots", {}),
     supabase.rpc("get_flags", {}),
@@ -83,6 +92,7 @@ async function DiaryBody({
   const fmtDate = new Intl.DateTimeFormat(locale, {
     dateStyle: "medium",
     timeStyle: "short",
+    timeZone,
     numberingSystem: "latn",
   });
   const fmtNum = new Intl.NumberFormat(locale, {
@@ -103,6 +113,7 @@ async function DiaryBody({
 
   return (
     <>
+      <BrowserTimeZone current={timeZone} />
       <header>
         <h1 className="text-2xl font-bold">{d.title}</h1>
         <p className="text-sm opacity-75">{d.privateNote}</p>
@@ -256,6 +267,18 @@ async function DiaryBody({
               {(spots ?? []).map((p) => (
                 <option key={p.id} value={p.id}>
                   {p.label}
+                </option>
+              ))}
+            </select>
+          </label>
+          <AreaField label={d.area} help={d.areaHelp} failed={d.areaFailed} />
+          <label className="flex flex-col gap-1">
+            <span className="font-medium">{d.water}</span>
+            <select name="water" className={input} defaultValue="">
+              <option value="">{d.waterNotSet}</option>
+              {(["sea", "backwater", "river", "lake", "reservoir", "pond", "canal"] as const).map((w) => (
+                <option key={w} value={w}>
+                  {waterTypes[w]}
                 </option>
               ))}
             </select>
