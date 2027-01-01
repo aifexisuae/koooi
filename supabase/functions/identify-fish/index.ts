@@ -9,6 +9,7 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 
 import { type CatalogueFish, providers } from "../_shared/fish-id-providers.ts";
 import { imageType } from "../_shared/image-type.ts";
+import { stripMetadata } from "../_shared/strip-metadata.ts";
 
 // Under the AI provider's own limit; the app sends about 1 to 3 MB.
 const MAX_BYTES = 5 * 1024 * 1024;
@@ -37,9 +38,12 @@ Deno.serve(async (req) => {
   const file = form?.get("image");
   if (!(file instanceof File)) return json(400, { error: "image_required" });
   if (file.size > MAX_BYTES) return json(413, { error: "image_too_large" });
-  const image = new Uint8Array(await file.arrayBuffer());
-  const mimeType = imageType(image);
+  const original = new Uint8Array(await file.arrayBuffer());
+  const mimeType = imageType(original);
   if (!mimeType) return json(415, { error: "unsupported_type" });
+  // The provider gets the picture only: no GPS position, time or device.
+  const image = stripMetadata(original, mimeType);
+  if (!image) return json(415, { error: "unsupported_type" });
   const catchId = form?.get("catch_id")?.toString() || null;
   const region = form?.get("region")?.toString() || null;
 
