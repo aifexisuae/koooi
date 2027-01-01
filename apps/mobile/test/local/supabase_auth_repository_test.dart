@@ -8,6 +8,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:koooi/data/home_place.dart';
 import 'package:koooi/features/account/auth_repository.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -84,20 +85,21 @@ void main() {
       expect(profile.locale, 'hi');
       expect(profile.onboarded, isFalse);
 
-      final districts = await repo.districts('ml');
-      expect(districts, hasLength(14));
-      final thrissur = districts.firstWhere((d) => d.name == 'തൃശ്ശൂർ');
-
       await repo.saveProfile(
         displayName: 'Mobile Angler',
-        regionId: thrissur.id,
+        home: const HomePlace(
+          name: 'Lisbon, Portugal',
+          countryCode: 'PT',
+          lat: 38.7,
+          lng: -9.1,
+        ),
         locale: 'ar',
         firstRun: true,
       );
       profile = await repo.fetchProfile();
       expect(profile.onboarded, isTrue);
       expect(profile.locale, 'ar');
-      expect(profile.regionId, thrissur.id);
+      expect(profile.homeName, 'Lisbon, Portugal');
 
       await repo.signOut();
       expect(repo.currentUser, isNull);

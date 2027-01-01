@@ -8,12 +8,14 @@ import '../../app/palette.dart';
 import '../../app/providers.dart';
 import '../../data/data_providers.dart';
 import '../../data/gear_api.dart';
+import '../../data/home_place.dart';
 import '../../design/tokens.g.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../../ui/brand.dart';
 import 'account_providers.dart';
 import '../trip/checklist_screens.dart';
 import 'auth_repository.dart';
+import 'home_place_field.dart';
 
 String _failureText(AppLocalizations l, Object error) =>
     switch (error is SignInException ? error.failure : AuthFailure.generic) {
@@ -453,17 +455,19 @@ class _ProfileFormState extends ConsumerState<ProfileForm> {
   late final _name = TextEditingController(
     text: widget.profile.displayName ?? '',
   );
-  late String? _regionId = widget.profile.regionId;
+
+  /// A newly chosen home; null keeps the saved one.
+  HomePlace? _home;
+  bool _homeFromHere = false;
 
   /// Until setup is done the account only holds a default language (Google
   /// sign-up sends none), so start from the one the app is showing.
-  late String _locale = widget.profile.regionId == null
+  late String _locale = widget.profile.homeName == null
       ? ref.read(localeProvider).value?.languageCode ?? widget.profile.locale
       : widget.profile.locale;
   bool _terms = false;
   bool _adult = false;
   bool _askAdult = false;
-  List<District>? _districts;
   String? _error;
   bool _busy = false;
 
@@ -473,20 +477,27 @@ class _ProfileFormState extends ConsumerState<ProfileForm> {
   void initState() {
     super.initState();
     _load();
+    if (widget.profile.homeName == null) _suggestHome();
+  }
+
+  /// Fills in the town the phone is in for a new angler, who can change it.
+  Future<void> _suggestHome() async {
+    // Listened to, so the lookup isn't dropped midway.
+    final lookup = ref.listenManual(townHereProvider.future, (_, _) {});
+    final home = (await lookup.read()).home;
+    lookup.close();
+    if (!mounted || home == null || _home != null) return;
+    setState(() {
+      _home = home;
+      _homeFromHere = true;
+    });
   }
 
   Future<void> _load() async {
     final repo = ref.read(authRepositoryProvider);
-    final locale = ref.read(localeProvider).value?.languageCode ?? 'ml';
     try {
-      final districts = await repo.districts(locale);
       final askAdult = _firstRun && await repo.requiresAdultConfirmation();
-      if (mounted) {
-        setState(() {
-          _districts = districts;
-          _askAdult = askAdult;
-        });
-      }
+      if (mounted) setState(() => _askAdult = askAdult);
     } catch (e) {
       if (mounted) {
         setState(() => _error = _failureText(AppLocalizations.of(context), e));
@@ -536,8 +547,8 @@ class _ProfileFormState extends ConsumerState<ProfileForm> {
     final name = _name.text.trim();
     final error = name.isEmpty || name.length > 60
         ? l.errorNameRequired
-        : _regionId == null
-        ? l.errorDistrictRequired
+        : _home == null && widget.profile.homeName == null
+        ? l.errorHomeRequired
         : _firstRun && !_terms
         ? l.errorTermsRequired
         : _firstRun && _askAdult && !_adult
@@ -556,7 +567,7 @@ class _ProfileFormState extends ConsumerState<ProfileForm> {
           .read(authRepositoryProvider)
           .saveProfile(
             displayName: name,
-            regionId: _regionId!,
+            home: _home,
             locale: _locale,
             firstRun: _firstRun,
             adultConfirmed: _firstRun && _askAdult && _adult,
@@ -597,13 +608,9 @@ class _ProfileFormState extends ConsumerState<ProfileForm> {
       'hi': l.languageHindi,
       'ar': l.languageArabic,
     };
-    final districts = _districts;
     final theme = Theme.of(context).textTheme;
     final name = widget.profile.displayName?.trim() ?? '';
-    final district = districts
-        ?.where((d) => d.id == widget.profile.regionId)
-        .map((d) => d.name)
-        .firstOrNull;
+    final savedHome = widget.profile.homeName;
     final email = widget.user.email;
     final web = ref.watch(webUrlProvider);
     final lang = Localizations.localeOf(context).languageCode;
@@ -635,8 +642,8 @@ class _ProfileFormState extends ConsumerState<ProfileForm> {
                       spacing: KoooiTokens.space3,
                       runSpacing: KoooiTokens.space1,
                       children: [
-                        if (district != null)
-                          _HeroFact(Icons.location_on_outlined, district),
+                        if (savedHome != null)
+                          _HeroFact(Icons.location_on_outlined, savedHome),
                         _HeroFact(Icons.lock_outline, l.privateProfileShort),
                       ],
                     ),
@@ -673,25 +680,14 @@ class _ProfileFormState extends ConsumerState<ProfileForm> {
                   ),
                 ),
                 const SizedBox(height: KoooiTokens.space2),
-                if (districts == null)
-                  const LinearProgressIndicator()
-                else
-                  DropdownButtonFormField<String>(
-                    key: const Key('district'),
-                    initialValue: districts.any((d) => d.id == _regionId)
-                        ? _regionId
-                        : null,
-                    decoration: InputDecoration(
-                      labelText: l.homeDistrict,
-                      prefixIcon: const Icon(Icons.location_city_outlined),
-                    ),
-                    borderRadius: BorderRadius.circular(KoooiTokens.radiusLg),
-                    items: [
-                      for (final d in districts)
-                        DropdownMenuItem(value: d.id, child: Text(d.name)),
-                    ],
-                    onChanged: (v) => setState(() => _regionId = v),
-                  ),
+                HomePlaceField(
+                  name: _home?.name ?? savedHome,
+                  fromHere: _homeFromHere,
+                  onChanged: (home, {required fromHere}) => setState(() {
+                    _home = home;
+                    _homeFromHere = fromHere;
+                  }),
+                ),
                 const SizedBox(height: KoooiTokens.space4),
                 DropdownButtonFormField<String>(
                   key: const Key('language'),

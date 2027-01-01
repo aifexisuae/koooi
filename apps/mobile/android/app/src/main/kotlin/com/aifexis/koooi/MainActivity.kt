@@ -35,7 +35,13 @@ class MainActivity : FlutterActivity() {
                                 1,
                             )
                             ?.firstOrNull()
-                        val names = listOf(place?.subLocality, place?.locality, place?.adminArea)
+                        val names = listOf(
+                            place?.subLocality,
+                            place?.locality,
+                            place?.adminArea,
+                            place?.countryName,
+                            place?.countryCode,
+                        )
                         runOnUiThread { result.success(names) }
                     } catch (e: Exception) {
                         runOnUiThread { result.error("place", e.message ?: "$e", null) }

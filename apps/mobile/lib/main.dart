@@ -19,6 +19,7 @@ import 'data/conditions_api.dart';
 import 'data/data_providers.dart';
 import 'data/device_location.dart';
 import 'data/diary_api.dart';
+import 'data/home_place.dart';
 import 'data/local_db.dart';
 import 'data/map_tiles.dart';
 import 'data/nav_providers.dart';
@@ -57,6 +58,7 @@ Future<void> main() async {
   GearApi? gear;
   ChecklistApi? checklists;
   RegulationsApi? regulations;
+  TownSearch? towns;
   if (Env.authConfigured) {
     await Supabase.initialize(
       url: Env.supabaseUrl,
@@ -76,6 +78,7 @@ Future<void> main() async {
     gear = SupabaseGearApi(Supabase.instance.client);
     checklists = SupabaseChecklistApi(Supabase.instance.client);
     regulations = SupabaseRegulationsApi(Supabase.instance.client);
+    towns = SupabaseTownSearch(Supabase.instance.client);
   }
 
   // Vector map with labels in the app language and offline areas.
@@ -92,6 +95,7 @@ Future<void> main() async {
           const GeolocatorDeviceLocation(),
         ),
         placeNamerProvider.overrideWithValue(const PhonePlaceNamer()),
+        townSearchProvider.overrideWithValue(towns),
         communityApiProvider.overrideWithValue(community),
         articlesApiProvider.overrideWithValue(articles),
         notificationsApiProvider.overrideWithValue(notifications),

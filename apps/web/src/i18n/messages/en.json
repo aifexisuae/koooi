@@ -46,7 +46,7 @@
       "invalidCode": "That code is wrong or has expired. Check the latest email and try again.",
       "tooMany": "Too many attempts. Please wait a few minutes and try again.",
       "nameRequired": "Enter a display name (up to 60 characters).",
-      "regionRequired": "Choose your home district.",
+      "homeRequired": "Choose your home location.",
       "termsRequired": "Please accept the terms of use and the privacy notice.",
       "adultRequired": "Please confirm you are 18 or older.",
       "oauth": "Google sign-in did not finish. Please try again.",
@@ -60,8 +60,13 @@
     "setupTitle": "Set up your profile",
     "setupIntro": "Tell us a little about you. You can change this later.",
     "displayName": "Display name",
-    "district": "Home district",
-    "chooseDistrict": "Choose a district",
+    "home": "Home location",
+    "homeSearch": "Search for a town or city",
+    "homePrivacy": "Any town in the world. Only the town is saved, never your exact position.",
+    "homeSearching": "Searching…",
+    "homeNone": "No places found. Check the spelling or try a nearby city.",
+    "homeFailed": "Search isn't working right now. Please try again.",
+    "homeChange": "Change",
     "language": "App language",
     "acceptTerms": "I accept the terms of use and the privacy notice.",
     "adult": "I confirm I am 18 or older.",
@@ -821,7 +826,7 @@
       "sections": [
         {
           "h": "What we collect",
-          "p": "Your email address, the name you choose, your district and language. What you add: catches, trips, photos, places, posts, comments, shop and club activity. Basic technical data such as app version and device type."
+          "p": "Your email address, the name you choose, your home town and language. What you add: catches, trips, photos, places, posts, comments, shop and club activity. Basic technical data such as app version and device type."
         },
         {
           "h": "Your exact locations stay private",

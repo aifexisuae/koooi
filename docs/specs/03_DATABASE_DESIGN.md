@@ -75,3 +75,4 @@ extensions/schemas/roles → identity, roles, consents → regions/geography →
 ## 5. Implementation status (Sprint 2, local only)
 Implemented as migrations in `supabase/migrations` with pgTAP tests, not yet applied to the hosted project: profiles, platform_roles, role_grants, consents, regions with region_translations, feature_flags, app_config, audit_log (in the `private` schema). Clients read flags, public config and localized regions through functions (`get_flags`, `get_config`, `list_regions`); admin changes go through audited functions. Region names use a translation table, as proposed for D-31.
 
+Home location (owner, 1 Jan 2027): `profiles.home_name`, `home_country_code`, `home_lat`, `home_lng` (rounded to 0.1 degree) hold any town in the world and are written only through `set_home_place`, which also derives `region_id` when the town is in a known region. `region_id` is empty elsewhere; region-scoped content must handle that.

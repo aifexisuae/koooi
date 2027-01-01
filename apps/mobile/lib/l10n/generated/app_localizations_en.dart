@@ -105,7 +105,42 @@ class AppLocalizationsEn extends AppLocalizations {
   String get displayName => 'Display name';
 
   @override
-  String get homeDistrict => 'Home district';
+  String get homeLocation => 'Home location';
+
+  @override
+  String get homeFromHere => 'From your current location. Tap to change it.';
+
+  @override
+  String get homePrivacy =>
+      'Any town in the world. Only the town is saved, never your exact position.';
+
+  @override
+  String get homeUseHere => 'Use my current location';
+
+  @override
+  String get homeSearch => 'Search for a town or city';
+
+  @override
+  String get homeSearchHint => 'Town, city or area';
+
+  @override
+  String get homeSearchNone =>
+      'No places found. Check the spelling or try a nearby city.';
+
+  @override
+  String get homeSearchFailed =>
+      'Search isn\'t working right now. Please try again.';
+
+  @override
+  String get homeLocationOff =>
+      'Location is off for Koooi. Turn it on in your phone\'s settings, or search below.';
+
+  @override
+  String get homeHereFailed =>
+      'We couldn\'t find the town you are in. Search for it below.';
+
+  @override
+  String get homeOpenSettings => 'Open settings';
 
   @override
   String get appLanguage => 'App language';
@@ -181,7 +216,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get errorNameRequired => 'Enter a display name (up to 60 characters).';
 
   @override
-  String get errorDistrictRequired => 'Choose your home district.';
+  String get errorHomeRequired => 'Choose your home location.';
 
   @override
   String get errorTermsRequired =>

@@ -50,7 +50,10 @@ final class PlaceNamer {
         DispatchQueue.main.async {
           if let mark = marks?.first {
             // Sea names are left out: they are often one name for a whole gulf.
-            result([mark.subLocality ?? "", mark.locality ?? "", mark.administrativeArea ?? ""])
+            result([
+              mark.subLocality ?? "", mark.locality ?? "", mark.administrativeArea ?? "",
+              mark.country ?? "", mark.isoCountryCode ?? "",
+            ])
           } else {
             result(FlutterError(code: "place", message: error?.localizedDescription, details: nil))
           }

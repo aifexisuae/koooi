@@ -4,6 +4,8 @@ import 'package:flutter/foundation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../data/home_place.dart';
+
 /// Where Google sign-in returns to the app. The scheme is registered in
 /// AndroidManifest.xml and Info.plist, and the address must be on the
 /// redirect allow list in Supabase Auth.
@@ -19,23 +21,19 @@ class AuthUser {
 class Profile {
   const Profile({
     required this.displayName,
-    required this.regionId,
+    required this.homeName,
     required this.locale,
     required this.onboarded,
   });
 
   final String? displayName;
-  final String? regionId;
+
+  /// Home town, or the district chosen before homes could be anywhere.
+  final String? homeName;
   final String locale;
 
-  /// Name, district and current terms and privacy accepted.
+  /// Name, home and current terms and privacy accepted.
   final bool onboarded;
-}
-
-class District {
-  const District(this.id, this.name);
-  final String id;
-  final String name;
 }
 
 enum AuthFailure { unavailable, invalidCode, tooMany, google, generic }
@@ -68,11 +66,12 @@ abstract class AuthRepository {
   /// [DeleteRefused] when the server says no.
   Future<void> deleteAccount();
   Future<Profile> fetchProfile();
-  Future<List<District>> districts(String locale);
   Future<bool> requiresAdultConfirmation();
+
+  /// Saves the profile; a null [home] keeps the one already saved.
   Future<void> saveProfile({
     required String displayName,
-    required String regionId,
+    required HomePlace? home,
     required String locale,
     required bool firstRun,
     bool adultConfirmed = false,
@@ -105,13 +104,11 @@ class UnavailableAuthRepository implements AuthRepository {
   @override
   Future<Profile> fetchProfile() async => _fail();
   @override
-  Future<List<District>> districts(String locale) async => _fail();
-  @override
   Future<bool> requiresAdultConfirmation() async => _fail();
   @override
   Future<void> saveProfile({
     required String displayName,
-    required String regionId,
+    required HomePlace? home,
     required String locale,
     required bool firstRun,
     bool adultConfirmed = false,
@@ -248,7 +245,7 @@ class SupabaseAuthRepository implements AuthRepository {
     final uid = _client.auth.currentUser!.id;
     final profileFuture = _client
         .from('profiles')
-        .select('display_name, region_id, locale')
+        .select('display_name, home_name, region_id, locale')
         .eq('id', uid)
         .single();
     final consentsFuture = _client
@@ -263,30 +260,34 @@ class SupabaseAuthRepository implements AuthRepository {
       (c) => c['consent_type'] == type && c['version'] == config[key],
     );
     final name = profile['display_name'] as String?;
+    final locale = profile['locale'] as String;
     final region = profile['region_id'] as String?;
+    final home =
+        profile['home_name'] as String? ??
+        (region == null ? null : await _regionName(region, locale));
     return Profile(
       displayName: name,
-      regionId: region,
-      locale: profile['locale'] as String,
+      homeName: home,
+      locale: locale,
       onboarded:
           name != null &&
-          region != null &&
+          home != null &&
           accepted('terms', 'legal.terms_version') &&
           accepted('privacy', 'legal.privacy_version'),
     );
   }
 
-  @override
-  Future<List<District>> districts(String locale) async {
+  /// The name of a district saved by an earlier version of the app.
+  Future<String?> _regionName(String id, String locale) async {
     final rows = await _client.rpc(
       'list_regions',
       params: {'p_locale': locale},
     ) as List<dynamic>;
-    return [
-      for (final r in rows.cast<Map<String, dynamic>>())
-        if (r['level'] == 'district')
-          District(r['id'] as String, r['name'] as String),
-    ];
+    return rows
+        .cast<Map<String, dynamic>>()
+        .where((r) => r['id'] == id)
+        .map((r) => r['name'] as String)
+        .firstOrNull;
   }
 
   @override
@@ -296,7 +297,7 @@ class SupabaseAuthRepository implements AuthRepository {
   @override
   Future<void> saveProfile({
     required String displayName,
-    required String regionId,
+    required HomePlace? home,
     required String locale,
     required bool firstRun,
     bool adultConfirmed = false,
@@ -322,13 +323,20 @@ class SupabaseAuthRepository implements AuthRepository {
           );
         }
       }
+      if (home != null) {
+        await _client.rpc(
+          'set_home_place',
+          params: {
+            'p_name': home.name,
+            'p_country_code': home.countryCode,
+            'p_lat': home.lat,
+            'p_lng': home.lng,
+          },
+        );
+      }
       await _client
           .from('profiles')
-          .update({
-            'display_name': displayName,
-            'region_id': regionId,
-            'locale': locale,
-          })
+          .update({'display_name': displayName, 'locale': locale})
           .eq('id', _client.auth.currentUser!.id);
     } catch (e) {
       _rethrow(e);

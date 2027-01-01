@@ -1073,14 +1073,14 @@ isOneToOne: false
                   ]
                 },"profiles": {
                   Row: {
-                    "created_at": string,"display_name": string | null,"id": string,"locale": string,"region_id": string | null,"units": string,"updated_at": string,"version": number,"visibility": string
+                    "created_at": string,"display_name": string | null,"home_country_code": string | null,"home_lat": number | null,"home_lng": number | null,"home_name": string | null,"id": string,"locale": string,"region_id": string | null,"units": string,"updated_at": string,"version": number,"visibility": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "created_at"?: string,"display_name"?: string | null,"id": string,"locale"?: string,"region_id"?: string | null,"units"?: string,"updated_at"?: string,"version"?: number,"visibility"?: string
+                    "created_at"?: string,"display_name"?: string | null,"home_country_code"?: string | null,"home_lat"?: number | null,"home_lng"?: number | null,"home_name"?: string | null,"id": string,"locale"?: string,"region_id"?: string | null,"units"?: string,"updated_at"?: string,"version"?: number,"visibility"?: string
                   }
                   Update: {
-                    "created_at"?: string,"display_name"?: string | null,"id"?: string,"locale"?: string,"region_id"?: string | null,"units"?: string,"updated_at"?: string,"version"?: number,"visibility"?: string
+                    "created_at"?: string,"display_name"?: string | null,"home_country_code"?: string | null,"home_lat"?: number | null,"home_lng"?: number | null,"home_name"?: string | null,"id"?: string,"locale"?: string,"region_id"?: string | null,"units"?: string,"updated_at"?: string,"version"?: number,"visibility"?: string
                   }
                   Relationships: [
                     {
@@ -2078,6 +2078,9 @@ isOneToOne: false
                            },
 "set_flag":
 { Args: { "p_description"?: string,"p_enabled": boolean,"p_key": string,"p_reason": string,"p_rules": Json }; Returns: undefined
+                           },
+"set_home_place":
+{ Args: { "p_country_code": string,"p_lat": number,"p_lng": number,"p_name": string }; Returns: undefined
                            },
 "set_notification_pref":
 { Args: { "p_category": string,"p_enabled": boolean }; Returns: undefined
