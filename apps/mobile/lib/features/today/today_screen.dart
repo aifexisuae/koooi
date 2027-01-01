@@ -124,7 +124,9 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
     final cards =
         ref.watch(todayLayoutProvider).value?.visible ?? TodayCard.values;
     List<Widget> build(TodayCard card) => switch (card) {
-      TodayCard.window => const [_WindowCard()],
+      TodayCard.window => [
+        _WindowCard(readings: cards.first == TodayCard.window),
+      ],
       TodayCard.days => const [PlanDateStrip()],
       TodayCard.hours => [if (hasHours) const HourTimelineCard()],
       TodayCard.trip => [
@@ -180,6 +182,8 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
     return KoooiHeroScaffold(
       onRefresh: _refresh,
       hero: TideHero(
+        // The first card carries the readings, right under the picture.
+        readings: cards.firstOrNull != TodayCard.window,
         leading: const KoooiLogo(),
         actions: [
           IconButton(
@@ -396,23 +400,37 @@ class _LocationPill extends StatelessWidget {
 /// today and from the hour being looked at on a later day. Always there, so
 /// the page does not jump while the tide scrolls past midnight.
 class _WindowCard extends ConsumerWidget {
-  const _WindowCard();
+  const _WindowCard({required this.readings});
+
+  /// Whether the hour's wind, waves, rain and air show here.
+  final bool readings;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final isToday = ref.watch(plannerDayOffsetProvider) == 0;
     final point = ref.watch(plannerPointProvider);
+    final showReadings =
+        readings && ref.watch(plannerConditionsProvider).value != null;
     return Card(
       child: Padding(
         padding: const EdgeInsetsDirectional.all(KoooiTokens.space4),
         child: SizedBox(
           width: double.infinity,
-          child: _NextWindow(
-            now: ref.watch(isToday ? nowProvider : plannerMomentProvider),
-            isToday: isToday,
-            lat: point.lat,
-            lng: point.lng,
-            utcOffset: ref.watch(phoneUtcOffsetProvider),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              _NextWindow(
+                now: ref.watch(isToday ? nowProvider : plannerMomentProvider),
+                isToday: isToday,
+                lat: point.lat,
+                lng: point.lng,
+                utcOffset: ref.watch(phoneUtcOffsetProvider),
+              ),
+              if (showReadings) ...[
+                const Divider(height: KoooiTokens.space6),
+                const HourReadings(onCard: true),
+              ],
+            ],
           ),
         ),
       ),

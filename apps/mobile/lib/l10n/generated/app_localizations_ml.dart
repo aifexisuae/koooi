@@ -2221,6 +2221,12 @@ class AppLocalizationsMl extends AppLocalizations {
   String get planTimeOfDay => 'ദിവസത്തിലെ സമയം';
 
   @override
+  String get planStripWaves => 'ഓരോ ദിവസത്തെയും ഏറ്റവും ഉയർന്ന തിരമാല, അടിയിൽ';
+
+  @override
+  String get planStripWind => 'ഓരോ ദിവസത്തെയും ഏറ്റവും ശക്തമായ കാറ്റ്, km/h-ൽ';
+
+  @override
   String get planRainShort => 'മഴ';
 
   @override

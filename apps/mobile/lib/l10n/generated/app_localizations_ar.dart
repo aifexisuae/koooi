@@ -2182,6 +2182,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get planTimeOfDay => 'وقت اليوم';
 
   @override
+  String get planStripWaves => 'أعلى موج في كل يوم، بالقدم';
+
+  @override
+  String get planStripWind => 'أقوى رياح في كل يوم، km/h';
+
+  @override
   String get planRainShort => 'المطر';
 
   @override
