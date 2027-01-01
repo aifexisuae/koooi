@@ -1,9 +1,11 @@
 import Link from "next/link";
+import { Suspense } from "react";
 
 import type { Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n/messages";
 import { Icon, Logo } from "./brand";
 import { LanguageSwitch } from "./language-switch";
+import { UnreadBadge } from "./unread-badge";
 
 export function SiteHeader({ locale, t }: { locale: Locale; t: Messages }) {
   const links = [
@@ -40,6 +42,9 @@ export function SiteHeader({ locale, t }: { locale: Locale; t: Messages }) {
           >
             <Icon name="user" />
             <span className="sr-only sm:not-sr-only">{t.site.account}</span>
+            <Suspense fallback={null}>
+              <UnreadBadge label={t.site.unread} />
+            </Suspense>
           </Link>
         </div>
       </div>

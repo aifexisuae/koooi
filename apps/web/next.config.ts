@@ -9,6 +9,11 @@ const supabaseOrigin = process.env.NEXT_PUBLIC_SUPABASE_URL
   ? new URL(process.env.NEXT_PUBLIC_SUPABASE_URL).origin
   : "";
 const vercelLive = isPreview ? " https://vercel.live" : "";
+// Web push (S13-05): the Firebase SDK registers this browser with these
+// Google endpoints, only when the Firebase web settings are present.
+const firebasePush = process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID
+  ? " https://firebaseinstallations.googleapis.com https://fcmregistrations.googleapis.com"
+  : "";
 
 const csp = [
   "default-src 'self'",
@@ -16,7 +21,7 @@ const csp = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' blob: data:",
   "font-src 'self'",
-  `connect-src 'self'${supabaseOrigin ? ` ${supabaseOrigin}` : ""}${vercelLive}`,
+  `connect-src 'self'${supabaseOrigin ? ` ${supabaseOrigin}` : ""}${firebasePush}${vercelLive}`,
   `frame-src${isPreview ? " https://vercel.live" : " 'none'"}`,
   "object-src 'none'",
   "base-uri 'self'",

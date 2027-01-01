@@ -121,7 +121,8 @@
     "privacy": "Privacy",
     "terms": "Terms",
     "communityRules": "Community rules",
-    "regulations": "Fishing rules"
+    "regulations": "Fishing rules",
+    "unread": "{count} unread notifications"
   },
   "proto": {
     "sample": "Sample data",
@@ -471,7 +472,15 @@
       "removed": "A moderator removed something you posted. You can appeal from your account page.",
       "appeal_upheld": "Your appeal was reviewed. The removal stands.",
       "appeal_overturned": "Your appeal was accepted. Your post is visible again.",
-      "ticket_reply": "Koooi support answered your question."
+      "ticket_reply": "Koooi support answered your question.",
+      "tide_window": "Good fishing window tomorrow, {start} to {end}: the tide turns while wind and swell stay calm.",
+      "gear_line": "Line on {gear}",
+      "gear_due_one": "1 gear task needs attention: {names}",
+      "gear_due": "{count} gear tasks need attention: {names}",
+      "event_tomorrow": "{club} has an event tomorrow at {time}.",
+      "event_tomorrow_any": "A club event starts tomorrow.",
+      "advisory_danger": "Safety warning: {title}",
+      "advisory_caution": "Safety notice: {title}"
     },
     "view": "View post",
     "settingsTitle": "What to tell me about",
@@ -479,7 +488,23 @@
     "moderation": "Moderation decisions about my posts",
     "save": "Save",
     "saved": "Saved.",
-    "viewTicket": "View answer"
+    "viewTicket": "View answer",
+    "viewEvent": "View event",
+    "viewGear": "View gear",
+    "tides": "Good fishing windows (the evening before)",
+    "gear": "Gear upkeep that is due",
+    "clubs": "Club events (the day before)",
+    "advisories": "Safety notices for my area",
+    "push": {
+      "title": "Notifications in this browser",
+      "body": "Get your notifications here even when Koooi is closed. The switches below decide what is sent.",
+      "turnOn": "Turn on",
+      "turnOff": "Turn off",
+      "on": "On in this browser.",
+      "blocked": "This browser blocks notifications from Koooi. Allow them in the browser's site settings, then reload.",
+      "unsupported": "This browser cannot show notifications from websites.",
+      "failed": "That did not work. Please try again."
+    }
   },
   "supportPage": {
     "title": "Help and support",
