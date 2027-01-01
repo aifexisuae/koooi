@@ -3,6 +3,7 @@ import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:koooi/data/catch_sync.dart';
 import 'package:koooi/data/data_providers.dart';
+import 'package:koooi/data/device_location.dart';
 import 'package:koooi/data/diary_api.dart';
 import 'package:koooi/data/local_db.dart';
 import 'package:koooi/features/account/account_providers.dart';
@@ -94,9 +95,36 @@ class FakeDiaryApi implements DiaryApi {
       story: u.story,
       released: u.released,
       spotId: u.spotId,
+      waterType: u.waterType,
+      lat: u.area?.lat,
+      lng: u.area?.lng,
+      tripId: u.tripId,
     );
     catches[u.clientUuid] = row;
     return (id: row.id, version: row.version);
+  }
+
+  /// Trips by client uuid, like `save_trip`.
+  final trips = <String, TripUpload>{};
+  final deletedTrips = <String>[];
+  bool tripsFail = false;
+
+  /// Runs while a trip is on its way to the server.
+  Future<void> Function()? whileSavingTrip;
+
+  @override
+  Future<String> saveTrip(TripUpload t) async {
+    _check();
+    if (tripsFail) throw Exception('refused');
+    trips[t.clientUuid] = t;
+    await whileSavingTrip?.call();
+    return 'trip-${t.clientUuid}';
+  }
+
+  @override
+  Future<void> deleteTrip(String id) async {
+    _check();
+    deletedTrips.add(id);
   }
 
   @override
@@ -172,6 +200,10 @@ class FakeDiaryApi implements DiaryApi {
       story: c.story,
       released: c.released,
       spotId: c.spotId,
+      waterType: c.waterType,
+      lat: c.lat,
+      lng: c.lng,
+      tripId: c.tripId,
     );
     details[key] = d;
     return c.version + 1;
@@ -464,6 +496,150 @@ void main() {
       expect(row.syncState, 'synced');
     });
 
+    test('water type and the rough area travel with the catch', () async {
+      final id = await queue(db);
+      await db.updateDraft(
+        id,
+        const CatchDraftsCompanion(
+          waterType: Value('sea'),
+          // Even if an exact position got this far, it is rounded.
+          areaLat: Value(25.2048),
+          areaLng: Value(55.2708),
+        ),
+      );
+      await sync.run();
+      expect(api.uploads.single.waterType, 'sea');
+      expect(api.uploads.single.area, (lat: 25.2, lng: 55.3));
+
+      // An edit on a second phone sends them again, so nothing is lost.
+      final other = memoryDb();
+      addTearDown(other.close);
+      final second = CatchSync(
+        db: other,
+        api: api,
+        ownerId: 'u1',
+        locale: 'en',
+      );
+      await second.run();
+      final copy = (await other.watchDrafts().first).single;
+      await other.updateDraft(
+        copy.id,
+        const CatchDraftsCompanion(
+          weightKg: Value(3),
+          syncState: Value('pending'),
+        ),
+      );
+      await second.run();
+      expect(api.uploads.last.waterType, 'sea');
+      expect(api.uploads.last.area, (lat: 25.2, lng: 55.3));
+    });
+
+    group('trips', () {
+      final start = DateTime(2026, 12, 6, 5);
+      final end = DateTime(2026, 12, 6, 9);
+
+      test('a retry does not create a second trip', () async {
+        final id = await db.startTrack(
+          'Secret reef',
+          start,
+          ownerId: 'u1',
+          clientUuid: 't1',
+        );
+        api.offline = true;
+        expect(await sync.run(), SyncOutcome.offline);
+        api.offline = false;
+        await sync.run();
+        expect(api.trips.values.single.endedAt, isNull);
+        expect(
+          api.trips.values.single.zeroCatch,
+          isFalse,
+          reason: 'the trip is still going',
+        );
+        await db.finishTrack(id, end, 5200);
+        await sync.run();
+        await sync.run();
+        expect(api.trips.keys, ['t1']);
+        expect(api.trips['t1']!.startedAt, start);
+        expect(api.trips['t1']!.endedAt, end);
+        expect(api.trips['t1']!.zeroCatch, isTrue);
+        expect((await db.trackById(id))!.syncState, 'synced');
+      });
+
+      test('a catch names its trip, which then has a catch', () async {
+        final id = await db.startTrack(
+          't',
+          start,
+          ownerId: 'u1',
+          clientUuid: 't1',
+        );
+        await db.finishTrack(id, end, 0);
+        final c = await queue(db);
+        await db.updateDraft(c, CatchDraftsCompanion(trackId: Value(id)));
+        await sync.run();
+        expect(api.trips['t1']!.zeroCatch, isFalse);
+        expect(api.uploads.single.tripId, 'trip-t1');
+      });
+
+      test('a refused trip never holds up the catch', () async {
+        final id = await db.startTrack(
+          't',
+          start,
+          ownerId: 'u1',
+          clientUuid: 't1',
+        );
+        final c = await queue(db);
+        await db.updateDraft(c, CatchDraftsCompanion(trackId: Value(id)));
+        api.tripsFail = true;
+        expect(await sync.run(), SyncOutcome.synced);
+        expect(api.uploads.single.tripId, isNull);
+        api.tripsFail = false;
+        await sync.run();
+        expect(api.uploads.last.tripId, 'trip-t1');
+        expect(api.catches, hasLength(1));
+      });
+
+      test('a trip that ends while it is being sent is sent again', () async {
+        final id = await db.startTrack(
+          't',
+          start,
+          ownerId: 'u1',
+          clientUuid: 't1',
+        );
+        api.whileSavingTrip = () => db.finishTrack(id, end, 0);
+        await sync.run();
+        api.whileSavingTrip = null;
+        expect((await db.trackById(id))!.syncState, 'pending');
+        await sync.run();
+        expect(api.trips['t1']!.endedAt, end);
+      });
+
+      test('deleting a trip deletes it on the server too', () async {
+        final id = await db.startTrack(
+          't',
+          start,
+          ownerId: 'u1',
+          clientUuid: 't1',
+        );
+        await db.finishTrack(id, end, 0);
+        await sync.run();
+        await db.deleteTrack(id);
+        expect(await db.watchTracks().first, isEmpty);
+        await sync.run();
+        expect(api.deletedTrips, ['trip-t1']);
+        expect(await db.trackById(id), isNull);
+      });
+
+      test('guest and other accounts\' trips stay on the phone', () async {
+        final guest = await db.startTrack('old', start);
+        await db.finishTrack(guest, end, 10);
+        await db.startTrack('b', start, ownerId: 'u2', clientUuid: 't2');
+        await sync.run();
+        expect(api.trips, isEmpty);
+        await db.deleteTrack(guest);
+        expect(await db.trackById(guest), isNull);
+      });
+    });
+
     test('guests and other accounts are never pushed', () async {
       await db.addDraft(
         CatchDraftsCompanion.insert(
@@ -521,6 +697,77 @@ void main() {
       );
       expect(cached!.map((r) => r.slug), contains('giant-mudskipper'));
     });
+
+    for (final useArea in [true, false]) {
+      testWidgets(
+        'a catch without a saved spot sends the rough area: $useArea',
+        (tester) async {
+          final api = FakeDiaryApi();
+          final caught = DateTime(2026, 12, 7, 6, 30);
+          late int trip;
+          final db = await pumpKoooi(
+            tester,
+            now: caught,
+            overrides: [
+              authRepositoryProvider.overrideWithValue(
+                FakeAuth(
+                  user: const AuthUser(id: 'u1', email: 'a@example.test'),
+                ),
+              ),
+              diaryApiProvider.overrideWithValue(api),
+              devicePositionProvider.overrideWith(
+                (ref) => const DeviceFix.at((lat: 24.4539, lng: 54.3773)),
+              ),
+            ],
+            seed: (db) async {
+              trip = await db.startTrack(
+                'morning',
+                caught.subtract(const Duration(hours: 1)),
+                ownerId: 'u1',
+                clientUuid: 't1',
+              );
+              await db.finishTrack(
+                trip,
+                caught.add(const Duration(hours: 1)),
+                0,
+              );
+            },
+          );
+          await tester.pump(const Duration(seconds: 1));
+          await tester.tap(find.byIcon(Icons.add_a_photo_outlined));
+          await tester.pump(const Duration(milliseconds: 500));
+          await tester.tap(find.text('Log without a photo'));
+          await tester.pump(const Duration(milliseconds: 500));
+          await tester.tap(find.byType(ListTile).first);
+          await tester.pump(const Duration(milliseconds: 500));
+          if (!useArea) {
+            await tester.ensureVisible(find.byKey(const Key('useArea')));
+            await tester.tap(find.byKey(const Key('useArea')));
+          }
+          await tester.ensureVisible(find.byKey(const Key('water-sea')));
+          await tester.tap(find.byKey(const Key('water-sea')));
+          await tester.pump();
+          await tester.ensureVisible(find.byKey(const Key('saveCatch')));
+          await tester.tap(find.byKey(const Key('saveCatch')));
+          for (var i = 0; i < 5; i++) {
+            await tester.runAsync(
+              () => Future<void>.delayed(const Duration(milliseconds: 50)),
+            );
+            await tester.pump(const Duration(milliseconds: 300));
+          }
+          final sent = api.uploads.last;
+          expect(sent.waterType, 'sea');
+          expect(sent.area, useArea ? (lat: 24.5, lng: 54.4) : null);
+          expect(sent.tripId, 'trip-t1');
+          expect(api.trips['t1']!.zeroCatch, isFalse);
+          // The exact position is not even kept with the catch.
+          final row = (await tester.runAsync(
+            () => db.select(db.catchDrafts).get(),
+          ))!.single;
+          expect(row.areaLat, useArea ? 24.5 : null);
+        },
+      );
+    }
 
     testWidgets('a synced catch gets a share link that can be stopped', (
       tester,

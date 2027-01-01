@@ -75,6 +75,18 @@ class CatchDrafts extends Table {
   RealColumn get windKmh => real().nullable()();
   RealColumn get windDirDeg => real().nullable()();
   RealColumn get waveM => real().nullable()();
+
+  // Where and which trip (schema 8). The area is the phone's position
+  // rounded to 0.1 degree before it is stored; see [roundedArea].
+  TextColumn get waterType => text().nullable()();
+  RealColumn get areaLat => real().nullable()();
+  RealColumn get areaLng => real().nullable()();
+
+  /// The recorded trip on this phone that this catch belongs to.
+  IntColumn get trackId => integer().nullable()();
+
+  /// The same trip's id on the server, once known.
+  TextColumn get tripId => text().nullable()();
 }
 
 /// The signed-in angler's private spots, cached from `list_my_spots`.
@@ -105,14 +117,25 @@ class CatalogueSpecies extends Table {
   Set<Column<Object>> get primaryKey => {slug, locale};
 }
 
-/// A route recorded at sea (schema 5). Kept on the phone only: private GPS
-/// is never sent to the server; the angler may export it as GPX.
+/// A route recorded at sea (schema 5). The route stays on the phone:
+/// private GPS is never sent to the server; the angler may export it as GPX.
+/// For a signed-in angler the trip's start, end and whether it had no catch
+/// are synced with `save_trip` (schema 8). Trips without an [ownerId]
+/// (guests, and trips recorded before schema 8) are never sent.
 class Tracks extends Table {
   IntColumn get id => integer().autoIncrement()();
   TextColumn get name => text()();
   DateTimeColumn get startedAt => dateTime()();
   DateTimeColumn get endedAt => dateTime().nullable()();
   RealColumn get distanceM => real().withDefault(const Constant(0))();
+  TextColumn get clientUuid => text().nullable()();
+  TextColumn get ownerId => text().nullable()();
+  TextColumn get serverId => text().nullable()();
+
+  /// local (never sent), pending, synced or failed.
+  TextColumn get syncState => text().withDefault(const Constant('local'))();
+  BoolColumn get pendingDelete =>
+      boolean().withDefault(const Constant(false))();
 }
 
 class TrackPoints extends Table {
@@ -164,7 +187,7 @@ class LocalDb extends _$LocalDb {
     : super(executor ?? driftDatabase(name: 'koooi_local'));
 
   @override
-  int get schemaVersion => 7;
+  int get schemaVersion => 8;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -219,6 +242,29 @@ class LocalDb extends _$LocalDb {
         await m.createTable(waypoints);
       }
       if (from < 7) await m.createTable(tripPhotos);
+      // Older schemas got every current column above.
+      if (from >= 3 && from < 8) {
+        for (final c in [
+          catchDrafts.waterType,
+          catchDrafts.areaLat,
+          catchDrafts.areaLng,
+          catchDrafts.trackId,
+          catchDrafts.tripId,
+        ]) {
+          await m.addColumn(catchDrafts, c);
+        }
+      }
+      if (from >= 5 && from < 8) {
+        for (final c in [
+          tracks.clientUuid,
+          tracks.ownerId,
+          tracks.serverId,
+          tracks.syncState,
+          tracks.pendingDelete,
+        ]) {
+          await m.addColumn(tracks, c);
+        }
+      }
     },
   );
 
@@ -292,16 +338,71 @@ class LocalDb extends _$LocalDb {
 
   // Tracks and waypoints (on the phone only).
 
-  Future<int> startTrack(String name, DateTime at) =>
-      into(tracks).insert(TracksCompanion.insert(name: name, startedAt: at));
+  /// With an [ownerId] the trip's times are queued for the server.
+  Future<int> startTrack(
+    String name,
+    DateTime at, {
+    String? ownerId,
+    String? clientUuid,
+  }) => into(tracks).insert(
+    TracksCompanion.insert(
+      name: name,
+      startedAt: at,
+      ownerId: Value(ownerId),
+      clientUuid: Value(ownerId == null ? null : clientUuid),
+      syncState: Value(ownerId == null ? 'local' : 'pending'),
+    ),
+  );
 
   Future<void> addTrackPoint(TrackPointsCompanion p) =>
       into(trackPoints).insert(p);
 
-  Future<void> finishTrack(int id, DateTime at, double distanceM) =>
-      (update(tracks)..where((t) => t.id.equals(id))).write(
-        TracksCompanion(endedAt: Value(at), distanceM: Value(distanceM)),
-      );
+  Future<void> finishTrack(int id, DateTime at, double distanceM) async {
+    await (update(tracks)..where((t) => t.id.equals(id))).write(
+      TracksCompanion(endedAt: Value(at), distanceM: Value(distanceM)),
+    );
+    await queueTrack(id);
+  }
+
+  /// Queues a trip for the server again after it changed. Does nothing for
+  /// trips that stay on the phone.
+  Future<void> queueTrack(int id) =>
+      (update(tracks)..where((t) => t.id.equals(id) & t.ownerId.isNotNull()))
+          .write(const TracksCompanion(syncState: Value('pending')));
+
+  Future<void> updateTrack(int id, TracksCompanion changes) =>
+      (update(tracks)..where((t) => t.id.equals(id))).write(changes);
+
+  /// Trips of [ownerId] that still need to reach the server, oldest first.
+  Future<List<Track>> tracksToSync(String ownerId) =>
+      (select(tracks)
+            ..where(
+              (t) =>
+                  t.ownerId.equals(ownerId) &
+                  t.syncState.isIn(const ['pending', 'failed']),
+            )
+            ..orderBy([(t) => OrderingTerm.asc(t.startedAt)]))
+          .get();
+
+  /// The finished trip of [ownerId] that was under way at [at].
+  Future<Track?> trackAt(String ownerId, DateTime at) =>
+      (select(tracks)
+            ..where(
+              (t) =>
+                  t.ownerId.equals(ownerId) &
+                  t.pendingDelete.equals(false) &
+                  t.startedAt.isSmallerOrEqualValue(at) &
+                  t.endedAt.isBiggerOrEqualValue(at),
+            )
+            ..orderBy([(t) => OrderingTerm.desc(t.startedAt)])
+            ..limit(1))
+          .getSingleOrNull();
+
+  Future<List<CatchDraft>> catchesOfTrack(int trackId) =>
+      (select(catchDrafts)..where(
+            (t) => t.trackId.equals(trackId) & t.pendingDelete.equals(false),
+          ))
+          .get();
 
   /// Marks a track as still being recorded.
   Future<void> reopenTrack(int id) =>
@@ -309,9 +410,11 @@ class LocalDb extends _$LocalDb {
         const TracksCompanion(endedAt: Value(null)),
       );
 
-  Stream<List<Track>> watchTracks() => (select(
-    tracks,
-  )..orderBy([(t) => OrderingTerm.desc(t.startedAt)])).watch();
+  Stream<List<Track>> watchTracks() =>
+      (select(tracks)
+            ..where((t) => t.pendingDelete.equals(false))
+            ..orderBy([(t) => OrderingTerm.desc(t.startedAt)]))
+          .watch();
 
   Future<List<TrackPoint>> pointsOf(int trackId) =>
       (select(trackPoints)
@@ -337,12 +440,29 @@ class LocalDb extends _$LocalDb {
           .get();
 
   /// Deletes the track, its points and its photo rows (the caller removes
-  /// the photo files).
+  /// the photo files). A trip the server knows leaves an empty row behind
+  /// until the server has deleted it too.
   Future<void> deleteTrack(int id) => transaction(() async {
     await (delete(tripPhotos)..where((t) => t.trackId.equals(id))).go();
     await (delete(trackPoints)..where((t) => t.trackId.equals(id))).go();
-    await (delete(tracks)..where((t) => t.id.equals(id))).go();
+    final onServer = (await trackById(id))?.serverId != null;
+    if (onServer) {
+      await updateTrack(
+        id,
+        const TracksCompanion(
+          name: Value(''),
+          distanceM: Value(0),
+          pendingDelete: Value(true),
+          syncState: Value('pending'),
+        ),
+      );
+    } else {
+      await dropTrack(id);
+    }
   });
+
+  Future<void> dropTrack(int id) =>
+      (delete(tracks)..where((t) => t.id.equals(id))).go();
 
   Stream<List<Waypoint>> watchWaypoints() => (select(
     waypoints,

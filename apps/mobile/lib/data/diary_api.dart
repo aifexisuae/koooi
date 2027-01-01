@@ -2,6 +2,8 @@ import 'dart:typed_data';
 
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import 'device_location.dart';
+
 /// One catch as the server returns it (`list_my_catches`).
 class RemoteCatch {
   const RemoteCatch({
@@ -19,6 +21,10 @@ class RemoteCatch {
     this.story,
     this.released = false,
     this.spotId,
+    this.waterType,
+    this.lat,
+    this.lng,
+    this.tripId,
   });
 
   factory RemoteCatch.fromJson(Map<String, dynamic> j) => RemoteCatch(
@@ -36,6 +42,10 @@ class RemoteCatch {
     story: j['story'] as String?,
     released: j['released'] as bool? ?? false,
     spotId: j['spot_id'] as String?,
+    waterType: j['water_type'] as String?,
+    lat: (j['lat'] as num?)?.toDouble(),
+    lng: (j['lng'] as num?)?.toDouble(),
+    tripId: j['trip_id'] as String?,
   );
 
   final String id;
@@ -52,6 +62,10 @@ class RemoteCatch {
   final String? story;
   final bool released;
   final String? spotId;
+  final String? waterType;
+  final double? lat;
+  final double? lng;
+  final String? tripId;
 }
 
 class RemoteSpot {
@@ -120,6 +134,9 @@ class CatchUpload {
     this.story,
     this.released = false,
     this.spotId,
+    this.waterType,
+    this.area,
+    this.tripId,
     this.baseVersion,
   });
 
@@ -132,7 +149,28 @@ class CatchUpload {
   final String? story;
   final bool released;
   final String? spotId;
+  final String? waterType;
+
+  /// Rough area of a catch without a saved spot, already rounded to 0.1
+  /// degree. The server works out the district from it.
+  final DevicePosition? area;
+  final String? tripId;
   final int? baseVersion;
+}
+
+/// A recorded trip as the server stores it: times only, never the route.
+class TripUpload {
+  const TripUpload({
+    required this.clientUuid,
+    required this.startedAt,
+    this.endedAt,
+    this.zeroCatch = false,
+  });
+
+  final String clientUuid;
+  final DateTime startedAt;
+  final DateTime? endedAt;
+  final bool zeroCatch;
 }
 
 /// Tackle, water and weather details of a catch. Owner-only on the server;
@@ -212,6 +250,11 @@ abstract class DiaryApi {
   Future<List<RemoteSpecies>> listSpecies(String locale);
   Future<({String id, int version})> saveCatch(CatchUpload upload);
   Future<void> deleteCatch(String id);
+
+  /// Saves a trip's times; the same [TripUpload.clientUuid] updates the same
+  /// trip. Returns its server id.
+  Future<String> saveTrip(TripUpload trip);
+  Future<void> deleteTrip(String id);
   Future<List<RemoteCatch>> listMyCatches(String locale, DateTime? since);
   Future<List<RemoteSpot>> listMySpots(DateTime? since);
 
@@ -293,6 +336,10 @@ class SupabaseDiaryApi implements DiaryApi {
             'p_story': u.story,
             'p_released': u.released,
             'p_spot_id': u.spotId,
+            'p_water_type': u.waterType,
+            'p_lat': u.area?.lat,
+            'p_lng': u.area?.lng,
+            'p_trip_id': u.tripId,
             'p_base_version': u.baseVersion,
           },
         ),
@@ -352,6 +399,25 @@ class SupabaseDiaryApi implements DiaryApi {
   @override
   Future<void> deleteCatch(String id) =>
       _client.rpc('delete_catch', params: {'p_id': id});
+
+  @override
+  Future<String> saveTrip(TripUpload t) async =>
+      _rows(
+            await _client.rpc(
+              'save_trip',
+              params: {
+                'p_client_uuid': t.clientUuid,
+                'p_started_at': t.startedAt.toUtc().toIso8601String(),
+                'p_ended_at': t.endedAt?.toUtc().toIso8601String(),
+                'p_zero_catch': t.zeroCatch,
+              },
+            ),
+          ).single['id']
+          as String;
+
+  @override
+  Future<void> deleteTrip(String id) =>
+      _client.rpc('delete_trip', params: {'p_id': id});
 
   @override
   Future<List<RemoteCatch>> listMyCatches(

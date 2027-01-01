@@ -4,8 +4,14 @@ import 'package:geolocator/geolocator.dart';
 import 'nav.dart';
 
 /// A position from the phone, used only on the device and for one-off
-/// lookups (district name, forecast). Never stored on the server.
+/// lookups (district name, forecast). The exact position is never stored on
+/// the server; a catch may carry its [roundedArea].
 typedef DevicePosition = ({double lat, double lng});
+
+/// [at] rounded to 0.1 degree (about 11 km): enough for a district, too
+/// coarse to give a fishing spot away.
+DevicePosition roundedArea(DevicePosition at) =>
+    (lat: (at.lat * 10).round() / 10, lng: (at.lng * 10).round() / 10);
 
 /// Why the phone's position isn't available.
 enum LocationProblem { serviceOff, denied, deniedForever, unavailable }

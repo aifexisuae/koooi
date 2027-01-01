@@ -145,6 +145,8 @@ Future<void> deleteEntry(WidgetRef ref, DiaryEntry entry) async {
   final draft = await db.draftById(entry.draftId!);
   if (draft == null) return;
   unawaited(deleteCatchPhoto(draft.photoPath));
+  // The trip may now have no catch left.
+  if (draft.trackId != null) await db.queueTrack(draft.trackId!);
   if (draft.ownerId == null || draft.serverId == null) {
     await db.deleteDraft(draft.id);
     return;

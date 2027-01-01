@@ -11,8 +11,10 @@ import '../conditions/conditions_panel.dart'
 import '../../data/catch_photos.dart';
 import '../../data/catch_sync.dart';
 import '../../data/data_providers.dart';
+import '../../data/device_location.dart';
 import '../../data/fish_id_api.dart';
 import '../../data/local_db.dart';
+import '../../data/nav_providers.dart';
 import '../../design/tokens.g.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../../prototype/sample_data.dart';
@@ -54,6 +56,13 @@ class _LogCatchScreenState extends ConsumerState<LogCatchScreen> {
   String? _speciesId;
   String? _spotId;
   bool _spotChosen = false;
+
+  /// Water picked by the angler; until then the chosen spot's own.
+  String? _water;
+  bool _waterChosen = false;
+
+  /// Whether a catch without a saved spot carries the rough area.
+  bool _useArea = true;
   DateTime? _caughtAt;
   bool _released = false;
   bool _private = true;
@@ -105,6 +114,9 @@ class _LogCatchScreenState extends ConsumerState<LogCatchScreen> {
     _private = true;
     _spotId = null;
     _spotChosen = false;
+    _water = null;
+    _waterChosen = false;
+    _useArea = true;
     _technique = null;
     _tide = null;
     _weather = null;
@@ -223,6 +235,25 @@ class _LogCatchScreenState extends ConsumerState<LogCatchScreen> {
             ? ref.read(nearestSpotIdProvider)
             : SampleConditions.savedSpotIds.first);
 
+  String? get _effectiveWater {
+    if (_waterChosen || !ref.read(realDataProvider)) return _water;
+    final spot = _effectiveSpot;
+    return (ref.read(mySpotsProvider).value ?? const <MySpot>[])
+        .where((s) => s.id == spot)
+        .firstOrNull
+        ?.waterType;
+  }
+
+  /// The rough area the phone is in, for a signed-in angler's catch without
+  /// a saved spot. Null for an older catch: the phone may have moved.
+  DevicePosition? get _area {
+    if (!ref.read(realDataProvider) || _effectiveSpot != null) return null;
+    final now = ref.read(nowProvider);
+    if (now.difference(_caughtAt ?? now).inHours.abs() > 3) return null;
+    final at = ref.read(devicePositionProvider).value?.position;
+    return at == null ? null : roundedArea(at);
+  }
+
   Future<void> _save() async {
     if (!_form.currentState!.validate()) return;
     final l = AppLocalizations.of(context);
@@ -231,40 +262,57 @@ class _LogCatchScreenState extends ConsumerState<LogCatchScreen> {
     final uid = ref.read(signedInUidProvider);
     String? text(TextEditingController c) =>
         c.text.trim().isEmpty ? null : c.text.trim();
-    await ref
-        .read(localDbProvider)
-        .addDraft(
-          CatchDraftsCompanion.insert(
-            speciesId: Value(_speciesId),
-            spotId: Value(_effectiveSpot),
-            caughtAt: _caughtAt ?? now,
-            weightKg: Value(_parse(_weight.text)),
-            lengthCm: Value(_parse(_length.text)),
-            bait: Value(text(_bait)),
-            note: Value(text(_note)),
-            hookSize: Value(text(_hook)),
-            technique: Value(_technique),
-            depthM: Value(_parse(_depth.text)),
-            waterTempC: Value(_parse(_waterTemp.text)),
-            tideState: Value(_tide),
-            weatherCode: Value(_weather?.code),
-            airTempC: Value(_weather?.airTempC),
-            windKmh: Value(_weather?.windKmh),
-            windDirDeg: Value(_weather?.windDirDeg),
-            waveM: Value(_weather?.waveM),
-            released: Value(_released),
-            isPrivate: Value(_private),
-            hasPhoto: Value(_hasPhoto),
-            photoPath: Value(_photoPath),
-            photoClientUuid: Value(
-              real && _photoPath != null ? newClientUuid() : null,
-            ),
-            createdAt: now,
-            ownerId: Value(real ? uid : null),
-            clientUuid: Value(real ? newClientUuid() : null),
-            syncState: Value(real ? 'pending' : 'local'),
-          ),
-        );
+    final db = ref.read(localDbProvider);
+    final caughtAt = _caughtAt ?? now;
+    final area = _useArea ? _area : null;
+    final rec = ref.read(trackRecorderProvider);
+    final live = rec == null ? null : await db.trackById(rec.trackId);
+    final trip = !real
+        ? null
+        : live != null &&
+              live.ownerId == uid &&
+              !caughtAt.isBefore(live.startedAt)
+        ? live
+        : await db.trackAt(uid!, caughtAt);
+    await db.addDraft(
+      CatchDraftsCompanion.insert(
+        speciesId: Value(_speciesId),
+        spotId: Value(_effectiveSpot),
+        caughtAt: caughtAt,
+        waterType: Value(_effectiveWater),
+        areaLat: Value(area?.lat),
+        areaLng: Value(area?.lng),
+        trackId: Value(trip?.id),
+        tripId: Value(trip?.serverId),
+        weightKg: Value(_parse(_weight.text)),
+        lengthCm: Value(_parse(_length.text)),
+        bait: Value(text(_bait)),
+        note: Value(text(_note)),
+        hookSize: Value(text(_hook)),
+        technique: Value(_technique),
+        depthM: Value(_parse(_depth.text)),
+        waterTempC: Value(_parse(_waterTemp.text)),
+        tideState: Value(_tide),
+        weatherCode: Value(_weather?.code),
+        airTempC: Value(_weather?.airTempC),
+        windKmh: Value(_weather?.windKmh),
+        windDirDeg: Value(_weather?.windDirDeg),
+        waveM: Value(_weather?.waveM),
+        released: Value(_released),
+        isPrivate: Value(_private),
+        hasPhoto: Value(_hasPhoto),
+        photoPath: Value(_photoPath),
+        photoClientUuid: Value(
+          real && _photoPath != null ? newClientUuid() : null,
+        ),
+        createdAt: now,
+        ownerId: Value(real ? uid : null),
+        clientUuid: Value(real ? newClientUuid() : null),
+        syncState: Value(real ? 'pending' : 'local'),
+      ),
+    );
+    // The trip is no longer one without a catch.
+    if (trip != null) await db.queueTrack(trip.id);
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(content: Text(real ? l.logSavedSyncing : l.logSavedOnPhone)),
@@ -499,6 +547,7 @@ class _LogCatchScreenState extends ConsumerState<LogCatchScreen> {
         : ref.watch(speciesCatalogueProvider)[_speciesId!];
     final real = ref.watch(realDataProvider);
     final mySpots = ref.watch(mySpotsProvider).value ?? const [];
+    ref.watch(devicePositionProvider);
     final DateTime caught = _caughtAt ?? ref.watch(nowProvider);
     // Every field stays built (not lazily like a list), so the whole form
     // validates and tests can reach the save button.
@@ -601,6 +650,15 @@ class _LogCatchScreenState extends ConsumerState<LogCatchScreen> {
                 }),
               ),
             ),
+            if (_area != null)
+              SwitchListTile(
+                key: const Key('useArea'),
+                contentPadding: EdgeInsets.zero,
+                title: Text(l.logUseArea),
+                subtitle: Text(l.logUseAreaHelp),
+                value: _useArea,
+                onChanged: (v) => setState(() => _useArea = v),
+              ),
             const SizedBox(height: KoooiTokens.space5),
             _Section(icon: Icons.straighten, title: l.logSectionCatch),
             Row(
@@ -677,6 +735,26 @@ class _LogCatchScreenState extends ConsumerState<LogCatchScreen> {
             ),
             const SizedBox(height: KoooiTokens.space5),
             _Section(icon: Icons.water, title: l.logSectionWater),
+            Wrap(
+              spacing: KoooiTokens.space2,
+              runSpacing: KoooiTokens.space1,
+              children: [
+                for (final w in _waterTypes)
+                  ChoiceChip(
+                    key: Key('water-$w'),
+                    label: Text(l.waterKey(w)),
+                    // The chip for ponds covers canals too.
+                    selected:
+                        _effectiveWater == w ||
+                        (w == 'pond' && _effectiveWater == 'canal'),
+                    onSelected: (on) => setState(() {
+                      _water = on ? w : null;
+                      _waterChosen = true;
+                    }),
+                  ),
+              ],
+            ),
+            const SizedBox(height: KoooiTokens.space3),
             Row(
               children: [
                 Expanded(
@@ -780,6 +858,8 @@ const _baitPresets = [
   'spoon',
   'trolling',
 ];
+
+const _waterTypes = ['sea', 'backwater', 'river', 'lake', 'reservoir', 'pond'];
 
 const _techniques = [
   'trolling',

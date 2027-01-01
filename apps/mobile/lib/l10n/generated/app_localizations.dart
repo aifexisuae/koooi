@@ -1293,6 +1293,18 @@ abstract class AppLocalizations {
   /// **'No saved spot'**
   String get logNoSpot;
 
+  /// No description provided for @logUseArea.
+  ///
+  /// In en, this message translates to:
+  /// **'Use my rough area'**
+  String get logUseArea;
+
+  /// No description provided for @logUseAreaHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Rounded to about 11 km, only to find the district. Your exact position stays on this phone.'**
+  String get logUseAreaHelp;
+
   /// No description provided for @logSaveCatch.
   ///
   /// In en, this message translates to:
@@ -3134,6 +3146,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Only you can see this route and its photos. They are kept on this phone.'**
   String get tripPrivateNote;
+
+  /// No description provided for @tripTimesNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The trip\'s start and end times are also saved to your private diary. The route isn\'t.'**
+  String get tripTimesNote;
 
   /// No description provided for @tripEndConfirm.
   ///
