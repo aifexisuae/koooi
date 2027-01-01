@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../app/providers.dart';
 import 'device_location.dart';
+import 'home_place.dart';
 
 /// Looks up what a position is called, so the forecast can say where it is
 /// for (FR-04).
@@ -10,6 +11,10 @@ abstract class PlaceNamer {
   /// The town or area at a position in [language], or null at sea or when
   /// it can't be looked up.
   Future<String?> nameAt(double lat, double lng, String language);
+
+  /// The town at a position, for the home location; null when it can't be
+  /// looked up or there is no town there.
+  Future<HomePlace?> townAt(double lat, double lng, String language);
 }
 
 /// No names (tests, platforms without a lookup).
@@ -17,6 +22,9 @@ class NoPlaceNamer implements PlaceNamer {
   const NoPlaceNamer();
   @override
   Future<String?> nameAt(double lat, double lng, String language) async => null;
+  @override
+  Future<HomePlace?> townAt(double lat, double lng, String language) async =>
+      null;
 }
 
 /// The phone's own lookup: Apple's on iOS (AppDelegate.swift), the system
@@ -26,19 +34,56 @@ class PhonePlaceNamer implements PlaceNamer {
   static const _channel = MethodChannel('koooi/place');
 
   @override
-  Future<String?> nameAt(double lat, double lng, String language) async {
-    final parts = await _channel
-        .invokeListMethod<String?>('nameAt', {
-          'lat': lat,
-          'lng': lng,
-          'language': language,
-        })
-        .timeout(const Duration(seconds: 10));
-    return placeNameFrom(
-      parts ?? const [],
-      separator: language == 'ar' ? '، ' : ', ',
-    );
-  }
+  Future<String?> nameAt(double lat, double lng, String language) async =>
+      placeNameFrom(
+        (await _parts(lat, lng, language)).take(3).toList(),
+        separator: _separator(language),
+      );
+
+  @override
+  Future<HomePlace?> townAt(double lat, double lng, String language) async =>
+      homePlaceFrom(
+        await _parts(lat, lng, language),
+        lat,
+        lng,
+        separator: _separator(language),
+      );
+
+  /// Part of town, town, area, country and country code.
+  Future<List<String?>> _parts(double lat, double lng, String language) async =>
+      await _channel
+          .invokeListMethod<String?>('nameAt', {
+            'lat': lat,
+            'lng': lng,
+            'language': language,
+          })
+          .timeout(const Duration(seconds: 10)) ??
+      const [];
+
+  static String _separator(String language) => language == 'ar' ? '، ' : ', ';
+}
+
+/// The town from a phone lookup: the town (else its area) and country, never
+/// the part of town, which would say too closely where someone lives.
+HomePlace? homePlaceFrom(
+  List<String?> parts,
+  double lat,
+  double lng, {
+  String separator = ', ',
+}) {
+  if (parts.length < 5) return null;
+  final [_, town, area, country, code] = parts
+      .take(5)
+      .map((p) => p?.trim() ?? '')
+      .toList();
+  final name = town.isNotEmpty ? town : area;
+  if (name.isEmpty || code.length != 2) return null;
+  return HomePlace(
+    name: {name, if (country.isNotEmpty) country}.join(separator),
+    countryCode: code.toUpperCase(),
+    lat: aboutTown(lat),
+    lng: aboutTown(lng),
+  );
 }
 
 /// The first two different names from smallest to largest area, such as

@@ -105,7 +105,41 @@ class AppLocalizationsHi extends AppLocalizations {
   String get displayName => 'प्रदर्शन नाम';
 
   @override
-  String get homeDistrict => 'गृह ज़िला';
+  String get homeLocation => 'घर का स्थान';
+
+  @override
+  String get homeFromHere => 'आपकी मौजूदा लोकेशन से। बदलने के लिए टैप करें।';
+
+  @override
+  String get homePrivacy =>
+      'दुनिया का कोई भी शहर। केवल शहर सहेजा जाता है, आपकी सटीक स्थिति कभी नहीं।';
+
+  @override
+  String get homeUseHere => 'मेरी मौजूदा लोकेशन इस्तेमाल करें';
+
+  @override
+  String get homeSearch => 'कस्बा या शहर खोजें';
+
+  @override
+  String get homeSearchHint => 'कस्बा, शहर या इलाका';
+
+  @override
+  String get homeSearchNone =>
+      'कोई जगह नहीं मिली। वर्तनी जाँचें या पास का शहर खोजें।';
+
+  @override
+  String get homeSearchFailed => 'खोज अभी काम नहीं कर रही। फिर कोशिश करें।';
+
+  @override
+  String get homeLocationOff =>
+      'Koooi के लिए लोकेशन बंद है। फ़ोन की सेटिंग में चालू करें या नीचे खोजें।';
+
+  @override
+  String get homeHereFailed =>
+      'आप जिस शहर में हैं वह नहीं मिला। उसे नीचे खोजें।';
+
+  @override
+  String get homeOpenSettings => 'सेटिंग खोलें';
 
   @override
   String get appLanguage => 'ऐप की भाषा';
@@ -183,7 +217,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get errorNameRequired => 'प्रदर्शन नाम दर्ज करें (60 अक्षरों तक)।';
 
   @override
-  String get errorDistrictRequired => 'अपना ज़िला चुनें।';
+  String get errorHomeRequired => 'अपने घर का स्थान चुनें।';
 
   @override
   String get errorTermsRequired =>
@@ -336,7 +370,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get rangeNote =>
-      'हवा और लहरें कई पूर्वानुमानों में सबसे कम से सबसे ज़्यादा तक दिखाई गई हैं। सबसे ज़्यादा के हिसाब से तैयारी करें।';
+      'हवा और लहरें कई पूर्वानुमानों में सबसे कम से सबसे ज़्यादा तक दिखाई गई हैं। सबसे ज़्यादा के हिसाब से तैयारी करें; समुद्र इससे भी ज़्यादा उग्र हो सकता है।';
 
   @override
   String get tideUnavailable => 'इस जगह के लिए ज्वार डेटा उपलब्ध नहीं है।';

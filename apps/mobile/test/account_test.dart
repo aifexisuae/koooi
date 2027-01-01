@@ -7,7 +7,11 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:koooi/app/app.dart';
 import 'package:koooi/app/providers.dart';
 import 'package:koooi/data/data_providers.dart';
+import 'package:koooi/data/device_location.dart';
+import 'package:koooi/data/home_place.dart';
 import 'package:koooi/data/local_db.dart';
+import 'package:koooi/data/nav.dart';
+import 'package:koooi/data/place_namer.dart';
 import 'package:koooi/features/account/account_providers.dart';
 import 'package:koooi/features/account/auth_repository.dart';
 import 'package:material_ui/material_ui.dart';
@@ -21,7 +25,7 @@ class FakeAuth implements AuthRepository {
           profile ??
           const Profile(
             displayName: null,
-            regionId: null,
+            homeName: null,
             locale: 'ml',
             onboarded: false,
           );
@@ -94,32 +98,26 @@ class FakeAuth implements AuthRepository {
   Future<Profile> fetchProfile() async => _profile;
 
   @override
-  Future<List<District>> districts(String locale) async => const [
-    District('d-tsr', 'Thrissur'),
-    District('d-ekm', 'Ernakulam'),
-  ];
-
-  @override
   Future<bool> requiresAdultConfirmation() async => askAdult;
 
   @override
   Future<void> saveProfile({
     required String displayName,
-    required String regionId,
+    required HomePlace? home,
     required String locale,
     required bool firstRun,
     bool adultConfirmed = false,
   }) async {
     saved = {
       'displayName': displayName,
-      'regionId': regionId,
+      'home': home?.name,
       'locale': locale,
       'firstRun': firstRun,
       'adultConfirmed': adultConfirmed,
     };
     _profile = Profile(
       displayName: displayName,
-      regionId: regionId,
+      homeName: home?.name ?? _profile.homeName,
       locale: locale,
       onboarded: true,
     );
@@ -141,6 +139,7 @@ Future<LocalDb> pumpApp(
         localDbProvider.overrideWithValue(db),
         authRepositoryProvider.overrideWithValue(auth),
         prototypeModeProvider.overrideWithValue(prototype),
+        townSearchProvider.overrideWithValue(FakeTownSearch()),
         ...overrides,
       ],
       child: const KoooiApp(),
@@ -148,6 +147,66 @@ Future<LocalDb> pumpApp(
   );
   await tester.pumpAndSettle();
   return db;
+}
+
+const lisbon = HomePlace(
+  name: 'Lisbon, Portugal',
+  countryCode: 'PT',
+  lat: 38.7,
+  lng: -9.1,
+);
+
+/// Knows two towns, and fails for "boom".
+class FakeTownSearch implements TownSearch {
+  final asked = <String>[];
+  @override
+  Future<List<FoundTown>> search(String text, String language) async {
+    asked.add(text);
+    if (text == 'boom') throw Exception('offline');
+    return [
+      if ('Lisbon'.startsWith(text))
+        (place: lisbon, town: 'Lisbon', detail: 'Portugal'),
+    ];
+  }
+}
+
+class FakePhone implements DeviceLocation {
+  FakePhone(this.at);
+  DevicePosition? at;
+  int settings = 0;
+  @override
+  Future<DevicePosition> current() async =>
+      at ?? (throw const LocationException(LocationProblem.denied));
+  @override
+  Future<DevicePosition?> currentIfAllowed() async => at;
+  @override
+  Future<void> openSettings() async => settings++;
+  @override
+  Stream<NavFix> watch({
+    bool background = false,
+    String backgroundNotice = '',
+  }) => const Stream.empty();
+}
+
+/// The phone is in Abu Dhabi.
+class FakeTownNamer implements PlaceNamer {
+  @override
+  Future<String?> nameAt(double lat, double lng, String language) async => null;
+  @override
+  Future<HomePlace?> townAt(double lat, double lng, String language) async =>
+      homePlaceFrom(
+        ['Al Bateen', 'Abu Dhabi', 'Abu Dhabi', 'United Arab Emirates', 'ae'],
+        lat,
+        lng,
+      );
+}
+
+Future<void> searchHome(WidgetTester tester, String text) async {
+  await tapVisible(tester, find.byKey(const Key('home')));
+  await tester.pumpAndSettle();
+  await tester.enterText(find.byKey(const Key('homeSearch')), text);
+  await tester.pump(const Duration(milliseconds: 500));
+  await tester.pumpAndSettle();
 }
 
 /// Scrolls [finder] into view, then taps it: the account screens scroll.
@@ -249,10 +308,13 @@ void main() {
     expect(find.text('Set up your profile'), findsOneWidget);
 
     await tester.enterText(find.byKey(const Key('displayName')), 'Test Angler');
-    await tapVisible(tester, find.byKey(const Key('district')));
+    await tapVisible(tester, find.byKey(const Key('save')));
     await tester.pumpAndSettle();
-    await tapVisible(tester, find.text('Thrissur').last);
+    expect(find.text('Choose your home location.'), findsOneWidget);
+    await searchHome(tester, 'Lisb');
+    await tapVisible(tester, find.text('Lisbon'));
     await tester.pumpAndSettle();
+    expect(find.text('Lisbon, Portugal'), findsOneWidget);
 
     await tapVisible(tester, find.byKey(const Key('save')));
     await tester.pumpAndSettle();
@@ -273,7 +335,7 @@ void main() {
 
     expect(auth.saved, {
       'displayName': 'Test Angler',
-      'regionId': 'd-tsr',
+      'home': 'Lisbon, Portugal',
       'locale': 'ar',
       'firstRun': true,
       'adultConfirmed': false,
@@ -362,9 +424,8 @@ void main() {
     await openAccount(tester);
 
     await tester.enterText(find.byKey(const Key('displayName')), 'Test Angler');
-    await tapVisible(tester, find.byKey(const Key('district')));
-    await tester.pumpAndSettle();
-    await tapVisible(tester, find.text('Ernakulam').last);
+    await searchHome(tester, 'Lisbon');
+    await tapVisible(tester, find.text('Portugal'));
     await tester.pumpAndSettle();
     await tapVisible(tester, find.byKey(const Key('terms')));
     await tapVisible(tester, find.byKey(const Key('save')));
@@ -386,7 +447,7 @@ void main() {
       user: const AuthUser(id: 'u1', email: 'a@example.test'),
       profile: const Profile(
         displayName: 'Angler',
-        regionId: 'd-ekm',
+        homeName: 'Ernakulam',
         locale: 'hi',
         onboarded: true,
       ),
@@ -408,6 +469,125 @@ void main() {
     expect(find.byKey(const Key('email')), findsOneWidget);
   });
 
+  const signedIn = AuthUser(id: 'u1', email: 'a@example.test');
+  const fromKerala = Profile(
+    displayName: 'Angler',
+    homeName: 'Thiruvananthapuram',
+    locale: 'en',
+    onboarded: true,
+  );
+
+  testWidgets('a new angler gets the town the phone is in, at town level', (
+    tester,
+  ) async {
+    final auth = FakeAuth(user: signedIn);
+    final db = await pumpApp(
+      tester,
+      auth,
+      locale: 'en',
+      overrides: [
+        deviceLocationProvider.overrideWithValue(
+          FakePhone((lat: 24.4539, lng: 54.3773)),
+        ),
+        placeNamerProvider.overrideWithValue(FakeTownNamer()),
+      ],
+    );
+    addTearDown(db.close);
+    await openAccount(tester);
+    expect(find.text('Abu Dhabi, United Arab Emirates'), findsOneWidget);
+    expect(find.textContaining('From your current location'), findsOneWidget);
+    expect(find.textContaining('Al Bateen'), findsNothing);
+  });
+
+  testWidgets('a saved home stays until the angler uses their location', (
+    tester,
+  ) async {
+    final auth = FakeAuth(user: signedIn, profile: fromKerala);
+    final phone = FakePhone(null);
+    final db = await pumpApp(
+      tester,
+      auth,
+      locale: 'en',
+      overrides: [
+        deviceLocationProvider.overrideWithValue(phone),
+        placeNamerProvider.overrideWithValue(FakeTownNamer()),
+      ],
+    );
+    addTearDown(db.close);
+    await openAccount(tester);
+    expect(find.text('Thiruvananthapuram'), findsNWidgets(2));
+
+    // Location is off: say so, with a way to the phone's settings.
+    await tapVisible(tester, find.byKey(const Key('home')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('homeHere')));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Location is off for Koooi'), findsOneWidget);
+    await tester.tap(find.text('Open settings'));
+    expect(phone.settings, 1);
+
+    phone.at = (lat: 24.4539, lng: 54.3773);
+    await tester.tap(find.byKey(const Key('homeHere')));
+    await tester.pumpAndSettle();
+    expect(find.text('Abu Dhabi, United Arab Emirates'), findsOneWidget);
+    await tapVisible(tester, find.byKey(const Key('save')));
+    await tester.pumpAndSettle();
+    expect(auth.saved?['home'], 'Abu Dhabi, United Arab Emirates');
+  });
+
+  testWidgets('home search says when nothing is found or it fails', (
+    tester,
+  ) async {
+    final auth = FakeAuth(user: signedIn, profile: fromKerala);
+    final db = await pumpApp(tester, auth, locale: 'en');
+    addTearDown(db.close);
+    await openAccount(tester);
+    await searchHome(tester, 'Qqqq');
+    expect(find.textContaining('No places found'), findsOneWidget);
+    await tester.enterText(find.byKey(const Key('homeSearch')), 'boom');
+    await tester.pump(const Duration(milliseconds: 500));
+    await tester.pumpAndSettle();
+    expect(find.textContaining("Search isn't working"), findsOneWidget);
+    Navigator.of(tester.element(find.byKey(const Key('homeSearch')))).pop();
+    await tester.pumpAndSettle();
+
+    // Saving without a change keeps the home.
+    await tapVisible(tester, find.byKey(const Key('save')));
+    await tester.pumpAndSettle();
+    expect(auth.saved?['home'], isNull);
+  });
+
+  test('home places are at town level, anywhere in the world', () {
+    final home = homePlaceFrom(
+      ['Ponsonby', 'Auckland', 'Auckland', 'New Zealand', 'nz'],
+      -36.8485,
+      174.7633,
+    )!;
+    expect(home.name, 'Auckland, New Zealand');
+    expect((home.countryCode, home.lat, home.lng), ('NZ', -36.8, 174.8));
+    // No town: its area. At sea, or a name the phone can't give: nothing.
+    expect(
+      homePlaceFrom(['', '', 'Nordland', 'Norway', 'NO'], 67, 15)?.name,
+      'Nordland, Norway',
+    );
+    expect(
+      homePlaceFrom(['', 'Singapore', '', 'Singapore', 'SG'], 1, 104)?.name,
+      'Singapore',
+    );
+    expect(homePlaceFrom(['', '', '', '', ''], 0, 0), isNull);
+    expect(homePlaceFrom(const [], 0, 0), isNull);
+    final found = townFromJson({
+      'name': 'Springfield',
+      'area': 'Illinois',
+      'country': 'United States',
+      'country_code': 'US',
+      'lat': 39.8,
+      'lng': -89,
+    });
+    expect(found.detail, 'Illinois, United States');
+    expect(found.place.name, 'Springfield, United States');
+  });
+
   testWidgets('deleting the account needs DELETE typed and signs out', (
     tester,
   ) async {
@@ -415,7 +595,7 @@ void main() {
       user: const AuthUser(id: 'u1', email: 'a@example.test'),
       profile: const Profile(
         displayName: 'Angler',
-        regionId: 'd-ekm',
+        homeName: 'Ernakulam',
         locale: 'en',
         onboarded: true,
       ),
@@ -460,7 +640,7 @@ void main() {
       user: const AuthUser(id: 'u1', email: 'a@example.test'),
       profile: const Profile(
         displayName: 'Angler',
-        regionId: 'd-ekm',
+        homeName: 'Ernakulam',
         locale: 'ml',
         onboarded: true,
       ),

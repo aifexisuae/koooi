@@ -2,6 +2,7 @@ import 'dart:math' as math;
 import 'dart:async';
 
 import 'package:koooi/data/device_location.dart';
+import 'package:koooi/data/home_place.dart';
 import 'package:koooi/data/place_namer.dart';
 import 'package:koooi/data/nav.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -112,6 +113,10 @@ class FakePlaceNamer implements PlaceNamer {
     asked.add((lat, lng, language));
     return name;
   }
+
+  @override
+  Future<HomePlace?> townAt(double lat, double lng, String language) async =>
+      null;
 }
 
 class FakeDeviceLocation implements DeviceLocation {

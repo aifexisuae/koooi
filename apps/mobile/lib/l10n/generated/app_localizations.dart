@@ -279,11 +279,71 @@ abstract class AppLocalizations {
   /// **'Display name'**
   String get displayName;
 
-  /// No description provided for @homeDistrict.
+  /// No description provided for @homeLocation.
   ///
   /// In en, this message translates to:
-  /// **'Home district'**
-  String get homeDistrict;
+  /// **'Home location'**
+  String get homeLocation;
+
+  /// No description provided for @homeFromHere.
+  ///
+  /// In en, this message translates to:
+  /// **'From your current location. Tap to change it.'**
+  String get homeFromHere;
+
+  /// No description provided for @homePrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Any town in the world. Only the town is saved, never your exact position.'**
+  String get homePrivacy;
+
+  /// No description provided for @homeUseHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Use my current location'**
+  String get homeUseHere;
+
+  /// No description provided for @homeSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search for a town or city'**
+  String get homeSearch;
+
+  /// No description provided for @homeSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Town, city or area'**
+  String get homeSearchHint;
+
+  /// No description provided for @homeSearchNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No places found. Check the spelling or try a nearby city.'**
+  String get homeSearchNone;
+
+  /// No description provided for @homeSearchFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Search isn\'t working right now. Please try again.'**
+  String get homeSearchFailed;
+
+  /// No description provided for @homeLocationOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Location is off for Koooi. Turn it on in your phone\'s settings, or search below.'**
+  String get homeLocationOff;
+
+  /// No description provided for @homeHereFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t find the town you are in. Search for it below.'**
+  String get homeHereFailed;
+
+  /// No description provided for @homeOpenSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open settings'**
+  String get homeOpenSettings;
 
   /// No description provided for @appLanguage.
   ///
@@ -417,11 +477,11 @@ abstract class AppLocalizations {
   /// **'Enter a display name (up to 60 characters).'**
   String get errorNameRequired;
 
-  /// No description provided for @errorDistrictRequired.
+  /// No description provided for @errorHomeRequired.
   ///
   /// In en, this message translates to:
-  /// **'Choose your home district.'**
-  String get errorDistrictRequired;
+  /// **'Choose your home location.'**
+  String get errorHomeRequired;
 
   /// No description provided for @errorTermsRequired.
   ///
@@ -684,7 +744,7 @@ abstract class AppLocalizations {
   /// No description provided for @rangeNote.
   ///
   /// In en, this message translates to:
-  /// **'Wind and waves show the lowest to highest of several forecasts. Plan for the highest.'**
+  /// **'Wind and waves show the lowest to highest of several forecasts. Plan for the highest, and expect it can still be rougher.'**
   String get rangeNote;
 
   /// No description provided for @tideUnavailable.

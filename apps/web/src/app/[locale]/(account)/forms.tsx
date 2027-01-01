@@ -1,16 +1,18 @@
 "use client";
 
-import { startTransition, useActionState, useState, type FormEvent } from "react";
+import { startTransition, useActionState, useEffect, useRef, useState, type FormEvent } from "react";
 
 import type { Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n/messages";
 
 import {
   saveProfile,
+  searchTowns,
   sendCode,
   signInWithGoogle,
   verifyCode,
   type FormState,
+  type FoundTown,
 } from "./actions";
 
 type AuthText = Messages["auth"];
@@ -151,14 +153,149 @@ export function CodeForm({
   );
 }
 
-export type RegionOption = { id: string; name: string };
+/** Empty country and position mean the saved home stays as it is. */
+type ChosenHome = { name: string; country: string; lat: string; lng: string };
+
+/** The home location: the chosen town, or a search for any in the world. */
+function HomeField({
+  locale,
+  t,
+  initial,
+}: {
+  locale: Locale;
+  t: AccountText;
+  initial: ChosenHome;
+}) {
+  const [home, setHome] = useState(initial);
+  const [open, setOpen] = useState(!initial.name);
+  const [text, setText] = useState("");
+  // undefined: nothing searched yet; null: the search failed.
+  const [found, setFound] = useState<FoundTown[] | null | undefined>(undefined);
+  const [searching, setSearching] = useState(false);
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const asked = useRef(0);
+  useEffect(() => () => clearTimeout(timer.current), []);
+
+  const type = (value: string) => {
+    setText(value);
+    setFound(undefined);
+    clearTimeout(timer.current);
+    const mine = ++asked.current;
+    const query = value.trim();
+    setSearching(query.length >= 2);
+    if (query.length < 2) return;
+    timer.current = setTimeout(async () => {
+      const places = await searchTowns(query, locale).catch(() => null);
+      // A later letter has started another search.
+      if (mine !== asked.current) return;
+      setFound(places);
+      setSearching(false);
+    }, 400);
+  };
+  const choose = (p: FoundTown) => {
+    setHome({
+      name: [...new Set([p.name, p.country])].join(", "),
+      country: p.country_code,
+      lat: String(p.lat),
+      lng: String(p.lng),
+    });
+    setText("");
+    setFound(undefined);
+    setOpen(false);
+  };
+
+  return (
+    <div className="flex flex-col gap-2">
+      <input type="hidden" name="homeName" value={home.name} />
+      <input type="hidden" name="homeCountry" value={home.country} />
+      <input type="hidden" name="homeLat" value={home.lat} />
+      <input type="hidden" name="homeLng" value={home.lng} />
+      {home.name && (
+        <>
+          <span className="text-sm font-semibold text-muted">{t.home}</span>
+          <div className={`${input} flex items-center justify-between gap-3`}>
+            <span>{home.name}</span>
+            {!open && (
+              <button
+                type="button"
+                onClick={() => setOpen(true)}
+                className="shrink-0 font-bold text-primary underline"
+              >
+                {t.homeChange}
+              </button>
+            )}
+          </div>
+        </>
+      )}
+      {open && (
+        <>
+          <label htmlFor="homeSearch" className="text-sm font-semibold text-muted">
+            {home.name ? t.homeSearch : t.home}
+          </label>
+          <input
+            id="homeSearch"
+            type="search"
+            autoComplete="off"
+            maxLength={80}
+            placeholder={home.name ? undefined : t.homeSearch}
+            value={text}
+            onChange={(e) => type(e.target.value)}
+            onKeyDown={(e) => {
+              // Enter searches here; it must not save the form.
+              if (e.key === "Enter") e.preventDefault();
+            }}
+            aria-describedby="homePrivacy"
+            className={input}
+          />
+          <p role="status" className="text-sm text-muted empty:hidden">
+            {searching
+              ? t.homeSearching
+              : found === null
+                ? t.homeFailed
+                : found?.length === 0
+                  ? t.homeNone
+                  : ""}
+          </p>
+          {found && found.length > 0 && (
+            <>
+              <ul className="overflow-hidden rounded-2xl border-[1.5px] border-line bg-white">
+                {found.map((p) => (
+                  <li
+                    key={`${p.name}|${p.area}|${p.country_code}`}
+                    className="border-b border-line last:border-b-0"
+                  >
+                    <button
+                      type="button"
+                      onClick={() => choose(p)}
+                      className="min-h-13 w-full px-4 py-2 text-start hover:bg-neutral-100"
+                    >
+                      <span className="block font-semibold">{p.name}</span>
+                      <span className="block text-sm text-muted">
+                        {[...new Set([p.area, p.country])]
+                          .filter((x) => x && x !== p.name)
+                          .join(", ")}
+                      </span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+              <p className="text-xs text-muted">Open-Meteo · GeoNames (CC BY 4.0)</p>
+            </>
+          )}
+          <p id="homePrivacy" className="text-sm text-muted">
+            {t.homePrivacy}
+          </p>
+        </>
+      )}
+    </div>
+  );
+}
 
 export function ProfileForm({
   locale,
   t,
   errors,
   languages,
-  regions,
   initial,
   firstRun,
   askAdult,
@@ -167,8 +304,7 @@ export function ProfileForm({
   t: AccountText;
   errors: AuthText["errors"];
   languages: Record<Locale, string>;
-  regions: RegionOption[];
-  initial: { displayName: string; regionId: string; locale: Locale };
+  initial: { displayName: string; homeName: string; locale: Locale };
   firstRun: boolean;
   askAdult: boolean;
 }) {
@@ -177,7 +313,6 @@ export function ProfileForm({
   // remounted when the action returns, and must keep what the person entered.
   const last = state?.values;
   const [displayName, setDisplayName] = useState(last?.displayName ?? initial.displayName);
-  const [regionId, setRegionId] = useState(last?.regionId ?? initial.regionId);
   const [preferredLocale, setPreferredLocale] = useState<Locale>(
     (last?.preferredLocale as Locale | undefined) ?? initial.locale,
   );
@@ -204,26 +339,20 @@ export function ProfileForm({
         />
       </div>
 
-      <div className="flex flex-col gap-2">
-        <label htmlFor="regionId" className="text-sm font-semibold text-muted">
-          {t.district}
-        </label>
-        <select
-          id="regionId"
-          name="regionId"
-          required
-          value={regionId}
-          onChange={(e) => setRegionId(e.target.value)}
-          className={input}
-        >
-          <option value="">{t.chooseDistrict}</option>
-          {regions.map((r) => (
-            <option key={r.id} value={r.id}>
-              {r.name}
-            </option>
-          ))}
-        </select>
-      </div>
+      <HomeField
+        locale={locale}
+        t={t}
+        initial={
+          last
+            ? {
+                name: last.homeName ?? "",
+                country: last.homeCountry ?? "",
+                lat: last.homeLat ?? "",
+                lng: last.homeLng ?? "",
+              }
+            : { name: initial.homeName, country: "", lat: "", lng: "" }
+        }
+      />
 
       <div className="flex flex-col gap-2">
         <label htmlFor="preferredLocale" className="text-sm font-semibold text-muted">
