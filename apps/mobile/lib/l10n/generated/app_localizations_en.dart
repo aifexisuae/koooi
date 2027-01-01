@@ -2982,4 +2982,89 @@ class AppLocalizationsEn extends AppLocalizations {
   String videoMaking(String percent) {
     return 'Making your video: $percent. Keep Koooi open.';
   }
+
+  @override
+  String get diaryCollection => 'Collection';
+
+  @override
+  String collectionProgress(int caught, int total) {
+    return '$caught of $total fish caught';
+  }
+
+  @override
+  String get collectionEverywhere => 'Everywhere';
+
+  @override
+  String get collectionAll => 'All';
+
+  @override
+  String get collectionCaught => 'Caught';
+
+  @override
+  String get collectionNotCaught => 'Not caught yet';
+
+  @override
+  String get collectionSearch => 'Search fish';
+
+  @override
+  String get collectionNoMatch => 'No fish match.';
+
+  @override
+  String collectionCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count catches',
+      one: '1 catch',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String collectionNoPlace(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count catches have no place, so they count only under Everywhere.',
+      one: '1 catch has no place, so it counts only under Everywhere.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get collectionFirst => 'First catch';
+
+  @override
+  String get collectionLatest => 'Latest catch';
+
+  @override
+  String get collectionLongest => 'Longest';
+
+  @override
+  String get collectionHeaviest => 'Heaviest';
+
+  @override
+  String get collectionLivesIn => 'Lives in';
+
+  @override
+  String get collectionRelease =>
+      'This fish is under pressure. Please release it.';
+
+  @override
+  String get collectionSaved =>
+      'Offline. This is your collection from the last time it loaded.';
+
+  @override
+  String get collectionFailed => 'Couldn\'t load your collection';
+
+  @override
+  String get collectionFailedBody => 'Check your connection and try again.';
+
+  @override
+  String get collectionSignIn => 'Sign in to start your fish collection';
+
+  @override
+  String get collectionSignInBody =>
+      'Every kind of fish you catch fills a card. Only you can see it.';
 }

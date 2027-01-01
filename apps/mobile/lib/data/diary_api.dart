@@ -244,6 +244,89 @@ class SyncConflict implements Exception {
   const SyncConflict();
 }
 
+/// One fish of a collection (`my_collection`): what the angler caught of it.
+class CollectionFish {
+  const CollectionFish({
+    required this.slug,
+    required this.name,
+    required this.scientificName,
+    required this.habitat,
+    this.malayalamName,
+    this.releaseAdvised = false,
+    this.count = 0,
+    this.firstAt,
+    this.lastAt,
+    this.bestG,
+    this.bestMm,
+  });
+
+  factory CollectionFish.fromJson(Map<String, dynamic> j) => CollectionFish(
+    slug: j['slug'] as String,
+    name: j['name'] as String,
+    scientificName: j['scientific_name'] as String,
+    habitat: j['habitat'] as String,
+    malayalamName: j['malayalam_name'] as String?,
+    releaseAdvised: j['release_advised'] as bool? ?? false,
+    count: j['count'] as int,
+    firstAt: _time(j['first_at']),
+    lastAt: _time(j['last_at']),
+    bestG: j['best_g'] as int?,
+    bestMm: j['best_mm'] as int?,
+  );
+
+  static DateTime? _time(Object? v) =>
+      v == null ? null : DateTime.parse(v as String);
+
+  final String slug;
+  final String name;
+  final String scientificName;
+  final String habitat;
+  final String? malayalamName;
+  final bool releaseAdvised;
+
+  /// Catches of this fish in the chosen region; 0 is not caught yet.
+  final int count;
+  final DateTime? firstAt;
+  final DateTime? lastAt;
+  final int? bestG;
+  final int? bestMm;
+}
+
+/// My Fish Collection for one region, or everywhere.
+class FishCollection {
+  const FishCollection({
+    required this.total,
+    required this.caught,
+    required this.withoutPlace,
+    required this.regions,
+    required this.species,
+  });
+
+  factory FishCollection.fromJson(Map<String, dynamic> j) => FishCollection(
+    total: j['total'] as int,
+    caught: j['caught'] as int,
+    withoutPlace: j['without_place'] as int,
+    regions: [
+      for (final r in (j['regions'] as List).cast<Map<String, dynamic>>())
+        (code: r['code'] as String, name: r['name'] as String),
+    ],
+    species: [
+      for (final s in (j['species'] as List).cast<Map<String, dynamic>>())
+        CollectionFish.fromJson(s),
+    ],
+  );
+
+  final int total;
+  final int caught;
+
+  /// Identified catches with no district, which count in no region.
+  final int withoutPlace;
+
+  /// Regions that have a fish list.
+  final List<({String code, String name})> regions;
+  final List<CollectionFish> species;
+}
+
 /// Calls to the diary RPCs. The database owns every rule (ownership,
 /// locality, validation); this only moves data.
 abstract class DiaryApi {
@@ -257,6 +340,10 @@ abstract class DiaryApi {
   Future<void> deleteTrip(String id);
   Future<List<RemoteCatch>> listMyCatches(String locale, DateTime? since);
   Future<List<RemoteSpot>> listMySpots(DateTime? since);
+
+  /// My Fish Collection as the server works it out ([FishCollection]), for a
+  /// region code or everywhere. Raw, so the phone can keep it for offline.
+  Future<Map<String, dynamic>> myCollection(String locale, String? region);
 
   /// Replaces the details of a synced catch; returns its new version.
   /// Throws [DetailsOff] while the server flag is off.
@@ -395,6 +482,15 @@ class SupabaseDiaryApi implements DiaryApi {
       rethrow;
     }
   }
+
+  @override
+  Future<Map<String, dynamic>> myCollection(
+    String locale,
+    String? region,
+  ) async => await _client.rpc(
+    'my_collection',
+    params: {'p_locale': locale, 'p_region_code': region},
+  ) as Map<String, dynamic>;
 
   @override
   Future<void> deleteCatch(String id) =>

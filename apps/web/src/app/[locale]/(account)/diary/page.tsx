@@ -84,6 +84,7 @@ async function DiaryBody({
     supabase.rpc("my_posts", { p_locale: locale }),
   ]);
   const communityOn = (flags ?? []).some((f) => f.key === "community.posts" && f.enabled);
+  const collectionOn = (flags ?? []).some((f) => f.key === "diary.collection" && f.enabled);
   const districts = (regions ?? []).filter((r) => r.level === "district");
   const sharedCatches = new Set((myPosts ?? []).map((p) => p.catch_id).filter(Boolean));
   const s = (stats ?? null) as Stats | null;
@@ -117,6 +118,14 @@ async function DiaryBody({
       <header>
         <h1 className="text-2xl font-bold">{d.title}</h1>
         <p className="text-sm opacity-75">{d.privateNote}</p>
+        {collectionOn && (
+          <Link
+            href={`/${locale}/diary/collection`}
+            className="inline-flex min-h-11 items-center font-semibold underline"
+          >
+            {t.collectionPage.title}
+          </Link>
+        )}
       </header>
       {status && <p role="status">{status}</p>}
       {problem && (
