@@ -724,13 +724,6 @@ class _ScenePainter extends CustomPainter {
       ..drawCircle(sky, 38, Paint()..color = light.withValues(alpha: 0.22))
       ..drawCircle(sky, 22, Paint()..color = light);
 
-    final land = Color.lerp(palette.blue900, Colors.black, 0.25)!;
-    _island(
-      canvas,
-      Offset(size.width * 0.38, mid + (tide.isEmpty ? -12 : 10)),
-      land,
-    );
-
     final water = Path()..moveTo(0, size.height);
     final crest = Path();
     // Sampled at fixed times, not fixed places, so it does not shimmer.
@@ -874,49 +867,6 @@ class _ScenePainter extends CustomPainter {
     )..layout();
     tp.paint(canvas, centre - Offset(tp.width / 2, tp.height / 2));
     tp.dispose();
-  }
-
-  /// A small palm island on the horizon.
-  void _island(Canvas canvas, Offset at, Color colour) {
-    final fill = Paint()..color = colour;
-    canvas.drawPath(
-      Path()
-        ..moveTo(at.dx - 60, at.dy + 60)
-        ..quadraticBezierTo(at.dx - 34, at.dy + 2, at.dx, at.dy)
-        ..quadraticBezierTo(at.dx + 36, at.dy + 4, at.dx + 62, at.dy + 60)
-        ..close(),
-      fill,
-    );
-    for (final (dx, s) in [(-15.0, 0.8), (3.0, 1.05), (19.0, 0.6)]) {
-      canvas
-        ..save()
-        ..translate(at.dx + dx, at.dy + 6)
-        ..scale(s);
-      canvas.drawPath(
-        Path()..quadraticBezierTo(2, -22, 8, -38),
-        Paint()
-          ..color = colour
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 3,
-      );
-      for (final (cx, cy, ex, ey) in const [
-        (-4.0, -48.0, -14.0, -36.0),
-        (18.0, -50.0, 28.0, -37.0),
-        (2.0, -56.0, 14.0, -58.0),
-        (0.0, -38.0, -5.0, -24.0),
-        (17.0, -38.0, 20.0, -24.0),
-      ]) {
-        canvas.drawPath(
-          Path()
-            ..moveTo(8, -38)
-            ..quadraticBezierTo(cx, cy, ex, ey)
-            ..quadraticBezierTo((cx + 8) / 2, (cy - 32) / 2, 8, -38)
-            ..close(),
-          fill,
-        );
-      }
-      canvas.restore();
-    }
   }
 
   @override
