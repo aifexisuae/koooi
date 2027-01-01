@@ -7,6 +7,9 @@
 export type ConditionsCurrent = {
   temp_c: number | null;
   wind_kmh: number | null;
+  /** Lowest and highest of several forecasts. Missing on older payloads. */
+  wind_low_kmh?: number | null;
+  wind_high_kmh?: number | null;
   wind_dir_deg: number | null;
   precip_mm: number | null;
   cloud_pct: number | null;
@@ -16,6 +19,9 @@ export type ConditionsCurrent = {
 /** Combined sea (wind waves plus swell) and the swell on its own. */
 export type SwellData = {
   wave_height_m: number | null;
+  /** Lowest and highest of several forecasts. Missing on older payloads. */
+  wave_low_m?: number | null;
+  wave_high_m?: number | null;
   wave_period_s: number | null;
   wave_direction_deg: number | null;
   swell_wave_height_m: number | null;
@@ -25,6 +31,9 @@ export type SwellData = {
 
 export type ConditionsMarine = {
   wave_m: number | null;
+  /** Lowest and highest of several forecasts. Missing on older payloads. */
+  wave_low_m?: number | null;
+  wave_high_m?: number | null;
   wave_period_s: number | null;
   wave_direction_deg: number | null;
   swell_wave_height_m: number | null;
@@ -42,10 +51,16 @@ export type ConditionsDay = {
   temp_max_c: number | null;
   temp_min_c: number | null;
   wind_max_kmh: number | null;
+  /** Lowest and highest of several forecasts. Missing on older payloads. */
+  wind_max_low_kmh?: number | null;
+  wind_max_high_kmh?: number | null;
   wind_dir_deg: number | null;
   weather_code: number | null;
   /** Day's highest combined sea and swell, and dominant directions. */
   wave_height_max_m: number | null;
+  /** Lowest and highest of several forecasts. Missing on older payloads. */
+  wave_height_max_low_m?: number | null;
+  wave_height_max_high_m?: number | null;
   wave_period_max_s: number | null;
   wave_direction_deg: number | null;
   swell_wave_height_max_m: number | null;
@@ -57,6 +72,9 @@ export type ConditionsHour = SwellData & {
   time: string;
   temp_c: number | null;
   wind_kmh: number | null;
+  /** Lowest and highest of several forecasts. Missing on older payloads. */
+  wind_low_kmh?: number | null;
+  wind_high_kmh?: number | null;
   wind_dir_deg: number | null;
   rain_chance_pct: number | null;
   weather_code: number | null;

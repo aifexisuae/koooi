@@ -942,7 +942,7 @@ void main() {
       greaterThan(tester.getTopLeft(find.byKey(const Key('hourTimeline'))).dy),
     );
     // The full wave height leads (what a boat feels); swell is its part.
-    expect(find.textContaining('1.2 m · 3.9 ft'), findsOneWidget);
+    expect(find.textContaining('1.2 m · 3.9\u00a0ft'), findsOneWidget);
     expect(find.textContaining('Swell height'), findsOneWidget);
     expect(find.text('9 s'), findsOneWidget);
     expect(find.byKey(const Key('swellArrow')), findsOneWidget);
@@ -1024,4 +1024,124 @@ void main() {
       expect(tester.takeException(), isNull);
     }
   });
+
+  test('ranges read the lowest and highest, and old payloads have none', () {
+    final c = LiveConditions.fromJson(withRanges());
+    expect(c.windSpread, (low: 10.0, high: 21.0));
+    expect(c.waveHighM, 2.6);
+    expect(c.days.first.waveHighM, 2.8);
+    expect(c.hours.first.windHighKmh, 20);
+    final old = LiveConditions.fromJson(sixteenDays());
+    expect(old.hasSpread, isFalse);
+    expect(old.waveHighM, 1.2);
+    expect(old.days.first.windHighKmh, 15);
+  });
+
+  testWidgets('wind and waves show a range and the sea goes by the highest', (
+    tester,
+  ) async {
+    for (final locale in ['en', 'ml', 'hi', 'ar']) {
+      // A small phone, where a range has the least room.
+      tester.view.physicalSize = const Size(360, 690);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await pumpKoooi(
+        tester,
+        locale: locale,
+        overrides: [
+          conditionsApiProvider.overrideWithValue(
+            FakeConditionsApi({'conditions.open_meteo'}, payload: withRanges()),
+          ),
+        ],
+      );
+      final scroll = find.byType(Scrollable).first;
+      await tester.scrollUntilVisible(
+        find.byKey(const Key('swellPanel')),
+        200,
+        scrollable: scroll,
+      );
+      expect(
+        find.textContaining('1.2–2.6 m · 3.9–8.5\u00a0ft'),
+        findsOneWidget,
+      );
+      await tester.scrollUntilVisible(
+        find.byKey(const Key('forecastDay-0')),
+        200,
+        scrollable: scroll,
+      );
+      expect(
+        find.descendant(
+          of: find.byKey(const Key('forecastDay-0')),
+          matching: find.text('1.4–2.8 m'),
+        ),
+        findsOneWidget,
+      );
+      await tester.scrollUntilVisible(
+        find.byKey(const Key('rangeNote')),
+        200,
+        scrollable: scroll,
+      );
+      expect(tester.takeException(), isNull);
+    }
+  });
+
+  testWidgets('the sea state is the one of the highest forecast', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        home: Scaffold(
+          body: SingleChildScrollView(
+            child: ConditionsPanel(
+              c: LiveConditions.fromJson(withRanges()),
+              now: DateTime(2026, 12, 7, 6, 30),
+            ),
+          ),
+        ),
+      ),
+    );
+    final l = lookupAppLocalizations(const Locale('en'));
+    expect(seaStateKey(1.2), isNot(seaStateKey(2.6)));
+    expect(find.textContaining(l.seaState(seaStateKey(2.6))), findsWidgets);
+    expect(find.text('10–21 km/h'), findsOneWidget);
+  });
+}
+
+/// [sixteenDays] with the lowest and highest of several forecasts.
+Map<String, dynamic> withRanges() {
+  final p = sixteenDays();
+  return {
+    ...p,
+    'current': {
+      ...p['current'] as Map,
+      'wind_low_kmh': 10.0,
+      'wind_high_kmh': 21.0,
+    },
+    'marine': {...p['marine'] as Map, 'wave_low_m': 1.2, 'wave_high_m': 2.6},
+    'daily': [
+      for (final d in p['daily'] as List)
+        {
+          ...d as Map<String, dynamic>,
+          'wind_max_low_kmh': 15.0,
+          'wind_max_high_kmh': 24.0,
+          if (d['wave_height_max_m'] != null) ...{
+            'wave_height_max_low_m': 1.4,
+            'wave_height_max_high_m': 2.8,
+          },
+        },
+    ],
+    'hourly': [
+      for (final h in p['hourly'] as List)
+        {
+          ...h as Map<String, dynamic>,
+          'wind_low_kmh': 9.0,
+          'wind_high_kmh': 20.0,
+          if (h['wave_height_m'] != null) ...{
+            'wave_low_m': 1.1,
+            'wave_high_m': 2.4,
+          },
+        },
+    ],
+  };
 }

@@ -329,6 +329,10 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get rangeNote =>
+      'تُعرض الرياح والأمواج من أدنى إلى أعلى قيمة بين عدة توقعات. استعد للأعلى.';
+
+  @override
   String get tideUnavailable => 'بيانات المد غير متاحة لهذا المكان.';
 
   @override

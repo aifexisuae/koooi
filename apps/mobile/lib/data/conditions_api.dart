@@ -8,6 +8,8 @@ class LiveConditions {
     required this.attribution,
     this.tempC,
     this.windKmh,
+    this.windSpread,
+    this.waveSpread,
     this.windDirDeg,
     this.weatherCode,
     this.rainChancePct,
@@ -49,6 +51,8 @@ class LiveConditions {
       attribution: j['attribution'] as String? ?? '',
       tempC: _n(current['temp_c']),
       windKmh: _n(current['wind_kmh']),
+      windSpread: _spread(current['wind_low_kmh'], current['wind_high_kmh']),
+      waveSpread: _spread(marine?['wave_low_m'], marine?['wave_high_m']),
       windDirDeg: _n(current['wind_dir_deg']),
       weatherCode: _n(current['weather_code'])?.round(),
       rainChancePct: _n(today['rain_chance_pct']),
@@ -91,6 +95,14 @@ class LiveConditions {
               tempMinC: _n(d['temp_min_c']),
               rainChancePct: _n(d['rain_chance_pct']),
               windMaxKmh: _n(d['wind_max_kmh']),
+              windSpread: _spread(
+                d['wind_max_low_kmh'],
+                d['wind_max_high_kmh'],
+              ),
+              waveSpread: _spread(
+                d['wave_height_max_low_m'],
+                d['wave_height_max_high_m'],
+              ),
               windDirDeg: _n(d['wind_dir_deg']),
               weatherCode: _n(d['weather_code'])?.round(),
               waveMaxM: _n(d['wave_height_max_m']),
@@ -110,6 +122,8 @@ class LiveConditions {
               at: DateTime.parse('${h['time']}'),
               tempC: _n(h['temp_c']),
               windKmh: _n(h['wind_kmh']),
+              windSpread: _spread(h['wind_low_kmh'], h['wind_high_kmh']),
+              waveSpread: _spread(h['wave_low_m'], h['wave_high_m']),
               windDirDeg: _n(h['wind_dir_deg']),
               rainChancePct: _n(h['rain_chance_pct']),
               weatherCode: _n(h['weather_code'])?.round(),
@@ -160,6 +174,20 @@ class LiveConditions {
   final String attribution;
   final double? tempC;
   final double? windKmh;
+
+  /// Lowest and highest of several forecasts for wind and waves now; null on
+  /// older payloads.
+  final Spread? windSpread;
+  final Spread? waveSpread;
+
+  /// The highest waves any forecast gives for now.
+  double? get waveHighM => waveSpread?.high ?? waveM;
+
+  /// Whether the forecasts differ, so ranges are shown.
+  bool get hasSpread =>
+      windSpread != null ||
+      waveSpread != null ||
+      days.any((d) => d.windSpread != null || d.waveSpread != null);
 
   /// Where the wind blows from, degrees clockwise from north.
   final double? windDirDeg;
@@ -219,6 +247,8 @@ class LiveConditions {
     attribution: attribution,
     tempC: tempC,
     windKmh: windKmh,
+    windSpread: windSpread,
+    waveSpread: waveSpread,
     windDirDeg: windDirDeg,
     weatherCode: weatherCode,
     rainChancePct: rainChancePct,
@@ -249,6 +279,15 @@ DateTime? _onClock(DateTime? t, Duration? offset) {
   final w = t.toUtc().add(offset);
   return DateTime(w.year, w.month, w.day, w.hour, w.minute, w.second);
 }
+
+/// The lowest and highest of several forecasts for the same thing. Null when
+/// only one forecast answered or all gave the same value.
+typedef Spread = ({double low, double high});
+
+Spread? _spread(Object? low, Object? high) =>
+    low is num && high is num && low < high
+    ? (low: low.toDouble(), high: high.toDouble())
+    : null;
 
 double? _n(Object? v) => v is num ? v.toDouble() : null;
 
@@ -330,6 +369,8 @@ class DayForecast {
     this.tempMinC,
     this.rainChancePct,
     this.windMaxKmh,
+    this.windSpread,
+    this.waveSpread,
     this.windDirDeg,
     this.weatherCode,
     this.waveMaxM,
@@ -346,6 +387,12 @@ class DayForecast {
   final double? tempMinC;
   final double? rainChancePct;
   final double? windMaxKmh;
+
+  /// Lowest and highest of the forecasts' daily maximums.
+  final Spread? windSpread;
+  final Spread? waveSpread;
+  double? get windHighKmh => windSpread?.high ?? windMaxKmh;
+  double? get waveHighM => waveSpread?.high ?? waveMaxM;
   final double? windDirDeg;
   final int? weatherCode;
 
@@ -374,6 +421,8 @@ class HourForecast {
     required this.at,
     this.tempC,
     this.windKmh,
+    this.windSpread,
+    this.waveSpread,
     this.windDirDeg,
     this.rainChancePct,
     this.weatherCode,
@@ -385,6 +434,12 @@ class HourForecast {
   final DateTime at;
   final double? tempC;
   final double? windKmh;
+
+  /// Lowest and highest of several forecasts for the hour.
+  final Spread? windSpread;
+  final Spread? waveSpread;
+  double? get windHighKmh => windSpread?.high ?? windKmh;
+  double? get waveHighM => waveSpread?.high ?? waveM;
   final double? windDirDeg;
   final double? rainChancePct;
   final int? weatherCode;

@@ -681,6 +681,12 @@ abstract class AppLocalizations {
   /// **'Station: {name}'**
   String tideStation(String name);
 
+  /// No description provided for @rangeNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Wind and waves show the lowest to highest of several forecasts. Plan for the highest.'**
+  String get rangeNote;
+
   /// No description provided for @tideUnavailable.
   ///
   /// In en, this message translates to:

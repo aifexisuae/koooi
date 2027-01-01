@@ -210,9 +210,9 @@ class _DayChip extends StatelessWidget {
         : [
             if (d.weatherCode != null) l.weather(d.weatherCode!),
             if (d.windMaxKmh != null)
-              '${l.liveWind} ${_n(context, d.windMaxKmh!)} km/h',
+              '${l.liveWind} ${fmt.spread(d.windMaxKmh, d.windSpread)} km/h',
             if (d.waveMaxM != null)
-              '${l.liveWaves} ${_n(context, d.waveMaxM!, 1)} m',
+              '${l.liveWaves} ${fmt.spread(d.waveMaxM, d.waveSpread, decimals: 1)} m',
           ].join(', ');
     return Semantics(
       button: true,
@@ -274,13 +274,15 @@ class _DayChip extends StatelessWidget {
                       Icon(Icons.remove_rounded, size: 22, color: muted),
                     const SizedBox(height: 2),
                     Text(
-                      d?.windMaxKmh == null ? '–' : _n(context, d!.windMaxKmh!),
+                      d?.windHighKmh == null
+                          ? '–'
+                          : _n(context, d!.windHighKmh!),
                       style: TextStyle(fontSize: 12, color: fg),
                     ),
                     Text(
-                      d?.waveMaxM == null
+                      d?.waveHighM == null
                           ? '–'
-                          : '${_n(context, d!.waveMaxM!, 1)}m',
+                          : '${_n(context, d!.waveHighM!, 1)}m',
                       style: TextStyle(fontSize: 12, color: muted),
                     ),
                   ],
@@ -449,6 +451,7 @@ class PlanDayOutlook extends ConsumerWidget {
 
     if (c != null) {
       body.add(const SizedBox(height: KoooiTokens.space2));
+      if (c.hasSpread) body.add(Text(l.rangeNote, style: muted));
       if (c.fetchedAt != null) {
         body.add(
           Text(
@@ -617,6 +620,7 @@ class _Facts extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
+    final fmt = Fmt(context);
     final d = day;
     final facts = <(IconData, String, String, Widget?)>[
       (
@@ -624,7 +628,7 @@ class _Facts extends StatelessWidget {
         l.liveWind,
         d.windMaxKmh == null
             ? l.planUnknown
-            : _ltr('${_n(context, d.windMaxKmh!)} km/h'),
+            : _ltr('${fmt.spread(d.windMaxKmh, d.windSpread)} km/h'),
         d.windDirDeg == null
             ? null
             : WindArrow(degrees: d.windDirDeg!, compact: true),
@@ -637,7 +641,7 @@ class _Facts extends StatelessWidget {
               ? l.planUnknown
               : _ltr(
                   [
-                    '${_n(context, d.waveMaxM!, 1)} m',
+                    '${fmt.spread(d.waveMaxM, d.waveSpread, decimals: 1)} m',
                     if (d.wavePeriodMaxS != null)
                       '${_n(context, d.wavePeriodMaxS!)} s',
                   ].join(' · '),
@@ -848,9 +852,11 @@ class _CompareSheet extends ConsumerWidget {
                       : Wrap(
                           spacing: KoooiTokens.space3,
                           children: [
-                            Text('${l.liveWind} ${v(d.windMaxKmh, 'km/h')}'),
                             Text(
-                              '${l.liveWaves} ${v(d.waveMaxM, 'm', 1)}'
+                              '${l.liveWind} ${_ltr(fmt.spread(d.windMaxKmh, d.windSpread, unit: ' km/h'))}',
+                            ),
+                            Text(
+                              '${l.liveWaves} ${_ltr(fmt.spread(d.waveMaxM, d.waveSpread, decimals: 1, unit: ' m'))}'
                               '${d.wavePeriodMaxS == null ? '' : ' · ${v(d.wavePeriodMaxS, 's')}'}',
                             ),
                             Text(

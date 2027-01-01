@@ -931,9 +931,13 @@ class HourReadings extends ConsumerWidget {
     String n(double? v, String unit, [int d = 0]) =>
         v == null ? '–' : '${fmt.number(v, decimals: d)}$unit';
     final items = [
-      (Icons.air, l.liveWind, n(wind, ' km/h')),
+      (Icons.air, l.liveWind, fmt.spread(wind, r.windSpread, unit: ' km/h')),
       if (wave != null || c.waveM != null)
-        (Icons.waves, l.liveWaves, n(wave, ' m', 1)),
+        (
+          Icons.waves,
+          l.liveWaves,
+          fmt.spread(wave, r.waveSpread, decimals: 1, unit: ' m'),
+        ),
       (
         Icons.water_drop_outlined,
         l.planRainShort,
