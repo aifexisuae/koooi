@@ -101,6 +101,8 @@ void main() {
       ],
     );
     expect(find.byKey(const Key('tideScene')), findsOneWidget);
+    // The readings move to the picture when their card is hidden.
+    expect(find.byKey(const Key('hourReadings')), findsOneWidget);
     expect(find.byKey(const Key('planWarning')), findsOneWidget);
     expect(find.byKey(const Key('advisory-a1')), findsOneWidget);
     expect(find.byKey(const Key('officialAdvisories')), findsOneWidget);

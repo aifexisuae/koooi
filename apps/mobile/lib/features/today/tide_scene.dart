@@ -12,6 +12,7 @@ import '../../design/tokens.g.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../../prototype/moon.dart';
 import '../../ui/labels.dart';
+import '../../ui/scenes.dart';
 import '../conditions/conditions_panel.dart';
 import 'planner_state.dart';
 import 'planner_widgets.dart';
@@ -115,11 +116,15 @@ class TideHero extends ConsumerWidget {
     required this.leading,
     required this.actions,
     required this.place,
+    this.readings = true,
     this.overlap = 44,
   });
   final Widget leading;
   final List<Widget> actions;
   final Widget place;
+
+  /// Off when the card just below shows the same readings.
+  final bool readings;
 
   /// How far the first card rises over the water.
   final double overlap;
@@ -302,7 +307,7 @@ class TideHero extends ConsumerWidget {
                             ],
                           ),
                         ),
-                        const HourReadings(),
+                        if (readings) const HourReadings(),
                       ],
                     ),
                   ],
@@ -668,8 +673,6 @@ class _ScenePainter extends CustomPainter {
   final TextStyle textStyle;
   final TextScaler textScaler;
 
-  static const _coral = KoooiTokens.colorCoral500;
-
   @override
   void paint(Canvas canvas, Size size) {
     final bedTop = size.height - overlap - 34;
@@ -712,14 +715,14 @@ class _ScenePainter extends CustomPainter {
     final f = day
         ? (dayHour - rise) / length
         : ((dayHour - set) % 24) / (24 - length);
-    canvas.drawCircle(
-      Offset(
-        lerpDouble(30, size.width - 30, f)!,
-        34 + (1 - math.sin(math.pi * f)) * 70,
-      ),
-      22,
-      Paint()..color = day ? palette.accent : const Color(0xFFE9EEF8),
+    final sky = Offset(
+      lerpDouble(30, size.width - 30, f)!,
+      34 + (1 - math.sin(math.pi * f)) * 70,
     );
+    final light = day ? palette.accent : const Color(0xFFE9EEF8);
+    canvas
+      ..drawCircle(sky, 38, Paint()..color = light.withValues(alpha: 0.22))
+      ..drawCircle(sky, 22, Paint()..color = light);
 
     final land = Color.lerp(palette.blue900, Colors.black, 0.25)!;
     _island(
@@ -837,7 +840,9 @@ class _ScenePainter extends CustomPainter {
     }
     for (final (h, m, label) in turns) {
       if (h < start - 3 || h > start + 27) continue;
-      _text(canvas, label, Offset(x(h), y(m) - 20));
+      // Above the boat when it is riding this turn.
+      final lift = (h - hour).abs() < 3 ? 40 : 20;
+      _text(canvas, label, Offset(x(h), y(m) - lift));
     }
 
     final at = Offset(x(hour), surface(hour));
@@ -848,8 +853,17 @@ class _ScenePainter extends CustomPainter {
         ..color = Colors.white
         ..strokeWidth = 2,
     );
-    canvas.drawCircle(at, 13, Paint()..color = Colors.white);
-    canvas.drawCircle(at, 9, Paint()..color = _coral);
+    // A boat marks the hour, leaning with the slope of the tide.
+    final lean = math.atan2(
+      surface(hour + 0.5) - surface(hour - 0.5),
+      x(hour + 0.5) - x(hour - 0.5),
+    );
+    canvas
+      ..save()
+      ..translate(at.dx, at.dy)
+      ..rotate(lean.clamp(-0.4, 0.4));
+    drawBoat(canvas, palette, const Offset(-26 * 0.85, 0), 0.85);
+    canvas.restore();
   }
 
   void _text(Canvas canvas, String s, Offset centre) {
@@ -909,11 +923,12 @@ class _ScenePainter extends CustomPainter {
   bool shouldRepaint(_ScenePainter old) => true;
 }
 
-/// Wind, waves, rain and air at the hour being looked at, one under the
-/// other in white for the empty side of the hero. A reading the provider did
-/// not send shows as a dash.
+/// Wind, waves, rain and air at the hour being looked at: in a row on a card,
+/// or one under the other in white on the hero when that card is hidden or
+/// moved. A reading the provider did not send shows as a dash.
 class HourReadings extends ConsumerWidget {
-  const HourReadings({super.key});
+  const HourReadings({super.key, this.onCard = false});
+  final bool onCard;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -932,16 +947,28 @@ class HourReadings extends ConsumerWidget {
     String n(double? v, String unit, [int d = 0]) =>
         v == null ? '–' : '${fmt.number(v, decimals: d)}$unit';
     final items = [
-      (Icons.air, l.liveWind, n(wind, ' km/h')),
+      (
+        Icons.air,
+        l.liveWind,
+        n(wind, ' km/h'),
+        wind == null || r.windDirDeg == null ? null : compass(r.windDirDeg!),
+      ),
       if (wave != null || c.waveM != null)
-        (Icons.waves, l.liveWaves, n(wave, ' m', 1)),
+        (
+          Icons.waves,
+          l.liveWaves,
+          n(wave == null ? null : wave * metresToFeet, ' ft', 1),
+          wave == null ? null : n(wave, ' m', 1),
+        ),
       (
         Icons.water_drop_outlined,
         l.planRainShort,
         rain == null ? '–' : fmt.percent(rain / 100),
+        null,
       ),
-      (Icons.thermostat_rounded, l.liveAir, n(temp, ' °C')),
+      (Icons.thermostat_rounded, l.liveAir, n(temp, ' °C'), null),
     ];
+    if (onCard) return _CardReadings(items);
     final style = Theme.of(context).textTheme.titleSmall?.copyWith(
       color: Colors.white,
       fontWeight: FontWeight.w700,
@@ -953,9 +980,9 @@ class HourReadings extends ConsumerWidget {
       mainAxisSize: MainAxisSize.min,
       spacing: KoooiTokens.space1,
       children: [
-        for (final (icon, label, value) in items)
+        for (final (icon, label, value, more) in items)
           Semantics(
-            label: '$label $value',
+            label: [label, value, ?more].join(' '),
             excludeSemantics: true,
             child: Row(
               mainAxisSize: MainAxisSize.min,
@@ -967,6 +994,70 @@ class HourReadings extends ConsumerWidget {
             ),
           ),
       ],
+    );
+  }
+}
+
+class _CardReadings extends StatelessWidget {
+  const _CardReadings(this.items);
+
+  /// Icon, name, value, and the same reading another way.
+  final List<(IconData, String, String, String?)> items;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context).textTheme;
+    // Two by two once large text would squeeze four across.
+    final across = MediaQuery.textScalerOf(context).scale(14) > 18
+        ? 2
+        : items.length;
+    final muted = theme.bodySmall?.copyWith(color: KoooiTokens.textMuted);
+    return LayoutBuilder(
+      key: const Key('hourReadings'),
+      builder: (context, box) => Wrap(
+        runSpacing: KoooiTokens.space3,
+        children: [
+          for (final (icon, label, value, more) in items)
+            SizedBox(
+              width: box.maxWidth / across,
+              child: Semantics(
+                label: [label, value, ?more].join(' '),
+                excludeSemantics: true,
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: AlignmentDirectional.centerStart,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        mainAxisSize: MainAxisSize.min,
+                        spacing: KoooiTokens.space1,
+                        children: [
+                          Icon(icon, size: 16, color: context.palette.primary),
+                          Text(label, style: muted),
+                        ],
+                      ),
+                      Text(
+                        value,
+                        textDirection: TextDirection.ltr,
+                        style: theme.titleMedium?.copyWith(
+                          fontWeight: FontWeight.w700,
+                          fontFeatures: const [FontFeature.tabularFigures()],
+                        ),
+                      ),
+                      if (more != null)
+                        Text(
+                          more,
+                          textDirection: TextDirection.ltr,
+                          style: muted,
+                        ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+        ],
+      ),
     );
   }
 }

@@ -640,6 +640,8 @@
   "planFeedingNone": "لا مزيد هذا اليوم",
   "planScrubHint": "مرّر إصبعك لرؤية أي ساعة.",
   "planTimeOfDay": "وقت اليوم",
+  "planStripWaves": "أعلى موج في كل يوم، بالقدم",
+  "planStripWind": "أقوى رياح في كل يوم، km/h",
   "planRainShort": "المطر",
   "planTemp": "الحرارة",
   "planSourceLine": "توقعات هذا المكان",
