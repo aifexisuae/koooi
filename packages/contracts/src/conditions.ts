@@ -35,6 +35,7 @@ export type ConditionsMarine = {
 
 export type ConditionsDay = {
   date: string;
+  /** Empty, with sunset, on a day the sun does not rise or set. */
   sunrise: string;
   sunset: string;
   rain_chance_pct: number | null;

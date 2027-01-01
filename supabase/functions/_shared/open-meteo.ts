@@ -209,10 +209,15 @@ export function normaliseConditions(forecast: Json, marine: Json | null, now: Da
   const hasTide = seaLevels.some((v) => num(v) !== null);
   const days = arr(daily.time).map((d, i) => {
     const m = mDay.get(String(d));
+    // On polar days and nights the provider sends 00:00 for both. Sent on as
+    // empty, so the apps don't show midnight as sunrise and sunset.
+    const rise = String(arr(daily.sunrise)[i] ?? "");
+    const set = String(arr(daily.sunset)[i] ?? "");
+    const noSun = rise.slice(11) === set.slice(11);
     return {
       date: String(d),
-      sunrise: String(arr(daily.sunrise)[i] ?? ""),
-      sunset: String(arr(daily.sunset)[i] ?? ""),
+      sunrise: noSun ? "" : rise,
+      sunset: noSun ? "" : set,
       rain_chance_pct: num(arr(daily.precipitation_probability_max)[i]),
       temp_max_c: num(arr(daily.temperature_2m_max)[i]),
       temp_min_c: num(arr(daily.temperature_2m_min)[i]),

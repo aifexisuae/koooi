@@ -47,3 +47,18 @@ test("a gap in the model is not bridged, and no data gives no turns", () => {
   assert.deepEqual(tideTurns(stamps(5, 60), [0, 0.3, null, 0.1, 0]), []);
   assert.deepEqual(tideTurns([], []), []);
 });
+
+test("a day when the sun does not rise or set has no times", () => {
+  const p = normaliseConditions({
+    daily: {
+      time: ["2027-01-01", "2027-07-01", "2027-03-01"],
+      sunrise: ["2027-01-01T00:00", "2027-07-01T00:00", "2027-03-01T06:58"],
+      sunset: ["2027-01-01T00:00", "2027-07-02T00:00", "2027-03-01T16:55"],
+    },
+  }, null, new Date(START));
+  assert.deepEqual(p.daily.map((d) => [d.sunrise, d.sunset]), [
+    ["", ""],
+    ["", ""],
+    ["2027-03-01T06:58", "2027-03-01T16:55"],
+  ]);
+});
