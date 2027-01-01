@@ -3975,6 +3975,18 @@ abstract class AppLocalizations {
   /// **'Time of day'**
   String get planTimeOfDay;
 
+  /// No description provided for @planStripWaves.
+  ///
+  /// In en, this message translates to:
+  /// **'Highest waves each day, in feet'**
+  String get planStripWaves;
+
+  /// No description provided for @planStripWind.
+  ///
+  /// In en, this message translates to:
+  /// **'Strongest wind each day, in km/h'**
+  String get planStripWind;
+
   /// No description provided for @planRainShort.
   ///
   /// In en, this message translates to:

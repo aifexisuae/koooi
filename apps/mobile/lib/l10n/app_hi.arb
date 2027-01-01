@@ -646,6 +646,8 @@
   "planFeedingNone": "इस दिन और नहीं",
   "planScrubHint": "कोई भी घंटा देखने के लिए उँगली खिसकाएँ।",
   "planTimeOfDay": "दिन का समय",
+  "planStripWaves": "हर दिन की सबसे ऊँची लहरें, फ़ुट में",
+  "planStripWind": "हर दिन की सबसे तेज़ हवा, km/h में",
   "planRainShort": "बारिश",
   "planTemp": "तापमान",
   "planSourceLine": "इस जगह का पूर्वानुमान",

@@ -1119,6 +1119,8 @@
   "planFeedingNone": "None left this day",
   "planScrubHint": "Slide across to check any hour.",
   "planTimeOfDay": "Time of day",
+  "planStripWaves": "Highest waves each day, in feet",
+  "planStripWind": "Strongest wind each day, in km/h",
   "planRainShort": "Rain",
   "planTemp": "Temperature",
   "planSourceLine": "Forecast for this place",

@@ -108,9 +108,9 @@ class SeaScenePainter extends CustomPainter {
       ..drawRect(Offset.zero & size, Paint()..color = p.blue700)
       ..drawCircle(Offset(w * 0.8, h - 62), 22, Paint()..color = p.accent);
     _wave(canvas, size, h - 46, Color.lerp(p.blue700, p.blue500, 0.55)!);
-    _boat(canvas, Offset(w * 0.16, h - 46), 1);
-    _boat(canvas, Offset(w * 0.46, h - 40), 0.7);
-    _boat(canvas, Offset(w * 0.64, h - 36), 0.55);
+    drawBoat(canvas, p, Offset(w * 0.16, h - 46), 1);
+    drawBoat(canvas, p, Offset(w * 0.46, h - 40), 0.7);
+    drawBoat(canvas, p, Offset(w * 0.64, h - 36), 0.55);
     _wave(canvas, size, h - 22, p.aqua700, shift: 0.5);
   }
 
@@ -133,43 +133,45 @@ class SeaScenePainter extends CustomPainter {
     );
   }
 
-  void _boat(Canvas canvas, Offset at, double s) {
-    canvas
-      ..save()
-      ..translate(at.dx, at.dy)
-      ..scale(s)
-      ..drawPath(
-        Path()..addPolygon(const [
-          Offset(16, -13),
-          Offset(16, -24),
-          Offset(32, -24),
-          Offset(39, -13),
-        ], true),
-        Paint()..color = p.blue100,
-      )
-      ..drawPath(
-        Path()..addPolygon(const [
-          Offset(0, -13),
-          Offset(52, -13),
-          Offset(43, 3),
-          Offset(10, 3),
-        ], true),
-        Paint()..color = Colors.white,
-      )
-      ..drawPath(
-        Path()..addPolygon(const [
-          Offset(0, -13),
-          Offset(52, -13),
-          Offset(49, -8),
-          Offset(3, -8),
-        ], true),
-        Paint()..color = KoooiTokens.colorCoral500,
-      )
-      ..restore();
-  }
-
   @override
   bool shouldRepaint(SeaScenePainter old) => old.p.id != p.id;
+}
+
+/// A small boat 52 wide, its waterline at [at]; also the "now" marker on the
+/// tide picture.
+void drawBoat(Canvas canvas, KoooiPalette p, Offset at, double s) {
+  canvas
+    ..save()
+    ..translate(at.dx, at.dy)
+    ..scale(s)
+    ..drawPath(
+      Path()..addPolygon(const [
+        Offset(16, -13),
+        Offset(16, -24),
+        Offset(32, -24),
+        Offset(39, -13),
+      ], true),
+      Paint()..color = p.blue100,
+    )
+    ..drawPath(
+      Path()..addPolygon(const [
+        Offset(0, -13),
+        Offset(52, -13),
+        Offset(43, 3),
+        Offset(10, 3),
+      ], true),
+      Paint()..color = Colors.white,
+    )
+    ..drawPath(
+      Path()..addPolygon(const [
+        Offset(0, -13),
+        Offset(52, -13),
+        Offset(49, -8),
+        Offset(3, -8),
+      ], true),
+      Paint()..color = KoooiTokens.colorCoral500,
+    )
+    ..restore();
 }
 
 /// Under water, for the diary: one fish per species caught, up to three.

@@ -205,13 +205,23 @@ function range(values: (number | null | undefined)[]): Range {
     : { low: Math.min(...known), high: Math.max(...known) };
 }
 
-/** Each model's highest value on [date], for models that cover the day. */
-function dayMaxes(series: Map<string, number>[], date: string): (number | null)[] {
-  return series.map((s) => {
+/** Lowest and highest of the models' own maximums on [date], with the
+ * default's [value] included. A model that ends partway through the day can
+ * raise the high, so a day is never below one of its hours, but its maximum
+ * is not a day's maximum and does not lower the low. */
+function dayRange(series: Map<string, number>[], date: string, value: number | null): Range {
+  if (value === null) return { low: null, high: null };
+  let low = value;
+  let high = value;
+  for (const s of series) {
     const day: number[] = [];
     for (const [t, v] of s) if (t.startsWith(date)) day.push(v);
-    return day.length >= 18 ? Math.max(...day) : null;
-  });
+    if (day.length === 0) continue;
+    const top = Math.max(...day);
+    high = Math.max(high, top);
+    if (day.length >= 18) low = Math.min(low, top);
+  }
+  return { low, high };
 }
 
 export async function fetchConditions(lat: number, lng: number, timeoutMs = 6000): Promise<Conditions> {
@@ -295,8 +305,8 @@ export function normaliseConditions(
     const noSun = rise.slice(11) === set.slice(11);
     const windMax = num(arr(daily.wind_speed_10m_max)[i]);
     const waveMax = at("wave_height_max", m, md);
-    const windDay = range(windMax === null ? [] : [windMax, ...dayMaxes(winds, String(d))]);
-    const waveDay = range(waveMax === null ? [] : [waveMax, ...dayMaxes(waves, String(d))]);
+    const windDay = dayRange(winds, String(d), windMax);
+    const waveDay = dayRange(waves, String(d), waveMax);
     return {
       date: String(d),
       sunrise: noSun ? "" : rise,

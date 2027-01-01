@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -76,7 +78,7 @@ String _n(BuildContext context, double v, [int d = 0]) =>
 /// Keeps a number and its unit in reading order inside Arabic text.
 String _ltr(String s) => '\u2066$s\u2069';
 
-/// Seven days to pick from, with each day's weather, highest wind and
+/// Seven days to pick from, with each day's weather and a bar for its
 /// highest waves. Days past the forecast say so.
 class PlanDateStrip extends ConsumerWidget {
   const PlanDateStrip({super.key});
@@ -92,6 +94,18 @@ class PlanDateStrip extends ConsumerWidget {
     final fmt = Fmt(context);
     final first = DateTime(today.year, today.month, today.day + page);
     final last = DateTime(first.year, first.month, first.day + 6);
+    final days = [
+      for (var i = 0; i < planStripDays; i++)
+        dayForecastFor(c, DateTime(first.year, first.month, first.day + i)),
+    ];
+    // Each day's highest waves; inland, where there are none, its wind.
+    final sea = days.any((d) => d?.waveMaxM != null);
+    // The highest forecast: better to expect too much sea than too little.
+    double? bar(DayForecast? d) =>
+        sea ? _times(d?.waveHighM, metresToFeet) : d?.windHighKmh;
+    // A calm week stays low: the tallest bar stands for 3 ft or 20 km/h at
+    // least.
+    final top = days.map((d) => bar(d) ?? 0).fold(sea ? 3.0 : 20.0, math.max);
     return Card(
       key: const Key('planStrip'),
       child: Padding(
@@ -162,10 +176,10 @@ class PlanDateStrip extends ConsumerWidget {
                   Expanded(
                     child: _DayChip(
                       date: DateTime(first.year, first.month, first.day + i),
-                      day: dayForecastFor(
-                        c,
-                        DateTime(first.year, first.month, first.day + i),
-                      ),
+                      day: days[i],
+                      bar: bar(days[i]),
+                      barTop: top,
+                      decimals: sea ? 1 : 0,
                       isToday: page + i == 0,
                       selected: page + i == offset,
                       onTap: () => notifier.select(page + i),
@@ -173,6 +187,21 @@ class PlanDateStrip extends ConsumerWidget {
                   ),
               ],
             ),
+            if (days.any((d) => bar(d) != null))
+              Padding(
+                padding: const EdgeInsetsDirectional.fromSTEB(
+                  KoooiTokens.space2,
+                  KoooiTokens.space2,
+                  KoooiTokens.space2,
+                  0,
+                ),
+                child: Text(
+                  sea ? l.planStripWaves : l.planStripWind,
+                  key: const Key('planStripCaption'),
+                  style: Theme.of(context).textTheme.bodySmall
+                      ?.copyWith(color: KoooiTokens.textMuted),
+                ),
+              ),
           ],
         ),
       ),
@@ -180,16 +209,26 @@ class PlanDateStrip extends ConsumerWidget {
   }
 }
 
+double? _times(double? v, double by) => v == null ? null : v * by;
+
 class _DayChip extends StatelessWidget {
   const _DayChip({
     required this.date,
     required this.day,
+    required this.bar,
+    required this.barTop,
+    required this.decimals,
     required this.isToday,
     required this.selected,
     required this.onTap,
   });
   final DateTime date;
   final DayForecast? day;
+
+  /// The day's number under the bar, and what a full bar stands for.
+  final double? bar;
+  final double barTop;
+  final int decimals;
   final bool isToday;
   final bool selected;
   final VoidCallback onTap;
@@ -212,7 +251,8 @@ class _DayChip extends StatelessWidget {
             if (d.windMaxKmh != null)
               '${l.liveWind} ${fmt.spread(d.windMaxKmh, d.windSpread)} km/h',
             if (d.waveMaxM != null)
-              '${l.liveWaves} ${fmt.spread(d.waveMaxM, d.waveSpread, decimals: 1)} m',
+              '${l.liveWaves} ${fmt.spread(d.waveMaxM! * metresToFeet, spreadTimes(d.waveSpread, metresToFeet), decimals: 1)} ft, '
+                  '${fmt.spread(d.waveMaxM, d.waveSpread, decimals: 1)} m',
           ].join(', ');
     return Semantics(
       button: true,
@@ -273,17 +313,31 @@ class _DayChip extends StatelessWidget {
                     else
                       Icon(Icons.remove_rounded, size: 22, color: muted),
                     const SizedBox(height: 2),
-                    Text(
-                      d?.windHighKmh == null
-                          ? '–'
-                          : _n(context, d!.windHighKmh!),
-                      style: TextStyle(fontSize: 12, color: fg),
+                    SizedBox(
+                      height: 30,
+                      child: Align(
+                        alignment: Alignment.bottomCenter,
+                        child: Container(
+                          width: 14,
+                          height: bar == null ? 0 : 5 + 25 * bar! / barTop,
+                          decoration: BoxDecoration(
+                            color: selected ? Colors.white : p.aqua700,
+                            borderRadius: const BorderRadius.vertical(
+                              top: Radius.circular(KoooiTokens.radiusSm),
+                              bottom: Radius.circular(2),
+                            ),
+                          ),
+                        ),
+                      ),
                     ),
+                    const SizedBox(height: 2),
                     Text(
-                      d?.waveHighM == null
-                          ? '–'
-                          : '${_n(context, d!.waveHighM!, 1)}m',
-                      style: TextStyle(fontSize: 12, color: muted),
+                      bar == null ? '–' : _n(context, bar!, decimals),
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w700,
+                        color: fg,
+                      ),
                     ),
                   ],
                 ),

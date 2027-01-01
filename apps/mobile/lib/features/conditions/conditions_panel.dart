@@ -30,9 +30,10 @@ import '../../ui/labels.dart';
 const _ltr = TextDirection.ltr;
 
 /// Metres to feet, which many boat crews use for the sea.
-const _mToFt = 3.28084;
+const metresToFeet = 3.28084;
 
-Spread? _times(Spread? s, double by) =>
+/// The same range in another unit.
+Spread? spreadTimes(Spread? s, double by) =>
     s == null ? null : (low: s.low * by, high: s.high * by);
 
 /// km/h to knots.
@@ -210,7 +211,7 @@ class ConditionsPanel extends StatelessWidget {
           label: l.liveWind,
           value: '${fmt.spread(c.windKmh, c.windSpread)} km/h',
           detail:
-              '${fmt.spread(c.windKmh! * _kmhToKn, _times(c.windSpread, _kmhToKn))} kn',
+              '${fmt.spread(c.windKmh! * _kmhToKn, spreadTimes(c.windSpread, _kmhToKn))} kn',
           trailing: c.windDirDeg == null
               ? null
               : WindArrow(degrees: c.windDirDeg!, compact: true),
@@ -1567,7 +1568,7 @@ class SwellPanel extends StatelessWidget {
                                   ),
                                   TextSpan(
                                     text:
-                                        ' m · ${fmt.spread((c.waveM ?? c.swellM)! * _mToFt, _times(c.waveSpread, _mToFt), decimals: 1)}\u00a0ft',
+                                        ' m · ${fmt.spread((c.waveM ?? c.swellM)! * metresToFeet, spreadTimes(c.waveSpread, metresToFeet), decimals: 1)}\u00a0ft',
                                     style: TextStyle(fontSize: 16, color: soft),
                                   ),
                                 ],

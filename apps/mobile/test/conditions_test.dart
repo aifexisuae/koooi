@@ -289,7 +289,7 @@ void main() {
     );
     expect(find.byKey(const Key('liveConditions')), findsOneWidget);
     final readings = find.byKey(const Key('hourReadings'));
-    for (final v in ['29 °C', '1.2 m', '12 km/h']) {
+    for (final v in ['29 °C', '3.9 ft', '1.2 m', '12 km/h']) {
       expect(
         find.descendant(of: readings, matching: find.text(v)),
         findsOneWidget,

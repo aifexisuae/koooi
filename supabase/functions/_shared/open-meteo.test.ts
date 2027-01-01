@@ -89,9 +89,18 @@ test("wind and waves carry the lowest and highest of several forecasts", () => {
   assert.deepEqual([p.hourly[40].wind_low_kmh, p.hourly[40].wind_high_kmh], [12, 20]);
   assert.deepEqual([p.hourly[3].wave_low_m, p.hourly[3].wave_high_m], [0.5, 1.8]);
   assert.deepEqual([p.daily[0].wind_max_low_kmh, p.daily[0].wind_max_high_kmh], [10, 20]);
-  // The second day has only 6 hours of one forecast, which is left out.
+  // The second day has only 6 hours of one forecast, which can't lower it.
   assert.deepEqual([p.daily[1].wind_max_low_kmh, p.daily[1].wind_max_high_kmh], [17, 20]);
   assert.equal(p.daily[1].wave_height_max_high_m, 1.8);
+
+  const short = normaliseConditions(
+    { daily: { time: ["2027-01-02"], wind_speed_10m_max: [17] }, hourly: { time, wind_speed_10m: flat(12) } },
+    null,
+    new Date(START),
+    { wind: { hourly: { time, wind_speed_10m_icon_seamless: flat(25, 30) } }, wave: null },
+  );
+  // A forecast that ends partway still raises the day to its highest hour.
+  assert.deepEqual([short.daily[0].wind_max_low_kmh, short.daily[0].wind_max_high_kmh], [17, 25]);
 });
 
 test("without the other forecasts the range is the default value", () => {
