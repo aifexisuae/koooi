@@ -230,8 +230,11 @@ class ConditionsAt extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
-    final now = ref.watch(nowProvider);
     final c = ref.watch(conditionsAtProvider((lat: lat, lng: lng)));
+    // Everything here is on the place's own clock, as its forecast is.
+    final phone = ref.watch(phoneUtcOffsetProvider);
+    final offset = c.value?.utcOffset ?? phone;
+    final now = wallClockAt(ref.watch(nowProvider), phone, offset);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -259,12 +262,7 @@ class ConditionsAt extends ConsumerWidget {
             ),
           ),
         ),
-        SkyCard(
-          now: now,
-          lat: lat,
-          lng: lng,
-          utcOffset: ref.watch(phoneUtcOffsetProvider),
-        ),
+        SkyCard(now: now, lat: lat, lng: lng, utcOffset: offset),
         OfficialAdvisoriesLink(lat: lat, lng: lng),
       ],
     );

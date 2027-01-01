@@ -4,7 +4,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/palette.dart';
-import '../../app/providers.dart';
 import '../../data/conditions_api.dart';
 import '../../design/tokens.g.dart';
 import '../../l10n/generated/app_localizations.dart';
@@ -31,7 +30,7 @@ class HourTimelineCard extends ConsumerWidget {
     final fmt = Fmt(context);
     final theme = Theme.of(context).textTheme;
     final p = context.palette;
-    final now = ref.watch(nowProvider);
+    final now = ref.watch(plannerNowProvider);
     final moment = ref.watch(plannerMomentProvider);
     final point = ref.watch(plannerPointProvider);
     final hour = hourOn(date, moment);
@@ -44,7 +43,7 @@ class HourTimelineCard extends ConsumerWidget {
       now,
       point.lat,
       point.lng,
-      ref.watch(phoneUtcOffsetProvider),
+      ref.watch(plannerUtcOffsetProvider),
     );
 
     String time(double x) =>

@@ -7,10 +7,14 @@ import 'package:koooi/data/place_namer.dart';
 import 'package:koooi/data/nav.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:koooi/app/providers.dart';
+import 'package:koooi/core/astronomy.dart';
 import 'package:koooi/data/conditions_api.dart';
 import 'package:koooi/data/data_providers.dart';
 import 'package:koooi/features/conditions/conditions_panel.dart';
+import 'package:koooi/features/conditions/sky_card.dart';
+import 'package:koooi/l10n/generated/app_localizations.dart';
 import 'package:koooi/features/map/tile_map_view.dart';
+import 'package:koooi/ui/labels.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'test_app.dart';
@@ -117,8 +121,8 @@ class FakePlaceNamer implements PlaceNamer {
 
 class FakeDeviceLocation implements DeviceLocation {
   FakeDeviceLocation({this.at, this.problem});
-  final DevicePosition? at;
-  final LocationProblem? problem;
+  DevicePosition? at;
+  LocationProblem? problem;
   var reads = 0;
   var settingsOpened = 0;
 
@@ -128,6 +132,9 @@ class FakeDeviceLocation implements DeviceLocation {
     if (at != null) return at!;
     throw LocationException(problem ?? LocationProblem.unavailable);
   }
+
+  @override
+  Future<DevicePosition?> currentIfAllowed() async => at;
 
   @override
   Future<void> openSettings() async => settingsOpened++;
@@ -387,6 +394,167 @@ void main() {
     expect(placeNameFrom(['Sector', 'Dubai', 'Dubai']), 'Dubai');
     expect(placeNameFrom(['9 القطاع', 'دبي']), 'دبي');
     expect(placeNameFrom(['Sector 21', 'Noida']), 'Sector 21, Noida');
+  });
+
+  testWidgets('Coming back to the app notices a new place straight away', (
+    tester,
+  ) async {
+    final api = FakeConditionsApi({'conditions.open_meteo'});
+    // Location off at first.
+    final gps = FakeDeviceLocation(problem: LocationProblem.deniedForever);
+    await pumpKoooi(
+      tester,
+      overrides: [
+        conditionsApiProvider.overrideWithValue(api),
+        deviceLocationProvider.overrideWithValue(gps),
+      ],
+    );
+    Future<void> reopen() async {
+      for (final s in [
+        AppLifecycleState.inactive,
+        AppLifecycleState.hidden,
+        AppLifecycleState.paused,
+        AppLifecycleState.hidden,
+        AppLifecycleState.inactive,
+        AppLifecycleState.resumed,
+      ]) {
+        tester.binding.handleAppLifecycleStateChanged(s);
+      }
+      await tester.pumpAndSettle();
+    }
+
+    // Still off: nothing is asked again, so no permission dialog loop.
+    final reads = gps.reads;
+    await reopen();
+    expect(gps.reads, reads);
+
+    // Allowed in Settings.
+    gps
+      ..problem = null
+      ..at = (lat: 9.97, lng: 76.24);
+    await reopen();
+    expect(find.byKey(const Key('locationOff')), findsNothing);
+    expect(api.asked.last, (9.97, 76.24));
+
+    // A few steps away: no new forecast.
+    final asked = api.asked.length;
+    gps.at = (lat: 9.971, lng: 76.24);
+    await reopen();
+    expect(api.asked, hasLength(asked));
+
+    // Another city.
+    gps.at = (lat: 25.08, lng: 55.135);
+    await reopen();
+    expect(api.asked.last, (25.08, 55.135));
+  });
+
+  test('a phone time is read on the place clock', () {
+    const uae = Duration(hours: 4);
+    const india = Duration(hours: 5, minutes: 30);
+    expect(
+      wallClockAt(DateTime(2026, 12, 31, 23), uae, india),
+      DateTime(2027, 1, 1, 0, 30),
+    );
+    expect(
+      wallClockAt(DateTime(2027, 1, 1, 1), india, uae),
+      DateTime(2026, 12, 31, 23, 30),
+    );
+    expect(
+      LiveConditions.fromJson({...sample, 'utc_offset_seconds': 14400})
+          .stamped(DateTime(2026))
+          .sourceTime,
+      DateTime(2026, 12, 7, 4, 45),
+    );
+  });
+
+  testWidgets('a phone on UAE time shows Kochi on Kochi time throughout', (
+    tester,
+  ) async {
+    await pumpKoooi(
+      tester,
+      utcOffset: const Duration(hours: 4),
+      overrides: [
+        conditionsApiProvider.overrideWithValue(
+          FakeConditionsApi(
+            {'conditions.open_meteo'},
+            payload: {...sample, 'utc_offset_seconds': 19800},
+          ),
+        ),
+        deviceLocationProvider.overrideWithValue(
+          FakeDeviceLocation(at: (lat: 9.97, lng: 76.24)),
+        ),
+      ],
+    );
+    // 6:30 in the UAE is 8:00 in Kochi.
+    expect(
+      tester.widget<Text>(find.byKey(const Key('tideWhen'))).data,
+      contains('8:00'),
+    );
+    final card = tester.widget<SkyCard>(find.byType(SkyCard));
+    expect(card.utcOffset, const Duration(hours: 5, minutes: 30));
+    expect(card.now, DateTime(2026, 12, 7, 8));
+    // The worked-out sunrise agrees with the provider's 06:31.
+    final rise = skyDay(
+      card.now,
+      card.lat,
+      card.lng,
+      utcOffset: card.utcOffset,
+    ).sunrise!;
+    expect(
+      rise.difference(DateTime(2026, 12, 7, 6, 31)).inMinutes.abs(),
+      lessThan(8),
+    );
+  });
+
+  test('the moon of a day is the same whatever zone the phone is in', () {
+    // 9 PM on 1 January in New York.
+    expect(
+      moonMomentOf(DateTime(2027), const Duration(hours: -5)),
+      DateTime.utc(2027, 1, 2, 2),
+    );
+  });
+
+  testWidgets('a little under zero is not written as -0', (tester) async {
+    late Fmt fmt;
+    await tester.pumpWidget(
+      Localizations(
+        locale: const Locale('en'),
+        delegates: AppLocalizations.localizationsDelegates,
+        child: Builder(
+          builder: (context) {
+            fmt = Fmt(context);
+            return const SizedBox();
+          },
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(fmt.number(-0.4, decimals: 0), '0');
+    expect(fmt.number(-0.04), '0.0');
+    expect(fmt.number(-0.6, decimals: 0), '-1');
+    expect(fmt.number(-1.12, decimals: 2), '-1.12');
+  });
+
+  testWidgets('the moon card names the phase the day list gives', (
+    tester,
+  ) async {
+    const india = Duration(hours: 5, minutes: 30);
+    // The first day on which the phase name changes before 9 PM.
+    final start = Iterable<DateTime>.generate(
+      30,
+      (i) => DateTime(2027, 1, 1 + i, 0, 30),
+    ).firstWhere((d) => moonPhaseAt(d) != moonPhaseAt(moonMomentOf(d, india)));
+    await pumpKoooi(tester, now: start);
+    final l = AppLocalizations.of(tester.element(find.byType(SkyCard)));
+    expect(
+      find.descendant(
+        of: find.byType(SkyCard),
+        matching: find.textContaining(
+          l.moon(moonPhaseAt(moonMomentOf(start, india))),
+        ),
+      ),
+      findsOneWidget,
+    );
   });
 
   testWidgets('The time on Today moves on', (tester) async {

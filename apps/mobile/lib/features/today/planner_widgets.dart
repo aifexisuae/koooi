@@ -423,7 +423,7 @@ class PlanDayOutlook extends ConsumerWidget {
     final c = async.value;
     final DateTime date = this.date ?? ref.watch(plannerDateProvider);
     final isToday = date == ref.watch(plannerTodayProvider);
-    final now = ref.watch(nowProvider);
+    final now = ref.watch(plannerNowProvider);
     final point = ref.watch(plannerPointProvider);
     final day = dayForecastFor(c, date);
     final muted = theme.bodySmall?.copyWith(color: KoooiTokens.textMuted);
@@ -431,7 +431,7 @@ class PlanDayOutlook extends ConsumerWidget {
       momentOn(date, now),
       lat: point.lat,
       lng: point.lng,
-      utcOffset: ref.watch(phoneUtcOffsetProvider),
+      utcOffset: ref.watch(plannerUtcOffsetProvider),
     );
     final live = isToday && c != null;
 
@@ -699,7 +699,7 @@ class _Facts extends StatelessWidget {
                 ),
           d.waveDirDeg == null
               ? null
-              : WindArrow(degrees: d.waveDirDeg!, compact: true),
+              : WindArrow(degrees: d.waveDirDeg!, compact: true, waves: true),
         ),
       (
         Icons.water_drop_outlined,
@@ -1052,7 +1052,7 @@ class PlanDayScreen extends ConsumerWidget {
     final l = AppLocalizations.of(context);
     final fmt = Fmt(context);
     final c = ref.watch(plannerConditionsProvider).value;
-    final now = ref.watch(nowProvider);
+    final now = ref.watch(plannerNowProvider);
     final point = ref.watch(plannerPointProvider);
     final day = dayForecastFor(c, date);
     final muted = Theme.of(context).textTheme.bodySmall
@@ -1136,7 +1136,7 @@ class PlanDayScreen extends ConsumerWidget {
             now: momentOn(date, now),
             lat: point.lat,
             lng: point.lng,
-            utcOffset: ref.watch(phoneUtcOffsetProvider),
+            utcOffset: ref.watch(plannerUtcOffsetProvider),
           ),
           const SizedBox(height: KoooiTokens.space2),
           OfficialAdvisoriesLink(lat: point.lat, lng: point.lng),

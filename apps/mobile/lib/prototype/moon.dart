@@ -1,6 +1,6 @@
 import '../core/astronomy.dart';
 
-export '../core/astronomy.dart' show MoonPhase;
+export '../core/astronomy.dart' show MoonPhase, moonMomentOf;
 
 /// Moon phase and suggested fishing windows (FR-04, doc 05 §6), worked out
 /// on the phone from the astronomy in core/astronomy.dart (no network).

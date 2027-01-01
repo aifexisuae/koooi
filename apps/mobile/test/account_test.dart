@@ -178,6 +178,8 @@ class FakePhone implements DeviceLocation {
   Future<DevicePosition> current() async =>
       at ?? (throw const LocationException(LocationProblem.denied));
   @override
+  Future<DevicePosition?> currentIfAllowed() async => at;
+  @override
   Future<void> openSettings() async => settings++;
   @override
   Stream<NavFix> watch({

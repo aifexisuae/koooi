@@ -183,7 +183,7 @@
       }
     }
   },
-  "tideUnavailable": "Tide data is not available for inland waters.",
+  "tideUnavailable": "Tide data is not available for this place.",
   "savedSpots": "Your spots",
   "privateSpot": "Private",
   "logCatchCta": "Log a catch",

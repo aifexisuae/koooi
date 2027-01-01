@@ -316,7 +316,11 @@ class ConditionsPanel extends StatelessWidget {
           const SizedBox(height: KoooiTokens.space5),
           _SectionTitle(Icons.calendar_today_rounded, l.forecastTitle),
           const SizedBox(height: KoooiTokens.space2),
-          ForecastStrip(days: c.days, now: now),
+          ForecastStrip(
+            days: c.days,
+            now: now,
+            utcOffset: c.utcOffset ?? DateTime.now().timeZoneOffset,
+          ),
         ],
         const SizedBox(height: KoooiTokens.space3),
         if (c.tides.isNotEmpty) Text(l.liveTideNote, style: muted),
@@ -854,8 +858,16 @@ class _Metric extends StatelessWidget {
 
 /// An arrow showing where the wind blows to, with the bearing it comes from.
 class WindArrow extends StatelessWidget {
-  const WindArrow({super.key, required this.degrees, this.compact = false});
+  const WindArrow({
+    super.key,
+    required this.degrees,
+    this.compact = false,
+    this.waves = false,
+  });
   final double degrees;
+
+  /// Waves rather than wind: read out as such.
+  final bool waves;
 
   /// Arrow only (in the wind tile); the label is read out to screen readers.
   final bool compact;
@@ -863,7 +875,10 @@ class WindArrow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final label = l.liveWindFrom(degrees.round().toString());
+    final from = degrees.round().toString();
+    final label = waves
+        ? '${l.liveWaves}: ${l.swellFrom(from)}'
+        : l.liveWindFrom(from);
     final arrow = Transform.rotate(
       // Icons.navigation points north; wind from N blows south.
       angle: (degrees + 180) * math.pi / 180,
@@ -896,9 +911,17 @@ class WindArrow extends StatelessWidget {
 /// sea state from the day's highest waves (green calm, amber moderate, red
 /// rough); days past the wave model have a plain edge.
 class ForecastStrip extends StatelessWidget {
-  const ForecastStrip({super.key, required this.days, required this.now});
+  const ForecastStrip({
+    super.key,
+    required this.days,
+    required this.now,
+    required this.utcOffset,
+  });
   final List<DayForecast> days;
   final DateTime now;
+
+  /// The place's time zone, for its evening moon.
+  final Duration utcOffset;
 
   @override
   Widget build(BuildContext context) {
@@ -924,6 +947,7 @@ class ForecastStrip extends StatelessWidget {
           itemBuilder: (i) => _DayCard(
             key: Key('forecastDay-$i'),
             day: days[i],
+            utcOffset: utcOffset,
             today: DateUtils.isSameDay(days[i].date, today),
             lo: lo,
             hi: hi,
@@ -1041,11 +1065,13 @@ class _DayCard extends StatelessWidget {
   const _DayCard({
     super.key,
     required this.day,
+    required this.utcOffset,
     required this.today,
     required this.lo,
     required this.hi,
   });
   final DayForecast day;
+  final Duration utcOffset;
   final bool today;
   final double lo;
   final double hi;
@@ -1064,7 +1090,7 @@ class _DayCard extends StatelessWidget {
         ? KoooiTokens.colorNeutral300
         : seaStateColour(sea);
     final span = hi - lo == 0 ? 1 : hi - lo;
-    final moonAt = DateTime(d.date.year, d.date.month, d.date.day, 21);
+    final moonAt = moonMomentOf(d.date, utcOffset);
     final moon = moonIlluminationAt(moonAt);
     const numbers = TextStyle(fontFeatures: _tabular);
     return Semantics(

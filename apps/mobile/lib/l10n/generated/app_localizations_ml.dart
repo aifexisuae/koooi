@@ -373,8 +373,7 @@ class AppLocalizationsMl extends AppLocalizations {
   }
 
   @override
-  String get tideUnavailable =>
-      'ഉൾനാടൻ ജലാശയങ്ങൾക്ക് വേലിയേറ്റ വിവരം ലഭ്യമല്ല.';
+  String get tideUnavailable => 'ഈ സ്ഥലത്തിന് വേലിയേറ്റ വിവരം ലഭ്യമല്ല.';
 
   @override
   String get savedSpots => 'നിങ്ങളുടെ സ്ഥലങ്ങൾ';

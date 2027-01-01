@@ -1,7 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../app/providers.dart';
 import '../../data/conditions_api.dart';
 import '../../design/tokens.g.dart';
 import '../../l10n/generated/app_localizations.dart';
@@ -45,7 +44,11 @@ class LiveConditionsCard extends ConsumerWidget {
                 ),
               ],
             ),
-          ConditionsPanel(c: c, now: ref.watch(nowProvider), showNow: false),
+          ConditionsPanel(
+            c: c,
+            now: ref.watch(plannerNowProvider),
+            showNow: false,
+          ),
         ],
       ),
     );

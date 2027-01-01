@@ -35,6 +35,7 @@ export type ConditionsMarine = {
 
 export type ConditionsDay = {
   date: string;
+  /** Empty, with sunset, on a day the sun does not rise or set. */
   sunrise: string;
   sunset: string;
   rain_chance_pct: number | null;
@@ -68,6 +69,8 @@ export type ConditionsResponse = {
   attribution: string;
   fetched_at: string;
   timezone: string;
+  /** The place's offset from UTC. Missing on payloads cached before it. */
+  utc_offset_seconds?: number | null;
   current: ConditionsCurrent;
   /** Today and the next 15 days. */
   daily: ConditionsDay[];

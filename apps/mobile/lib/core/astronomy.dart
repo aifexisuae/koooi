@@ -150,6 +150,12 @@ enum MoonPhase {
   );
 }
 
+/// The instant a calendar day's moon phase is given for: 9 PM that evening at
+/// a place [utcOffset] from UTC, so every card names the same phase for the
+/// same day, whatever time zone the phone is in.
+DateTime moonMomentOf(DateTime day, Duration utcOffset) =>
+    DateTime.utc(day.year, day.month, day.day, 21).subtract(utcOffset);
+
 MoonPhase moonPhaseAt(DateTime when) {
   final p = moonIlluminationAt(when).phase;
   return MoonPhase.values[((p * 8) + 0.5).floor() % 8];

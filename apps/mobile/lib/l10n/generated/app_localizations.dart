@@ -744,7 +744,7 @@ abstract class AppLocalizations {
   /// No description provided for @tideUnavailable.
   ///
   /// In en, this message translates to:
-  /// **'Tide data is not available for inland waters.'**
+  /// **'Tide data is not available for this place.'**
   String get tideUnavailable;
 
   /// No description provided for @savedSpots.
