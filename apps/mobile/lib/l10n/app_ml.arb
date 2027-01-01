@@ -853,5 +853,19 @@
   "videoPreview": "വീഡിയോ പ്രിവ്യൂ. പ്ലേ ചെയ്യാനോ നിർത്താനോ ടാപ്പ് ചെയ്യുക.",
   "videoSeconds": "{seconds} സെ.",
   "videoPhotosFit": "ഒഴിവാക്കാൻ ഫോട്ടോയിൽ ടാപ്പ് ചെയ്യുക. ഈ ദൈർഘ്യത്തിൽ {count} എണ്ണം ചേരും; മീനുകൾ ആദ്യം, യാത്രയിലുടനീളം.",
-  "videoMaking": "വീഡിയോ ഉണ്ടാക്കുന്നു: {percent}. Koooi തുറന്നുവയ്ക്കുക."
+  "videoMaking": "വീഡിയോ ഉണ്ടാക്കുന്നു: {percent}. Koooi തുറന്നുവയ്ക്കുക.",
+  "pushOpen": "തുറക്കുക",
+  "inboxUnread": "{count, plural, =1{വായിക്കാത്ത ഒരു അറിയിപ്പ്} other{വായിക്കാത്ത {count} അറിയിപ്പുകൾ}}",
+  "inboxTideWindow": "നാളെ മീൻപിടിക്കാൻ നല്ല സമയം, {start} മുതൽ {end} വരെ: വേലി തിരിയുന്നു, കാറ്റും തിരയും ശാന്തം.",
+  "inboxGearLine": "{gear}-ലെ ലൈൻ",
+  "inboxGearDue": "{count, plural, =1{ഒരു ഉപകരണ പരിപാലനം ശ്രദ്ധിക്കണം: {names}} other{{count} ഉപകരണ പരിപാലനങ്ങൾ ശ്രദ്ധിക്കണം: {names}}}",
+  "inboxEventTomorrow": "{club}: നാളെ {time}-ന് ഇവന്റ്.",
+  "inboxEventTomorrowAny": "ഒരു ക്ലബ് ഇവന്റ് നാളെ തുടങ്ങും.",
+  "inboxAdvisoryDanger": "സുരക്ഷാ മുന്നറിയിപ്പ്: {title}",
+  "inboxAdvisoryCaution": "സുരക്ഷാ അറിയിപ്പ്: {title}",
+  "inboxPushNote": "ഈ ഫോണിലേക്ക് അറിയിപ്പായി എന്ത് വരണമെന്നും ഈ സ്വിച്ചുകൾ തീരുമാനിക്കും.",
+  "inboxPrefTides": "മീൻപിടിക്കാൻ നല്ല സമയം (തലേന്ന് വൈകുന്നേരം)",
+  "inboxPrefGear": "സമയമായ ഉപകരണ പരിപാലനം",
+  "inboxPrefClubs": "ക്ലബ് ഇവന്റുകൾ (തലേന്ന്)",
+  "inboxPrefAdvisories": "എന്റെ പ്രദേശത്തെ സുരക്ഷാ അറിയിപ്പുകൾ"
 }

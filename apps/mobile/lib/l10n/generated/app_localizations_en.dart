@@ -2982,4 +2982,73 @@ class AppLocalizationsEn extends AppLocalizations {
   String videoMaking(String percent) {
     return 'Making your video: $percent. Keep Koooi open.';
   }
+
+  @override
+  String get pushOpen => 'Open';
+
+  @override
+  String inboxUnread(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count unread notifications',
+      one: '1 unread notification',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String inboxTideWindow(String start, String end) {
+    return 'Good fishing window tomorrow, $start to $end: the tide turns while wind and swell stay calm.';
+  }
+
+  @override
+  String inboxGearLine(String gear) {
+    return 'Line on $gear';
+  }
+
+  @override
+  String inboxGearDue(int count, String names) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count gear tasks need attention: $names',
+      one: '1 gear task needs attention: $names',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String inboxEventTomorrow(String club, String time) {
+    return '$club has an event tomorrow at $time.';
+  }
+
+  @override
+  String get inboxEventTomorrowAny => 'A club event starts tomorrow.';
+
+  @override
+  String inboxAdvisoryDanger(String title) {
+    return 'Safety warning: $title';
+  }
+
+  @override
+  String inboxAdvisoryCaution(String title) {
+    return 'Safety notice: $title';
+  }
+
+  @override
+  String get inboxPushNote =>
+      'These switches also decide what reaches this phone as a notification.';
+
+  @override
+  String get inboxPrefTides => 'Good fishing windows (the evening before)';
+
+  @override
+  String get inboxPrefGear => 'Gear upkeep that is due';
+
+  @override
+  String get inboxPrefClubs => 'Club events (the day before)';
+
+  @override
+  String get inboxPrefAdvisories => 'Safety notices for my area';
 }

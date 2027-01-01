@@ -7,8 +7,11 @@ import '../../data/notifications_api.dart';
 import '../../design/tokens.g.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../../ui/labels.dart';
+import 'push_controller.dart';
 
-/// In-app notification inbox with per-category switches.
+/// In-app notification inbox with per-category switches. With push on
+/// (notifications.push), the reminder categories get switches too; the same
+/// switches decide what reaches the phone.
 class InboxScreen extends ConsumerStatefulWidget {
   const InboxScreen({super.key});
 
@@ -57,9 +60,30 @@ class _InboxScreenState extends ConsumerState<InboxScreen> {
     try {
       await _api?.markAllRead();
       await _load();
+      ref.invalidate(unreadCountProvider);
     } catch (_) {
       if (mounted) _say(AppLocalizations.of(context).errorGeneric);
     }
+  }
+
+  Future<void> _open(InboxItem n) async {
+    if (!n.read) {
+      try {
+        await _api?.markRead(n.id);
+        ref.invalidate(unreadCountProvider);
+        await _load();
+      } catch (_) {
+        // Still open it; it stays unread.
+      }
+    }
+    if (!mounted) return;
+    final to = switch (n.kind) {
+      'ticket_reply' when n.ticketId != null => '/support/${n.ticketId}',
+      'event_tomorrow' when n.eventId != null => '/events/${n.eventId}',
+      'gear_due' => '/gear',
+      _ => null,
+    };
+    if (to != null) context.push(to);
   }
 
   Future<void> _setPref(String category, bool on) async {
@@ -77,6 +101,22 @@ class _InboxScreenState extends ConsumerState<InboxScreen> {
     ..hideCurrentSnackBar()
     ..showSnackBar(SnackBar(content: Text(text)));
 
+  String _str(Object? v) => v is String ? v : '';
+
+  String _gear(AppLocalizations l, InboxItem n) {
+    final count = (n.payload['count'] as num?)?.toInt() ?? 1;
+    final items = n.payload['items'] is List
+        ? (n.payload['items'] as List).whereType<Map>().toList()
+        : const <Map>[];
+    final names = [
+      for (final i in items)
+        _str(i['task']).isNotEmpty
+            ? _str(i['task'])
+            : l.inboxGearLine(_str(i['gear'])),
+    ];
+    return l.inboxGearDue(count, names.join(', '));
+  }
+
   String _text(AppLocalizations l, InboxItem n) => switch (n.kind) {
     'comment' => l.inboxComment,
     'like' => l.inboxLike(n.count),
@@ -85,8 +125,36 @@ class _InboxScreenState extends ConsumerState<InboxScreen> {
     'appeal_upheld' => l.inboxAppealUpheld,
     'appeal_overturned' => l.inboxAppealOverturned,
     'ticket_reply' => l.inboxTicketReply,
+    'tide_window' => l.inboxTideWindow(
+      _str(n.payload['start']),
+      _str(n.payload['end']),
+    ),
+    'gear_due' => _gear(l, n),
+    'event_tomorrow' =>
+      n.subject == null
+          ? l.inboxEventTomorrowAny
+          : l.inboxEventTomorrow(n.subject!, _str(n.payload['time'])),
+    'advisory' =>
+      n.payload['severity'] == 'danger'
+          ? l.inboxAdvisoryDanger(n.subject ?? '')
+          : l.inboxAdvisoryCaution(n.subject ?? ''),
     _ => n.kind,
   };
+
+  IconData _icon(InboxItem n) => switch (n.kind) {
+    'tide_window' => Icons.waves_rounded,
+    'gear_due' => Icons.build_circle_outlined,
+    'event_tomorrow' => Icons.emoji_events_outlined,
+    'advisory' => Icons.warning_amber_rounded,
+    _ => n.read ? Icons.notifications_none : Icons.notifications_active,
+  };
+
+  Widget _switch(String category, String title, Key key) => SwitchListTile(
+    key: key,
+    title: Text(title),
+    value: _prefs[category] ?? true,
+    onChanged: _api == null ? null : (v) => _setPref(category, v),
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -94,6 +162,7 @@ class _InboxScreenState extends ConsumerState<InboxScreen> {
     final fmt = Fmt(context);
     final items = _items;
     final hasUnread = items?.any((n) => !n.read) ?? false;
+    final push = flagOn(ref, 'notifications.push');
     return Scaffold(
       appBar: AppBar(
         title: Text(l.inboxTitle),
@@ -127,11 +196,7 @@ class _InboxScreenState extends ConsumerState<InboxScreen> {
                   for (final n in items)
                     ListTile(
                       key: Key('inbox-${n.id}'),
-                      leading: Icon(
-                        n.read
-                            ? Icons.notifications_none
-                            : Icons.notifications_active,
-                      ),
+                      leading: Icon(_icon(n)),
                       title: Text(
                         _text(l, n),
                         style: n.read
@@ -139,31 +204,39 @@ class _InboxScreenState extends ConsumerState<InboxScreen> {
                             : const TextStyle(fontWeight: FontWeight.w700),
                       ),
                       subtitle: Text(fmt.dateTime(n.createdAt.toLocal())),
-                      onTap: n.ticketId == null
-                          ? null
-                          : () => context.push('/support/${n.ticketId}'),
+                      onTap: () => _open(n),
                     ),
                   const SizedBox(height: KoooiTokens.space4),
                   Text(
                     l.inboxSettings,
                     style: Theme.of(context).textTheme.titleMedium,
                   ),
-                  SwitchListTile(
-                    key: const Key('prefSocial'),
-                    title: Text(l.inboxPrefSocial),
-                    value: _prefs['social'] ?? true,
-                    onChanged: _api == null
-                        ? null
-                        : (v) => _setPref('social', v),
+                  if (push)
+                    Padding(
+                      padding: const EdgeInsetsDirectional.only(
+                        top: KoooiTokens.space2,
+                      ),
+                      child: Text(
+                        l.inboxPushNote,
+                        style: Theme.of(context).textTheme.bodySmall,
+                      ),
+                    ),
+                  _switch('social', l.inboxPrefSocial, const Key('prefSocial')),
+                  _switch(
+                    'moderation',
+                    l.inboxPrefModeration,
+                    const Key('prefModeration'),
                   ),
-                  SwitchListTile(
-                    key: const Key('prefModeration'),
-                    title: Text(l.inboxPrefModeration),
-                    value: _prefs['moderation'] ?? true,
-                    onChanged: _api == null
-                        ? null
-                        : (v) => _setPref('moderation', v),
-                  ),
+                  if (push) ...[
+                    _switch('tides', l.inboxPrefTides, const Key('prefTides')),
+                    _switch('gear', l.inboxPrefGear, const Key('prefGear')),
+                    _switch('clubs', l.inboxPrefClubs, const Key('prefClubs')),
+                    _switch(
+                      'advisories',
+                      l.inboxPrefAdvisories,
+                      const Key('prefAdvisories'),
+                    ),
+                  ],
                 ],
               ),
             ),

@@ -24,6 +24,7 @@ import 'data/local_db.dart';
 import 'data/map_tiles.dart';
 import 'data/nav_providers.dart';
 import 'data/notifications_api.dart';
+import 'data/push_messaging.dart';
 import 'data/support_api.dart';
 import 'data/events_api.dart';
 import 'data/fish_id_api.dart';
@@ -33,6 +34,7 @@ import 'data/place_namer.dart';
 import 'data/shops_api.dart';
 import 'features/account/account_providers.dart';
 import 'features/account/auth_repository.dart';
+import 'features/notifications/push_controller.dart';
 import 'features/trip/checklist_screens.dart';
 import 'features/regulations/regulations_screen.dart';
 import 'features/trip/recap_screen.dart';
@@ -56,6 +58,7 @@ Future<void> main() async {
   EventsApi? events;
   FishIdApi? fishId;
   GearApi? gear;
+  PushMessaging? push;
   ChecklistApi? checklists;
   RegulationsApi? regulations;
   TownSearch? towns;
@@ -76,6 +79,8 @@ Future<void> main() async {
     events = SupabaseEventsApi(Supabase.instance.client);
     fishId = SupabaseFishIdApi(Supabase.instance.client);
     gear = SupabaseGearApi(Supabase.instance.client);
+    // Push needs this platform's Firebase settings in env.json (S13-04).
+    push = await FirebasePushMessaging.create();
     checklists = SupabaseChecklistApi(Supabase.instance.client);
     regulations = SupabaseRegulationsApi(Supabase.instance.client);
     towns = SupabaseTownSearch(Supabase.instance.client);
@@ -99,6 +104,7 @@ Future<void> main() async {
         communityApiProvider.overrideWithValue(community),
         articlesApiProvider.overrideWithValue(articles),
         notificationsApiProvider.overrideWithValue(notifications),
+        pushMessagingProvider.overrideWithValue(push),
         supportApiProvider.overrideWithValue(support),
         linkOpenerProvider.overrideWithValue(
           (uri) => launchUrl(uri, mode: LaunchMode.externalApplication),

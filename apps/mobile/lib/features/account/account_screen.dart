@@ -11,6 +11,7 @@ import '../../data/gear_api.dart';
 import '../../data/home_place.dart';
 import '../../design/tokens.g.dart';
 import '../../l10n/generated/app_localizations.dart';
+import '../notifications/push_controller.dart';
 import '../../ui/brand.dart';
 import 'account_providers.dart';
 import '../trip/checklist_screens.dart';
@@ -793,7 +794,11 @@ class _ProfileFormState extends ConsumerState<ProfileForm> {
               title: l.signOut,
               subtitle: email == null ? null : l.signedInAs(email),
               destructive: true,
-              onTap: () => ref.read(authRepositoryProvider).signOut(),
+              onTap: () async {
+                // This device stops getting the member's pushes first.
+                await ref.read(pushControllerProvider.notifier).forget();
+                await ref.read(authRepositoryProvider).signOut();
+              },
             ),
             if (!_firstRun)
               GroupedTile(

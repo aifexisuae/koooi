@@ -853,5 +853,19 @@
   "videoPreview": "वीडियो की झलक। चलाने या रोकने के लिए टैप करें।",
   "videoSeconds": "{seconds} से.",
   "videoPhotosFit": "हटाने के लिए तस्वीर पर टैप करें। इस लंबाई में {count} की जगह है; पहले पकड़, पूरी यात्रा में फैली हुई।",
-  "videoMaking": "वीडियो बन रहा है: {percent}. Koooi खुला रखें।"
+  "videoMaking": "वीडियो बन रहा है: {percent}. Koooi खुला रखें।",
+  "pushOpen": "खोलें",
+  "inboxUnread": "{count, plural, =1{1 अपठित सूचना} other{{count} अपठित सूचनाएँ}}",
+  "inboxTideWindow": "कल मछली पकड़ने का अच्छा समय, {start} से {end} तक: ज्वार पलटता है और हवा व लहरें शांत रहती हैं।",
+  "inboxGearLine": "{gear} की लाइन",
+  "inboxGearDue": "{count, plural, =1{गियर का 1 काम ध्यान माँगता है: {names}} other{गियर के {count} काम ध्यान माँगते हैं: {names}}}",
+  "inboxEventTomorrow": "{club}: कल {time} बजे इवेंट।",
+  "inboxEventTomorrowAny": "क्लब का एक इवेंट कल शुरू होगा।",
+  "inboxAdvisoryDanger": "सुरक्षा चेतावनी: {title}",
+  "inboxAdvisoryCaution": "सुरक्षा सूचना: {title}",
+  "inboxPushNote": "यही स्विच तय करते हैं कि इस फ़ोन पर कौन-सी सूचनाएँ आएँ।",
+  "inboxPrefTides": "मछली पकड़ने का अच्छा समय (एक शाम पहले)",
+  "inboxPrefGear": "गियर का बकाया रखरखाव",
+  "inboxPrefClubs": "क्लब इवेंट (एक दिन पहले)",
+  "inboxPrefAdvisories": "मेरे इलाक़े की सुरक्षा सूचनाएँ"
 }
