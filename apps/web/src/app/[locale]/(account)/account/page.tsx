@@ -62,7 +62,7 @@ async function AccountBody({
   ] = await Promise.all([
     supabase
       .from("profiles")
-      .select("display_name, region_id, locale")
+      .select("display_name, home_name, region_id, locale")
       .eq("id", user.id)
       .single(),
     supabase
@@ -84,13 +84,9 @@ async function AccountBody({
 
   const firstRun =
     !profile?.display_name ||
-    !profile.region_id ||
+    !(profile.home_name || profile.region_id) ||
     !accepted("terms", "legal.terms_version") ||
     !accepted("privacy", "legal.privacy_version");
-
-  const districts = (regions ?? [])
-    .filter((r) => r.level === "district")
-    .map((r) => ({ id: r.id, name: r.name }));
 
   const { saved, error, gear: gearNotice } = await searchParams;
   const deleteError =
@@ -104,10 +100,12 @@ async function AccountBody({
   // Until setup is done the account only holds a default language (Google
   // sign-up sends none), so start from the one the page is in.
   const profileLocale =
-    profile?.region_id && isLocale(profile.locale) ? profile.locale : locale;
+    (profile?.home_name || profile?.region_id) && isLocale(profile.locale) ? profile.locale : locale;
 
   const name = profile?.display_name?.trim() ?? "";
-  const districtName = districts.find((d) => d.id === profile?.region_id)?.name;
+  // A district chosen before homes could be anywhere keeps showing.
+  const homeName =
+    profile?.home_name ?? regions?.find((r) => r.id === profile?.region_id)?.name;
   const [signedBefore, signedAfter] = t.account.signedInAs.split("{email}");
 
   return (
@@ -129,10 +127,10 @@ async function AccountBody({
               {firstRun ? t.account.setupTitle : name || t.account.title}
             </h1>
             <p className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-white/85">
-              {districtName && (
+              {homeName && (
                 <span className="inline-flex items-center gap-1">
                   <Icon name="pin" className="size-4" />
-                  {districtName}
+                  {homeName}
                 </span>
               )}
               <span className="inline-flex items-center gap-1">
@@ -278,10 +276,9 @@ async function AccountBody({
                 locales.map((l) => [l, t.languages[l]]),
               ) as Record<(typeof locales)[number], string>
             }
-            regions={districts}
             initial={{
               displayName: profile?.display_name ?? "",
-              regionId: profile?.region_id ?? "",
+              homeName: homeName ?? "",
               locale: profileLocale,
             }}
             firstRun={firstRun}

@@ -105,7 +105,43 @@ class AppLocalizationsMl extends AppLocalizations {
   String get displayName => 'പ്രദർശന നാമം';
 
   @override
-  String get homeDistrict => 'സ്വന്തം ജില്ല';
+  String get homeLocation => 'സ്വന്തം സ്ഥലം';
+
+  @override
+  String get homeFromHere =>
+      'നിങ്ങളുടെ ഇപ്പോഴത്തെ ലൊക്കേഷനിൽ നിന്ന്. മാറ്റാൻ ടാപ്പ് ചെയ്യുക.';
+
+  @override
+  String get homePrivacy =>
+      'ലോകത്തിലെ ഏത് പട്ടണവും. പട്ടണം മാത്രമേ സൂക്ഷിക്കൂ, കൃത്യമായ സ്ഥാനം ഒരിക്കലുമില്ല.';
+
+  @override
+  String get homeUseHere => 'എന്റെ ഇപ്പോഴത്തെ ലൊക്കേഷൻ ഉപയോഗിക്കുക';
+
+  @override
+  String get homeSearch => 'പട്ടണമോ നഗരമോ തിരയുക';
+
+  @override
+  String get homeSearchHint => 'പട്ടണം, നഗരം അല്ലെങ്കിൽ പ്രദേശം';
+
+  @override
+  String get homeSearchNone =>
+      'സ്ഥലങ്ങളൊന്നും കണ്ടെത്തിയില്ല. അക്ഷരത്തെറ്റ് പരിശോധിക്കുക, അല്ലെങ്കിൽ അടുത്തുള്ള നഗരം തിരയുക.';
+
+  @override
+  String get homeSearchFailed =>
+      'തിരയൽ ഇപ്പോൾ പ്രവർത്തിക്കുന്നില്ല. വീണ്ടും ശ്രമിക്കുക.';
+
+  @override
+  String get homeLocationOff =>
+      'Koooi-യ്ക്ക് ലൊക്കേഷൻ ഓഫാണ്. ഫോണിന്റെ ക്രമീകരണങ്ങളിൽ ഓണാക്കുക, അല്ലെങ്കിൽ താഴെ തിരയുക.';
+
+  @override
+  String get homeHereFailed =>
+      'നിങ്ങൾ ഉള്ള പട്ടണം കണ്ടെത്താനായില്ല. താഴെ തിരയുക.';
+
+  @override
+  String get homeOpenSettings => 'ക്രമീകരണങ്ങൾ തുറക്കുക';
 
   @override
   String get appLanguage => 'ആപ്പ് ഭാഷ';
@@ -184,7 +220,7 @@ class AppLocalizationsMl extends AppLocalizations {
   String get errorNameRequired => 'ഒരു പ്രദർശന നാമം നൽകുക (60 അക്ഷരങ്ങൾ വരെ).';
 
   @override
-  String get errorDistrictRequired => 'നിങ്ങളുടെ ജില്ല തിരഞ്ഞെടുക്കുക.';
+  String get errorHomeRequired => 'നിങ്ങളുടെ സ്വന്തം സ്ഥലം തിരഞ്ഞെടുക്കുക.';
 
   @override
   String get errorTermsRequired =>

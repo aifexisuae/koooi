@@ -22,7 +22,7 @@ export type AuthErrorKey =
   | "invalidCode"
   | "tooMany"
   | "nameRequired"
-  | "regionRequired"
+  | "homeRequired"
   | "termsRequired"
   | "adultRequired"
   | "generic";
@@ -172,16 +172,21 @@ export async function saveProfile(
   if (!user) redirect(`/${formLocale}/sign-in`);
 
   const displayName = String(form.get("displayName") ?? "").trim();
-  const regionId = String(form.get("regionId") ?? "");
+  const home = {
+    homeName: String(form.get("homeName") ?? "").trim(),
+    homeCountry: String(form.get("homeCountry") ?? ""),
+    homeLat: String(form.get("homeLat") ?? ""),
+    homeLng: String(form.get("homeLng") ?? ""),
+  };
   const chosen = String(form.get("preferredLocale") ?? "");
   const preferredLocale = isLocale(chosen) ? chosen : formLocale;
   const firstRun = form.get("firstRun") === "1";
-  const values = { displayName, regionId, preferredLocale };
+  const values = { displayName, ...home, preferredLocale };
   const fail = (error: AuthErrorKey): FormState => ({ error, values });
 
   if (displayName.length < 1 || displayName.length > 60)
     return fail("nameRequired");
-  if (!regionId) return fail("regionRequired");
+  if (!home.homeName) return fail("homeRequired");
 
   const supabase = await createClient();
 
@@ -217,17 +222,53 @@ export async function saveProfile(
     }
   }
 
+  // A country and position come only with a newly chosen home; without them
+  // the saved one stays. set_home_place checks and rounds the values.
+  if (home.homeCountry) {
+    const { error } = await supabase.rpc("set_home_place", {
+      p_name: home.homeName,
+      p_country_code: home.homeCountry,
+      p_lat: Number(home.homeLat),
+      p_lng: Number(home.homeLng),
+    });
+    if (error) return fail(error.code === "22023" ? "homeRequired" : "generic");
+  }
+
   const { error } = await supabase
     .from("profiles")
     .update({
       display_name: displayName,
-      region_id: regionId,
       locale: preferredLocale,
     })
     .eq("id", user.id);
-  if (error) return fail(error.code === "23503" ? "regionRequired" : "generic");
+  if (error) return fail("generic");
 
   redirect(`/${preferredLocale}/account?saved=1`);
+}
+
+/** A town from the search-places Edge Function. */
+export type FoundTown = {
+  name: string;
+  area: string;
+  country: string;
+  country_code: string;
+  lat: number;
+  lng: number;
+};
+
+/** Towns anywhere in the world for the home location; null when it fails. */
+export async function searchTowns(
+  query: string,
+  language: string,
+): Promise<FoundTown[] | null> {
+  if (!authEnabled || typeof query !== "string") return null;
+  if (!(await getCurrentUser())) return null;
+  const supabase = await createClient();
+  const { data, error } = await supabase.functions.invoke<{ places: FoundTown[] }>(
+    "search-places",
+    { body: { query: query.slice(0, 80), language } },
+  );
+  return error || !Array.isArray(data?.places) ? null : data.places;
 }
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
