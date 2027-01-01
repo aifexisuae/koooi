@@ -89,6 +89,10 @@ class LiveConditions {
               windDirDeg: _n(d['wind_dir_deg']),
               weatherCode: _n(d['weather_code'])?.round(),
               waveMaxM: _n(d['wave_height_max_m']),
+              wavePeriodMaxS: _n(d['wave_period_max_s']),
+              waveDirDeg: _n(d['wave_direction_deg']),
+              sunrise: hm(d['sunrise']),
+              sunset: hm(d['sunset']),
               swellMaxM: _n(d['swell_wave_height_max_m']),
               swellPeriodMaxS: _n(d['swell_wave_period_max_s']),
               swellDirDeg: _n(d['swell_wave_direction_deg']),
@@ -309,9 +313,13 @@ class DayForecast {
     this.windDirDeg,
     this.weatherCode,
     this.waveMaxM,
+    this.wavePeriodMaxS,
+    this.waveDirDeg,
     this.swellMaxM,
     this.swellPeriodMaxS,
     this.swellDirDeg,
+    this.sunrise,
+    this.sunset,
   });
   final DateTime date;
   final double? tempMaxC;
@@ -324,11 +332,19 @@ class DayForecast {
   /// Highest combined sea and swell of the day; null inland and past the
   /// end of the wave model.
   final double? waveMaxM;
+
+  /// Longest wave period of the day and where the sea mostly comes from.
+  final double? wavePeriodMaxS;
+  final double? waveDirDeg;
   final double? swellMaxM;
   final double? swellPeriodMaxS;
 
   /// Where the day's swell mostly comes from, degrees from north.
   final double? swellDirDeg;
+
+  /// Local sunrise and sunset ("HH:mm"), when the provider gave them.
+  final String? sunrise;
+  final String? sunset;
 }
 
 /// One hour of the forecast. Marine readings are null inland and past the
@@ -417,6 +433,7 @@ class Advisory {
     required this.severity,
     required this.title,
     required this.regionName,
+    this.regionCode = '',
     this.body,
   });
 
@@ -425,6 +442,7 @@ class Advisory {
     severity: j['severity'] as String? ?? 'info',
     title: j['title'] as String? ?? '',
     regionName: j['region_name'] as String? ?? '',
+    regionCode: j['region_code'] as String? ?? '',
     body: j['body'] as String?,
   );
 
@@ -432,6 +450,9 @@ class Advisory {
   final String severity;
   final String title;
   final String regionName;
+
+  /// Starts with the country, e.g. IN-KL-EKM.
+  final String regionCode;
   final String? body;
 }
 
@@ -439,7 +460,9 @@ class Advisory {
 abstract class ConditionsApi {
   Future<Set<String>> enabledFlags();
   Future<LiveConditions?> conditions(double lat, double lng);
-  Future<List<Advisory>> advisories(String locale);
+
+  /// Live notices for [regionCode] and the regions it is in; all without it.
+  Future<List<Advisory>> advisories(String locale, {String? regionCode});
 
   /// District for a position; null outside known districts. The position
   /// is used for this lookup only and not stored.
@@ -490,10 +513,10 @@ class SupabaseConditionsApi implements ConditionsApi {
   }
 
   @override
-  Future<List<Advisory>> advisories(String locale) async {
+  Future<List<Advisory>> advisories(String locale, {String? regionCode}) async {
     final rows = (await _client.rpc(
       'get_advisories',
-      params: {'p_locale': locale},
+      params: {'p_locale': locale, 'p_region_code': ?regionCode},
     ) as List).cast<Map<String, dynamic>>();
     return [for (final r in rows) Advisory.fromJson(r)];
   }

@@ -216,6 +216,15 @@ const emergencyRegions = [
   ),
 ];
 
+/// ISO code of the country at a position, from the same rough boxes; null
+/// outside them.
+String? countryAt(double lat, double lng) {
+  for (final r in emergencyRegions) {
+    if (r.contains(lat, lng)) return r.country;
+  }
+  return null;
+}
+
 /// Numbers for where the phone is; the GSM emergency number 112 elsewhere.
 List<EmergencyNumber> emergencyNumbersAt(double? lat, double? lng) {
   if (lat != null && lng != null) {

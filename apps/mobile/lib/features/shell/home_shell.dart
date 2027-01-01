@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../app/palette.dart';
 import '../../data/data_providers.dart';
+import '../../data/nav_providers.dart';
 import '../../design/tokens.g.dart';
 import '../../l10n/generated/app_localizations.dart';
 
@@ -19,16 +20,58 @@ class HomeShell extends ConsumerWidget {
     final l = AppLocalizations.of(context);
     return Scaffold(
       body: shell,
-      bottomNavigationBar: KoooiNavBar(
-        selectedIndex: shell.currentIndex,
-        onSelected: (i) =>
-            shell.goBranch(i, initialLocation: i == shell.currentIndex),
-        items: [
-          (Icons.wb_sunny_outlined, Icons.wb_sunny, l.tabToday),
-          (Icons.map_outlined, Icons.map, l.tabMap),
-          (Icons.add_a_photo_outlined, Icons.add_a_photo, l.tabLogCatch),
-          (Icons.forum_outlined, Icons.forum, l.tabCommunity),
-          (Icons.storefront_outlined, Icons.storefront, l.tabShops),
+      bottomNavigationBar: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          // Plan has its own button; elsewhere this is the way back to a
+          // running trip, and to ending it.
+          if (shell.currentIndex != 0 &&
+              flagOn(ref, 'trip.tracker') &&
+              ref.watch(trackRecorderProvider) != null)
+            Material(
+              color: KoooiTokens.danger,
+              child: InkWell(
+                key: const Key('tripStrip'),
+                onTap: () => context.push('/trip/live'),
+                child: SizedBox(
+                  height: 48,
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    spacing: KoooiTokens.space2,
+                    children: [
+                      const Icon(
+                        Icons.fiber_manual_record,
+                        color: Colors.white,
+                        size: 14,
+                      ),
+                      Flexible(
+                        child: Text(
+                          l.tripInProgress,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          KoooiNavBar(
+            selectedIndex: shell.currentIndex,
+            onSelected: (i) =>
+                shell.goBranch(i, initialLocation: i == shell.currentIndex),
+            items: [
+              (Icons.event_note_outlined, Icons.event_note, l.tabPlan),
+              (Icons.map_outlined, Icons.map, l.tabMap),
+              (Icons.add_a_photo_outlined, Icons.add_a_photo, l.tabLogCatch),
+              (Icons.forum_outlined, Icons.forum, l.tabCommunity),
+              (Icons.storefront_outlined, Icons.storefront, l.tabShops),
+            ],
+          ),
         ],
       ),
     );

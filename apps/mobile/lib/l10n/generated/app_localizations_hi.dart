@@ -359,6 +359,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get locationFinding => 'आपकी जगह ढूँढ रहे हैं…';
 
   @override
+  String get locationNotFound => 'स्थान नहीं मिला · फिर कोशिश के लिए टैप करें';
+
+  @override
   String get locationOffTap => 'लोकेशन बंद है · अनुमति देने के लिए टैप करें';
 
   @override
@@ -447,6 +450,25 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get logPhotoSampleNote =>
       'आपकी फ़ोटो आपके फ़ोन और डायरी में निजी रहती है। मछली के सुझाव अभी नमूने हैं।';
+
+  @override
+  String get logPhotoAiNote =>
+      'आपकी फ़ोटो आपकी डायरी में निजी रहती है। मछली का सुझाव देने के लिए इसे एक AI सेवा को भेजा जाता है।';
+
+  @override
+  String get fishIdOff =>
+      'मछली के सुझाव अभी उपलब्ध नहीं हैं। प्रजाति खुद चुनें।';
+
+  @override
+  String get fishIdQuota => 'आज के मछली सुझाव पूरे हो गए। प्रजाति खुद चुनें।';
+
+  @override
+  String get fishIdFailed =>
+      'फ़ोटो की जाँच नहीं हो सकी। प्रजाति खुद चुनें, या फिर से शुरू करें।';
+
+  @override
+  String get fishIdNone =>
+      'हमारी मछली सूची में कोई मेल नहीं मिला। प्रजाति खुद चुनें।';
 
   @override
   String get logPhotoFailed =>
@@ -912,6 +934,9 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get themeNavy => 'नेवी नीला और लाइम';
+
+  @override
+  String get themePremium => 'ओशन प्रीमियम (गहरा समुद्र और एम्बर)';
 
   @override
   String get liveHighTide => 'ज्वार';
@@ -1469,7 +1494,9 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get officialAdvisories => 'आधिकारिक समुद्री चेतावनियाँ (INCOIS)';
+  String officialAdvisories(String source) {
+    return 'आधिकारिक समुद्री चेतावनियाँ ($source)';
+  }
 
   @override
   String get officialAdvisoriesNote =>
@@ -1679,6 +1706,46 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get tripDuration => 'अवधि';
+
+  @override
+  String get mapModeFishing => 'मछली पकड़ना';
+
+  @override
+  String get mapModeBoating => 'नौकायन';
+
+  @override
+  String get mapModeWeather => 'मौसम';
+
+  @override
+  String get mapMySpots => 'मेरी जगहें';
+
+  @override
+  String mapMySpotsNote(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n जगहें, सिर्फ़ आप देख सकते हैं',
+      one: '1 जगह, सिर्फ़ आप देख सकते हैं',
+      zero: 'अभी कोई जगह सेव नहीं है। जोड़ने के लिए मैप को दबाकर रखें।',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get mapWeatherHere => 'आपकी जगह का अभी का पूर्वानुमान।';
+
+  @override
+  String get mapWeatherNone =>
+      'अभी पूर्वानुमान नहीं है। ऑनलाइन होने पर फिर कोशिश करें।';
+
+  @override
+  String get mapTide => 'ज्वार';
+
+  @override
+  String get mapSheetMore => 'ज़्यादा दिखाएँ';
+
+  @override
+  String get mapSheetLess => 'कम दिखाएँ';
 
   @override
   String get mapLayers => 'मानचित्र परतें';
@@ -1990,88 +2057,164 @@ class AppLocalizationsHi extends AppLocalizations {
   String get logWeatherFill => 'पूर्वानुमान से भरें';
 
   @override
-  String get weekTitle => 'इस हफ़्ते के सबसे अच्छे दिन';
+  String get tabPlan => 'योजना';
 
   @override
-  String weekRating(String rating) {
-    String _temp0 = intl.Intl.selectLogic(rating, {
-      'excellent': 'बेहतरीन',
-      'good': 'अच्छा',
-      'fair': 'ठीक-ठाक',
-      'other': 'ख़राब',
-    });
-    return '$_temp0';
+  String get plannerTitle => 'फ़िशिंग प्लानर';
+
+  @override
+  String get planPlaceTitle => 'किस जगह के लिए';
+
+  @override
+  String get planMyLocation => 'मेरी जगह';
+
+  @override
+  String get planPublicPlaces => 'सार्वजनिक जगहें';
+
+  @override
+  String get planChangePlace => 'जगह बदलें';
+
+  @override
+  String get planPrevWeek => 'पिछले दिन';
+
+  @override
+  String get planNextWeek => 'अगले दिन';
+
+  @override
+  String get planPickDate => 'तारीख चुनें';
+
+  @override
+  String get planNoData => 'डेटा नहीं';
+
+  @override
+  String planDayUnavailable(int days) {
+    return 'इस दिन का पूर्वानुमान अभी नहीं है। पूर्वानुमान लगभग $days दिन आगे तक मिलता है, लहरों का इससे कम।';
   }
 
   @override
-  String get weekToday => 'आज';
+  String get planOffline =>
+      'पूर्वानुमान अभी उपलब्ध नहीं है (ऑफ़लाइन या बंद)। नीचे चाँद के समय आपके फ़ोन पर निकाले गए हैं।';
 
   @override
-  String weekSwell(String rating) {
-    String _temp0 = intl.Intl.selectLogic(rating, {
-      'excellent': 'शांत लहरें',
-      'good': 'हल्की लहरें',
-      'fair': 'मध्यम लहरें',
-      'other': 'ऊँची लहरें',
-    });
-    return '$_temp0';
+  String get planLive => 'लाइव';
+
+  @override
+  String get planForecastBadge => 'पूर्वानुमान';
+
+  @override
+  String get planUnknown => 'अज्ञात';
+
+  @override
+  String get planTideNotThisDay =>
+      'इस दिन के ज्वार के समय उपलब्ध नहीं हैं। ज्वार मॉडल एक सप्ताह से थोड़ा अधिक समय तक ही है।';
+
+  @override
+  String get planCompare => 'दिनों की तुलना';
+
+  @override
+  String get planDetails => 'दिन का विवरण';
+
+  @override
+  String get planWarning =>
+      'चेतावनी लागू है। जाने की योजना से पहले आधिकारिक चेतावनी देखें।';
+
+  @override
+  String get planWindowsNote =>
+      'फ़ीडिंग समय चाँद पर आधारित अनुमान हैं, मछली की गारंटी नहीं।';
+
+  @override
+  String get planChecklistForDay => 'इस दिन की चेकलिस्ट';
+
+  @override
+  String planTripNote(String date, String place) {
+    return '$date की यात्रा · $place';
   }
 
   @override
-  String weekWind(String rating) {
-    String _temp0 = intl.Intl.selectLogic(rating, {
-      'excellent': 'हल्की हवा',
-      'good': 'धीमी हवा',
-      'fair': 'तेज़ हवा',
-      'other': 'बहुत तेज़ हवा',
-    });
-    return '$_temp0';
+  String planDaySemantics(String day, String details) {
+    return '$day. $details';
   }
 
   @override
-  String weekTideTurn(String window) {
-    String _temp0 = intl.Intl.selectLogic(window, {
-      'dawn': 'सुबह ज्वार का बदलाव',
-      'other': 'शाम ज्वार का बदलाव',
-    });
-    return '$_temp0';
+  String get planCompareNote =>
+      'हर दिन की सबसे तेज़ हवा और ऊँची लहरें। बारिश सबसे अधिक संभावना।';
+
+  @override
+  String get planCustomise => 'यहाँ क्या दिखे, चुनें';
+
+  @override
+  String get planCustomiseNote =>
+      'कार्ड चालू या बंद करें, और क्रम बदलने के लिए खींचें। यह इसी फ़ोन पर सहेजा जाता है। ज्वार का चित्र, सुरक्षा चेतावनियाँ और मछली पकड़ने के नियम हमेशा दिखते हैं।';
+
+  @override
+  String get planCustomiseReset => 'सामान्य क्रम पर लौटें';
+
+  @override
+  String get planCardDays => '7 दिन की पट्टी';
+
+  @override
+  String get planCardTrip => 'यात्रा और चेकलिस्ट';
+
+  @override
+  String get planCardOutlook => 'दिन का सारांश';
+
+  @override
+  String get planCardForecast => 'विस्तृत पूर्वानुमान';
+
+  @override
+  String get planNoTideData => 'ज्वार का डेटा नहीं है';
+
+  @override
+  String get planTideUp => 'ज्वार चढ़ रहा है';
+
+  @override
+  String get planTideDown => 'ज्वार उतर रहा है';
+
+  @override
+  String planHourNow(String time) {
+    return 'अभी, $time';
   }
 
   @override
-  String get weekNoPrimeTide => 'सुबह या शाम ज्वार का बदलाव नहीं';
-
-  @override
-  String weekMoonPhase(String phase) {
-    String _temp0 = intl.Intl.selectLogic(phase, {
-      'new': 'अमावस्या',
-      'full': 'पूर्णिमा',
-      'first_quarter': 'शुक्ल पक्ष अष्टमी',
-      'last_quarter': 'कृष्ण पक्ष अष्टमी',
-      'other': 'चंद्र कलाओं के बीच',
-    });
-    return '$_temp0';
+  String planHourAt(String time) {
+    return '$time पर';
   }
 
   @override
-  String weekMoonDays(int days) {
-    String _temp0 = intl.Intl.pluralLogic(
-      days,
-      locale: localeName,
-      other: '$days दिन दूर',
-      one: '1 दिन दूर',
-      zero: 'आज',
-    );
-    return '$_temp0';
+  String planInMinutes(int minutes) {
+    return '$minutes मिनट में';
   }
 
   @override
-  String get weekExplain =>
-      'ज्वार 35%, लहरें 30%, हवा 25% और चाँद 10% से बना स्कोर। सिर्फ़ एक अंदाज़ा, सुरक्षा सलाह नहीं।';
+  String planInHours(int hours, int minutes) {
+    return '$hours घंटे $minutes मिनट में';
+  }
 
   @override
-  String weekDayLabel(String day, String rating) {
-    return '$day: $rating';
+  String get planFeeding => 'भोजन समय';
+
+  @override
+  String planFeedingNext(String time) {
+    return 'अगला $time';
   }
+
+  @override
+  String get planFeedingNone => 'इस दिन और नहीं';
+
+  @override
+  String get planScrubHint => 'कोई भी घंटा देखने के लिए उँगली खिसकाएँ।';
+
+  @override
+  String get planTimeOfDay => 'दिन का समय';
+
+  @override
+  String get planRainShort => 'बारिश';
+
+  @override
+  String get planTemp => 'तापमान';
+
+  @override
+  String get planSourceLine => 'इस जगह का पूर्वानुमान';
 
   @override
   String get checklistStart => 'यात्रा चेकलिस्ट शुरू करें';
@@ -2650,4 +2793,139 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get gearPickDate => 'तारीख चुनें';
+
+  @override
+  String get tripShareTitle => 'यह यात्रा साझा करें';
+
+  @override
+  String get tripShareCommunity => 'कम्युनिटी में पोस्ट करें';
+
+  @override
+  String get tripShareApps => 'तस्वीरों के साथ साझा करें';
+
+  @override
+  String get tripShareIntro =>
+      'कम्युनिटी पोस्ट में अभी सिर्फ़ लिखा हुआ जाता है। तस्वीरें WhatsApp जैसे दूसरे ऐप से भेजें। आपका रास्ता कभी शामिल नहीं होता।';
+
+  @override
+  String get tripShareNote =>
+      'सिर्फ़ यह लिखा हुआ और ज़िला पोस्ट होगा। आपका रास्ता, तस्वीरें और सटीक स्थान इसी फ़ोन में रहेंगे।';
+
+  @override
+  String tripShareText(String duration, String distance, String catches) {
+    return 'मेरी मछली पकड़ने की यात्रा: $duration घंटे, $distance, पकड़: $catches.';
+  }
+
+  @override
+  String get tripLast => 'आपकी पिछली यात्रा';
+
+  @override
+  String get tripAll => 'सभी यात्राएँ';
+
+  @override
+  String get tripInterrupted => 'यह यात्रा समाप्त नहीं की गई';
+
+  @override
+  String get tripInterruptedBody =>
+      'रिकॉर्डिंग के दौरान Koooi बंद हो गया। तब तक का सब कुछ सुरक्षित है। जारी रखें, या यात्रा को पूरी हुई मानकर सहेजें।';
+
+  @override
+  String get tripResume => 'रिकॉर्डिंग जारी रखें';
+
+  @override
+  String get tripFinish => 'पूरी हुई मानकर सहेजें';
+
+  @override
+  String get tripGpsWeak => 'GPS कमज़ोर है, अभी रिकॉर्ड नहीं हो रहा';
+
+  @override
+  String get seaTitle => 'लहरें और स्वेल';
+
+  @override
+  String get waveHeight => 'लहर की ऊँचाई';
+
+  @override
+  String forecastElsewhere(String place) {
+    return 'आपका स्थान उपलब्ध नहीं है। ये जानकारी $place की है।';
+  }
+
+  @override
+  String forecastFor(String place) {
+    return '$place का पूर्वानुमान';
+  }
+
+  @override
+  String forecastNear(String place) {
+    return '$place के पास का पूर्वानुमान';
+  }
+
+  @override
+  String get placeDubai => 'दुबई';
+
+  @override
+  String get placeKochi => 'कोच्चि';
+
+  @override
+  String get videoCreate => 'वीडियो स्टोरी बनाएँ';
+
+  @override
+  String get videoTitle => 'वीडियो स्टोरी';
+
+  @override
+  String get videoTripTitle => 'मेरी मछली पकड़ने की यात्रा';
+
+  @override
+  String get videoMadeWith => 'Koooi से बनाया गया';
+
+  @override
+  String get videoLoadingMap => 'आपके रास्ते का नक्शा लोड हो रहा है…';
+
+  @override
+  String get videoNoMap =>
+      'आपके रास्ते का नक्शा लोड नहीं हो सका। इंटरनेट से जुड़कर फिर कोशिश करें। आपकी यात्रा इस फ़ोन में सुरक्षित है।';
+
+  @override
+  String get videoRetry => 'फिर कोशिश करें';
+
+  @override
+  String get videoTooShort =>
+      'यह यात्रा वीडियो के लिए बहुत छोटी है। शुरुआत और अंत के आसपास का हिस्सा हमेशा छोड़ा जाता है।';
+
+  @override
+  String get videoLength => 'लंबाई';
+
+  @override
+  String get videoPhotos => 'वीडियो की तस्वीरें';
+
+  @override
+  String get videoPrivacy =>
+      'वीडियो इसी फ़ोन पर बनता है और आपके साझा करने पर ही बाहर जाता है। इसमें आपके रास्ते का आकार, तट और तस्वीरों का समय दिखता है, इसलिए लोग इलाका पहचान सकते हैं। पहले और आखिरी 300 मीटर, जगहों के नाम और निर्देशांक नहीं दिखते।';
+
+  @override
+  String get videoMake => 'वीडियो बनाएँ और साझा करें';
+
+  @override
+  String get videoShareAgain => 'वीडियो साझा करें';
+
+  @override
+  String get videoFailed =>
+      'वीडियो नहीं बन सका। देखें कि फ़ोन में जगह खाली है, फिर कोशिश करें।';
+
+  @override
+  String get videoPreview => 'वीडियो की झलक। चलाने या रोकने के लिए टैप करें।';
+
+  @override
+  String videoSeconds(String seconds) {
+    return '$seconds से.';
+  }
+
+  @override
+  String videoPhotosFit(String count) {
+    return 'हटाने के लिए तस्वीर पर टैप करें। इस लंबाई में $count की जगह है; पहले पकड़, पूरी यात्रा में फैली हुई।';
+  }
+
+  @override
+  String videoMaking(String percent) {
+    return 'वीडियो बन रहा है: $percent. Koooi खुला रखें।';
+  }
 }

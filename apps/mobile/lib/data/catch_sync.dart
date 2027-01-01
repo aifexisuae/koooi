@@ -1,11 +1,10 @@
-import 'dart:io';
 import 'dart:math';
 
 import 'package:crypto/crypto.dart';
 
 import 'package:drift/drift.dart' show Value;
 
-import 'catch_photos.dart' show deleteCatchPhoto;
+import 'catch_photos.dart' show deleteCatchPhoto, photoFile;
 import 'diary_api.dart';
 import 'local_db.dart';
 
@@ -43,7 +42,7 @@ CatchDetails detailsOf(CatchDraft row) => CatchDetails(
 typedef PhotoReader = Future<List<int>?> Function(String path);
 
 Future<List<int>?> readPhotoFile(String path) async {
-  final f = File(path);
+  final f = photoFile(path);
   return await f.exists() ? f.readAsBytes() : null;
 }
 

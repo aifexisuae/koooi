@@ -21,12 +21,12 @@ Original design, not a clone. Malayalam-first; four-language template (ml, en, h
 | Screen | Content and interaction | States |
 |---|---|---|
 | Onboarding | language, region/locality, optional location permission, sign-in or guest, age attestation [P], consents | denied permission, offline, invalid input |
-| Today | saved spots, dated lunar windows, separate weather/tide cards, advisory banner, quick log | stale, unavailable, loading, empty |
-| Map | search (Malayalam and transliterated), water/district/access filters, shop/event layers, pin details, save private, submit correction | denied GPS, tile error, no results |
+| Plan (Fishing Planner; was Today, owner 16 Dec 2026) | tide scene that scrolls sideways through at least a week of tides, with a sky that follows the hour (owner, 26 Dec 2026), hourly timeline on the same clock, 7-day date strip with calendar, selected-day outlook (weather, wind, waves, rain, tides, dated lunar windows), compare days, day details, place switcher (GPS, own spots, public places), advisory banner and official warnings link for the place shown (INCOIS, NCM or WMO), checklist and trip shortcuts; each person can hide and reorder the cards, saved on the phone, except the tide scene, safety notices, warnings link and fishing rules (owner, 26 Dec 2026); no day score | stale, unavailable day, missing tides, offline, loading, empty |
+| Map | full-screen map with floating search and a pull-up sheet: Fishing, Boating and Weather presets set the layers, and record, mark and SOS stay in reach when the sheet is down (owner, 31 Dec 2026); search (Malayalam and transliterated), water/district/access filters, shop/event layers, pin details, save private, submit correction | denied GPS, tile error, no results |
 | Log Catch | camera/gallery/manual, editable time/location, AI suggestions, weight/length, bait, gear tags, story, privacy | draft, queued, uploading, failed, confirmed |
-| Diary | private timeline, trips incl. zero-catch, filters, edit/delete, analytics tab (FR-17) | offline, empty, conflict |
+| Diary | underwater header with totals, and a tide picture on catches logged with a tide (owner, 31 Dec 2026); private timeline, trips incl. zero-catch, filters, edit/delete, analytics tab (FR-17) | offline, empty, conflict |
 | Share preview | sanitized card, "what becomes public" preview with map blur, attribution, explicit publish | private default, link revoked |
-| Community | feeds, catch and story posts, comments, reactions, report/block, Clubs & events entry point | moderation, blocked, deleted |
+| Community | sea header (owner, 31 Dec 2026); feeds, catch and story posts, comments, reactions, report/block, Clubs & events entry point | moderation, blocked, deleted |
 | Clubs/events | event rules, entry submission, results | closed, pending, rejected |
 | Shops | verified profile, offers, claim code (QR), validity, terms | expired, redeemed, unavailable |
 | Notifications | inbox, category settings | empty, opted out |
@@ -34,7 +34,7 @@ Original design, not a clone. Malayalam-first; four-language template (ml, en, h
 | Account | profile, privacy, consents, export, delete (re-auth) | pending deletion |
 | Checkout (later) | one shop, stock, delivery/pickup, totals, payment and status | expired, pending, failed, refunded |
 
-Mobile tabs: Today, Map, Log Catch, Community, Shops; profile holds diary, trips, analytics, settings.
+Mobile tabs: Plan (route /today), Map, Log Catch, Community, Shops; profile holds diary, trips, analytics, settings.
 
 ## 5. Merchant portal (in apps/web, mobile-first) [C need, P screens]
 Apply & verification status; shop profile (location, hours); staff invite/revoke; offer builder with bilingual preview, sponsored toggle; redemption console (scan QR / type code, confirm once, purchase amount); dashboard (views, clicks, claims, redemptions, verified purchases) with CSV export; notifications. Later: catalogue and bulk CSV, inventory, order queue, returns, settlements.

@@ -1,6 +1,6 @@
 // identify-gear Edge Function (S12-02). POST JSON
-// { image_base64: string, mime_type: "image/jpeg" | "image/png" | "image/webp" }
-// from a signed-in user; the image is at most 5 MB and is not stored.
+// { image_base64: string } (JPEG, PNG or WebP) from a signed-in user; the
+// image is at most 5 MB and is not stored.
 // Flow: begin_gear_scan (gear.ai_scan kill switch, quota, budget, provider
 // choice) -> provider call with timeout -> finish_gear_scan (suggestion
 // cleaned to known fields). Returns { run_id, suggestion }; the app fills
@@ -9,9 +9,9 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 
 import { gearProviders } from "../_shared/gear-scan-providers.ts";
+import { imageType } from "../_shared/image-type.ts";
 
 const MAX_BYTES = 5 * 1024 * 1024;
-const TYPES = new Set(["image/jpeg", "image/png", "image/webp"]);
 const json = (status: number, body: unknown) =>
   new Response(JSON.stringify(body), {
     status,
@@ -48,17 +48,17 @@ Deno.serve(async (req) => {
   const length = Number(req.headers.get("content-length") ?? "0");
   if (length > Math.ceil(MAX_BYTES * 1.4) + 1024) return json(413, { error: "image_too_large" });
   const body = await req.json().catch(() => null) as
-    | { image_base64?: unknown; mime_type?: unknown }
+    | { image_base64?: unknown }
     | null;
   if (typeof body?.image_base64 !== "string" || body.image_base64.length === 0) {
     return json(400, { error: "image_required" });
   }
-  const mimeType = typeof body.mime_type === "string" ? body.mime_type : "";
-  if (!TYPES.has(mimeType)) return json(415, { error: "unsupported_type" });
   if (body.image_base64.length > Math.ceil(MAX_BYTES * 1.4)) return json(413, { error: "image_too_large" });
   const image = decode(body.image_base64);
   if (!image) return json(400, { error: "image_invalid" });
   if (image.length > MAX_BYTES) return json(413, { error: "image_too_large" });
+  const mimeType = imageType(image);
+  if (!mimeType) return json(415, { error: "unsupported_type" });
 
   const admin = createClient(url, serviceKey);
   const { data: begun, error: beginError } = await admin
@@ -86,6 +86,7 @@ Deno.serve(async (req) => {
     if (finishError) throw new Error("store_failed");
     return json(200, { run_id: begun.run_id, suggestion: clean });
   } catch (e) {
+    console.error("identify-gear", begun.provider_key, e instanceof Error ? e.message : "unknown");
     const code = e instanceof Error && e.message === "timeout" ? "timeout" : "provider_error";
     await admin.rpc("finish_gear_scan", {
       p_run_id: begun.run_id,

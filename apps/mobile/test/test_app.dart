@@ -13,12 +13,15 @@ import 'package:material_ui/material_ui.dart';
 /// Where the fake camera "saves" its photo (no file exists).
 const testPhotoPath = '/test/koooi-fish.jpg';
 
-/// Pumps the app with an in-memory database, a fixed clock and [locale],
+/// Pumps the app with an in-memory database, a fixed clock ([now], or a
+/// moving [clock]) and [locale],
 /// then opens [route] if given. Returns the database.
 Future<LocalDb> pumpKoooi(
   WidgetTester tester, {
   String locale = 'en',
   String? route,
+  DateTime? now,
+  DateTime Function()? clock,
   List<Override> overrides = const [],
   Future<void> Function(LocalDb db)? seed,
   Duration utcOffset = const Duration(hours: 5, minutes: 30),
@@ -41,7 +44,9 @@ Future<LocalDb> pumpKoooi(
     ProviderScope(
       overrides: [
         localDbProvider.overrideWithValue(db),
-        nowProvider.overrideWithValue(DateTime(2026, 12, 7, 6, 30)),
+        nowProvider.overrideWith(
+          (ref) => clock?.call() ?? now ?? DateTime(2026, 12, 7, 6, 30),
+        ),
         // A fixed time zone (India by default), so sky and fallback checks
         // don't depend on the machine running the tests.
         phoneUtcOffsetProvider.overrideWithValue(utcOffset),

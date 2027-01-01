@@ -16,6 +16,25 @@ final catchPhotoPickerProvider = Provider<CatchPhotoPicker>(
   (ref) => pickCatchPhoto,
 );
 
+String? _photoDir;
+
+/// Finds the photo folder once at start, for [photoFile].
+Future<void> initPhotoFolder() async {
+  final base = await getApplicationSupportDirectory();
+  _photoDir = '${base.path}/catch_photos';
+}
+
+/// The file behind a saved photo path. iOS can move the app's folder when the
+/// app is updated, so a path saved earlier may point to the old place; the
+/// photo itself moved along and keeps its name.
+File photoFile(String path, {String? folder}) {
+  final saved = File(path);
+  final dir = folder ?? _photoDir;
+  if (dir == null || saved.existsSync()) return saved;
+  final moved = File('$dir/${path.split('/').last}');
+  return moved.existsSync() ? moved : saved;
+}
+
 Future<String?> pickCatchPhoto(PhotoSource source) async {
   final picked = await ImagePicker().pickImage(
     source: source == PhotoSource.camera
@@ -43,7 +62,7 @@ Future<String?> pickCatchPhoto(PhotoSource source) async {
 Future<void> deleteCatchPhoto(String? path) async {
   if (path == null) return;
   try {
-    final f = File(path);
+    final f = photoFile(path);
     if (await f.exists()) await f.delete();
   } on FileSystemException {
     // Already gone.

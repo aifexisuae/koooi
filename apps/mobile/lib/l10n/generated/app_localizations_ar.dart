@@ -352,6 +352,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get locationFinding => 'جارٍ تحديد موقعك…';
 
   @override
+  String get locationNotFound => 'تعذّر تحديد الموقع · اضغط للمحاولة مجددًا';
+
+  @override
   String get locationOffTap => 'الموقع متوقف · اضغط للسماح';
 
   @override
@@ -440,6 +443,24 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get logPhotoSampleNote =>
       'تبقى صورتك خاصة على هاتفك وفي مذكرتك. اقتراحات الأسماك نماذج حاليًا.';
+
+  @override
+  String get logPhotoAiNote =>
+      'تبقى صورتك خاصة في مذكرتك. لاقتراح نوع السمكة، تُرسل إلى خدمة ذكاء اصطناعي.';
+
+  @override
+  String get fishIdOff => 'اقتراحات الأسماك غير متاحة الآن. اختر النوع بنفسك.';
+
+  @override
+  String get fishIdQuota => 'استخدمت اقتراحات الأسماك لليوم. اختر النوع بنفسك.';
+
+  @override
+  String get fishIdFailed =>
+      'تعذّر فحص الصورة. اختر النوع بنفسك، أو ابدأ من جديد للمحاولة مرة أخرى.';
+
+  @override
+  String get fishIdNone =>
+      'لا يوجد تطابق في قائمة الأسماك لدينا. اختر النوع بنفسك.';
 
   @override
   String get logPhotoFailed =>
@@ -902,6 +923,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get themeNavy => 'الكحلي والليموني';
+
+  @override
+  String get themePremium => 'المحيط الفاخر (البحر العميق والكهرماني)';
 
   @override
   String get liveHighTide => 'المد';
@@ -1449,7 +1473,9 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get officialAdvisories => 'تحذيرات البحر الرسمية (INCOIS)';
+  String officialAdvisories(String source) {
+    return 'تحذيرات البحر الرسمية ($source)';
+  }
 
   @override
   String get officialAdvisoriesNote =>
@@ -1658,6 +1684,45 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get tripDuration => 'المدة';
+
+  @override
+  String get mapModeFishing => 'الصيد';
+
+  @override
+  String get mapModeBoating => 'الإبحار';
+
+  @override
+  String get mapModeWeather => 'الطقس';
+
+  @override
+  String get mapMySpots => 'أماكني';
+
+  @override
+  String mapMySpotsNote(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n أماكن لا يراها غيرك',
+      one: 'مكان واحد لا يراه غيرك',
+      zero: 'لا أماكن محفوظة بعد. اضغط مطولاً على الخريطة للإضافة.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get mapWeatherHere => 'التوقعات الحالية لموقعك.';
+
+  @override
+  String get mapWeatherNone => 'لا تتوفر توقعات الآن. حاول مجدداً عند الاتصال.';
+
+  @override
+  String get mapTide => 'المد والجزر';
+
+  @override
+  String get mapSheetMore => 'عرض المزيد';
+
+  @override
+  String get mapSheetLess => 'عرض أقل';
 
   @override
   String get mapLayers => 'طبقات الخريطة';
@@ -1967,88 +2032,163 @@ class AppLocalizationsAr extends AppLocalizations {
   String get logWeatherFill => 'املأ من التوقعات';
 
   @override
-  String get weekTitle => 'أفضل أيام هذا الأسبوع';
+  String get tabPlan => 'خطة';
 
   @override
-  String weekRating(String rating) {
-    String _temp0 = intl.Intl.selectLogic(rating, {
-      'excellent': 'ممتاز',
-      'good': 'جيد',
-      'fair': 'مقبول',
-      'other': 'ضعيف',
-    });
-    return '$_temp0';
+  String get plannerTitle => 'مخطط الصيد';
+
+  @override
+  String get planPlaceTitle => 'التخطيط لـ';
+
+  @override
+  String get planMyLocation => 'موقعي';
+
+  @override
+  String get planPublicPlaces => 'أماكن عامة';
+
+  @override
+  String get planChangePlace => 'تغيير المكان';
+
+  @override
+  String get planPrevWeek => 'أيام سابقة';
+
+  @override
+  String get planNextWeek => 'أيام لاحقة';
+
+  @override
+  String get planPickDate => 'اختر تاريخًا';
+
+  @override
+  String get planNoData => 'لا بيانات';
+
+  @override
+  String planDayUnavailable(int days) {
+    return 'لا توقعات لهذا اليوم بعد. تصل التوقعات إلى نحو $days يومًا، والأمواج أقل من ذلك.';
   }
 
   @override
-  String get weekToday => 'اليوم';
+  String get planOffline =>
+      'التوقعات غير متاحة الآن (دون اتصال أو متوقفة). أوقات القمر أدناه محسوبة على هاتفك.';
 
   @override
-  String weekSwell(String rating) {
-    String _temp0 = intl.Intl.selectLogic(rating, {
-      'excellent': 'أمواج هادئة',
-      'good': 'أمواج خفيفة',
-      'fair': 'أمواج متوسطة',
-      'other': 'أمواج عالية',
-    });
-    return '$_temp0';
+  String get planLive => 'مباشر';
+
+  @override
+  String get planForecastBadge => 'توقعات';
+
+  @override
+  String get planUnknown => 'غير معروف';
+
+  @override
+  String get planTideNotThisDay =>
+      'أوقات المد غير متاحة لهذا اليوم. نموذج المد يغطي ما يزيد قليلًا على أسبوع.';
+
+  @override
+  String get planCompare => 'قارن الأيام';
+
+  @override
+  String get planDetails => 'تفاصيل اليوم';
+
+  @override
+  String get planWarning =>
+      'تحذير ساري. راجع التحذيرات الرسمية قبل التخطيط للخروج.';
+
+  @override
+  String get planWindowsNote =>
+      'أوقات التغذية تقديرات من القمر، وليست وعدًا بالصيد.';
+
+  @override
+  String get planChecklistForDay => 'قائمة التحقق لهذا اليوم';
+
+  @override
+  String planTripNote(String date, String place) {
+    return 'رحلة $date · $place';
   }
 
   @override
-  String weekWind(String rating) {
-    String _temp0 = intl.Intl.selectLogic(rating, {
-      'excellent': 'رياح خفيفة',
-      'good': 'رياح لطيفة',
-      'fair': 'رياح نشطة',
-      'other': 'رياح قوية',
-    });
-    return '$_temp0';
+  String planDaySemantics(String day, String details) {
+    return '$day. $details';
   }
 
   @override
-  String weekTideTurn(String window) {
-    String _temp0 = intl.Intl.selectLogic(window, {
-      'dawn': 'تحوّل المد فجرًا',
-      'other': 'تحوّل المد مساءً',
-    });
-    return '$_temp0';
+  String get planCompareNote => 'أعلى رياح وأمواج لكل يوم. المطر أعلى احتمال.';
+
+  @override
+  String get planCustomise => 'اختر ما يظهر هنا';
+
+  @override
+  String get planCustomiseNote =>
+      'شغّل البطاقات أو أوقفها، واسحبها لتغيير الترتيب. يُحفظ ذلك على هذا الهاتف. تظهر صورة المد وتحذيرات السلامة وقواعد الصيد دائمًا.';
+
+  @override
+  String get planCustomiseReset => 'العودة إلى الترتيب المعتاد';
+
+  @override
+  String get planCardDays => 'شريط 7 أيام';
+
+  @override
+  String get planCardTrip => 'الرحلة وقائمة التحقق';
+
+  @override
+  String get planCardOutlook => 'ملخص اليوم';
+
+  @override
+  String get planCardForecast => 'التوقعات المفصلة';
+
+  @override
+  String get planNoTideData => 'لا توجد بيانات للمد';
+
+  @override
+  String get planTideUp => 'المد يرتفع';
+
+  @override
+  String get planTideDown => 'المد ينحسر';
+
+  @override
+  String planHourNow(String time) {
+    return 'الآن، $time';
   }
 
   @override
-  String get weekNoPrimeTide => 'لا تحوّل للمد فجرًا أو مساءً';
-
-  @override
-  String weekMoonPhase(String phase) {
-    String _temp0 = intl.Intl.selectLogic(phase, {
-      'new': 'محاق',
-      'full': 'بدر',
-      'first_quarter': 'تربيع أول',
-      'last_quarter': 'تربيع أخير',
-      'other': 'بين أطوار القمر',
-    });
-    return '$_temp0';
+  String planHourAt(String time) {
+    return 'الساعة $time';
   }
 
   @override
-  String weekMoonDays(int days) {
-    String _temp0 = intl.Intl.pluralLogic(
-      days,
-      locale: localeName,
-      other: 'بفارق $days أيام',
-      one: 'بعد يوم واحد',
-      zero: 'اليوم',
-    );
-    return '$_temp0';
+  String planInMinutes(int minutes) {
+    return 'بعد $minutes دقيقة';
   }
 
   @override
-  String get weekExplain =>
-      'تقييم من المد 35% والأمواج 30% والرياح 25% والقمر 10%. للإرشاد فقط، وليس نصيحة سلامة.';
+  String planInHours(int hours, int minutes) {
+    return 'بعد $hours س $minutes د';
+  }
 
   @override
-  String weekDayLabel(String day, String rating) {
-    return '$day: $rating';
+  String get planFeeding => 'التغذية';
+
+  @override
+  String planFeedingNext(String time) {
+    return 'التالية $time';
   }
+
+  @override
+  String get planFeedingNone => 'لا مزيد هذا اليوم';
+
+  @override
+  String get planScrubHint => 'مرّر إصبعك لرؤية أي ساعة.';
+
+  @override
+  String get planTimeOfDay => 'وقت اليوم';
+
+  @override
+  String get planRainShort => 'المطر';
+
+  @override
+  String get planTemp => 'الحرارة';
+
+  @override
+  String get planSourceLine => 'توقعات هذا المكان';
 
   @override
   String get checklistStart => 'ابدأ قائمة تجهيز الرحلة';
@@ -2626,4 +2766,139 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get gearPickDate => 'اختر تاريخًا';
+
+  @override
+  String get tripShareTitle => 'شارك هذه الرحلة';
+
+  @override
+  String get tripShareCommunity => 'انشر في المجتمع';
+
+  @override
+  String get tripShareApps => 'شارك مع الصور';
+
+  @override
+  String get tripShareIntro =>
+      'منشورات المجتمع نصية فقط حاليًا. تُرسل الصور عبر تطبيق آخر مثل واتساب. لا يُرفق مسارك أبدًا.';
+
+  @override
+  String get tripShareNote =>
+      'يُنشر هذا النص والمنطقة فقط. يبقى مسارك وصورك وموقعك الدقيق على هذا الهاتف.';
+
+  @override
+  String tripShareText(String duration, String distance, String catches) {
+    return 'رحلة صيدي: $duration ساعة، $distance، الصيد: $catches.';
+  }
+
+  @override
+  String get tripLast => 'رحلتك الأخيرة';
+
+  @override
+  String get tripAll => 'كل الرحلات';
+
+  @override
+  String get tripInterrupted => 'لم تُنهَ هذه الرحلة';
+
+  @override
+  String get tripInterruptedBody =>
+      'أُغلق Koooi أثناء التسجيل. كل ما سُجّل حتى ذلك الحين محفوظ. تابع، أو احفظ الرحلة كمنتهية.';
+
+  @override
+  String get tripResume => 'تابع التسجيل';
+
+  @override
+  String get tripFinish => 'احفظها كمنتهية';
+
+  @override
+  String get tripGpsWeak => 'إشارة GPS ضعيفة، لا يُسجَّل المسار الآن';
+
+  @override
+  String get seaTitle => 'الأمواج والموج المتضخم';
+
+  @override
+  String get waveHeight => 'ارتفاع الموج';
+
+  @override
+  String forecastElsewhere(String place) {
+    return 'موقعك غير متاح. هذه القراءات لـ $place.';
+  }
+
+  @override
+  String forecastFor(String place) {
+    return 'التوقعات لـ $place';
+  }
+
+  @override
+  String forecastNear(String place) {
+    return 'التوقعات بالقرب من $place';
+  }
+
+  @override
+  String get placeDubai => 'دبي';
+
+  @override
+  String get placeKochi => 'كوتشي';
+
+  @override
+  String get videoCreate => 'أنشئ قصة فيديو';
+
+  @override
+  String get videoTitle => 'قصة فيديو';
+
+  @override
+  String get videoTripTitle => 'رحلة صيدي';
+
+  @override
+  String get videoMadeWith => 'صُنع باستخدام Koooi';
+
+  @override
+  String get videoLoadingMap => 'جارٍ تحميل خريطة مسارك…';
+
+  @override
+  String get videoNoMap =>
+      'تعذّر تحميل خريطة مسارك. اتصل بالإنترنت وحاول مرة أخرى. رحلتك محفوظة على هذا الهاتف.';
+
+  @override
+  String get videoRetry => 'حاول مرة أخرى';
+
+  @override
+  String get videoTooShort =>
+      'هذه الرحلة قصيرة جدًا لإنشاء فيديو. تُستبعد دائمًا المنطقة المحيطة بالبداية والنهاية.';
+
+  @override
+  String get videoLength => 'المدة';
+
+  @override
+  String get videoPhotos => 'الصور في الفيديو';
+
+  @override
+  String get videoPrivacy =>
+      'يُنشأ الفيديو على هذا الهاتف ولا يُرسل إلا عندما تشاركه. يعرض شكل مسارك والساحل وأوقات صورك، لذا قد يتعرف الناس على المنطقة. تُستبعد أول وآخر 300 متر وأسماء الأماكن والإحداثيات.';
+
+  @override
+  String get videoMake => 'أنشئ الفيديو وشاركه';
+
+  @override
+  String get videoShareAgain => 'شارك الفيديو';
+
+  @override
+  String get videoFailed =>
+      'تعذّر إنشاء الفيديو. تأكد من وجود مساحة خالية في الهاتف وحاول مرة أخرى.';
+
+  @override
+  String get videoPreview => 'معاينة الفيديو. انقر للتشغيل أو الإيقاف المؤقت.';
+
+  @override
+  String videoSeconds(String seconds) {
+    return '$seconds ث';
+  }
+
+  @override
+  String videoPhotosFit(String count) {
+    return 'انقر على صورة لاستبعادها. تتسع هذه المدة لعدد $count، الصيد أولًا، موزعة على الرحلة.';
+  }
+
+  @override
+  String videoMaking(String percent) {
+    return 'جارٍ إنشاء الفيديو: $percent. أبقِ Koooi مفتوحًا.';
+  }
 }

@@ -723,6 +723,12 @@ abstract class AppLocalizations {
   /// **'Finding your location…'**
   String get locationFinding;
 
+  /// No description provided for @locationNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Location not found · tap to retry'**
+  String get locationNotFound;
+
   /// No description provided for @locationOffTap.
   ///
   /// In en, this message translates to:
@@ -890,6 +896,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your photo stays private on your phone and in your diary. Fish suggestions are samples for now.'**
   String get logPhotoSampleNote;
+
+  /// No description provided for @logPhotoAiNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Your photo stays private in your diary. To suggest the fish, it is sent to an AI service.'**
+  String get logPhotoAiNote;
+
+  /// No description provided for @fishIdOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Fish suggestions are not available right now. Choose the species yourself.'**
+  String get fishIdOff;
+
+  /// No description provided for @fishIdQuota.
+  ///
+  /// In en, this message translates to:
+  /// **'You have used today\'s fish suggestions. Choose the species yourself.'**
+  String get fishIdQuota;
+
+  /// No description provided for @fishIdFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not check the photo. Choose the species yourself, or start over to try again.'**
+  String get fishIdFailed;
+
+  /// No description provided for @fishIdNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No match in our fish list. Choose the species yourself.'**
+  String get fishIdNone;
 
   /// No description provided for @logPhotoFailed.
   ///
@@ -1748,6 +1784,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Navy and lime'**
   String get themeNavy;
+
+  /// No description provided for @themePremium.
+  ///
+  /// In en, this message translates to:
+  /// **'Ocean premium (deep sea and amber)'**
+  String get themePremium;
 
   /// No description provided for @liveHighTide.
   ///
@@ -2748,8 +2790,8 @@ abstract class AppLocalizations {
   /// No description provided for @officialAdvisories.
   ///
   /// In en, this message translates to:
-  /// **'Official sea warnings (INCOIS)'**
-  String get officialAdvisories;
+  /// **'Official sea warnings ({source})'**
+  String officialAdvisories(String source);
 
   /// No description provided for @officialAdvisoriesNote.
   ///
@@ -3140,6 +3182,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Duration'**
   String get tripDuration;
+
+  /// No description provided for @mapModeFishing.
+  ///
+  /// In en, this message translates to:
+  /// **'Fishing'**
+  String get mapModeFishing;
+
+  /// No description provided for @mapModeBoating.
+  ///
+  /// In en, this message translates to:
+  /// **'Boating'**
+  String get mapModeBoating;
+
+  /// No description provided for @mapModeWeather.
+  ///
+  /// In en, this message translates to:
+  /// **'Weather'**
+  String get mapModeWeather;
+
+  /// No description provided for @mapMySpots.
+  ///
+  /// In en, this message translates to:
+  /// **'My spots'**
+  String get mapMySpots;
+
+  /// No description provided for @mapMySpotsNote.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =0{None saved yet. Press and hold the map to add one.} one{1 place, only you can see it} other{{n} places, only you can see them}}'**
+  String mapMySpotsNote(int n);
+
+  /// No description provided for @mapWeatherHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Forecast for your position now.'**
+  String get mapWeatherHere;
+
+  /// No description provided for @mapWeatherNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No forecast right now. Try again when online.'**
+  String get mapWeatherNone;
+
+  /// No description provided for @mapTide.
+  ///
+  /// In en, this message translates to:
+  /// **'Tide'**
+  String get mapTide;
+
+  /// No description provided for @mapSheetMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Show more'**
+  String get mapSheetMore;
+
+  /// No description provided for @mapSheetLess.
+  ///
+  /// In en, this message translates to:
+  /// **'Show less'**
+  String get mapSheetLess;
 
   /// No description provided for @mapLayers.
   ///
@@ -3609,71 +3711,281 @@ abstract class AppLocalizations {
   /// **'Fill from forecast'**
   String get logWeatherFill;
 
-  /// No description provided for @weekTitle.
+  /// No description provided for @tabPlan.
   ///
   /// In en, this message translates to:
-  /// **'Best days this week'**
-  String get weekTitle;
+  /// **'Plan'**
+  String get tabPlan;
 
-  /// No description provided for @weekRating.
+  /// No description provided for @plannerTitle.
   ///
   /// In en, this message translates to:
-  /// **'{rating, select, excellent{Excellent} good{Good} fair{Fair} other{Poor}}'**
-  String weekRating(String rating);
+  /// **'Fishing Planner'**
+  String get plannerTitle;
 
-  /// No description provided for @weekToday.
+  /// No description provided for @planPlaceTitle.
   ///
   /// In en, this message translates to:
-  /// **'Today'**
-  String get weekToday;
+  /// **'Plan for'**
+  String get planPlaceTitle;
 
-  /// No description provided for @weekSwell.
+  /// No description provided for @planMyLocation.
   ///
   /// In en, this message translates to:
-  /// **'{rating, select, excellent{Calm swell} good{Light swell} fair{Moderate swell} other{Rough swell}}'**
-  String weekSwell(String rating);
+  /// **'My location'**
+  String get planMyLocation;
 
-  /// No description provided for @weekWind.
+  /// No description provided for @planPublicPlaces.
   ///
   /// In en, this message translates to:
-  /// **'{rating, select, excellent{Light wind} good{Gentle wind} fair{Fresh wind} other{Strong wind}}'**
-  String weekWind(String rating);
+  /// **'Public places'**
+  String get planPublicPlaces;
 
-  /// No description provided for @weekTideTurn.
+  /// No description provided for @planChangePlace.
   ///
   /// In en, this message translates to:
-  /// **'{window, select, dawn{Dawn tide turn} other{Dusk tide turn}}'**
-  String weekTideTurn(String window);
+  /// **'Change place'**
+  String get planChangePlace;
 
-  /// No description provided for @weekNoPrimeTide.
+  /// No description provided for @planPrevWeek.
   ///
   /// In en, this message translates to:
-  /// **'No tide turn at dawn or dusk'**
-  String get weekNoPrimeTide;
+  /// **'Earlier days'**
+  String get planPrevWeek;
 
-  /// No description provided for @weekMoonPhase.
+  /// No description provided for @planNextWeek.
   ///
   /// In en, this message translates to:
-  /// **'{phase, select, new{New moon} full{Full moon} first_quarter{First quarter moon} last_quarter{Last quarter moon} other{Between moon phases}}'**
-  String weekMoonPhase(String phase);
+  /// **'Later days'**
+  String get planNextWeek;
 
-  /// No description provided for @weekMoonDays.
+  /// No description provided for @planPickDate.
   ///
   /// In en, this message translates to:
-  /// **'{days, plural, =0{today} =1{1 day away} other{{days} days away}}'**
-  String weekMoonDays(int days);
+  /// **'Pick a date'**
+  String get planPickDate;
 
-  /// No description provided for @weekExplain.
+  /// No description provided for @planNoData.
   ///
   /// In en, this message translates to:
-  /// **'Scored from tides 35%, swell 30%, wind 25% and moon 10%. A guide only, not safety advice.'**
-  String get weekExplain;
+  /// **'No data'**
+  String get planNoData;
 
-  /// No description provided for @weekDayLabel.
+  /// No description provided for @planDayUnavailable.
   ///
   /// In en, this message translates to:
-  /// **'{day}: {rating}'**
-  String weekDayLabel(String day, String rating);
+  /// **'No forecast for this day yet. Forecasts reach about {days} days ahead, and waves fewer.'**
+  String planDayUnavailable(int days);
+
+  /// No description provided for @planOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Forecast not available right now (offline or switched off). Moon times below are worked out on your phone.'**
+  String get planOffline;
+
+  /// No description provided for @planLive.
+  ///
+  /// In en, this message translates to:
+  /// **'Live'**
+  String get planLive;
+
+  /// No description provided for @planForecastBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Forecast'**
+  String get planForecastBadge;
+
+  /// No description provided for @planUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown'**
+  String get planUnknown;
+
+  /// No description provided for @planTideNotThisDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Tide times are not available for this day. The tide model covers a little over a week.'**
+  String get planTideNotThisDay;
+
+  /// No description provided for @planCompare.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare days'**
+  String get planCompare;
+
+  /// No description provided for @planDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Day details'**
+  String get planDetails;
+
+  /// No description provided for @planWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Warning in force. Check official warnings before you plan to go out.'**
+  String get planWarning;
+
+  /// No description provided for @planWindowsNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Feeding windows are estimates from the moon, not a promise of fish.'**
+  String get planWindowsNote;
+
+  /// No description provided for @planChecklistForDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Checklist for this day'**
+  String get planChecklistForDay;
+
+  /// No description provided for @planTripNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Trip on {date} · {place}'**
+  String planTripNote(String date, String place);
+
+  /// No description provided for @planDaySemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'{day}. {details}'**
+  String planDaySemantics(String day, String details);
+
+  /// No description provided for @planCompareNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Highest wind and waves of each day. Rain is the highest chance.'**
+  String get planCompareNote;
+
+  /// No description provided for @planCustomise.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose what shows here'**
+  String get planCustomise;
+
+  /// No description provided for @planCustomiseNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn cards on or off, and drag them to change the order. This is saved on this phone. The tide picture, safety warnings and fishing rules always show.'**
+  String get planCustomiseNote;
+
+  /// No description provided for @planCustomiseReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to the usual layout'**
+  String get planCustomiseReset;
+
+  /// No description provided for @planCardDays.
+  ///
+  /// In en, this message translates to:
+  /// **'7-day strip'**
+  String get planCardDays;
+
+  /// No description provided for @planCardTrip.
+  ///
+  /// In en, this message translates to:
+  /// **'Trip and checklist'**
+  String get planCardTrip;
+
+  /// No description provided for @planCardOutlook.
+  ///
+  /// In en, this message translates to:
+  /// **'Day summary'**
+  String get planCardOutlook;
+
+  /// No description provided for @planCardForecast.
+  ///
+  /// In en, this message translates to:
+  /// **'Detailed forecast'**
+  String get planCardForecast;
+
+  /// No description provided for @planNoTideData.
+  ///
+  /// In en, this message translates to:
+  /// **'No tide data'**
+  String get planNoTideData;
+
+  /// No description provided for @planTideUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Rising tide'**
+  String get planTideUp;
+
+  /// No description provided for @planTideDown.
+  ///
+  /// In en, this message translates to:
+  /// **'Falling tide'**
+  String get planTideDown;
+
+  /// No description provided for @planHourNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Now, {time}'**
+  String planHourNow(String time);
+
+  /// No description provided for @planHourAt.
+  ///
+  /// In en, this message translates to:
+  /// **'At {time}'**
+  String planHourAt(String time);
+
+  /// No description provided for @planInMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'In {minutes} min'**
+  String planInMinutes(int minutes);
+
+  /// No description provided for @planInHours.
+  ///
+  /// In en, this message translates to:
+  /// **'In {hours} h {minutes} min'**
+  String planInHours(int hours, int minutes);
+
+  /// No description provided for @planFeeding.
+  ///
+  /// In en, this message translates to:
+  /// **'Feeding'**
+  String get planFeeding;
+
+  /// No description provided for @planFeedingNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next at {time}'**
+  String planFeedingNext(String time);
+
+  /// No description provided for @planFeedingNone.
+  ///
+  /// In en, this message translates to:
+  /// **'None left this day'**
+  String get planFeedingNone;
+
+  /// No description provided for @planScrubHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Slide across to check any hour.'**
+  String get planScrubHint;
+
+  /// No description provided for @planTimeOfDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Time of day'**
+  String get planTimeOfDay;
+
+  /// No description provided for @planRainShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Rain'**
+  String get planRainShort;
+
+  /// No description provided for @planTemp.
+  ///
+  /// In en, this message translates to:
+  /// **'Temperature'**
+  String get planTemp;
+
+  /// No description provided for @planSourceLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Forecast for this place'**
+  String get planSourceLine;
 
   /// No description provided for @checklistStart.
   ///
@@ -4586,6 +4898,234 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Pick a date'**
   String get gearPickDate;
+
+  /// No description provided for @tripShareTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Share this trip'**
+  String get tripShareTitle;
+
+  /// No description provided for @tripShareCommunity.
+  ///
+  /// In en, this message translates to:
+  /// **'Post to Community'**
+  String get tripShareCommunity;
+
+  /// No description provided for @tripShareApps.
+  ///
+  /// In en, this message translates to:
+  /// **'Share with photos'**
+  String get tripShareApps;
+
+  /// No description provided for @tripShareIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Community posts are text only for now. Share with photos sends them through another app, such as WhatsApp. Your route is never included.'**
+  String get tripShareIntro;
+
+  /// No description provided for @tripShareNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Only this text and the district are posted. Your route, photos and exact position stay on this phone.'**
+  String get tripShareNote;
+
+  /// No description provided for @tripShareText.
+  ///
+  /// In en, this message translates to:
+  /// **'My fishing trip: {duration} h, {distance}, catches: {catches}.'**
+  String tripShareText(String duration, String distance, String catches);
+
+  /// No description provided for @tripLast.
+  ///
+  /// In en, this message translates to:
+  /// **'Your last trip'**
+  String get tripLast;
+
+  /// No description provided for @tripAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All trips'**
+  String get tripAll;
+
+  /// No description provided for @tripInterrupted.
+  ///
+  /// In en, this message translates to:
+  /// **'This trip was not ended'**
+  String get tripInterrupted;
+
+  /// No description provided for @tripInterruptedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Koooi was closed while it was recording. Everything recorded until then is safe. Carry on, or save the trip as finished.'**
+  String get tripInterruptedBody;
+
+  /// No description provided for @tripResume.
+  ///
+  /// In en, this message translates to:
+  /// **'Carry on recording'**
+  String get tripResume;
+
+  /// No description provided for @tripFinish.
+  ///
+  /// In en, this message translates to:
+  /// **'Save as finished'**
+  String get tripFinish;
+
+  /// No description provided for @tripGpsWeak.
+  ///
+  /// In en, this message translates to:
+  /// **'Weak GPS, not recording yet'**
+  String get tripGpsWeak;
+
+  /// No description provided for @seaTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Waves and swell'**
+  String get seaTitle;
+
+  /// No description provided for @waveHeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Wave height'**
+  String get waveHeight;
+
+  /// No description provided for @forecastElsewhere.
+  ///
+  /// In en, this message translates to:
+  /// **'Your position isn\'t available. These readings are for {place}.'**
+  String forecastElsewhere(String place);
+
+  /// No description provided for @forecastFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Forecast for {place}'**
+  String forecastFor(String place);
+
+  /// No description provided for @forecastNear.
+  ///
+  /// In en, this message translates to:
+  /// **'Forecast near {place}'**
+  String forecastNear(String place);
+
+  /// No description provided for @placeDubai.
+  ///
+  /// In en, this message translates to:
+  /// **'Dubai'**
+  String get placeDubai;
+
+  /// No description provided for @placeKochi.
+  ///
+  /// In en, this message translates to:
+  /// **'Kochi'**
+  String get placeKochi;
+
+  /// No description provided for @videoCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create video story'**
+  String get videoCreate;
+
+  /// No description provided for @videoTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Video story'**
+  String get videoTitle;
+
+  /// No description provided for @videoTripTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My fishing trip'**
+  String get videoTripTitle;
+
+  /// No description provided for @videoMadeWith.
+  ///
+  /// In en, this message translates to:
+  /// **'Made with Koooi'**
+  String get videoMadeWith;
+
+  /// No description provided for @videoLoadingMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading the map for your route…'**
+  String get videoLoadingMap;
+
+  /// No description provided for @videoNoMap.
+  ///
+  /// In en, this message translates to:
+  /// **'The map for your route could not be loaded. Connect to the internet and try again. Your trip is safe on this phone.'**
+  String get videoNoMap;
+
+  /// No description provided for @videoRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get videoRetry;
+
+  /// No description provided for @videoTooShort.
+  ///
+  /// In en, this message translates to:
+  /// **'This trip is too short for a video. The area around the start and end is always left out.'**
+  String get videoTooShort;
+
+  /// No description provided for @videoLength.
+  ///
+  /// In en, this message translates to:
+  /// **'Length'**
+  String get videoLength;
+
+  /// No description provided for @videoPhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos in the video'**
+  String get videoPhotos;
+
+  /// No description provided for @videoPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'The video is made on this phone and only shared when you share it. It shows the shape of your route, the coastline and the times of your photos, so people may recognise the area. The first and last 300 m, place names and coordinates are left out.'**
+  String get videoPrivacy;
+
+  /// No description provided for @videoMake.
+  ///
+  /// In en, this message translates to:
+  /// **'Make and share video'**
+  String get videoMake;
+
+  /// No description provided for @videoShareAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Share video'**
+  String get videoShareAgain;
+
+  /// No description provided for @videoFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The video could not be made. Check that the phone has free space and try again.'**
+  String get videoFailed;
+
+  /// No description provided for @videoPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Video preview. Tap to play or pause.'**
+  String get videoPreview;
+
+  /// No description provided for @videoSeconds.
+  ///
+  /// In en, this message translates to:
+  /// **'{seconds} s'**
+  String videoSeconds(String seconds);
+
+  /// No description provided for @videoPhotosFit.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a photo to leave it out. This length has room for {count}, catches first, spread over the trip.'**
+  String videoPhotosFit(String count);
+
+  /// No description provided for @videoMaking.
+  ///
+  /// In en, this message translates to:
+  /// **'Making your video: {percent}. Keep Koooi open.'**
+  String videoMaking(String percent);
 }
 
 class _AppLocalizationsDelegate

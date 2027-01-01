@@ -187,6 +187,7 @@
   },
   "nearYou": "Near you",
   "locationFinding": "Finding your location…",
+  "locationNotFound": "Location not found · tap to retry",
   "locationOffTap": "Location off · tap to allow",
   "diary": "Diary",
   "mapSearchHint": "Search places in Malayalam or English",
@@ -225,6 +226,11 @@
   "logChooseGallery": "Choose from gallery",
   "logNoPhoto": "Log without a photo",
   "logPhotoSampleNote": "Your photo stays private on your phone and in your diary. Fish suggestions are samples for now.",
+  "logPhotoAiNote": "Your photo stays private in your diary. To suggest the fish, it is sent to an AI service.",
+  "fishIdOff": "Fish suggestions are not available right now. Choose the species yourself.",
+  "fishIdQuota": "You have used today's fish suggestions. Choose the species yourself.",
+  "fishIdFailed": "Could not check the photo. Choose the species yourself, or start over to try again.",
+  "fishIdNone": "No match in our fish list. Choose the species yourself.",
   "logPhotoFailed": "Couldn't open the camera or photos. Check the app's permissions.",
   "logIdentifying": "Looking at your photo…",
   "logSuggestions": "Which fish is it?",
@@ -451,6 +457,7 @@
   "themeElectric": "Electric blue and coral",
   "themeIndigo": "Indigo and pink",
   "themeNavy": "Navy and lime",
+  "themePremium": "Ocean premium (deep sea and amber)",
   "liveHighTide": "High tide",
   "liveLowTide": "Low tide",
   "liveTideNote": "Tide times are a forecast model, not an official tide table.",
@@ -715,7 +722,14 @@
       }
     }
   },
-  "officialAdvisories": "Official sea warnings (INCOIS)",
+  "officialAdvisories": "Official sea warnings ({source})",
+  "@officialAdvisories": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
   "officialAdvisoriesNote": "Always check official warnings before going out. Koooi does not say when it is safe.",
   "accessOpen": "Open access",
   "accessPermit": "Permit needed",
@@ -809,6 +823,19 @@
   "tripSummaryTitle": "Trip summary",
   "tripNotFound": "This trip is no longer on this phone.",
   "tripDuration": "Duration",
+  "mapModeFishing": "Fishing",
+  "mapModeBoating": "Boating",
+  "mapModeWeather": "Weather",
+  "mapMySpots": "My spots",
+  "mapMySpotsNote": "{n, plural, =0{None saved yet. Press and hold the map to add one.} one{1 place, only you can see it} other{{n} places, only you can see them}}",
+  "@mapMySpotsNote": {
+    "placeholders": {"n": {"type": "int"}}
+  },
+  "mapWeatherHere": "Forecast for your position now.",
+  "mapWeatherNone": "No forecast right now. Try again when online.",
+  "mapTide": "Tide",
+  "mapSheetMore": "Show more",
+  "mapSheetLess": "Show less",
   "mapLayers": "Map layers",
   "mapLayerDepth": "Depth shading (GEBCO)",
   "mapLayerDepthNote": "Seabed depth from a global model. Not for navigation: check your sounder.",
@@ -983,69 +1010,117 @@
   "logWeatherNone": "No live forecast for this time. Fill in what you remember.",
   "logWeatherClear": "Clear weather",
   "logWeatherFill": "Fill from forecast",
-  "weekTitle": "Best days this week",
-  "weekRating": "{rating, select, excellent{Excellent} good{Good} fair{Fair} other{Poor}}",
-  "@weekRating": {
-    "placeholders": {
-      "rating": {
-        "type": "String"
-      }
-    }
-  },
-  "weekToday": "Today",
-  "weekSwell": "{rating, select, excellent{Calm swell} good{Light swell} fair{Moderate swell} other{Rough swell}}",
-  "@weekSwell": {
-    "placeholders": {
-      "rating": {
-        "type": "String"
-      }
-    }
-  },
-  "weekWind": "{rating, select, excellent{Light wind} good{Gentle wind} fair{Fresh wind} other{Strong wind}}",
-  "@weekWind": {
-    "placeholders": {
-      "rating": {
-        "type": "String"
-      }
-    }
-  },
-  "weekTideTurn": "{window, select, dawn{Dawn tide turn} other{Dusk tide turn}}",
-  "@weekTideTurn": {
-    "placeholders": {
-      "window": {
-        "type": "String"
-      }
-    }
-  },
-  "weekNoPrimeTide": "No tide turn at dawn or dusk",
-  "weekMoonPhase": "{phase, select, new{New moon} full{Full moon} first_quarter{First quarter moon} last_quarter{Last quarter moon} other{Between moon phases}}",
-  "@weekMoonPhase": {
-    "placeholders": {
-      "phase": {
-        "type": "String"
-      }
-    }
-  },
-  "weekMoonDays": "{days, plural, =0{today} =1{1 day away} other{{days} days away}}",
-  "@weekMoonDays": {
+  "tabPlan": "Plan",
+  "plannerTitle": "Fishing Planner",
+  "planPlaceTitle": "Plan for",
+  "planMyLocation": "My location",
+  "planPublicPlaces": "Public places",
+  "planChangePlace": "Change place",
+  "planPrevWeek": "Earlier days",
+  "planNextWeek": "Later days",
+  "planPickDate": "Pick a date",
+  "planNoData": "No data",
+  "planDayUnavailable": "No forecast for this day yet. Forecasts reach about {days} days ahead, and waves fewer.",
+  "@planDayUnavailable": {
     "placeholders": {
       "days": {
         "type": "int"
       }
     }
   },
-  "weekExplain": "Scored from tides 35%, swell 30%, wind 25% and moon 10%. A guide only, not safety advice.",
-  "weekDayLabel": "{day}: {rating}",
-  "@weekDayLabel": {
+  "planOffline": "Forecast not available right now (offline or switched off). Moon times below are worked out on your phone.",
+  "planLive": "Live",
+  "planForecastBadge": "Forecast",
+  "planUnknown": "Unknown",
+  "planTideNotThisDay": "Tide times are not available for this day. The tide model covers a little over a week.",
+  "planCompare": "Compare days",
+  "planDetails": "Day details",
+  "planWarning": "Warning in force. Check official warnings before you plan to go out.",
+  "planWindowsNote": "Feeding windows are estimates from the moon, not a promise of fish.",
+  "planChecklistForDay": "Checklist for this day",
+  "planTripNote": "Trip on {date} · {place}",
+  "@planTripNote": {
     "placeholders": {
-      "day": {
+      "date": {
         "type": "String"
       },
-      "rating": {
+      "place": {
         "type": "String"
       }
     }
   },
+  "planDaySemantics": "{day}. {details}",
+  "@planDaySemantics": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "details": {
+        "type": "String"
+      }
+    }
+  },
+  "planCompareNote": "Highest wind and waves of each day. Rain is the highest chance.",
+  "planCustomise": "Choose what shows here",
+  "planCustomiseNote": "Turn cards on or off, and drag them to change the order. This is saved on this phone. The tide picture, safety warnings and fishing rules always show.",
+  "planCustomiseReset": "Back to the usual layout",
+  "planCardDays": "7-day strip",
+  "planCardTrip": "Trip and checklist",
+  "planCardOutlook": "Day summary",
+  "planCardForecast": "Detailed forecast",
+  "planNoTideData": "No tide data",
+  "planTideUp": "Rising tide",
+  "planTideDown": "Falling tide",
+  "planHourNow": "Now, {time}",
+  "@planHourNow": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "planHourAt": "At {time}",
+  "@planHourAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "planInMinutes": "In {minutes} min",
+  "@planInMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "planInHours": "In {hours} h {minutes} min",
+  "@planInHours": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "planFeeding": "Feeding",
+  "planFeedingNext": "Next at {time}",
+  "@planFeedingNext": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "planFeedingNone": "None left this day",
+  "planScrubHint": "Slide across to check any hour.",
+  "planTimeOfDay": "Time of day",
+  "planRainShort": "Rain",
+  "planTemp": "Temperature",
+  "planSourceLine": "Forecast for this place",
   "checklistStart": "Start trip checklist",
   "checklistTitle": "Trip checklist",
   "checklistPickIntro": "Pick a list for this trip. Tick things off as you pack.",
@@ -1356,5 +1431,50 @@
     }
   },
   "gearSaveFailed": "Could not save. Check your connection and try again.",
-  "gearPickDate": "Pick a date"
+  "gearPickDate": "Pick a date",
+  "tripShareTitle": "Share this trip",
+  "tripShareCommunity": "Post to Community",
+  "tripShareApps": "Share with photos",
+  "tripShareIntro": "Community posts are text only for now. Share with photos sends them through another app, such as WhatsApp. Your route is never included.",
+  "tripShareNote": "Only this text and the district are posted. Your route, photos and exact position stay on this phone.",
+  "tripShareText": "My fishing trip: {duration} h, {distance}, catches: {catches}.",
+  "@tripShareText": {"placeholders": {"duration": {"type": "String"}, "distance": {"type": "String"}, "catches": {"type": "String"}}},
+  "tripLast": "Your last trip",
+  "tripAll": "All trips",
+  "tripInterrupted": "This trip was not ended",
+  "tripInterruptedBody": "Koooi was closed while it was recording. Everything recorded until then is safe. Carry on, or save the trip as finished.",
+  "tripResume": "Carry on recording",
+  "tripFinish": "Save as finished",
+  "tripGpsWeak": "Weak GPS, not recording yet",
+  "seaTitle": "Waves and swell",
+  "waveHeight": "Wave height",
+  "forecastElsewhere": "Your position isn't available. These readings are for {place}.",
+  "@forecastElsewhere": {"placeholders": {"place": {"type": "String"}}},
+  "forecastFor": "Forecast for {place}",
+  "@forecastFor": {"placeholders": {"place": {"type": "String"}}},
+  "forecastNear": "Forecast near {place}",
+  "@forecastNear": {"placeholders": {"place": {"type": "String"}}},
+  "placeDubai": "Dubai",
+  "placeKochi": "Kochi",
+  "videoCreate": "Create video story",
+  "videoTitle": "Video story",
+  "videoTripTitle": "My fishing trip",
+  "videoMadeWith": "Made with Koooi",
+  "videoLoadingMap": "Loading the map for your route…",
+  "videoNoMap": "The map for your route could not be loaded. Connect to the internet and try again. Your trip is safe on this phone.",
+  "videoRetry": "Try again",
+  "videoTooShort": "This trip is too short for a video. The area around the start and end is always left out.",
+  "videoLength": "Length",
+  "videoPhotos": "Photos in the video",
+  "videoPrivacy": "The video is made on this phone and only shared when you share it. It shows the shape of your route, the coastline and the times of your photos, so people may recognise the area. The first and last 300 m, place names and coordinates are left out.",
+  "videoMake": "Make and share video",
+  "videoShareAgain": "Share video",
+  "videoFailed": "The video could not be made. Check that the phone has free space and try again.",
+  "videoPreview": "Video preview. Tap to play or pause.",
+  "videoSeconds": "{seconds} s",
+  "@videoSeconds": {"placeholders": {"seconds": {"type": "String"}}},
+  "videoPhotosFit": "Tap a photo to leave it out. This length has room for {count}, catches first, spread over the trip.",
+  "@videoPhotosFit": {"placeholders": {"count": {"type": "String"}}},
+  "videoMaking": "Making your video: {percent}. Keep Koooi open.",
+  "@videoMaking": {"placeholders": {"percent": {"type": "String"}}}
 }

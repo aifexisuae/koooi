@@ -1,5 +1,6 @@
 import '../../app/palette.dart';
 
+import 'package:flutter/services.dart' show SystemUiOverlayStyle;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -10,6 +11,7 @@ import '../../l10n/generated/app_localizations.dart';
 import '../../prototype/moon.dart';
 import '../../prototype/sample_data.dart';
 import '../../ui/labels.dart';
+import '../../ui/scenes.dart';
 import '../../ui/widgets.dart';
 import 'diary_data.dart';
 
@@ -25,23 +27,75 @@ class DiaryScreen extends ConsumerWidget {
     return DefaultTabController(
       length: 2,
       child: Scaffold(
-        appBar: AppBar(
-          title: Text(l.diary),
-          actions: [if (real) const _SyncButton()],
-          bottom: TabBar(
-            tabs: [
-              Tab(text: l.diaryCatches),
-              Tab(text: l.diaryAnalytics),
+        body: AnnotatedRegion<SystemUiOverlayStyle>(
+          value: SystemUiOverlayStyle.light,
+          child: NestedScrollView(
+            headerSliverBuilder: (context, _) => [
+              SliverToBoxAdapter(
+                child: _DiaryHeader(entries: entries, real: real),
+              ),
             ],
+            body: Column(
+              children: [
+                Material(
+                  color: KoooiTokens.colorWhite,
+                  child: TabBar(
+                    labelColor: context.palette.primary,
+                    unselectedLabelColor: KoooiTokens.textMuted,
+                    indicatorColor: context.palette.primary,
+                    tabs: [
+                      Tab(text: l.diaryCatches),
+                      Tab(text: l.diaryAnalytics),
+                    ],
+                  ),
+                ),
+                Expanded(
+                  child: TabBarView(
+                    children: [
+                      _CatchList(entries: entries),
+                      _Analytics(entries: entries),
+                    ],
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
-        body: TabBarView(
-          children: [
-            _CatchList(entries: entries),
-            _Analytics(entries: entries),
-          ],
-        ),
       ),
+    );
+  }
+}
+
+/// Under water, with a fish for each species caught (up to three).
+class _DiaryHeader extends StatelessWidget {
+  const _DiaryHeader({required this.entries, required this.real});
+  final List<DiaryEntry> entries;
+  final bool real;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final species = {for (final e in entries) ?(e.speciesId ?? e.speciesName)}
+        .length;
+    final released = entries.where((e) => e.released).length;
+    return SceneHeader(
+      title: l.diary,
+      leading: Navigator.of(context).canPop() ? const BackButton() : null,
+      actions: [if (real) const _SyncButton()],
+      scene: UnderwaterPainter(context.palette, fish: species),
+      sceneHeight: species == 0 ? 72 : 116,
+      child: entries.isEmpty
+          ? null
+          : Text(
+              [
+                '${l.statCatches} ${entries.length}',
+                '${l.statSpecies} $species',
+                '${l.statReleased} $released',
+              ].join(' · '),
+              key: const Key('diaryTotals'),
+              style: Theme.of(context).textTheme.titleMedium
+                  ?.copyWith(color: Colors.white, fontWeight: FontWeight.w700),
+            ),
     );
   }
 }
@@ -132,7 +186,6 @@ class _EntryCard extends ConsumerWidget {
       if (entry.technique != null) l.technique(entry.technique!),
       if (entry.bait != null) entry.bait!,
       if (entry.depthM != null) '${fmt.number(entry.depthM!, decimals: 0)} m',
-      if (entry.tideState != null) l.tideState(entry.tideState!),
     ];
     return Card(
       child: Padding(
@@ -143,17 +196,24 @@ class _EntryCard extends ConsumerWidget {
             Row(
               children: [
                 if (entry.photoPath != null)
-                  LocalPhoto(path: entry.photoPath!, size: 48)
+                  LocalPhoto(path: entry.photoPath!, size: 76)
                 else if (species == null)
-                  const Icon(Icons.help_outline, size: 48)
+                  const Icon(Icons.help_outline, size: 76)
                 else
-                  SpeciesAvatar(species: species),
+                  SpeciesAvatar(species: species, size: 76),
                 const SizedBox(width: KoooiTokens.space3),
                 Expanded(
                   child: species != null
                       ? SpeciesNames(species: species, dense: true)
                       : Text(speciesText ?? l.unknownSpecies),
                 ),
+                if (entry.tideState != null) ...[
+                  const SizedBox(width: KoooiTokens.space2),
+                  TideGlyph(
+                    state: entry.tideState!,
+                    label: l.tideState(entry.tideState!),
+                  ),
+                ],
               ],
             ),
             const SizedBox(height: KoooiTokens.space2),
@@ -413,10 +473,7 @@ class _SyncButton extends ConsumerWidget {
         padding: const EdgeInsetsDirectional.all(KoooiTokens.space3),
         child: SizedBox.square(
           dimension: 24,
-          child: CircularProgressIndicator(
-            strokeWidth: 2,
-            color: Theme.of(context).appBarTheme.foregroundColor,
-          ),
+          child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
         ),
       );
     }

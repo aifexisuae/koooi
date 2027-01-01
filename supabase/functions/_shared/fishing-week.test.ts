@@ -120,3 +120,17 @@ test("the conditions payload carries the week", () => {
   assert.ok(payload.week[0].score > payload.week[1].score);
   assert.ok(payload.week[0].reasons.some((r) => r.kind === "tide"));
 });
+
+test("the tide goes as far as the model, not just two days", () => {
+  const start = Date.UTC(2026, 11, 26);
+  const times = Array.from({ length: 16 * 24 }, (_, i) => new Date(start + i * 3600_000).toISOString().slice(0, 16));
+  // The model stops after ten days; the provider pads the rest with nulls.
+  const levels = times.map((_, i) => (i < 240 ? Math.sin((i * 2 * Math.PI) / 12.4) : null));
+  const payload = normaliseConditions(
+    { daily: { time: [] } },
+    { hourly: { time: times, sea_level_height_msl: levels } },
+    new Date(start),
+  );
+  assert.equal(payload.tide_curve.length, 240);
+  assert.ok(payload.tides.some((t) => t.time.startsWith("2027-01-02")));
+});

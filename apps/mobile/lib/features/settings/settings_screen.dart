@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/palette.dart';
@@ -11,6 +12,7 @@ String themeName(AppLocalizations l, String id) => switch (id) {
   'electric' => l.themeElectric,
   'indigo' => l.themeIndigo,
   'navy' => l.themeNavy,
+  'premium' => l.themePremium,
   _ => l.themeOcean,
 };
 
@@ -57,6 +59,19 @@ class SettingsScreen extends ConsumerWidget {
                   ),
               ],
             ),
+          ),
+          const SizedBox(height: KoooiTokens.space4),
+          GroupedList(
+            children: [
+              GroupedTile(
+                key: const Key('settingsTodayCards'),
+                icon: Icons.tune_rounded,
+                tone: TileTone.blue,
+                title: l.plannerTitle,
+                subtitle: l.planCustomise,
+                onTap: () => context.push('/today/cards'),
+              ),
+            ],
           ),
           const SizedBox(height: KoooiTokens.space6),
           Text(l.language, style: text.titleMedium),

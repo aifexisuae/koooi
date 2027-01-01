@@ -50,21 +50,7 @@ class _MapScreenState extends ConsumerState<MapScreen> {
     if (!ref.watch(prototypeModeProvider) && flagOn(ref, 'map.osm_tiles')) {
       // Real builds: curated public places and the angler's own spots on
       // live tiles. Sample places stay in the prototype.
-      return Scaffold(
-        appBar: AppBar(
-          flexibleSpace: const HeroGradient(),
-          title: Text(l.tabMap),
-          actions: [
-            IconButton(
-              tooltip: _list ? l.mapShowMap : l.mapShowList,
-              icon: Icon(_list ? Icons.map_outlined : Icons.view_list),
-              onPressed: () => setState(() => _list = !_list),
-            ),
-            ...commonAppBarActions(context),
-          ],
-        ),
-        body: LiveMap(showList: _list),
-      );
+      return const Scaffold(body: LiveMap());
     }
     final spots = _visible;
     return Scaffold(

@@ -6,6 +6,8 @@
 // cleans every suggestion again (finish_gear_scan) before the app sees it.
 import Anthropic from "npm:@anthropic-ai/sdk@1.21.0";
 
+import { type ImageType, toBase64 } from "./image-type.ts";
+
 export type GearSuggestion = {
   name?: string;
   brand?: string;
@@ -18,7 +20,7 @@ export type GearSuggestion = {
 
 export type GearScanContext = {
   image: Uint8Array;
-  mimeType: string;
+  mimeType: ImageType;
   model: string;
   timeoutMs: number;
 };
@@ -117,7 +119,7 @@ const anthropic: GearScanProvider = async ({ image, mimeType, model, timeoutMs }
             type: "image",
             source: {
               type: "base64",
-              media_type: mimeType as "image/jpeg" | "image/png" | "image/webp",
+              media_type: mimeType,
               data: toBase64(image),
             },
           },
@@ -148,14 +150,6 @@ const anthropic: GearScanProvider = async ({ image, mimeType, model, timeoutMs }
     specs: Object.fromEntries((parsed.specs ?? []).map((s) => [s.key, s.value])),
   };
 };
-
-function toBase64(bytes: Uint8Array): string {
-  let binary = "";
-  for (let i = 0; i < bytes.length; i += 0x8000) {
-    binary += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
-  }
-  return btoa(binary);
-}
 
 export const gearProviders: Record<string, GearScanProvider> = {
   "mock-gear": mock,

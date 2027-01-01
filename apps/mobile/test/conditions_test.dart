@@ -2,11 +2,13 @@ import 'dart:math' as math;
 import 'dart:async';
 
 import 'package:koooi/data/device_location.dart';
+import 'package:koooi/data/place_namer.dart';
 import 'package:koooi/data/nav.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:koooi/app/providers.dart';
 import 'package:koooi/data/conditions_api.dart';
 import 'package:koooi/data/data_providers.dart';
+import 'package:koooi/features/conditions/conditions_panel.dart';
 import 'package:koooi/features/map/tile_map_view.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -31,7 +33,12 @@ class FakeConditionsApi implements ConditionsApi {
   }
 
   @override
-  Future<List<Advisory>> advisories(String locale) async => notices;
+  Future<List<Advisory>> advisories(String locale, {String? regionCode}) async {
+    noticesAskedFor.add(regionCode);
+    return notices;
+  }
+
+  final noticesAskedFor = <String?>[];
 
   final located = <(double, double, String)>[];
 
@@ -89,6 +96,18 @@ class FakeConditionsApi implements ConditionsApi {
       'district_name': 'Thiruvananthapuram',
     }),
   ];
+}
+
+class FakePlaceNamer implements PlaceNamer {
+  FakePlaceNamer(this.name);
+  final String? name;
+  final asked = <(double, double, String)>[];
+
+  @override
+  Future<String?> nameAt(double lat, double lng, String language) async {
+    asked.add((lat, lng, language));
+    return name;
+  }
 }
 
 class FakeDeviceLocation implements DeviceLocation {
@@ -262,19 +281,22 @@ void main() {
       overrides: [conditionsApiProvider.overrideWithValue(on)],
     );
     expect(find.byKey(const Key('liveConditions')), findsOneWidget);
-    expect(find.text('29 °C'), findsOneWidget);
-    expect(find.text('1.2 m'), findsOneWidget);
-    expect(find.textContaining('Open-Meteo'), findsOneWidget);
-    // Next tides after the fixed 06:30 clock.
-    expect(find.text('15:00'), findsOneWidget);
-    // The next low is both a reading and the tide's next turn.
-    expect(find.text('09:00'), findsNWidgets(2));
-    expect(find.byKey(const Key('tideNow')), findsOneWidget);
-    expect(find.text('Falling'), findsOneWidget);
-    // Sea state from 1.2 m waves.
-    expect(find.text('Sea: Slight'), findsOneWidget);
-    expect(find.text('6 kn'), findsOneWidget);
-    expect(find.textContaining('not an official tide table'), findsOneWidget);
+    final readings = find.byKey(const Key('hourReadings'));
+    for (final v in ['29 °C', '1.2 m', '12 km/h']) {
+      expect(
+        find.descendant(of: readings, matching: find.text(v)),
+        findsOneWidget,
+      );
+    }
+    // In the planner outlook and the live block.
+    expect(find.textContaining('Open-Meteo'), findsNWidgets(2));
+    // Falling at the fixed 06:30 clock, towards the 9:00 low.
+    expect(find.text('Falling tide'), findsOneWidget);
+    expect(
+      tester.widget<Text>(find.byKey(const Key('tideNext'))).data,
+      allOf(contains('Low tide'), contains('9:00'), contains('-0.38')),
+    );
+    expect(find.textContaining('not an official tide table'), findsNWidgets(2));
     // Guests get the default point; never a device position.
     expect(on.asked.single, (9.93, 76.26));
   });
@@ -291,7 +313,7 @@ void main() {
         deviceLocationProvider.overrideWithValue(gps),
       ],
     );
-    expect(find.text('Near Ernakulam'), findsOneWidget);
+    expect(find.text('Near Ernakulam'), findsNWidgets(2));
     expect(api.asked.last, (10.0, 76.3));
     expect(api.located.single.$3, 'en');
     expect(find.byKey(const Key('liveUpdated')), findsOneWidget);
@@ -311,7 +333,8 @@ void main() {
     expect(api.asked.length, greaterThan(before));
   });
 
-  testWidgets('Today abroad says near you', (tester) async {
+  testWidgets('Today names the place the forecast is for', (tester) async {
+    final namer = FakePlaceNamer('Al Bateen, Abu Dhabi');
     await pumpKoooi(
       tester,
       overrides: [
@@ -319,11 +342,58 @@ void main() {
           FakeConditionsApi({'conditions.open_meteo'}),
         ),
         deviceLocationProvider.overrideWithValue(
-          FakeDeviceLocation(at: (lat: 51.5, lng: -0.12)),
+          FakeDeviceLocation(at: (lat: 24.45678, lng: 54.34567)),
+        ),
+        placeNamerProvider.overrideWithValue(namer),
+      ],
+    );
+    expect(find.text('Al Bateen, Abu Dhabi'), findsNWidgets(2));
+    expect(find.text('Forecast for Al Bateen, Abu Dhabi'), findsOneWidget);
+    // Only the rough position is looked up.
+    expect(namer.asked.toSet(), {(24.46, 54.35, 'en')});
+  });
+
+  testWidgets('A place without a name shows its rough position', (
+    tester,
+  ) async {
+    await pumpKoooi(
+      tester,
+      overrides: [
+        conditionsApiProvider.overrideWithValue(
+          FakeConditionsApi({'conditions.open_meteo'}),
+        ),
+        deviceLocationProvider.overrideWithValue(
+          FakeDeviceLocation(at: (lat: 51.52, lng: -0.12)),
         ),
       ],
     );
-    expect(find.text('Near you'), findsOneWidget);
+    // The pill at the top and the day card.
+    expect(find.text('Near \u206651.5°, -0.1°\u2069'), findsNWidgets(2));
+    expect(find.text('Forecast near \u206651.5°, -0.1°\u2069'), findsOneWidget);
+  });
+
+  test('Place names skip blanks and repeats', () {
+    expect(placeNameFrom(['', 'Abu Dhabi', 'Abu Dhabi']), 'Abu Dhabi');
+    expect(
+      placeNameFrom(['Al Bateen', 'Abu Dhabi', 'Abu Dhabi Emirate']),
+      'Al Bateen, Abu Dhabi',
+    );
+    expect(placeNameFrom(['', null, ' ']), isNull);
+    expect(placeNameFrom(['Sector', 'Dubai', 'Dubai']), 'Dubai');
+    expect(placeNameFrom(['9 القطاع', 'دبي']), 'دبي');
+    expect(placeNameFrom(['Sector 21', 'Noida']), 'Sector 21, Noida');
+  });
+
+  testWidgets('The time on Today moves on', (tester) async {
+    var clock = DateTime(2026, 12, 7, 6, 30);
+    await pumpKoooi(tester, clock: () => clock);
+    String when() =>
+        tester.widget<Text>(find.byKey(const Key('tideWhen'))).data!;
+    expect(when(), contains('6:30'));
+    clock = DateTime(2026, 12, 7, 8, 15);
+    await tester.pump(const Duration(minutes: 1));
+    await tester.pumpAndSettle();
+    expect(when(), contains('8:15'));
   });
 
   testWidgets('Today offers settings when location is blocked', (tester) async {
@@ -392,6 +462,67 @@ void main() {
     expect(find.text('Notice for Ernakulam'), findsOneWidget);
     expect(find.text('Rough sea'), findsOneWidget);
     expect(find.byKey(const Key('liveConditions')), findsNothing);
+  });
+
+  testWidgets('notices and official warnings follow the phone', (tester) async {
+    Future<FakeConditionsApi> at(DevicePosition? here) async {
+      final api = FakeConditionsApi(
+        {'conditions.open_meteo'},
+        notices: const [
+          Advisory(
+            id: 'a1',
+            severity: 'danger',
+            title: 'Rough sea',
+            regionName: 'Kerala',
+            regionCode: 'IN-KL',
+          ),
+        ],
+      );
+      await tester.pumpWidget(const SizedBox());
+      await pumpKoooi(
+        tester,
+        overrides: [
+          prototypeModeProvider.overrideWithValue(false),
+          conditionsApiProvider.overrideWithValue(api),
+          deviceLocationProvider.overrideWithValue(
+            here == null
+                ? const NoDeviceLocation()
+                : FakeDeviceLocation(at: here),
+          ),
+        ],
+      );
+      return api;
+    }
+
+    final notice = find.byKey(const Key('advisory-a1'));
+    final warning = find.byKey(const Key('planWarning'));
+
+    // Ernakulam: the server picks the notices for the district.
+    var api = await at((lat: 9.95, lng: 76.27));
+    expect(api.noticesAskedFor.last, 'IN-KL-EKM');
+    expect(notice, findsOneWidget);
+    expect(find.textContaining('(INCOIS)'), findsOneWidget);
+
+    // Dubai: no Kerala notice, and the UAE's own warnings.
+    await at((lat: 25.2, lng: 55.27));
+    expect(notice, findsNothing);
+    expect(warning, findsNothing);
+    expect(find.textContaining('(NCM)'), findsOneWidget);
+
+    // Off India outside any district: still shown.
+    await at((lat: 14, lng: 72));
+    expect(notice, findsOneWidget);
+
+    // Unknown position: every notice shows, and no district is claimed.
+    api = await at(null);
+    expect(api.noticesAskedFor.last, isNull);
+    expect(notice, findsOneWidget);
+    expect(find.byKey(const Key('locationNotFound')), findsOneWidget);
+    expect(find.textContaining('Kottayam'), findsNothing);
+  });
+
+  test('official warnings elsewhere come from the WMO', () {
+    expect(officialWarningsAt(51.5, 0).name, 'WMO');
   });
 
   testWidgets('Map uses real tiles only when the flag is on', (tester) async {
@@ -468,7 +599,7 @@ void main() {
     expect(old.sourceTime, isNull);
   });
 
-  testWidgets('Today shows the forecast, tide chart and official link', (
+  testWidgets('Today shows the forecast, tide scene and official link', (
     tester,
   ) async {
     await pumpKoooi(
@@ -482,8 +613,9 @@ void main() {
     expect(find.byKey(const Key('forecastStrip')), findsOneWidget);
     expect(find.text('32°'), findsWidgets);
     expect(find.text('24°'), findsWidgets);
-    expect(find.byKey(const Key('tideChart')), findsOneWidget);
-    expect(find.byKey(const Key('windArrow')), findsOneWidget);
+    expect(find.byKey(const Key('tideScene')), findsOneWidget);
+    // The planner outlook's wind and the live wind tile.
+    expect(find.byKey(const Key('windArrow')), findsWidgets);
     expect(find.byKey(const Key('dataTime')), findsOneWidget);
     await tester.scrollUntilVisible(
       find.byKey(const Key('officialAdvisories')),
@@ -624,26 +756,14 @@ void main() {
     );
     final scroll = find.byType(Scrollable).first;
 
-    // Hour by hour, from now to the last hour of day 16.
+    // The hours of the day on one clock.
     await tester.scrollUntilVisible(
-      find.byKey(const Key('hourlyStrip')),
+      find.byKey(const Key('hourTimeline')),
       200,
       scrollable: scroll,
     );
-    expect(find.byKey(const Key('hour-0')), findsOneWidget);
-    expect(find.text('Now'), findsWidgets);
-    final hourList = find.descendant(
-      of: find.byKey(const Key('hourlyStrip')),
-      matching: find.byType(Scrollable),
-    );
-    await tester.scrollUntilVisible(
-      find.byKey(const Key('hour-377')),
-      2000,
-      scrollable: hourList,
-    );
-    expect(find.byKey(const Key('hour-377')), findsOneWidget);
 
-    // Swell below the tide chart.
+    // Swell below the timeline.
     await tester.scrollUntilVisible(
       find.byKey(const Key('swellPanel')),
       200,
@@ -651,14 +771,16 @@ void main() {
     );
     expect(
       tester.getTopLeft(find.byKey(const Key('swellHeight'))).dy,
-      greaterThan(tester.getTopLeft(find.byKey(const Key('tideChart'))).dy),
+      greaterThan(tester.getTopLeft(find.byKey(const Key('hourTimeline'))).dy),
     );
-    expect(find.text('0.8 m'), findsWidgets);
+    // The full wave height leads (what a boat feels); swell is its part.
+    expect(find.textContaining('1.2 m · 3.9 ft'), findsOneWidget);
+    expect(find.textContaining('Swell height'), findsOneWidget);
     expect(find.text('9 s'), findsOneWidget);
     expect(find.byKey(const Key('swellArrow')), findsOneWidget);
     expect(find.text('NW'), findsWidgets);
 
-    // All 16 days, each with its highest swell.
+    // All 16 days, each with its highest waves.
     await tester.scrollUntilVisible(
       find.byKey(const Key('forecastDay-0')),
       200,
@@ -682,12 +804,12 @@ void main() {
       expect(dayTop, inInclusiveRange(top, top + 2 * 76.0));
     }
 
-    // Day 9 is the last the wave model reaches; day 13 has no swell.
+    // Day 9 is the last the wave model reaches; day 13 has none.
     await showDay(8);
     expect(
       find.descendant(
         of: find.byKey(const Key('forecastDay-8')),
-        matching: find.text('1.7 m'),
+        matching: find.text('1.4 m'),
       ),
       findsOneWidget,
     );
@@ -730,7 +852,7 @@ void main() {
         200,
         scrollable: find.byType(Scrollable).first,
       );
-      expect(find.byKey(const Key('hourlyStrip')), findsOneWidget);
+      expect(find.byKey(const Key('hourTimeline')), findsOneWidget);
       expect(tester.takeException(), isNull);
     }
   });

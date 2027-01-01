@@ -211,17 +211,31 @@ final devicePositionProvider = FutureProvider<DeviceFix>((ref) async {
 /// The district the phone is in, in the app language; null when the
 /// position or a backend is missing, or the phone is outside known districts.
 final locatedDistrictProvider = FutureProvider<LocatedDistrict?>((ref) async {
-  final api = ref.watch(conditionsApiProvider);
-  if (api == null) return null;
   final at = (await ref.watch(devicePositionProvider.future)).position;
   if (at == null) return null;
-  final locale = (await ref.watch(localeProvider.future)).languageCode;
-  try {
-    return await api.locateDistrict(at.lat, at.lng, locale);
-  } on Exception {
-    return null;
-  }
+  return (await ref.watch(districtAtProvider(at).future)).district;
 });
+
+/// The district at a position, looked up once for everything that needs it.
+/// [known] is false when the lookup failed, which is not the same as being
+/// outside every district.
+final districtAtProvider = FutureProvider.autoDispose
+    .family<({LocatedDistrict? district, bool known}), DevicePosition>((
+      ref,
+      at,
+    ) async {
+      final api = ref.watch(conditionsApiProvider);
+      if (api == null) return (district: null, known: false);
+      final locale = (await ref.watch(localeProvider.future)).languageCode;
+      try {
+        return (
+          district: await api.locateDistrict(at.lat, at.lng, locale),
+          known: true,
+        );
+      } on Exception {
+        return (district: null, known: false);
+      }
+    });
 
 /// The angler's saved spot nearest the phone, within 3 km, to preselect
 /// when logging a catch; null without a position or a close spot.
@@ -279,6 +293,23 @@ final liveConditionsProvider = FutureProvider<LiveConditions?>((ref) async {
   }
 });
 
+/// Where the forecast is for when the phone's position isn't known: the
+/// first saved spot, or the fallback city. Null when it is for here (or the
+/// position is still being read).
+typedef ForecastElsewhere = ({String? spot, bool dubai});
+
+final forecastElsewhereProvider = Provider<ForecastElsewhere?>((ref) {
+  final fix = ref.watch(devicePositionProvider).value;
+  if (fix == null || fix.position != null) return null;
+  final spots = ref.watch(realDataProvider)
+      ? ref.watch(mySpotsProvider).value ?? const <MySpot>[]
+      : const <MySpot>[];
+  return (
+    spot: spots.firstOrNull?.label,
+    dubai: ref.watch(fallbackPointProvider) == dubaiPoint,
+  );
+});
+
 /// Where Today's moon and sun times are for: the phone, else the first
 /// saved spot, else the default point. Worked out on the phone only.
 final skyPointProvider = Provider<({double lat, double lng})>((ref) {
@@ -316,20 +347,6 @@ final publicPlacesProvider = FutureProvider<List<PublicPlace>>((ref) async {
   final locale = await ref.watch(localeProvider.future);
   try {
     return await api.publicPlaces(locale.languageCode);
-  } on Exception {
-    return const [];
-  }
-});
-
-/// Live district and state safety notices, in the app language. Empty
-/// offline or without a backend. Notices are not behind a flag: with none
-/// posted, nothing shows.
-final advisoriesProvider = FutureProvider<List<Advisory>>((ref) async {
-  final api = ref.watch(conditionsApiProvider);
-  if (api == null) return const [];
-  final locale = await ref.watch(localeProvider.future);
-  try {
-    return await api.advisories(locale.languageCode);
   } on Exception {
     return const [];
   }

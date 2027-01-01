@@ -7,17 +7,30 @@ import '../../app/palette.dart';
 import '../../core/astronomy.dart';
 import '../../data/conditions_api.dart';
 import '../../data/data_providers.dart';
+import '../../data/nav.dart';
 import '../../design/tokens.g.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../../ui/labels.dart';
 
-/// Official high wave and ocean state alerts for India's coast (INCOIS).
-final officialAdvisoriesUrl = Uri.parse(
-  'https://incois.gov.in/site/services/hwa.jsp',
-);
+/// Who gives official warnings at a place: India's high wave and ocean state
+/// alerts (INCOIS), the UAE's National Center of Meteorology (NCM), and
+/// elsewhere the World Meteorological Organization's page of every national
+/// service's warnings.
+({String name, Uri url}) officialWarningsAt(double lat, double lng) =>
+    switch (countryAt(lat, lng)) {
+      'IN' => (
+        name: 'INCOIS',
+        url: Uri.parse('https://incois.gov.in/site/services/hwa.jsp'),
+      ),
+      'AE' => (name: 'NCM', url: Uri.parse('https://www.ncm.gov.ae/?lang=en')),
+      _ => (name: 'WMO', url: Uri.parse('https://severeweather.wmo.int/')),
+    };
 
 /// Numbers and units stay left to right in every language.
 const _ltr = TextDirection.ltr;
+
+/// Metres to feet, which many boat crews use for the sea.
+const _mToFt = 3.28084;
 
 /// km/h to knots.
 const _kmhToKn = 0.539957;
@@ -67,7 +80,7 @@ IconData weatherIconFilled(int code) => switch (code) {
 enum SkyPhase { dawn, day, dusk, night }
 
 /// Minutes after midnight from a local "HH:mm" time.
-int? _minutesOf(String? hhmm) {
+int? minutesOf(String? hhmm) {
   if (hhmm == null) return null;
   final m = RegExp(r'^(\d{1,2}):(\d{2})').firstMatch(hhmm);
   if (m == null) return null;
@@ -77,8 +90,8 @@ int? _minutesOf(String? hhmm) {
 /// Dawn and dusk run from a little before to a little after sunrise and
 /// sunset; without times, 06:00 and 18:00 stand in.
 SkyPhase skyPhaseAt(DateTime t, {String? sunrise, String? sunset}) {
-  final rise = _minutesOf(sunrise) ?? 6 * 60;
-  final set = _minutesOf(sunset) ?? 18 * 60;
+  final rise = minutesOf(sunrise) ?? 6 * 60;
+  final set = minutesOf(sunset) ?? 18 * 60;
   final m = t.hour * 60 + t.minute;
   if (m >= rise - 50 && m < rise + 40) return SkyPhase.dawn;
   if (m >= set - 40 && m < set + 50) return SkyPhase.dusk;
@@ -88,8 +101,8 @@ SkyPhase skyPhaseAt(DateTime t, {String? sunrise, String? sunset}) {
 
 /// Whether an hour falls between sunset and sunrise.
 bool _isNight(DateTime t, String? sunrise, String? sunset) {
-  final rise = _minutesOf(sunrise) ?? 6 * 60;
-  final set = _minutesOf(sunset) ?? 18 * 60;
+  final rise = minutesOf(sunrise) ?? 6 * 60;
+  final set = minutesOf(sunset) ?? 18 * 60;
   final m = t.hour * 60 + t.minute;
   return m < rise || m >= set;
 }
@@ -158,9 +171,18 @@ BoxDecoration _cardDecoration(BuildContext context, {double radius = 24}) {
 /// doc 06). Laid out like a premium weather app: a sky block with the
 /// hours, a grid of readings, the tide, the swell and the days ahead.
 class ConditionsPanel extends StatelessWidget {
-  const ConditionsPanel({super.key, required this.c, required this.now});
+  const ConditionsPanel({
+    super.key,
+    required this.c,
+    required this.now,
+    this.showNow = true,
+  });
   final LiveConditions c;
   final DateTime now;
+
+  /// The sky block, readings and tide chart. Off on the planner home, where
+  /// the tide scene and the hourly timeline show them.
+  final bool showNow;
 
   @override
   Widget build(BuildContext context) {
@@ -172,7 +194,10 @@ class ConditionsPanel extends StatelessWidget {
     String n(double v, [int d = 0]) => fmt.number(v, decimals: d);
     final today = c.days.isEmpty ? null : c.days.first;
     final hasSwell =
-        c.swellM != null || c.swellPeriodS != null || c.swellDirDeg != null;
+        c.waveM != null ||
+        c.swellM != null ||
+        c.swellPeriodS != null ||
+        c.swellDirDeg != null;
 
     final tiles = <Widget>[
       if (c.windKmh != null)
@@ -234,13 +259,14 @@ class ConditionsPanel extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _SkyHero(
-          c: c,
-          today: today,
-          now: now,
-          seaState: c.waveM == null ? null : seaStateKey(c.waveM!),
-        ),
-        if (tiles.isNotEmpty) ...[
+        if (showNow)
+          _SkyHero(
+            c: c,
+            today: today,
+            now: now,
+            seaState: c.waveM == null ? null : seaStateKey(c.waveM!),
+          ),
+        if (showNow && tiles.isNotEmpty) ...[
           const SizedBox(height: KoooiTokens.space3),
           LayoutBuilder(
             builder: (context, box) {
@@ -255,7 +281,7 @@ class ConditionsPanel extends StatelessWidget {
             },
           ),
         ],
-        if (c.tideCurve.length > 2) ...[
+        if (showNow && c.tideCurve.length > 2) ...[
           const SizedBox(height: KoooiTokens.space5),
           Container(
             padding: const EdgeInsetsDirectional.fromSTEB(16, 16, 16, 12),
@@ -267,14 +293,22 @@ class ConditionsPanel extends StatelessWidget {
                 const SizedBox(height: KoooiTokens.space2),
                 _TideNow(c: c, now: now),
                 const SizedBox(height: KoooiTokens.space3),
-                TideChart(curve: c.tideCurve, tides: c.tides, now: now),
+                // Two days fit the width; the planner scrolls through more.
+                TideChart(
+                  curve: c.tideCurve.take(48).toList(),
+                  tides: [
+                    for (final t in c.tides)
+                      if (t.at.difference(c.tideCurve.first.at).inHours < 48) t,
+                  ],
+                  now: now,
+                ),
               ],
             ),
           ),
         ],
         if (hasSwell) ...[
           const SizedBox(height: KoooiTokens.space5),
-          _SectionTitle(Icons.surfing_rounded, l.swellTitle),
+          _SectionTitle(Icons.surfing_rounded, l.seaTitle),
           const SizedBox(height: KoooiTokens.space2),
           SwellPanel(c: c, now: now),
         ],
@@ -468,7 +502,7 @@ class _SkyHero extends StatelessWidget {
                           icon: Icons.air,
                           text:
                               '${n(c.windKmh!)} km/h'
-                              '${c.windDirDeg == null ? '' : ' ${_compass(c.windDirDeg!)}'}',
+                              '${c.windDirDeg == null ? '' : ' ${compass(c.windDirDeg!)}'}',
                         ),
                       if (c.rainChancePct != null)
                         _HeroChip(
@@ -635,7 +669,7 @@ class _SkyDecorPainter extends CustomPainter {
       old.phase != phase || old.rtl != rtl;
 }
 
-String _compass(double deg) {
+String compass(double deg) {
   const points = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
   return points[((deg % 360) / 45).round() % 8];
 }
@@ -858,7 +892,7 @@ class WindArrow extends StatelessWidget {
 }
 
 /// The days ahead, one card each: day, moon phase, sky, low and high on a
-/// shared scale, and the day's highest swell. The coloured edge is the
+/// shared scale, and the day's highest waves. The coloured edge is the
 /// sea state from the day's highest waves (green calm, amber moderate, red
 /// rough); days past the wave model have a plain edge.
 class ForecastStrip extends StatelessWidget {
@@ -879,8 +913,8 @@ class ForecastStrip extends StatelessWidget {
     final hi = temps.isEmpty ? 1.0 : temps.reduce(math.max);
     final upcoming = days.where((d) => !d.date.isBefore(today));
     final gap =
-        upcoming.any((d) => d.swellMaxM != null) &&
-        upcoming.any((d) => d.swellMaxM == null);
+        upcoming.any((d) => (d.waveMaxM ?? d.swellMaxM) != null) &&
+        upcoming.any((d) => (d.waveMaxM ?? d.swellMaxM) == null);
     return Column(
       key: const Key('forecastStrip'),
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1151,7 +1185,8 @@ class _DayCard extends StatelessWidget {
                       const SizedBox(width: 3),
                       Flexible(
                         child: Text(
-                          d.swellMaxM == null ? '–' : '${n(d.swellMaxM, 1)} m',
+                          seaM == null ? '–' : '${n(seaM, 1)} m',
+                          textDirection: _ltr,
                           maxLines: 1,
                           style: numbers.copyWith(
                             fontSize: 13,
@@ -1161,9 +1196,9 @@ class _DayCard extends StatelessWidget {
                       ),
                     ],
                   ),
-                  if (d.swellPeriodMaxS != null)
+                  if ((d.wavePeriodMaxS ?? d.swellPeriodMaxS) != null)
                     Text(
-                      '${n(d.swellPeriodMaxS)} s',
+                      '${n(d.wavePeriodMaxS ?? d.swellPeriodMaxS)} s',
                       textDirection: _ltr,
                       style: numbers.copyWith(
                         fontSize: 11,
@@ -1252,7 +1287,7 @@ Widget _towards(double fromDeg, {double size = 13, Color? colour}) =>
 Widget _fit(Widget child) => FittedBox(fit: BoxFit.scaleDown, child: child);
 
 /// Hour by hour from now to the end of the forecast, scrolled sideways on
-/// glass pills: sky, temperature, wind and swell. The current hour is lit
+/// glass pills: sky, temperature, wind and waves. The current hour is lit
 /// in the accent colour; a date marks each midnight.
 class HourlyStrip extends StatelessWidget {
   const HourlyStrip({
@@ -1261,11 +1296,15 @@ class HourlyStrip extends StatelessWidget {
     required this.now,
     this.sunrise,
     this.sunset,
+    this.highlightNow = true,
   });
   final List<HourForecast> hours;
   final DateTime now;
   final String? sunrise;
   final String? sunset;
+
+  /// The first hour is "now" (false for a later day in the planner).
+  final bool highlightNow;
 
   @override
   Widget build(BuildContext context) {
@@ -1283,7 +1322,7 @@ class HourlyStrip extends StatelessWidget {
         separatorBuilder: (_, _) => const SizedBox(width: KoooiTokens.space2),
         itemBuilder: (context, i) {
           final h = hours[i];
-          final first = i == 0;
+          final first = highlightNow && i == 0;
           final midnight = h.at.hour == 0;
           final night = _isNight(h.at, sunrise, sunset);
           final fg = first ? KoooiTokens.colorNeutral900 : Colors.white;
@@ -1373,7 +1412,7 @@ class HourlyStrip extends StatelessWidget {
                       ],
                     ),
                   ),
-                if (h.swellM != null)
+                if ((h.waveM ?? h.swellM) case final sea?)
                   _fit(
                     Row(
                       mainAxisSize: MainAxisSize.min,
@@ -1381,7 +1420,7 @@ class HourlyStrip extends StatelessWidget {
                         Icon(Icons.waves, size: 11, color: soft),
                         const SizedBox(width: 2),
                         Text(
-                          '${n(h.swellM, 1)} m',
+                          '${n(sea, 1)} m',
                           textDirection: _ltr,
                           style: small,
                         ),
@@ -1397,7 +1436,9 @@ class HourlyStrip extends StatelessWidget {
   }
 }
 
-/// Swell now on a deep-water card: height as a bold number, period, and a
+/// The sea now on a deep-water card: wave height (what a boat feels: wind
+/// waves and swell together) as a bold number, the swell part under it, the
+/// swell period, and a
 /// compass rose whose needle swings to where the swell travels.
 class SwellPanel extends StatelessWidget {
   const SwellPanel({super.key, required this.c, required this.now});
@@ -1443,9 +1484,9 @@ class SwellPanel extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      if (c.swellM != null)
+                      if (c.waveM != null || c.swellM != null)
                         Column(
-                          key: const Key('swellHeight'),
+                          key: const Key('seaHeight'),
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Row(
@@ -1454,7 +1495,9 @@ class SwellPanel extends StatelessWidget {
                                 const SizedBox(width: 6),
                                 Flexible(
                                   child: Text(
-                                    l.swellHeight,
+                                    c.waveM == null
+                                        ? l.swellHeight
+                                        : l.waveHeight,
                                     style: TextStyle(
                                       color: soft,
                                       fontWeight: FontWeight.w600,
@@ -1467,7 +1510,7 @@ class SwellPanel extends StatelessWidget {
                               TextSpan(
                                 children: [
                                   TextSpan(
-                                    text: n(c.swellM, 1),
+                                    text: n(c.waveM ?? c.swellM, 1),
                                     style: const TextStyle(
                                       fontSize: 48,
                                       height: 1.1,
@@ -1476,8 +1519,9 @@ class SwellPanel extends StatelessWidget {
                                     ),
                                   ),
                                   TextSpan(
-                                    text: ' m',
-                                    style: TextStyle(fontSize: 20, color: soft),
+                                    text:
+                                        ' m · ${n((c.waveM ?? c.swellM)! * _mToFt, 1)} ft',
+                                    style: TextStyle(fontSize: 16, color: soft),
                                   ),
                                 ],
                               ),
@@ -1487,9 +1531,11 @@ class SwellPanel extends StatelessWidget {
                                 fontFeatures: _tabular,
                               ),
                             ),
-                            if (c.waveM != null)
+                            if (c.waveM != null && c.swellM != null)
                               Text(
-                                '${l.liveWaves} ${n(c.waveM, 1)} m',
+                                // Isolated, so Arabic keeps the number before its unit.
+                                '${l.swellHeight} \u2066${n(c.swellM, 1)} m\u2069',
+                                key: const Key('swellHeight'),
                                 style: TextStyle(color: soft, fontSize: 12),
                               ),
                           ],
@@ -1556,7 +1602,7 @@ class SwellPanel extends StatelessWidget {
                       ),
                       const SizedBox(height: 6),
                       Text(
-                        _compass(c.swellDirDeg!),
+                        compass(c.swellDirDeg!),
                         style: const TextStyle(
                           color: Colors.white,
                           fontWeight: FontWeight.w800,
@@ -2076,19 +2122,26 @@ class _TidePainter extends CustomPainter {
 
 /// A link to the official sea warnings, shown wherever conditions are.
 class OfficialAdvisoriesLink extends ConsumerWidget {
-  const OfficialAdvisoriesLink({super.key});
+  const OfficialAdvisoriesLink({
+    super.key,
+    required this.lat,
+    required this.lng,
+  });
+  final double lat;
+  final double lng;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
+    final source = officialWarningsAt(lat, lng);
     return Card(
       key: const Key('officialAdvisories'),
       child: ListTile(
         leading: const Icon(Icons.campaign_outlined),
-        title: Text(l.officialAdvisories),
+        title: Text(l.officialAdvisories(source.name)),
         subtitle: Text(l.officialAdvisoriesNote),
         trailing: const Icon(Icons.open_in_new),
-        onTap: () => ref.read(linkOpenerProvider)(officialAdvisoriesUrl),
+        onTap: () => ref.read(linkOpenerProvider)(source.url),
       ),
     );
   }

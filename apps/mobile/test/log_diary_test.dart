@@ -1,13 +1,34 @@
+import 'dart:async';
+
 import 'package:drift/drift.dart' show Value;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:koooi/data/conditions_api.dart';
 import 'package:koooi/data/data_providers.dart';
+import 'package:koooi/data/fish_id_api.dart';
 import 'package:koooi/data/local_db.dart';
+import 'package:koooi/ui/widgets.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'conditions_test.dart'
     show FakeConditionsApi, FakeDeviceLocation, sample;
 import 'test_app.dart';
+
+class FakeFishIdApi implements FishIdApi {
+  List<FishCandidate> found = const [];
+  FishIdProblem? refuse;
+  final photos = <String>[];
+
+  /// When set, the answer waits for it.
+  Completer<void>? gate;
+
+  @override
+  Future<List<FishCandidate>> identify(String photoPath) async {
+    photos.add(photoPath);
+    await gate?.future;
+    if (refuse != null) throw FishIdException(refuse!);
+    return found;
+  }
+}
 
 Future<void> openLog(WidgetTester tester) async {
   await tester.tap(find.byIcon(Icons.add_a_photo_outlined));
@@ -56,6 +77,78 @@ void main() {
       reason: 'guests keep it local',
     );
     expect(find.text('On this phone'), findsOneWidget);
+  });
+
+  group('signed in', () {
+    Future<FakeFishIdApi> photo(
+      WidgetTester tester, {
+      required FakeFishIdApi api,
+    }) async {
+      await pumpKoooi(
+        tester,
+        overrides: [
+          realDataProvider.overrideWithValue(true),
+          fishIdApiProvider.overrideWithValue(api),
+        ],
+      );
+      await openLog(tester);
+      expect(find.textContaining('sent to an AI service'), findsOneWidget);
+      await tester.tap(find.text('Take photo'));
+      await tester.pump();
+      return api;
+    }
+
+    testWidgets('sends the photo and shows what came back', (tester) async {
+      final api = await photo(
+        tester,
+        api: FakeFishIdApi()
+          ..found = const [
+            (slug: 'milkfish', confidence: 0.7),
+            (slug: 'not-on-this-phone', confidence: 0.2),
+          ],
+      );
+      await tester.pumpAndSettle();
+      expect(api.photos, [testPhotoPath]);
+      expect(find.byKey(const Key('candidate-milkfish')), findsOneWidget);
+      expect(find.byKey(const Key('candidate-pearl-spot')), findsNothing);
+      expect(find.text('70% match'), findsOneWidget);
+      expect(find.byType(SampleBadge), findsNothing);
+    });
+
+    testWidgets('no match goes to the species list', (tester) async {
+      await photo(tester, api: FakeFishIdApi());
+      await tester.pumpAndSettle();
+      expect(find.textContaining('No match in our fish list'), findsOneWidget);
+      expect(find.text('Choose the species'), findsOneWidget);
+    });
+
+    for (final (problem, text) in [
+      (FishIdProblem.off, 'not available right now'),
+      (FishIdProblem.quota, "today's fish suggestions"),
+      (FishIdProblem.failed, 'Could not check the photo'),
+    ]) {
+      testWidgets('$problem explains and never shows samples', (tester) async {
+        await photo(tester, api: FakeFishIdApi()..refuse = problem);
+        await tester.pumpAndSettle();
+        expect(find.textContaining(text), findsOneWidget);
+        expect(find.byKey(const Key('candidate-pearl-spot')), findsNothing);
+      });
+    }
+
+    testWidgets('an answer after starting over is ignored', (tester) async {
+      final gate = Completer<void>();
+      await photo(
+        tester,
+        api: FakeFishIdApi()
+          ..gate = gate
+          ..found = const [(slug: 'milkfish', confidence: 0.7)],
+      );
+      await tester.tap(find.byIcon(Icons.restart_alt));
+      await tester.pump();
+      gate.complete();
+      await tester.pumpAndSettle();
+      expect(find.text('Add a photo'), findsOneWidget);
+    });
   });
 
   testWidgets('log without photo as an unidentified fish', (tester) async {

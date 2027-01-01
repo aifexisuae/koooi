@@ -355,6 +355,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get locationFinding => 'Finding your location…';
 
   @override
+  String get locationNotFound => 'Location not found · tap to retry';
+
+  @override
   String get locationOffTap => 'Location off · tap to allow';
 
   @override
@@ -443,6 +446,26 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get logPhotoSampleNote =>
       'Your photo stays private on your phone and in your diary. Fish suggestions are samples for now.';
+
+  @override
+  String get logPhotoAiNote =>
+      'Your photo stays private in your diary. To suggest the fish, it is sent to an AI service.';
+
+  @override
+  String get fishIdOff =>
+      'Fish suggestions are not available right now. Choose the species yourself.';
+
+  @override
+  String get fishIdQuota =>
+      'You have used today\'s fish suggestions. Choose the species yourself.';
+
+  @override
+  String get fishIdFailed =>
+      'Could not check the photo. Choose the species yourself, or start over to try again.';
+
+  @override
+  String get fishIdNone =>
+      'No match in our fish list. Choose the species yourself.';
 
   @override
   String get logPhotoFailed =>
@@ -907,6 +930,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get themeNavy => 'Navy and lime';
+
+  @override
+  String get themePremium => 'Ocean premium (deep sea and amber)';
 
   @override
   String get liveHighTide => 'High tide';
@@ -1461,7 +1487,9 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get officialAdvisories => 'Official sea warnings (INCOIS)';
+  String officialAdvisories(String source) {
+    return 'Official sea warnings ($source)';
+  }
 
   @override
   String get officialAdvisoriesNote =>
@@ -1673,6 +1701,45 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tripDuration => 'Duration';
+
+  @override
+  String get mapModeFishing => 'Fishing';
+
+  @override
+  String get mapModeBoating => 'Boating';
+
+  @override
+  String get mapModeWeather => 'Weather';
+
+  @override
+  String get mapMySpots => 'My spots';
+
+  @override
+  String mapMySpotsNote(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n places, only you can see them',
+      one: '1 place, only you can see it',
+      zero: 'None saved yet. Press and hold the map to add one.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get mapWeatherHere => 'Forecast for your position now.';
+
+  @override
+  String get mapWeatherNone => 'No forecast right now. Try again when online.';
+
+  @override
+  String get mapTide => 'Tide';
+
+  @override
+  String get mapSheetMore => 'Show more';
+
+  @override
+  String get mapSheetLess => 'Show less';
 
   @override
   String get mapLayers => 'Map layers';
@@ -1984,88 +2051,164 @@ class AppLocalizationsEn extends AppLocalizations {
   String get logWeatherFill => 'Fill from forecast';
 
   @override
-  String get weekTitle => 'Best days this week';
+  String get tabPlan => 'Plan';
 
   @override
-  String weekRating(String rating) {
-    String _temp0 = intl.Intl.selectLogic(rating, {
-      'excellent': 'Excellent',
-      'good': 'Good',
-      'fair': 'Fair',
-      'other': 'Poor',
-    });
-    return '$_temp0';
+  String get plannerTitle => 'Fishing Planner';
+
+  @override
+  String get planPlaceTitle => 'Plan for';
+
+  @override
+  String get planMyLocation => 'My location';
+
+  @override
+  String get planPublicPlaces => 'Public places';
+
+  @override
+  String get planChangePlace => 'Change place';
+
+  @override
+  String get planPrevWeek => 'Earlier days';
+
+  @override
+  String get planNextWeek => 'Later days';
+
+  @override
+  String get planPickDate => 'Pick a date';
+
+  @override
+  String get planNoData => 'No data';
+
+  @override
+  String planDayUnavailable(int days) {
+    return 'No forecast for this day yet. Forecasts reach about $days days ahead, and waves fewer.';
   }
 
   @override
-  String get weekToday => 'Today';
+  String get planOffline =>
+      'Forecast not available right now (offline or switched off). Moon times below are worked out on your phone.';
 
   @override
-  String weekSwell(String rating) {
-    String _temp0 = intl.Intl.selectLogic(rating, {
-      'excellent': 'Calm swell',
-      'good': 'Light swell',
-      'fair': 'Moderate swell',
-      'other': 'Rough swell',
-    });
-    return '$_temp0';
+  String get planLive => 'Live';
+
+  @override
+  String get planForecastBadge => 'Forecast';
+
+  @override
+  String get planUnknown => 'Unknown';
+
+  @override
+  String get planTideNotThisDay =>
+      'Tide times are not available for this day. The tide model covers a little over a week.';
+
+  @override
+  String get planCompare => 'Compare days';
+
+  @override
+  String get planDetails => 'Day details';
+
+  @override
+  String get planWarning =>
+      'Warning in force. Check official warnings before you plan to go out.';
+
+  @override
+  String get planWindowsNote =>
+      'Feeding windows are estimates from the moon, not a promise of fish.';
+
+  @override
+  String get planChecklistForDay => 'Checklist for this day';
+
+  @override
+  String planTripNote(String date, String place) {
+    return 'Trip on $date · $place';
   }
 
   @override
-  String weekWind(String rating) {
-    String _temp0 = intl.Intl.selectLogic(rating, {
-      'excellent': 'Light wind',
-      'good': 'Gentle wind',
-      'fair': 'Fresh wind',
-      'other': 'Strong wind',
-    });
-    return '$_temp0';
+  String planDaySemantics(String day, String details) {
+    return '$day. $details';
   }
 
   @override
-  String weekTideTurn(String window) {
-    String _temp0 = intl.Intl.selectLogic(window, {
-      'dawn': 'Dawn tide turn',
-      'other': 'Dusk tide turn',
-    });
-    return '$_temp0';
+  String get planCompareNote =>
+      'Highest wind and waves of each day. Rain is the highest chance.';
+
+  @override
+  String get planCustomise => 'Choose what shows here';
+
+  @override
+  String get planCustomiseNote =>
+      'Turn cards on or off, and drag them to change the order. This is saved on this phone. The tide picture, safety warnings and fishing rules always show.';
+
+  @override
+  String get planCustomiseReset => 'Back to the usual layout';
+
+  @override
+  String get planCardDays => '7-day strip';
+
+  @override
+  String get planCardTrip => 'Trip and checklist';
+
+  @override
+  String get planCardOutlook => 'Day summary';
+
+  @override
+  String get planCardForecast => 'Detailed forecast';
+
+  @override
+  String get planNoTideData => 'No tide data';
+
+  @override
+  String get planTideUp => 'Rising tide';
+
+  @override
+  String get planTideDown => 'Falling tide';
+
+  @override
+  String planHourNow(String time) {
+    return 'Now, $time';
   }
 
   @override
-  String get weekNoPrimeTide => 'No tide turn at dawn or dusk';
-
-  @override
-  String weekMoonPhase(String phase) {
-    String _temp0 = intl.Intl.selectLogic(phase, {
-      'new': 'New moon',
-      'full': 'Full moon',
-      'first_quarter': 'First quarter moon',
-      'last_quarter': 'Last quarter moon',
-      'other': 'Between moon phases',
-    });
-    return '$_temp0';
+  String planHourAt(String time) {
+    return 'At $time';
   }
 
   @override
-  String weekMoonDays(int days) {
-    String _temp0 = intl.Intl.pluralLogic(
-      days,
-      locale: localeName,
-      other: '$days days away',
-      one: '1 day away',
-      zero: 'today',
-    );
-    return '$_temp0';
+  String planInMinutes(int minutes) {
+    return 'In $minutes min';
   }
 
   @override
-  String get weekExplain =>
-      'Scored from tides 35%, swell 30%, wind 25% and moon 10%. A guide only, not safety advice.';
+  String planInHours(int hours, int minutes) {
+    return 'In $hours h $minutes min';
+  }
 
   @override
-  String weekDayLabel(String day, String rating) {
-    return '$day: $rating';
+  String get planFeeding => 'Feeding';
+
+  @override
+  String planFeedingNext(String time) {
+    return 'Next at $time';
   }
+
+  @override
+  String get planFeedingNone => 'None left this day';
+
+  @override
+  String get planScrubHint => 'Slide across to check any hour.';
+
+  @override
+  String get planTimeOfDay => 'Time of day';
+
+  @override
+  String get planRainShort => 'Rain';
+
+  @override
+  String get planTemp => 'Temperature';
+
+  @override
+  String get planSourceLine => 'Forecast for this place';
 
   @override
   String get checklistStart => 'Start trip checklist';
@@ -2648,4 +2791,139 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get gearPickDate => 'Pick a date';
+
+  @override
+  String get tripShareTitle => 'Share this trip';
+
+  @override
+  String get tripShareCommunity => 'Post to Community';
+
+  @override
+  String get tripShareApps => 'Share with photos';
+
+  @override
+  String get tripShareIntro =>
+      'Community posts are text only for now. Share with photos sends them through another app, such as WhatsApp. Your route is never included.';
+
+  @override
+  String get tripShareNote =>
+      'Only this text and the district are posted. Your route, photos and exact position stay on this phone.';
+
+  @override
+  String tripShareText(String duration, String distance, String catches) {
+    return 'My fishing trip: $duration h, $distance, catches: $catches.';
+  }
+
+  @override
+  String get tripLast => 'Your last trip';
+
+  @override
+  String get tripAll => 'All trips';
+
+  @override
+  String get tripInterrupted => 'This trip was not ended';
+
+  @override
+  String get tripInterruptedBody =>
+      'Koooi was closed while it was recording. Everything recorded until then is safe. Carry on, or save the trip as finished.';
+
+  @override
+  String get tripResume => 'Carry on recording';
+
+  @override
+  String get tripFinish => 'Save as finished';
+
+  @override
+  String get tripGpsWeak => 'Weak GPS, not recording yet';
+
+  @override
+  String get seaTitle => 'Waves and swell';
+
+  @override
+  String get waveHeight => 'Wave height';
+
+  @override
+  String forecastElsewhere(String place) {
+    return 'Your position isn\'t available. These readings are for $place.';
+  }
+
+  @override
+  String forecastFor(String place) {
+    return 'Forecast for $place';
+  }
+
+  @override
+  String forecastNear(String place) {
+    return 'Forecast near $place';
+  }
+
+  @override
+  String get placeDubai => 'Dubai';
+
+  @override
+  String get placeKochi => 'Kochi';
+
+  @override
+  String get videoCreate => 'Create video story';
+
+  @override
+  String get videoTitle => 'Video story';
+
+  @override
+  String get videoTripTitle => 'My fishing trip';
+
+  @override
+  String get videoMadeWith => 'Made with Koooi';
+
+  @override
+  String get videoLoadingMap => 'Loading the map for your route…';
+
+  @override
+  String get videoNoMap =>
+      'The map for your route could not be loaded. Connect to the internet and try again. Your trip is safe on this phone.';
+
+  @override
+  String get videoRetry => 'Try again';
+
+  @override
+  String get videoTooShort =>
+      'This trip is too short for a video. The area around the start and end is always left out.';
+
+  @override
+  String get videoLength => 'Length';
+
+  @override
+  String get videoPhotos => 'Photos in the video';
+
+  @override
+  String get videoPrivacy =>
+      'The video is made on this phone and only shared when you share it. It shows the shape of your route, the coastline and the times of your photos, so people may recognise the area. The first and last 300 m, place names and coordinates are left out.';
+
+  @override
+  String get videoMake => 'Make and share video';
+
+  @override
+  String get videoShareAgain => 'Share video';
+
+  @override
+  String get videoFailed =>
+      'The video could not be made. Check that the phone has free space and try again.';
+
+  @override
+  String get videoPreview => 'Video preview. Tap to play or pause.';
+
+  @override
+  String videoSeconds(String seconds) {
+    return '$seconds s';
+  }
+
+  @override
+  String videoPhotosFit(String count) {
+    return 'Tap a photo to leave it out. This length has room for $count, catches first, spread over the trip.';
+  }
+
+  @override
+  String videoMaking(String percent) {
+    return 'Making your video: $percent. Keep Koooi open.';
+  }
 }

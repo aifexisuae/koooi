@@ -22,7 +22,7 @@ NavFix fix(
 }) => NavFix(
   lat: lat,
   lng: lng,
-  at: DateTime(2026, 12, 12, 6, 0, s),
+  at: DateTime.now().add(Duration(seconds: s)),
   accuracyM: 5,
   speedMs: speed,
   courseDeg: course,
@@ -294,6 +294,11 @@ void main() {
         ],
       );
       expect(find.byKey(const Key('offshorePanel')), findsOneWidget);
+      // Instruments open with Boating; the action buttons are always there.
+      expect(find.byKey(const Key('sosButton')), findsOneWidget);
+      expect(find.byKey(const Key('navPosition')), findsNothing);
+      await tester.tap(find.byKey(const Key('mapMode-boating')));
+      await tester.pumpAndSettle();
       expect(find.text('Waiting for GPS…'), findsOneWidget);
 
       gps.fixes.add(fix(25.0752, 55.13, speed: 5.144, course: 225));
@@ -353,6 +358,8 @@ void main() {
       expect(await db.pointsOf(tracks.single.id), hasLength(2));
       expect((await db.select(db.waypoints).get()).single.name, 'Mark 1');
 
+      await tester.pump(const Duration(seconds: 10));
+      await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('tracksButton')));
       await tester.pumpAndSettle();
       expect(find.byKey(Key('track-${tracks.single.id}')), findsOneWidget);

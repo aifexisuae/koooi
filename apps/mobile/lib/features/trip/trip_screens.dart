@@ -1,22 +1,24 @@
 import 'dart:async';
-import 'dart:io';
 import 'dart:math' as math;
 
 import 'package:drift/drift.dart' show Value;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:share_plus/share_plus.dart';
 
 import '../../app/palette.dart';
 import '../../app/providers.dart';
 import '../../data/catch_photos.dart';
 import '../../data/data_providers.dart';
 import '../../data/local_db.dart';
+import '../../data/nav.dart';
 import '../../data/nav_providers.dart';
 import '../../design/tokens.g.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../../ui/brand.dart';
 import '../../ui/labels.dart';
+import '../community/live_community.dart';
 
 /// Trip tracker (flag trip.tracker): record a fishing trip offline with the
 /// phone's GPS, add photos pinned to the route, and see a summary at the
@@ -47,7 +49,7 @@ class TripTodayButton extends ConsumerWidget {
     if (!flagOn(ref, 'trip.tracker')) return const SizedBox.shrink();
     final l = AppLocalizations.of(context);
     final rec = ref.watch(trackRecorderProvider);
-    return Padding(
+    final button = Padding(
       padding: const EdgeInsetsDirectional.symmetric(
         vertical: KoooiTokens.space2,
       ),
@@ -73,6 +75,37 @@ class TripTodayButton extends ConsumerWidget {
               label: Text(l.tripInProgress),
               onPressed: () => context.push('/trip/live'),
             ),
+    );
+    // Without these the summary could only be found from the map.
+    final last = rec == null
+        ? ref.watch(tracksProvider).value?.firstOrNull
+        : null;
+    if (last == null) return button;
+    final cutShort = last.endedAt == null;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        button,
+        GroupedList(
+          children: [
+            GroupedTile(
+              key: const Key('lastTrip'),
+              icon: cutShort ? Icons.warning_amber_rounded : Icons.route,
+              tone: cutShort ? TileTone.sun : TileTone.blue,
+              title: cutShort ? l.tripInterrupted : l.tripLast,
+              subtitle: last.name,
+              onTap: () => context.push('/trip/${last.id}'),
+            ),
+            GroupedTile(
+              key: const Key('allTrips'),
+              icon: Icons.history_rounded,
+              tone: TileTone.slate,
+              title: l.tripAll,
+              onTap: () => context.push('/tracks'),
+            ),
+          ],
+        ),
+      ],
     );
   }
 }
@@ -300,7 +333,7 @@ class _TripLiveScreenState extends ConsumerState<TripLiveScreen> {
         ref.watch(_tripPhotosProvider(rec.trackId)).value ??
         const <TripPhoto>[];
     final catches = catchesBetween(
-      ref.watch(_draftsProvider).value ?? const [],
+      ref.watch(tripDraftsProvider).value ?? const [],
       rec.startedAt,
       DateTime.now(),
     );
@@ -343,7 +376,12 @@ class _TripLiveScreenState extends ConsumerState<TripLiveScreen> {
           Text(
             fix?.accuracyM == null
                 ? l.tripWaitingGps
-                : '${l.tripGpsOk} ±${fix!.accuracyM!.round()} m',
+                : [
+                    '${l.tripGpsOk} ±${fix!.accuracyM!.round()} m',
+                    // The time shows at once when the signal has been lost.
+                    fmt.time(fix.at.toLocal()),
+                    if (fix.accuracyM! > worstTrackAccuracyM) l.tripGpsWeak,
+                  ].join(' · '),
             key: const Key('tripGps'),
             style: Theme.of(context).textTheme.bodySmall,
           ),
@@ -403,7 +441,7 @@ class _TripLiveScreenState extends ConsumerState<TripLiveScreen> {
   }
 }
 
-final _draftsProvider = StreamProvider<List<CatchDraft>>(
+final tripDraftsProvider = StreamProvider<List<CatchDraft>>(
   (ref) => ref.watch(localDbProvider).watchDrafts(),
 );
 
@@ -418,19 +456,17 @@ typedef TripDetails = ({
   List<TripPhoto> photos,
 });
 
-final _tripProvider = FutureProvider.autoDispose.family<TripDetails?, int>((
-  ref,
-  id,
-) async {
-  final db = ref.watch(localDbProvider);
-  final track = await db.trackById(id);
-  if (track == null) return null;
-  return (
-    track: track,
-    points: await db.pointsOf(id),
-    photos: await db.tripPhotosOf(id),
-  );
-});
+final tripDetailsProvider = FutureProvider.autoDispose
+    .family<TripDetails?, int>((ref, id) async {
+      final db = ref.watch(localDbProvider);
+      final track = await db.trackById(id);
+      if (track == null) return null;
+      return (
+        track: track,
+        points: await db.pointsOf(id),
+        photos: await db.tripPhotosOf(id),
+      );
+    });
 
 /// The point of [points] closest in time to [at] (to pin a catch, which
 /// has no position of its own, onto the route).
@@ -454,7 +490,7 @@ class TripSummaryScreen extends ConsumerWidget {
     final l = AppLocalizations.of(context);
     final fmt = Fmt(context);
     final theme = Theme.of(context).textTheme;
-    final trip = ref.watch(_tripProvider(trackId));
+    final trip = ref.watch(tripDetailsProvider(trackId));
     return Scaffold(
       appBar: AppBar(
         flexibleSpace: const HeroGradient(),
@@ -467,13 +503,24 @@ class TripSummaryScreen extends ConsumerWidget {
           if (t == null) {
             return EmptyState(title: l.tripNotFound);
           }
-          final end = t.track.endedAt ?? DateTime.now();
+          final recording =
+              ref.watch(trackRecorderProvider)?.trackId == trackId;
+          final cutShort = t.track.endedAt == null && !recording;
+          final end =
+              t.track.endedAt ??
+              (recording
+                  ? DateTime.now()
+                  : lastSignOfLife(t.track, t.points, t.photos));
           final catches = catchesBetween(
-            ref.watch(_draftsProvider).value ?? const [],
+            ref.watch(tripDraftsProvider).value ?? const [],
             t.track.startedAt,
             end,
           );
           final route = [for (final p in t.points) (lat: p.lat, lng: p.lng)];
+          // The total is only saved when a trip ends.
+          final metres = t.track.endedAt == null
+              ? pathLengthM(route)
+              : t.track.distanceM;
           return ListView(
             key: const Key('tripSummary'),
             padding: const EdgeInsetsDirectional.all(KoooiTokens.space4),
@@ -485,6 +532,10 @@ class TripSummaryScreen extends ConsumerWidget {
               ),
               Text(fmt.dateTime(t.track.startedAt), style: theme.bodySmall),
               const SizedBox(height: KoooiTokens.space3),
+              if (cutShort) ...[
+                _InterruptedCard(track: t.track),
+                const SizedBox(height: KoooiTokens.space3),
+              ],
               TripRouteView(
                 points: route,
                 photos: [
@@ -505,11 +556,7 @@ class TripSummaryScreen extends ConsumerWidget {
                     tripClock(end.difference(t.track.startedAt)),
                     const Key('tripDuration'),
                   ),
-                  (
-                    l.tripDistance,
-                    _km(fmt, t.track.distanceM),
-                    const Key('tripKm'),
-                  ),
+                  (l.tripDistance, _km(fmt, metres), const Key('tripKm')),
                   (
                     l.tripPhotos,
                     '${t.photos.length}',
@@ -522,6 +569,18 @@ class TripSummaryScreen extends ConsumerWidget {
                   ),
                 ],
               ),
+              if (!recording && !cutShort) ...[
+                const SizedBox(height: KoooiTokens.space3),
+                _ShareTrip(
+                  trackId: trackId,
+                  photos: t.photos,
+                  text: l.tripShareText(
+                    tripClock(end.difference(t.track.startedAt)),
+                    _km(fmt, metres),
+                    '${catches.length}',
+                  ),
+                ),
+              ],
               if (t.photos.isNotEmpty) ...[
                 const SizedBox(height: KoooiTokens.space3),
                 GroupLabel(l.tripPhotos),
@@ -537,7 +596,7 @@ class TripSummaryScreen extends ConsumerWidget {
                     itemBuilder: (context, i) => ClipRRect(
                       borderRadius: BorderRadius.circular(KoooiTokens.radiusMd),
                       child: Image.file(
-                        File(t.photos[i].path),
+                        photoFile(t.photos[i].path),
                         width: 120,
                         height: 120,
                         fit: BoxFit.cover,
@@ -582,6 +641,160 @@ class TripSummaryScreen extends ConsumerWidget {
             ],
           );
         },
+      ),
+    );
+  }
+}
+
+/// A trip the phone cut short: carry on, or save what there is.
+class _InterruptedCard extends ConsumerWidget {
+  const _InterruptedCard({required this.track});
+  final Track track;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    final busy = ref.watch(trackRecorderProvider) != null;
+    return Card(
+      key: const Key('tripInterrupted'),
+      color: KoooiTokens.colorSun100,
+      child: Padding(
+        padding: const EdgeInsetsDirectional.all(KoooiTokens.space4),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          spacing: KoooiTokens.space2,
+          children: [
+            Text(
+              l.tripInterrupted,
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
+            Text(l.tripInterruptedBody),
+            FilledButton(
+              key: const Key('tripFinish'),
+              onPressed: () async {
+                await ref
+                    .read(trackRecorderProvider.notifier)
+                    .finishInterrupted(track);
+                ref.invalidate(tripDetailsProvider(track.id));
+              },
+              child: Text(l.tripFinish),
+            ),
+            // One recording at a time.
+            if (!busy)
+              OutlinedButton(
+                key: const Key('tripResume'),
+                onPressed: () async {
+                  await ref.read(trackRecorderProvider.notifier).resume(track);
+                  if (context.mounted) context.pushReplacement('/trip/live');
+                },
+                child: Text(l.tripResume),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Opens the phone's share sheet (overridden in tests).
+final shareTripProvider =
+    Provider<Future<void> Function(String text, List<String> photos)>(
+      (ref) => (text, photos) async {
+        await SharePlus.instance.share(
+          ShareParams(
+            text: text,
+            files: photos.isEmpty ? null : [for (final p in photos) XFile(p)],
+          ),
+        );
+      },
+    );
+
+/// What to do with a finished trip: a Community post (the text, never the
+/// route) or the phone's share sheet with the photos.
+class _ShareTrip extends ConsumerWidget {
+  const _ShareTrip({
+    required this.trackId,
+    required this.text,
+    required this.photos,
+  });
+  final int trackId;
+  final String text;
+  final List<TripPhoto> photos;
+
+  Future<void> _post(BuildContext context, WidgetRef ref) async {
+    final l = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    if (ref.read(signedInUidProvider) == null) {
+      await context.push('/account');
+      return;
+    }
+    if (!ref.read(liveCommunityProvider)) {
+      messenger.showSnackBar(SnackBar(content: Text(l.communityOff)));
+      return;
+    }
+    final posted = await composeStory(
+      context,
+      ref,
+      text: text,
+      note: l.tripShareNote,
+    );
+    if (posted) {
+      messenger.showSnackBar(SnackBar(content: Text(l.communityStoryPosted)));
+    }
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    // Watched, so they are ready when the button is tapped.
+    ref.watch(liveCommunityProvider);
+    ref.watch(locatedDistrictProvider);
+    return Card(
+      key: const Key('tripShare'),
+      margin: EdgeInsets.zero,
+      child: Padding(
+        padding: const EdgeInsetsDirectional.all(KoooiTokens.space4),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          spacing: KoooiTokens.space2,
+          children: [
+            Text(
+              l.tripShareTitle,
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
+            if (flagOn(ref, 'trip.video'))
+              FilledButton.icon(
+                key: const Key('tripCreateVideo'),
+                style: FilledButton.styleFrom(
+                  backgroundColor: KoooiTokens.colorSun400,
+                  foregroundColor: KoooiTokens.colorNeutral900,
+                ),
+                icon: const Icon(Icons.movie_creation_outlined),
+                label: Text(l.videoCreate),
+                onPressed: () => context.push('/trip/$trackId/video'),
+              ),
+            FilledButton.icon(
+              key: const Key('tripPostCommunity'),
+              icon: const Icon(Icons.forum_outlined),
+              label: Text(l.tripShareCommunity),
+              onPressed: () => _post(context, ref),
+            ),
+            OutlinedButton.icon(
+              key: const Key('tripShareApps'),
+              icon: const Icon(Icons.ios_share_rounded),
+              label: Text(l.tripShareApps),
+              onPressed: () => ref.read(shareTripProvider)(text, [
+                for (final p in photos)
+                  if (photoFile(p.path) case final f when f.existsSync())
+                    f.path,
+              ]),
+            ),
+            Text(
+              l.tripShareIntro,
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
+          ],
+        ),
       ),
     );
   }

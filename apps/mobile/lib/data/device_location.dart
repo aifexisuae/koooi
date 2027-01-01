@@ -56,8 +56,11 @@ class NoDeviceLocation implements DeviceLocation {
 class GeolocatorDeviceLocation implements DeviceLocation {
   const GeolocatorDeviceLocation();
 
-  @override
-  Future<DevicePosition> current() async {
+  /// A last known position older than this is not "here": a boat or car has
+  /// moved on, and its forecast would be for another place.
+  static const maxLastKnownAge = Duration(minutes: 30);
+
+  Future<void> _requireAccess() async {
     if (!await Geolocator.isLocationServiceEnabled()) {
       throw const LocationException(LocationProblem.serviceOff);
     }
@@ -72,6 +75,11 @@ class GeolocatorDeviceLocation implements DeviceLocation {
         permission == LocationPermission.unableToDetermine) {
       throw const LocationException(LocationProblem.denied);
     }
+  }
+
+  @override
+  Future<DevicePosition> current() async {
+    await _requireAccess();
     try {
       final p = await Geolocator.getCurrentPosition(
         locationSettings: defaultTargetPlatform == TargetPlatform.android
@@ -90,7 +98,10 @@ class GeolocatorDeviceLocation implements DeviceLocation {
       return (lat: p.latitude, lng: p.longitude);
     } on Exception {
       final last = await Geolocator.getLastKnownPosition();
-      if (last != null) return (lat: last.latitude, lng: last.longitude);
+      if (last != null &&
+          DateTime.now().difference(last.timestamp) <= maxLastKnownAge) {
+        return (lat: last.latitude, lng: last.longitude);
+      }
       throw const LocationException(LocationProblem.unavailable);
     }
   }
@@ -105,8 +116,9 @@ class GeolocatorDeviceLocation implements DeviceLocation {
     bool background = false,
     String backgroundNotice = '',
   }) async* {
-    // Asks for permission the same way as a one-off read.
-    await current();
+    // Permission only. Waiting for a first position here would give up after
+    // 15 seconds, and GPS far from any mobile signal can need minutes.
+    await _requireAccess();
     final settings = switch (defaultTargetPlatform) {
       TargetPlatform.android => AndroidSettings(
         accuracy: LocationAccuracy.bestForNavigation,
