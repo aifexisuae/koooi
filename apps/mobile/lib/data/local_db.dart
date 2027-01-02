@@ -484,4 +484,9 @@ class LocalDb extends _$LocalDb {
       .insertOnConflictUpdate(
         LocalSettingsCompanion.insert(key: key, value: value),
       );
+
+  /// Forgets every setting whose key starts with [prefix].
+  Future<void> deleteSettings(String prefix) => (delete(
+    localSettings,
+  )..where((t) => t.key.substr(1, prefix.length).equals(prefix))).go();
 }

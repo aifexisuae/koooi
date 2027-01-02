@@ -10,7 +10,9 @@ import 'package:share_plus/share_plus.dart';
 import '../../app/palette.dart';
 import '../../app/providers.dart';
 import '../../data/data_providers.dart';
+import '../../data/expense_drafts.dart';
 import '../../data/gear_api.dart';
+import '../../data/groups_api.dart';
 import '../../data/home_place.dart';
 import '../../design/tokens.g.dart';
 import '../../l10n/generated/app_localizations.dart';
@@ -560,6 +562,8 @@ class _ProfileFormState extends ConsumerState<ProfileForm> {
     setState(() => _busy = true);
     try {
       await ref.read(authRepositoryProvider).deleteAccount();
+      await ref.read(localDbProvider).deleteSettings(groupKeptPrefix);
+      await ref.read(localDbProvider).deleteSettings(expenseDraftPrefix);
       messenger.showSnackBar(SnackBar(content: Text(l.deleteAccountDone)));
       if (mounted) context.go('/today');
     } on DeleteRefused catch (e) {
@@ -851,6 +855,9 @@ class _ProfileFormState extends ConsumerState<ProfileForm> {
               onTap: () async {
                 // This device stops getting the member's pushes first.
                 await ref.read(pushControllerProvider.notifier).forget();
+                // Group pages kept for offline use go; unsent expenses stay
+                // for the next sign-in of the same person.
+                await ref.read(localDbProvider).deleteSettings(groupKeptPrefix);
                 await ref.read(authRepositoryProvider).signOut();
               },
             ),

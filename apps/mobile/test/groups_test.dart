@@ -67,16 +67,19 @@ class FakeGroupsApi implements GroupsApi {
   Future<List<GroupSummary>> myGroups() async => groups;
 
   @override
-  Future<FishingGroup> group(String id) async => FishingGroup(
-    id: id,
-    name: 'Dawn crew',
-    currency: 'AED',
-    archived: archived,
-    myMemberId: 'me',
-    iAmAdmin: admin,
-    members: List.of(members),
-    trips: List.of(trips),
-  );
+  Future<FishingGroup> group(String id) async => gone
+      ? throw const GroupException(GroupProblem.notFound)
+      : FishingGroup(
+          id: id,
+          name: 'Dawn crew',
+          currency: 'AED',
+          archived: archived,
+          myMemberId: 'me',
+          iAmAdmin: admin,
+          members: List.of(members),
+          trips: List.of(trips),
+          splits: splits,
+        );
 
   @override
   Future<String> create({
@@ -156,6 +159,127 @@ class FakeGroupsApi implements GroupsApi {
   @override
   Future<void> cancelTrip(String id, int version) =>
       _change('cancel $id v$version');
+
+  GroupLedger book = const GroupLedger(currency: 'AED', decimals: 2);
+  List<LedgerSummary> mine = const [];
+  ExpenseInput? sentExpense;
+  bool offline = false;
+
+  Future<void> _expense(String call, [ExpenseInput? input]) async {
+    if (offline) throw Exception('no connection');
+    sentExpense = input ?? sentExpense;
+    await _change(call);
+  }
+
+  @override
+  Future<GroupLedger> ledger(String id, {String? tripId}) async => book;
+  @override
+  Future<List<LedgerSummary>> balances(String id) async => mine;
+  @override
+  Future<Map<String, int>> previewSplit(ExpenseInput input) async => {
+    for (final id in input.splits.keys) id: input.amount ~/ input.splits.length,
+  };
+  @override
+  Future<void> addExpense(
+    String id,
+    String? tripId,
+    String clientKey,
+    ExpenseInput input,
+  ) async {
+    keys.add(clientKey);
+    await _expense('expense $tripId ${input.description}', input);
+  }
+
+  @override
+  Future<void> updateExpense(String id, int version, ExpenseInput input) =>
+      _expense('edit $id v$version', input);
+  @override
+  Future<void> deleteExpense(String id, int version) =>
+      _expense('delete $id v$version');
+  @override
+  Future<void> flagExpense(String id, String reason) =>
+      _expense('flag $id $reason');
+  @override
+  Future<void> settleFlag(String flagId, {String? note}) =>
+      _expense('settle $flagId $note');
+
+  @override
+  Future<void> closeLedger(String id, String? tripId, int version) =>
+      _change('close $tripId v$version');
+  @override
+  Future<void> reopenLedger(String id, String? tripId, String reason) =>
+      _change('reopen $tripId $reason');
+  @override
+  Future<void> recordPayment(
+    String itemId,
+    String clientKey, {
+    required int amount,
+    required DateTime paidOn,
+    required PaymentMethod method,
+    String? note,
+  }) async {
+    keys.add(clientKey);
+    await _change('pay $itemId $amount ${method.name} $note');
+  }
+
+  @override
+  Future<void> confirmPayment(String id) => _change('confirm $id');
+  @override
+  Future<void> disputePayment(String id, String reason) =>
+      _change('dispute $id $reason');
+  @override
+  Future<void> cancelPayment(String id) => _change('cancel $id');
+  @override
+  Future<void> reversePayment(String id, String reason) =>
+      _change('reverse $id $reason');
+
+  List<LedgerEvent> events = const [];
+  @override
+  Future<List<LedgerEvent>> history(
+    String id,
+    String? tripId, {
+    int? before,
+  }) async => events;
+
+  List<PastLedger> past = const [];
+  @override
+  Future<List<PastLedger>> pastLedgers() async => past;
+
+  List<TripItem> items = const [];
+  List<SavedSplit> splits = const [];
+  @override
+  Future<void> answerTrip(String id, TripAnswer a, {String? memberId}) =>
+      _change('answer $memberId ${a.name}');
+  @override
+  Future<List<TripItem>> tripItems(String tripId) async => items;
+  @override
+  Future<void> saveTripItem(
+    String tripId, {
+    String? itemId,
+    required String label,
+    String? memberId,
+    bool done = false,
+  }) => _change('item $itemId $label $memberId $done');
+  @override
+  Future<void> deleteTripItem(String tripId, String itemId) =>
+      _change('remove item $itemId');
+  @override
+  Future<void> saveSplit(
+    String id,
+    String name,
+    SplitMethod method,
+    Map<String, int> s,
+  ) async {
+    await _change('split $name ${method.name}');
+    splits = [(id: 's1', name: name, method: method, splits: s)];
+  }
+
+  @override
+  Future<void> deleteSplit(String id, String splitId) =>
+      _change('remove split $splitId');
+
+  /// The server no longer opens the group for me.
+  bool gone = false;
 }
 
 const _user = AuthUser(id: 'u1', email: 'a@example.test');

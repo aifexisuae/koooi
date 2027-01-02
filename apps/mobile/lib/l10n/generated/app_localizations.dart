@@ -4857,6 +4857,984 @@ abstract class AppLocalizations {
   /// **'Check what you entered and try again.'**
   String get groupsErrorInvalid;
 
+  /// No description provided for @spendTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Expenses'**
+  String get spendTitle;
+
+  /// No description provided for @spendGeneral.
+  ///
+  /// In en, this message translates to:
+  /// **'General expenses'**
+  String get spendGeneral;
+
+  /// No description provided for @spendGeneralBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Costs that don\'t belong to one trip'**
+  String get spendGeneralBody;
+
+  /// No description provided for @spendAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add an expense'**
+  String get spendAdd;
+
+  /// No description provided for @spendEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit expense'**
+  String get spendEdit;
+
+  /// No description provided for @spendEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No expenses yet'**
+  String get spendEmpty;
+
+  /// No description provided for @spendEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Add what someone paid, and Koooi works out who owes whom.'**
+  String get spendEmptyBody;
+
+  /// No description provided for @spendTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total spent'**
+  String get spendTotal;
+
+  /// No description provided for @spendMyShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Your share'**
+  String get spendMyShare;
+
+  /// No description provided for @spendYouGet.
+  ///
+  /// In en, this message translates to:
+  /// **'You get back {amount}'**
+  String spendYouGet(String amount);
+
+  /// No description provided for @spendYouOwe.
+  ///
+  /// In en, this message translates to:
+  /// **'You owe {amount}'**
+  String spendYouOwe(String amount);
+
+  /// No description provided for @spendEven.
+  ///
+  /// In en, this message translates to:
+  /// **'You are settled up'**
+  String get spendEven;
+
+  /// No description provided for @spendGets.
+  ///
+  /// In en, this message translates to:
+  /// **'gets back {amount}'**
+  String spendGets(String amount);
+
+  /// No description provided for @spendOwes.
+  ///
+  /// In en, this message translates to:
+  /// **'owes {amount}'**
+  String spendOwes(String amount);
+
+  /// No description provided for @spendIsEven.
+  ///
+  /// In en, this message translates to:
+  /// **'settled up'**
+  String get spendIsEven;
+
+  /// No description provided for @spendBalances.
+  ///
+  /// In en, this message translates to:
+  /// **'Balances'**
+  String get spendBalances;
+
+  /// No description provided for @spendPaidShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid {paid}, share {share}'**
+  String spendPaidShare(String paid, String share);
+
+  /// No description provided for @spendPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Who pays whom'**
+  String get spendPlan;
+
+  /// No description provided for @spendPlanWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'These are the fewest payments that settle everything, so you may pay someone you never borrowed from. They can change until all expenses are in.'**
+  String get spendPlanWhy;
+
+  /// No description provided for @spendPlanWhyLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'These payments settle everything. With this many people there may be a shorter way. They can change until all expenses are in.'**
+  String get spendPlanWhyLarge;
+
+  /// No description provided for @spendPays.
+  ///
+  /// In en, this message translates to:
+  /// **'{from} pays {to}'**
+  String spendPays(String from, String to);
+
+  /// No description provided for @spendYouPay.
+  ///
+  /// In en, this message translates to:
+  /// **'You pay {to}'**
+  String spendYouPay(String to);
+
+  /// No description provided for @spendPaysYou.
+  ///
+  /// In en, this message translates to:
+  /// **'{from} pays you'**
+  String spendPaysYou(String from);
+
+  /// No description provided for @spendEachShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Each person\'s share'**
+  String get spendEachShare;
+
+  /// No description provided for @spendClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close the expenses'**
+  String get spendClose;
+
+  /// No description provided for @spendCloseAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Close these expenses?'**
+  String get spendCloseAsk;
+
+  /// No description provided for @spendClosePayments.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Nobody has to pay anything.} =1{One payment settles everything.} other{{count} payments settle everything.}}'**
+  String spendClosePayments(int count);
+
+  /// No description provided for @spendCloseBody.
+  ///
+  /// In en, this message translates to:
+  /// **'After this nobody can add or change expenses. The organiser or an admin can reopen them.'**
+  String get spendCloseBody;
+
+  /// No description provided for @spendCloseBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'First settle every disagreement and answer every payment that is waiting.'**
+  String get spendCloseBlocked;
+
+  /// No description provided for @spendReopen.
+  ///
+  /// In en, this message translates to:
+  /// **'Reopen the expenses'**
+  String get spendReopen;
+
+  /// No description provided for @spendReopenBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmed payments stay and count. Who pays whom is worked out again when you close.'**
+  String get spendReopenBody;
+
+  /// No description provided for @spendReopenReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Why?'**
+  String get spendReopenReason;
+
+  /// No description provided for @spendSettled.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone is settled up.'**
+  String get spendSettled;
+
+  /// No description provided for @spendLeftGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'You left this group. You only see your own part.'**
+  String get spendLeftGroup;
+
+  /// No description provided for @spendPastTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Money open in groups you left'**
+  String get spendPastTitle;
+
+  /// No description provided for @spendPlanKept.
+  ///
+  /// In en, this message translates to:
+  /// **'These are the fewest payments that settle everything, so you may pay someone you never borrowed from.'**
+  String get spendPlanKept;
+
+  /// No description provided for @spendPlanKeptLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'These payments settle everything. With this many people there may be a shorter way.'**
+  String get spendPlanKeptLarge;
+
+  /// No description provided for @spendPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid'**
+  String get spendPaid;
+
+  /// No description provided for @spendPaidPart.
+  ///
+  /// In en, this message translates to:
+  /// **'paid {amount}'**
+  String spendPaidPart(String amount);
+
+  /// No description provided for @spendPendingPart.
+  ///
+  /// In en, this message translates to:
+  /// **'waiting {amount}'**
+  String spendPendingPart(String amount);
+
+  /// No description provided for @spendLeftPart.
+  ///
+  /// In en, this message translates to:
+  /// **'left {amount}'**
+  String spendLeftPart(String amount);
+
+  /// No description provided for @spendRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to record a payment'**
+  String get spendRecord;
+
+  /// No description provided for @spendRecordTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Record a payment'**
+  String get spendRecordTitle;
+
+  /// No description provided for @spendRecordWaits.
+  ///
+  /// In en, this message translates to:
+  /// **'The person who receives it confirms it. Until then it doesn\'t count.'**
+  String get spendRecordWaits;
+
+  /// No description provided for @spendRecordCounts.
+  ///
+  /// In en, this message translates to:
+  /// **'This counts straight away.'**
+  String get spendRecordCounts;
+
+  /// No description provided for @spendTooMuch.
+  ///
+  /// In en, this message translates to:
+  /// **'At most {amount} is left to pay.'**
+  String spendTooMuch(String amount);
+
+  /// No description provided for @spendHow.
+  ///
+  /// In en, this message translates to:
+  /// **'How'**
+  String get spendHow;
+
+  /// No description provided for @spendPayNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Note or reference (optional)'**
+  String get spendPayNote;
+
+  /// No description provided for @spendCash.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash'**
+  String get spendCash;
+
+  /// No description provided for @spendBank.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank transfer'**
+  String get spendBank;
+
+  /// No description provided for @spendApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment app'**
+  String get spendApp;
+
+  /// No description provided for @spendOtherWay.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get spendOtherWay;
+
+  /// No description provided for @spendRecorded.
+  ///
+  /// In en, this message translates to:
+  /// **'Recorded payments'**
+  String get spendRecorded;
+
+  /// No description provided for @spendStPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for confirmation'**
+  String get spendStPending;
+
+  /// No description provided for @spendStConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmed'**
+  String get spendStConfirmed;
+
+  /// No description provided for @spendStDisputed.
+  ///
+  /// In en, this message translates to:
+  /// **'Not received'**
+  String get spendStDisputed;
+
+  /// No description provided for @spendStCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Taken back'**
+  String get spendStCancelled;
+
+  /// No description provided for @spendStReversed.
+  ///
+  /// In en, this message translates to:
+  /// **'Reversed'**
+  String get spendStReversed;
+
+  /// No description provided for @spendPaySays.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} says they paid you {amount}.'**
+  String spendPaySays(String name, String amount);
+
+  /// No description provided for @spendPaySaysTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Did {to} get {amount} from {from}?'**
+  String spendPaySaysTo(String from, String amount, String to);
+
+  /// No description provided for @spendPayAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer'**
+  String get spendPayAnswer;
+
+  /// No description provided for @spendPayGotIt.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, it was received'**
+  String get spendPayGotIt;
+
+  /// No description provided for @spendPayNotGot.
+  ///
+  /// In en, this message translates to:
+  /// **'No, not received'**
+  String get spendPayNotGot;
+
+  /// No description provided for @spendPayNotGotBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The payer sees your reason. You can still confirm it if the money arrives.'**
+  String get spendPayNotGotBody;
+
+  /// No description provided for @spendPayReverse.
+  ///
+  /// In en, this message translates to:
+  /// **'Reverse the confirmation'**
+  String get spendPayReverse;
+
+  /// No description provided for @spendPayReverseBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The amount is owed again. Everyone sees the reason in the history.'**
+  String get spendPayReverseBody;
+
+  /// No description provided for @spendPayCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Take it back'**
+  String get spendPayCancel;
+
+  /// No description provided for @spendPayReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason: {reason}'**
+  String spendPayReason(String reason);
+
+  /// No description provided for @spendHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get spendHistory;
+
+  /// No description provided for @spendHistoryMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Show older'**
+  String get spendHistoryMore;
+
+  /// No description provided for @spendHiAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Expense added'**
+  String get spendHiAdded;
+
+  /// No description provided for @spendHiChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Expense changed'**
+  String get spendHiChanged;
+
+  /// No description provided for @spendHiDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Expense deleted'**
+  String get spendHiDeleted;
+
+  /// No description provided for @spendHiFlag.
+  ///
+  /// In en, this message translates to:
+  /// **'Disagreement raised'**
+  String get spendHiFlag;
+
+  /// No description provided for @spendHiFlagDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Disagreement settled'**
+  String get spendHiFlagDone;
+
+  /// No description provided for @spendHiClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Expenses closed'**
+  String get spendHiClosed;
+
+  /// No description provided for @spendHiReopened.
+  ///
+  /// In en, this message translates to:
+  /// **'Expenses reopened'**
+  String get spendHiReopened;
+
+  /// No description provided for @spendHiPayRecorded.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment recorded'**
+  String get spendHiPayRecorded;
+
+  /// No description provided for @spendHiPayConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment confirmed'**
+  String get spendHiPayConfirmed;
+
+  /// No description provided for @spendHiPayDisputed.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment not received'**
+  String get spendHiPayDisputed;
+
+  /// No description provided for @spendHiPayCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment taken back'**
+  String get spendHiPayCancelled;
+
+  /// No description provided for @spendHiPayReversed.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmation reversed'**
+  String get spendHiPayReversed;
+
+  /// No description provided for @spendMeet.
+  ///
+  /// In en, this message translates to:
+  /// **'Meeting point'**
+  String get spendMeet;
+
+  /// No description provided for @spendMeetField.
+  ///
+  /// In en, this message translates to:
+  /// **'Meeting point (optional)'**
+  String get spendMeetField;
+
+  /// No description provided for @spendMeetHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Only this group sees it.'**
+  String get spendMeetHint;
+
+  /// No description provided for @spendComing.
+  ///
+  /// In en, this message translates to:
+  /// **'Who is coming'**
+  String get spendComing;
+
+  /// No description provided for @spendComingYou.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you coming?'**
+  String get spendComingYou;
+
+  /// No description provided for @spendGoing.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming'**
+  String get spendGoing;
+
+  /// No description provided for @spendMaybe.
+  ///
+  /// In en, this message translates to:
+  /// **'Maybe'**
+  String get spendMaybe;
+
+  /// No description provided for @spendDeclined.
+  ///
+  /// In en, this message translates to:
+  /// **'Not coming'**
+  String get spendDeclined;
+
+  /// No description provided for @spendNoAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'No answer yet'**
+  String get spendNoAnswer;
+
+  /// No description provided for @spendAnswerFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer for friends without an account'**
+  String get spendAnswerFor;
+
+  /// No description provided for @spendBring.
+  ///
+  /// In en, this message translates to:
+  /// **'What to bring'**
+  String get spendBring;
+
+  /// No description provided for @spendBringAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add something to bring'**
+  String get spendBringAdd;
+
+  /// No description provided for @spendBringWhat.
+  ///
+  /// In en, this message translates to:
+  /// **'What'**
+  String get spendBringWhat;
+
+  /// No description provided for @spendBringWho.
+  ///
+  /// In en, this message translates to:
+  /// **'Who brings it?'**
+  String get spendBringWho;
+
+  /// No description provided for @spendBringNobody.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody yet'**
+  String get spendBringNobody;
+
+  /// No description provided for @spendSplitSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save this split'**
+  String get spendSplitSave;
+
+  /// No description provided for @spendSplitName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name, like “boat owner double”'**
+  String get spendSplitName;
+
+  /// No description provided for @spendSplitSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved splits'**
+  String get spendSplitSaved;
+
+  /// No description provided for @spendSplitDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete the saved split “{name}”?'**
+  String spendSplitDelete(String name);
+
+  /// No description provided for @spendSplitDeleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Expenses already added don\'t change.'**
+  String get spendSplitDeleteBody;
+
+  /// No description provided for @spendSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search expenses'**
+  String get spendSearch;
+
+  /// No description provided for @spendSearchNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing found.'**
+  String get spendSearchNone;
+
+  /// No description provided for @spendExport.
+  ///
+  /// In en, this message translates to:
+  /// **'Export as a spreadsheet'**
+  String get spendExport;
+
+  /// No description provided for @spendList.
+  ///
+  /// In en, this message translates to:
+  /// **'All expenses'**
+  String get spendList;
+
+  /// No description provided for @spendNewest.
+  ///
+  /// In en, this message translates to:
+  /// **'Showing the newest {count} expenses. Balances include all of them.'**
+  String spendNewest(int count);
+
+  /// No description provided for @spendPaidBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid by {names}'**
+  String spendPaidBy(String names);
+
+  /// No description provided for @spendBackTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Money back to {names}'**
+  String spendBackTo(String names);
+
+  /// No description provided for @spendOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection. This is the last copy on your phone.'**
+  String get spendOffline;
+
+  /// No description provided for @spendClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'These expenses are closed.'**
+  String get spendClosed;
+
+  /// No description provided for @spendWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting to send'**
+  String get spendWaiting;
+
+  /// No description provided for @spendWaitingBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved on this phone. Not in the balances yet.'**
+  String get spendWaitingBody;
+
+  /// No description provided for @spendRefused.
+  ///
+  /// In en, this message translates to:
+  /// **'Not added: {reason}'**
+  String spendRefused(String reason);
+
+  /// No description provided for @spendKept.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection. Saved on this phone and sent later.'**
+  String get spendKept;
+
+  /// No description provided for @spendKindExpense.
+  ///
+  /// In en, this message translates to:
+  /// **'Expense'**
+  String get spendKindExpense;
+
+  /// No description provided for @spendKindRefund.
+  ///
+  /// In en, this message translates to:
+  /// **'Money back'**
+  String get spendKindRefund;
+
+  /// No description provided for @spendWhat.
+  ///
+  /// In en, this message translates to:
+  /// **'What for'**
+  String get spendWhat;
+
+  /// No description provided for @spendWhatNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Say what it was for.'**
+  String get spendWhatNeeded;
+
+  /// No description provided for @spendAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount ({currency})'**
+  String spendAmount(String currency);
+
+  /// No description provided for @spendAmountBad.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an amount like {example}.'**
+  String spendAmountBad(String example);
+
+  /// No description provided for @spendDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get spendDate;
+
+  /// No description provided for @spendCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get spendCategory;
+
+  /// No description provided for @spendCatBoat.
+  ///
+  /// In en, this message translates to:
+  /// **'Boat'**
+  String get spendCatBoat;
+
+  /// No description provided for @spendCatFuel.
+  ///
+  /// In en, this message translates to:
+  /// **'Fuel'**
+  String get spendCatFuel;
+
+  /// No description provided for @spendCatBait.
+  ///
+  /// In en, this message translates to:
+  /// **'Bait'**
+  String get spendCatBait;
+
+  /// No description provided for @spendCatTackle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tackle'**
+  String get spendCatTackle;
+
+  /// No description provided for @spendCatFood.
+  ///
+  /// In en, this message translates to:
+  /// **'Food and drink'**
+  String get spendCatFood;
+
+  /// No description provided for @spendCatIce.
+  ///
+  /// In en, this message translates to:
+  /// **'Ice'**
+  String get spendCatIce;
+
+  /// No description provided for @spendCatTransport.
+  ///
+  /// In en, this message translates to:
+  /// **'Transport'**
+  String get spendCatTransport;
+
+  /// No description provided for @spendCatStay.
+  ///
+  /// In en, this message translates to:
+  /// **'Stay'**
+  String get spendCatStay;
+
+  /// No description provided for @spendCatPermits.
+  ///
+  /// In en, this message translates to:
+  /// **'Permits'**
+  String get spendCatPermits;
+
+  /// No description provided for @spendCatOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get spendCatOther;
+
+  /// No description provided for @spendWhoPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Who paid'**
+  String get spendWhoPaid;
+
+  /// No description provided for @spendWhoGot.
+  ///
+  /// In en, this message translates to:
+  /// **'Who got the money back'**
+  String get spendWhoGot;
+
+  /// No description provided for @spendSeveral.
+  ///
+  /// In en, this message translates to:
+  /// **'Several people'**
+  String get spendSeveral;
+
+  /// No description provided for @spendPayersBad.
+  ///
+  /// In en, this message translates to:
+  /// **'What people paid must add up to the amount.'**
+  String get spendPayersBad;
+
+  /// No description provided for @spendSplit.
+  ///
+  /// In en, this message translates to:
+  /// **'How to share it'**
+  String get spendSplit;
+
+  /// No description provided for @spendEqual.
+  ///
+  /// In en, this message translates to:
+  /// **'Equally'**
+  String get spendEqual;
+
+  /// No description provided for @spendExact.
+  ///
+  /// In en, this message translates to:
+  /// **'Amounts'**
+  String get spendExact;
+
+  /// No description provided for @spendPercent.
+  ///
+  /// In en, this message translates to:
+  /// **'Percent'**
+  String get spendPercent;
+
+  /// No description provided for @spendShares.
+  ///
+  /// In en, this message translates to:
+  /// **'Parts'**
+  String get spendShares;
+
+  /// No description provided for @spendSplitBadExact.
+  ///
+  /// In en, this message translates to:
+  /// **'The amounts must add up to the total. Left: {amount}'**
+  String spendSplitBadExact(String amount);
+
+  /// No description provided for @spendSplitBadPercent.
+  ///
+  /// In en, this message translates to:
+  /// **'The percentages must add up to 100.'**
+  String get spendSplitBadPercent;
+
+  /// No description provided for @spendSplitBadShares.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a whole number of parts for each person.'**
+  String get spendSplitBadShares;
+
+  /// No description provided for @spendNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Note (optional)'**
+  String get spendNote;
+
+  /// No description provided for @spendAddedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Added by {name}'**
+  String spendAddedBy(String name);
+
+  /// No description provided for @spendDeleteAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this expense?'**
+  String get spendDeleteAsk;
+
+  /// No description provided for @spendDeleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The balances change for everyone it includes.'**
+  String get spendDeleteBody;
+
+  /// No description provided for @spendFlag.
+  ///
+  /// In en, this message translates to:
+  /// **'This is not right'**
+  String get spendFlag;
+
+  /// No description provided for @spendFlagBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone will see your reason. The expenses can\'t be closed until it is settled.'**
+  String get spendFlagBody;
+
+  /// No description provided for @spendFlagReason.
+  ///
+  /// In en, this message translates to:
+  /// **'What is wrong?'**
+  String get spendFlagReason;
+
+  /// No description provided for @spendFlagSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get spendFlagSend;
+
+  /// No description provided for @spendFlagBy.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} disagrees: {reason}'**
+  String spendFlagBy(String name, String reason);
+
+  /// No description provided for @spendFlagged.
+  ///
+  /// In en, this message translates to:
+  /// **'Someone disagrees'**
+  String get spendFlagged;
+
+  /// No description provided for @spendFlagTakeBack.
+  ///
+  /// In en, this message translates to:
+  /// **'It\'s fine now'**
+  String get spendFlagTakeBack;
+
+  /// No description provided for @spendFlagSettle.
+  ///
+  /// In en, this message translates to:
+  /// **'Settle'**
+  String get spendFlagSettle;
+
+  /// No description provided for @spendFlagSettleReason.
+  ///
+  /// In en, this message translates to:
+  /// **'How was it settled?'**
+  String get spendFlagSettleReason;
+
+  /// No description provided for @spendReasonShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Write at least 3 characters.'**
+  String get spendReasonShort;
+
+  /// No description provided for @spendLeaveOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'You still have money to settle in this group.'**
+  String get spendLeaveOpen;
+
+  /// No description provided for @spendTripLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'This person has expenses on the trip and can\'t be taken off it.'**
+  String get spendTripLeft;
+
+  /// No description provided for @spendErrorChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Someone else just changed this. Here is the latest version.'**
+  String get spendErrorChanged;
+
+  /// No description provided for @spendNoCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Koooi only keeps the count. Pay each other outside the app.'**
+  String get spendNoCard;
+
   /// No description provided for @gearTitle.
   ///
   /// In en, this message translates to:

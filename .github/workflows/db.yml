@@ -50,6 +50,8 @@ jobs:
         run: bash supabase/tests/race/redeem_race.sh
       - name: Concurrent orders (50 buyers, 5 in stock, five successes)
         run: bash supabase/tests/race/order_race.sh
+      - name: Concurrent group expenses (6 people, sent twice, nothing lost or doubled)
+        run: bash supabase/tests/race/group_expense_race.sh
       - name: Generated types match the migrations
         run: npm run contracts:check
       - name: Backup and restore rehearsal (T18)

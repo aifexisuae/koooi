@@ -58,6 +58,7 @@ Future<void> main() async {
   GroupsApi? groups;
   ShopsApi? shops;
   OrdersApi? orders;
+  final db = LocalDb();
   EventsApi? events;
   FishIdApi? fishId;
   GearApi? gear;
@@ -77,7 +78,7 @@ Future<void> main() async {
     articles = SupabaseArticlesApi(Supabase.instance.client);
     notifications = SupabaseNotificationsApi(Supabase.instance.client);
     support = SupabaseSupportApi(Supabase.instance.client);
-    groups = SupabaseGroupsApi(Supabase.instance.client);
+    groups = SupabaseGroupsApi(Supabase.instance.client, db);
     shops = SupabaseShopsApi(Supabase.instance.client);
     orders = SupabaseOrdersApi(Supabase.instance.client);
     events = SupabaseEventsApi(Supabase.instance.client);
@@ -96,7 +97,7 @@ Future<void> main() async {
   runApp(
     ProviderScope(
       overrides: [
-        localDbProvider.overrideWithValue(LocalDb()),
+        localDbProvider.overrideWithValue(db),
         authRepositoryProvider.overrideWithValue(auth),
         diaryApiProvider.overrideWithValue(diary),
         conditionsApiProvider.overrideWithValue(conditions),

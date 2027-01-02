@@ -3,6 +3,8 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/providers.dart';
+import '../../data/data_providers.dart';
+import '../../data/expense_drafts.dart';
 import '../../data/groups_api.dart';
 import '../../design/tokens.g.dart';
 import '../../l10n/generated/app_localizations.dart';
@@ -12,6 +14,7 @@ import 'group_trip_form.dart';
 import 'group_ui.dart';
 import 'groups_screen.dart';
 import 'invite_sheet.dart';
+import 'ledger_screen.dart' show canEditTrip, myNetText;
 import 'trip_zone.dart';
 
 /// One private group: its trips, its people and what I may do with them.
@@ -25,6 +28,7 @@ class GroupScreen extends ConsumerStatefulWidget {
 
 class _GroupScreenState extends ConsumerState<GroupScreen> {
   FishingGroup? _group;
+  List<LedgerSummary> _balances = const [];
   Object? _error;
   bool _busy = false;
 
@@ -43,10 +47,19 @@ class _GroupScreenState extends ConsumerState<GroupScreen> {
       return;
     }
     try {
+      final on = (await ref.read(enabledFlagsProvider.future))
+          .contains(expensesFlag);
+      if (on) {
+        await ref.read(expenseDraftsProvider).send(api, widget.groupId);
+      }
       final g = await api.group(widget.groupId);
+      final balances = on
+          ? await api.balances(widget.groupId)
+          : const <LedgerSummary>[];
       if (mounted) {
         setState(() {
           _group = g;
+          _balances = balances;
           _error = null;
         });
       }
@@ -109,7 +122,10 @@ class _GroupScreenState extends ConsumerState<GroupScreen> {
     if (!await groupConfirm(
       context,
       title: l.groupsLeaveAsk,
-      body: l.groupsLeaveBody,
+      body: [
+        if (_balances.any((b) => b.myNet != 0)) l.spendLeaveOpen,
+        l.groupsLeaveBody,
+      ].join('\n\n'),
       yes: l.groupsLeave,
     )) {
       return;
@@ -254,15 +270,26 @@ class _GroupScreenState extends ConsumerState<GroupScreen> {
     );
   }
 
+  Future<void> _open(String path) async {
+    await context.push(path);
+    if (mounted) await _load();
+  }
+
+  /// "You owe AED 12.50" for one ledger, or null without expenses.
+  String? _myBalance(AppLocalizations l, String? tripId) {
+    final b = _balances.where((b) => b.tripId == tripId).firstOrNull;
+    return b == null
+        ? null
+        : myNetText(context, l, b.myNet, b.currency, b.decimals);
+  }
+
   Widget _tripTile(AppLocalizations l, FishingGroup g, GroupTrip t) {
     final fmt = Fmt(context);
     final organiser = g.members.where((m) => m.id == t.organiserId).firstOrNull;
     final away =
         tripZoneOffset(t.timeZone) != ref.watch(phoneUtcOffsetProvider);
-    final canEdit =
-        !t.cancelled &&
-        !g.archived &&
-        (g.iAmAdmin || t.organiserId == g.myMemberId);
+    final canEdit = canEditTrip(g, t);
+    final expenses = expensesOn(ref);
     final when = [
       fmt.dateTime(tripLocal(t.startsAt, t.timeZone)),
       if (t.endsAt != null) fmt.dateTime(tripLocal(t.endsAt!, t.timeZone)),
@@ -277,9 +304,15 @@ class _GroupScreenState extends ConsumerState<GroupScreen> {
         away ? '$when (${tripZoneLabel(t.timeZone)})' : when,
         l.groupsMemberCount(t.memberIds.length),
         if (organiser != null) l.groupsTripBy(memberName(l, organiser)),
+        ?_myBalance(l, t.id),
       ].join('\n'),
-      trailing: canEdit ? null : const SizedBox.shrink(),
-      onTap: canEdit ? () => _edit(GroupTripForm(group: g, trip: t)) : null,
+      trailing: canEdit || expenses ? null : const SizedBox.shrink(),
+      // With expenses on, a trip opens its own page; editing moves there.
+      onTap: expenses
+          ? () => _open('/groups/${g.id}/trips/${t.id}')
+          : canEdit
+          ? () => _edit(GroupTripForm(group: g, trip: t))
+          : null,
     );
   }
 
@@ -395,6 +428,21 @@ class _GroupScreenState extends ConsumerState<GroupScreen> {
               heading(l.groupsPastTrips),
               GroupedList(
                 children: [for (final t in earlierTrips) _tripTile(l, g, t)],
+              ),
+            ],
+            if (expensesOn(ref)) ...[
+              const SizedBox(height: KoooiTokens.space4),
+              GroupedList(
+                children: [
+                  GroupedTile(
+                    key: const Key('generalExpenses'),
+                    icon: Icons.receipt_long_outlined,
+                    tone: TileTone.leaf,
+                    title: l.spendGeneral,
+                    subtitle: _myBalance(l, null) ?? l.spendGeneralBody,
+                    onTap: () => _open('/groups/${g.id}/expenses'),
+                  ),
+                ],
               ),
             ],
             heading('${l.groupsPeople} · ${people.length}'),
