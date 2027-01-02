@@ -943,16 +943,62 @@ isOneToOne: false
       referencedColumns: ["group_id","id"]
     }
                   ]
-                },"group_trip_members": {
+                },"group_split_presets": {
                   Row: {
-                    "added_at": string,"group_id": string,"member_id": string,"trip_id": string
+                    "created_at": string,"group_id": string,"id": string,"method": string,"name": string,"splits": NonNullable<Json>
                   }
                   ComputedFields: never
                   Insert: {
-                    "added_at"?: string,"group_id": string,"member_id": string,"trip_id": string
+                    "created_at"?: string,"group_id": string,"id"?: string,"method": string,"name": string,"splits": NonNullable<Json>
                   }
                   Update: {
-                    "added_at"?: string,"group_id"?: string,"member_id"?: string,"trip_id"?: string
+                    "created_at"?: string,"group_id"?: string,"id"?: string,"method"?: string,"name"?: string,"splits"?: NonNullable<Json>
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "group_split_presets_group_id_fkey"
+      columns: ["group_id"]
+isOneToOne: false
+      referencedRelation: "fishing_groups"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"group_trip_items": {
+                  Row: {
+                    "created_at": string,"done": boolean,"group_id": string,"id": string,"label": string,"member_id": string | null,"trip_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"done"?: boolean,"group_id": string,"id"?: string,"label": string,"member_id"?: string | null,"trip_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"done"?: boolean,"group_id"?: string,"id"?: string,"label"?: string,"member_id"?: string | null,"trip_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "group_trip_items_group_id_member_id_fkey"
+      columns: ["group_id","member_id"]
+isOneToOne: false
+      referencedRelation: "fishing_group_members"
+      referencedColumns: ["group_id","id"]
+    },{
+      foreignKeyName: "group_trip_items_group_id_trip_id_fkey"
+      columns: ["group_id","trip_id"]
+isOneToOne: false
+      referencedRelation: "group_trips"
+      referencedColumns: ["group_id","id"]
+    }
+                  ]
+                },"group_trip_members": {
+                  Row: {
+                    "added_at": string,"answer": string | null,"group_id": string,"member_id": string,"trip_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "added_at"?: string,"answer"?: string | null,"group_id": string,"member_id": string,"trip_id": string
+                  }
+                  Update: {
+                    "added_at"?: string,"answer"?: string | null,"group_id"?: string,"member_id"?: string,"trip_id"?: string
                   }
                   Relationships: [
                     {
@@ -971,14 +1017,14 @@ isOneToOne: false
                   ]
                 },"group_trips": {
                   Row: {
-                    "client_key": string,"created_at": string,"ends_at": string | null,"group_id": string,"id": string,"name": string,"organiser_id": string,"starts_at": string,"state": string,"time_zone": string,"updated_at": string,"version": number
+                    "client_key": string,"created_at": string,"ends_at": string | null,"group_id": string,"id": string,"meeting_point": string | null,"name": string,"notes": string | null,"organiser_id": string,"starts_at": string,"state": string,"time_zone": string,"updated_at": string,"version": number
                   }
                   ComputedFields: never
                   Insert: {
-                    "client_key": string,"created_at"?: string,"ends_at"?: string | null,"group_id": string,"id"?: string,"name": string,"organiser_id": string,"starts_at": string,"state"?: string,"time_zone": string,"updated_at"?: string,"version"?: number
+                    "client_key": string,"created_at"?: string,"ends_at"?: string | null,"group_id": string,"id"?: string,"meeting_point"?: string | null,"name": string,"notes"?: string | null,"organiser_id": string,"starts_at": string,"state"?: string,"time_zone": string,"updated_at"?: string,"version"?: number
                   }
                   Update: {
-                    "client_key"?: string,"created_at"?: string,"ends_at"?: string | null,"group_id"?: string,"id"?: string,"name"?: string,"organiser_id"?: string,"starts_at"?: string,"state"?: string,"time_zone"?: string,"updated_at"?: string,"version"?: number
+                    "client_key"?: string,"created_at"?: string,"ends_at"?: string | null,"group_id"?: string,"id"?: string,"meeting_point"?: string | null,"name"?: string,"notes"?: string | null,"organiser_id"?: string,"starts_at"?: string,"state"?: string,"time_zone"?: string,"updated_at"?: string,"version"?: number
                   }
                   Relationships: [
                     {
@@ -2021,6 +2067,9 @@ isOneToOne: false
               "calls_today": number,"cost_per_call_minor": number,"day_limit_minor": number,"display_name": string,"enabled": boolean,"key": string,"month_limit_minor": number,"spent_month_minor": number,"spent_today_minor": number
             }[]
                            },
+"answer_group_trip":
+{ Args: { "p_answer": string,"p_member"?: string,"p_trip": string }; Returns: undefined
+                           },
 "appeal_moderation":
 { Args: { "p_action_id": string,"p_body": string }; Returns: string
                            },
@@ -2121,7 +2170,7 @@ isOneToOne: false
 { Args: { "p_client_key": string,"p_data": Json,"p_group": string,"p_trip": string }; Returns: string
                            },
 "create_group_trip":
-{ Args: { "p_client_key": string,"p_ends_at": string,"p_group": string,"p_members": (string)[],"p_name": string,"p_starts_at": string,"p_time_zone": string }; Returns: string
+{ Args: { "p_client_key": string,"p_ends_at": string,"p_group": string,"p_meeting_point"?: string,"p_members": (string)[],"p_name": string,"p_notes"?: string,"p_starts_at": string,"p_time_zone": string }; Returns: string
                            },
 "create_shop_invite":
 { Args: { "p_role": string,"p_shop": string }; Returns: string
@@ -2143,6 +2192,12 @@ isOneToOne: false
                            },
 "delete_group_expense":
 { Args: { "p_expense": string,"p_version": number }; Returns: undefined
+                           },
+"delete_group_split":
+{ Args: { "p_group": string,"p_split": string }; Returns: undefined
+                           },
+"delete_group_trip_item":
+{ Args: { "p_item": string,"p_trip": string }; Returns: undefined
                            },
 "delete_post":
 { Args: { "p_id": string }; Returns: undefined
@@ -2237,6 +2292,11 @@ isOneToOne: false
                            },
 "get_group_ledger":
 { Args: { "p_group": string,"p_trip"?: string }; Returns: Json
+                           },
+"get_group_trip_items":
+{ Args: { "p_trip": string }; Returns: {
+              "done": boolean,"id": string,"label": string,"member_id": string
+            }[]
                            },
 "get_shared_catch":
 { Args: { "p_locale"?: string,"p_token": string }; Returns: {
@@ -2583,6 +2643,12 @@ isOneToOne: false
 "save_gear_maintenance":
 { Args: { "p_gear_item_id": string,"p_id"?: string,"p_interval_days"?: number,"p_interval_sessions"?: number,"p_notes"?: string,"p_task": string }; Returns: string
                            },
+"save_group_split":
+{ Args: { "p_group": string,"p_method": string,"p_name": string,"p_splits": Json }; Returns: string
+                           },
+"save_group_trip_item":
+{ Args: { "p_done": boolean,"p_item": string,"p_label": string,"p_member": string,"p_trip": string }; Returns: string
+                           },
 "save_offer":
 { Args: { "p_claim_days"?: number,"p_ends_at": string,"p_fulfilment": string,"p_max_claims": number,"p_offer": string,"p_original_price": number,"p_price": number,"p_shop": string,"p_sponsored": boolean,"p_starts_at": string,"p_stock": string,"p_texts": Json }; Returns: string
                            },
@@ -2736,7 +2802,7 @@ isOneToOne: false
 { Args: { "p_data": Json,"p_expense": string,"p_version": number }; Returns: number
                            },
 "update_group_trip":
-{ Args: { "p_ends_at": string,"p_members": (string)[],"p_name": string,"p_starts_at": string,"p_time_zone": string,"p_trip": string,"p_version": number }; Returns: number
+{ Args: { "p_ends_at": string,"p_meeting_point"?: string,"p_members": (string)[],"p_name": string,"p_notes"?: string,"p_starts_at": string,"p_time_zone": string,"p_trip": string,"p_version": number }; Returns: number
                            },
 "update_shop":
 { Args: { "p_about": string,"p_address": string,"p_delivery": boolean,"p_hours": string,"p_name": string,"p_phone": string,"p_pickup": boolean,"p_region_code": string,"p_shop": string }; Returns: undefined
