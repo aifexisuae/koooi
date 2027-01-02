@@ -3036,6 +3036,77 @@ class AppLocalizationsHi extends AppLocalizations {
   String get spendHiPayReversed => 'पुष्टि रद्द हुई';
 
   @override
+  String get spendMeet => 'मिलने की जगह';
+
+  @override
+  String get spendMeetField => 'मिलने की जगह (ज़रूरी नहीं)';
+
+  @override
+  String get spendMeetHint => 'यह सिर्फ़ इस समूह को दिखेगा।';
+
+  @override
+  String get spendComing => 'कौन आ रहा है';
+
+  @override
+  String get spendComingYou => 'क्या आप आ रहे हैं?';
+
+  @override
+  String get spendGoing => 'आ रहे हैं';
+
+  @override
+  String get spendMaybe => 'शायद';
+
+  @override
+  String get spendDeclined => 'नहीं आ रहे';
+
+  @override
+  String get spendNoAnswer => 'अभी जवाब नहीं';
+
+  @override
+  String get spendAnswerFor => 'बिना खाते वाले दोस्तों की ओर से जवाब दें';
+
+  @override
+  String get spendBring => 'क्या लाना है';
+
+  @override
+  String get spendBringAdd => 'लाने की चीज़ जोड़ें';
+
+  @override
+  String get spendBringWhat => 'क्या';
+
+  @override
+  String get spendBringWho => 'कौन लाएगा?';
+
+  @override
+  String get spendBringNobody => 'अभी कोई नहीं';
+
+  @override
+  String get spendSplitSave => 'यह बँटवारा सेव करें';
+
+  @override
+  String get spendSplitName => 'नाम';
+
+  @override
+  String get spendSplitSaved => 'सेव किए बँटवारे';
+
+  @override
+  String spendSplitDelete(String name) {
+    return 'सेव किया बँटवारा “$name” हटाएँ?';
+  }
+
+  @override
+  String get spendSplitDeleteBody => 'पहले से जुड़े खर्च नहीं बदलेंगे।';
+
+  @override
+  String get spendSearch => 'खर्च खोजें';
+
+  @override
+  String get spendSearchNone => 'कुछ नहीं मिला।';
+
+  @override
+  String get spendExport => 'स्प्रेडशीट के रूप में निकालें';
+
+  @override
   String get spendList => 'सभी खर्च';
 
   @override

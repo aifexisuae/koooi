@@ -27,6 +27,8 @@ class _GroupTripFormState extends ConsumerState<GroupTripForm> {
   // Kept for the whole form, so sending again never makes a second trip.
   final _clientKey = newClientUuid();
   late final _name = TextEditingController(text: widget.trip?.name);
+  late final _meet = TextEditingController(text: widget.trip?.meetingPoint);
+  late final _notes = TextEditingController(text: widget.trip?.notes);
   late final String _zone;
 
   // Wall-clock times at the trip.
@@ -60,6 +62,8 @@ class _GroupTripFormState extends ConsumerState<GroupTripForm> {
   @override
   void dispose() {
     _name.dispose();
+    _meet.dispose();
+    _notes.dispose();
     super.dispose();
   }
 
@@ -105,6 +109,8 @@ class _GroupTripFormState extends ConsumerState<GroupTripForm> {
       endsAt: end == null ? null : tripInstant(end, _zone),
       timeZone: _zone,
       memberIds: _who.toList(),
+      meetingPoint: _meet.text.trim(),
+      notes: _notes.text.trim(),
     );
     final api = ref.read(groupsApiProvider)!;
     final t = widget.trip;
@@ -217,6 +223,26 @@ class _GroupTripFormState extends ConsumerState<GroupTripForm> {
             Text(
               l.groupsTripZone(tripZoneLabel(_zone)),
               style: Theme.of(context).textTheme.bodySmall,
+            ),
+            gap,
+            TextFormField(
+              key: const Key('tripMeet'),
+              controller: _meet,
+              maxLength: 200,
+              textCapitalization: TextCapitalization.sentences,
+              decoration: InputDecoration(
+                labelText: l.spendMeetField,
+                helperText: l.spendMeetHint,
+              ),
+            ),
+            TextFormField(
+              key: const Key('tripNotes'),
+              controller: _notes,
+              maxLength: 500,
+              minLines: 1,
+              maxLines: 4,
+              textCapitalization: TextCapitalization.sentences,
+              decoration: InputDecoration(labelText: l.spendNote),
             ),
             gap,
             Text(

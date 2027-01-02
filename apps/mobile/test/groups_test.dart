@@ -78,6 +78,7 @@ class FakeGroupsApi implements GroupsApi {
           iAmAdmin: admin,
           members: List.of(members),
           trips: List.of(trips),
+          splits: splits,
         );
 
   @override
@@ -243,6 +244,39 @@ class FakeGroupsApi implements GroupsApi {
   List<PastLedger> past = const [];
   @override
   Future<List<PastLedger>> pastLedgers() async => past;
+
+  List<TripItem> items = const [];
+  List<SavedSplit> splits = const [];
+  @override
+  Future<void> answerTrip(String id, TripAnswer a, {String? memberId}) =>
+      _change('answer $memberId ${a.name}');
+  @override
+  Future<List<TripItem>> tripItems(String tripId) async => items;
+  @override
+  Future<void> saveTripItem(
+    String tripId, {
+    String? itemId,
+    required String label,
+    String? memberId,
+    bool done = false,
+  }) => _change('item $itemId $label $memberId $done');
+  @override
+  Future<void> deleteTripItem(String tripId, String itemId) =>
+      _change('remove item $itemId');
+  @override
+  Future<void> saveSplit(
+    String id,
+    String name,
+    SplitMethod method,
+    Map<String, int> s,
+  ) async {
+    await _change('split $name ${method.name}');
+    splits = [(id: 's1', name: name, method: method, splits: s)];
+  }
+
+  @override
+  Future<void> deleteSplit(String id, String splitId) =>
+      _change('remove split $splitId');
 
   /// The server no longer opens the group for me.
   bool gone = false;

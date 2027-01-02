@@ -96,7 +96,13 @@ class _ExpenseFormState extends ConsumerState<ExpenseForm> {
               : moneyInput(_old!.payers[id]!, _decimals),
         ),
     };
-    _in = _old == null ? {...ids} : {..._old.splits.keys};
+    // Somebody who is not coming is not charged unless ticked.
+    final away = {
+      for (final MapEntry(key: id, value: a)
+          in (widget.trip?.answers ?? const <String, TripAnswer>{}).entries)
+        if (a == TripAnswer.declined) id,
+    };
+    _in = _old == null ? ids.difference(away) : {..._old.splits.keys};
     _values = {
       for (final id in ids)
         id: TextEditingController(text: _valueText(_old?.splits[id])),
@@ -285,6 +291,67 @@ class _ExpenseFormState extends ConsumerState<ExpenseForm> {
     }
   }
 
+  late final List<SavedSplit> _saved = [...widget.group.splits];
+
+  /// Uses a saved split for the people who can be charged here.
+  void _useSplit(SavedSplit s) => _changed(() {
+    _method = s.method;
+    _in.clear();
+    for (final m in _people) {
+      final v = s.splits[m.id];
+      if (v != null) _in.add(m.id);
+      _values[m.id]!.text =
+          _valueText(v) ?? (_method == SplitMethod.shares ? '1' : '');
+    }
+  });
+
+  Future<void> _saveSplit() async {
+    final l = AppLocalizations.of(context);
+    final splits = _splits();
+    final problem = splits == null || splits.isEmpty
+        ? l.groupsTripWhoNeeded
+        : _method == SplitMethod.percent &&
+              splits.values.fold(0, (a, b) => a + b) != 10000
+        ? l.spendSplitBadPercent
+        : null;
+    setState(() => _error = problem);
+    if (problem != null) return;
+    final api = ref.read(groupsApiProvider)!;
+    final ok = await askName(
+      context,
+      title: l.spendSplitSave,
+      label: l.spendSplitName,
+      action: l.save,
+      max: 40,
+      save: (name) async {
+        await api.saveSplit(widget.group.id, name, _method, splits!);
+        final fresh = await api.group(widget.group.id);
+        _saved
+          ..clear()
+          ..addAll(fresh.splits);
+      },
+    );
+    if (ok && mounted) setState(() {});
+  }
+
+  Future<void> _deleteSplit(SavedSplit s) async {
+    final l = AppLocalizations.of(context);
+    if (!await groupConfirm(
+      context,
+      title: l.spendSplitDelete(s.name),
+      body: l.spendSplitDeleteBody,
+      yes: l.delete,
+    )) {
+      return;
+    }
+    try {
+      await ref.read(groupsApiProvider)!.deleteSplit(widget.group.id, s.id);
+      if (mounted) setState(() => _saved.remove(s));
+    } catch (e) {
+      if (mounted) groupSay(context, groupProblemText(l, e));
+    }
+  }
+
   Future<void> _deleteDraft() async {
     await ref.read(expenseDraftsProvider).remove(widget.draft!);
     if (mounted) Navigator.pop(context, true);
@@ -448,6 +515,23 @@ class _ExpenseFormState extends ConsumerState<ExpenseForm> {
                 ),
             ],
           ),
+          if (_saved.isNotEmpty) ...[
+            const SizedBox(height: KoooiTokens.space2),
+            Text(l.spendSplitSaved, style: theme.bodySmall),
+            Wrap(
+              spacing: KoooiTokens.space2,
+              children: [
+                for (final s in _saved)
+                  InputChip(
+                    key: Key('saved-${s.id}'),
+                    label: Text(s.name),
+                    deleteButtonTooltipMessage: l.delete,
+                    onPressed: () => _useSplit(s),
+                    onDeleted: () => _deleteSplit(s),
+                  ),
+              ],
+            ),
+          ],
           const SizedBox(height: KoooiTokens.space2),
           for (final m in _people)
             Row(
@@ -476,6 +560,16 @@ class _ExpenseFormState extends ConsumerState<ExpenseForm> {
                     whole: _method == SplitMethod.shares,
                   ),
               ],
+            ),
+          if (_method != SplitMethod.exact)
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: TextButton.icon(
+                key: const Key('splitSave'),
+                onPressed: _busy ? null : _saveSplit,
+                icon: const Icon(Icons.bookmark_add_outlined),
+                label: Text(l.spendSplitSave),
+              ),
             ),
           gap,
           TextField(

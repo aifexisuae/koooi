@@ -215,6 +215,8 @@ void main() {
     await tap(tester, 'addExpense');
     await tap(tester, 'spendSave');
     expect(find.text('Say what it was for.'), findsOneWidget);
+    await tester.drag(find.byType(Scrollable).first, const Offset(0, 3000));
+    await tester.pumpAndSettle();
     await type(tester, 'spendWhat', 'Fuel');
     await type(tester, 'spendAmount', '90');
     expect(find.text('\u2066AED 30.00\u2069'), findsWidgets);

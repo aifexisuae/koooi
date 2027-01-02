@@ -3034,6 +3034,77 @@ class AppLocalizationsEn extends AppLocalizations {
   String get spendHiPayReversed => 'Confirmation reversed';
 
   @override
+  String get spendMeet => 'Meeting point';
+
+  @override
+  String get spendMeetField => 'Meeting point (optional)';
+
+  @override
+  String get spendMeetHint => 'Only this group sees it.';
+
+  @override
+  String get spendComing => 'Who is coming';
+
+  @override
+  String get spendComingYou => 'Are you coming?';
+
+  @override
+  String get spendGoing => 'Coming';
+
+  @override
+  String get spendMaybe => 'Maybe';
+
+  @override
+  String get spendDeclined => 'Not coming';
+
+  @override
+  String get spendNoAnswer => 'No answer yet';
+
+  @override
+  String get spendAnswerFor => 'Answer for friends without an account';
+
+  @override
+  String get spendBring => 'What to bring';
+
+  @override
+  String get spendBringAdd => 'Add something to bring';
+
+  @override
+  String get spendBringWhat => 'What';
+
+  @override
+  String get spendBringWho => 'Who brings it?';
+
+  @override
+  String get spendBringNobody => 'Nobody yet';
+
+  @override
+  String get spendSplitSave => 'Save this split';
+
+  @override
+  String get spendSplitName => 'Name, like “boat owner double”';
+
+  @override
+  String get spendSplitSaved => 'Saved splits';
+
+  @override
+  String spendSplitDelete(String name) {
+    return 'Delete the saved split “$name”?';
+  }
+
+  @override
+  String get spendSplitDeleteBody => 'Expenses already added don\'t change.';
+
+  @override
+  String get spendSearch => 'Search expenses';
+
+  @override
+  String get spendSearchNone => 'Nothing found.';
+
+  @override
+  String get spendExport => 'Export as a spreadsheet';
+
+  @override
   String get spendList => 'All expenses';
 
   @override

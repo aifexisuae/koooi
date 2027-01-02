@@ -69,6 +69,19 @@ class GroupMember {
 }
 
 /// A trip a group plans together.
+enum TripAnswer { going, maybe, declined }
+
+/// Something to bring on a trip; [memberId] brings it.
+typedef TripItem = ({String id, String label, String? memberId, bool done});
+
+/// A way to share a cost that the group saved.
+typedef SavedSplit = ({
+  String id,
+  String name,
+  SplitMethod method,
+  Map<String, int> splits,
+});
+
 class GroupTrip {
   const GroupTrip({
     required this.id,
@@ -80,6 +93,9 @@ class GroupTrip {
     required this.memberIds,
     this.endsAt,
     this.cancelled = false,
+    this.meetingPoint,
+    this.notes,
+    this.answers = const {},
   });
 
   factory GroupTrip.fromJson(Map<String, dynamic> j) => GroupTrip(
@@ -94,6 +110,13 @@ class GroupTrip {
     version: (j['version'] as num).toInt(),
     organiserId: j['organiser_id'] as String,
     memberIds: [for (final m in (j['member_ids'] as List?) ?? const []) '$m'],
+    meetingPoint: j['meeting_point'] as String?,
+    notes: j['notes'] as String?,
+    answers: {
+      for (final MapEntry(key: m, value: a)
+          in ((j['answers'] as Map?) ?? const {}).entries)
+        if (TripAnswer.values.asNameMap()[a] case final TripAnswer x) '$m': x,
+    },
   );
 
   final String id;
@@ -107,6 +130,13 @@ class GroupTrip {
   final int version;
   final String organiserId;
   final List<String> memberIds;
+
+  /// What the organiser wrote; never a position.
+  final String? meetingPoint;
+  final String? notes;
+
+  /// Member id to their answer, for those who answered.
+  final Map<String, TripAnswer> answers;
 }
 
 /// What the trip form sends.
@@ -117,7 +147,11 @@ class GroupTripInput {
     required this.timeZone,
     required this.memberIds,
     this.endsAt,
+    this.meetingPoint,
+    this.notes,
   });
+  final String? meetingPoint;
+  final String? notes;
   final String name;
   final DateTime startsAt;
   final DateTime? endsAt;
@@ -136,6 +170,7 @@ class FishingGroup {
     required this.members,
     required this.trips,
     this.about,
+    this.splits = const [],
   });
 
   factory FishingGroup.fromJson(Map<String, dynamic> j) => FishingGroup(
@@ -154,6 +189,18 @@ class FishingGroup {
       for (final t in (j['trips'] as List?) ?? const [])
         GroupTrip.fromJson(Map<String, dynamic>.from(t as Map)),
     ],
+    splits: [
+      for (final x in (j['splits'] as List?) ?? const [])
+        (
+          id: x['id'] as String,
+          name: x['name'] as String,
+          method: SplitMethod.values.byName(x['method'] as String),
+          splits: {
+            for (final v in x['splits'] as List)
+              v['member'] as String: (v['value'] as num).toInt(),
+          },
+        ),
+    ],
   );
 
   final String id;
@@ -164,6 +211,7 @@ class FishingGroup {
   final String myMemberId;
   final bool iAmAdmin;
   final List<GroupMember> members;
+  final List<SavedSplit> splits;
   final List<GroupTrip> trips;
 }
 
@@ -253,6 +301,29 @@ abstract class GroupsApi {
   Future<void> createTrip(String id, String clientKey, GroupTripInput trip);
   Future<void> updateTrip(String tripId, int version, GroupTripInput trip);
   Future<void> cancelTrip(String tripId, int version);
+
+  /// For me, or for [memberId] without an account.
+  Future<void> answerTrip(String tripId, TripAnswer answer, {String? memberId});
+  Future<List<TripItem>> tripItems(String tripId);
+
+  /// Adds an item without [itemId], otherwise changes it.
+  Future<void> saveTripItem(
+    String tripId, {
+    String? itemId,
+    required String label,
+    String? memberId,
+    bool done = false,
+  });
+  Future<void> deleteTripItem(String tripId, String itemId);
+
+  /// The same name replaces the saved one.
+  Future<void> saveSplit(
+    String id,
+    String name,
+    SplitMethod method,
+    Map<String, int> splits,
+  );
+  Future<void> deleteSplit(String id, String splitId);
 
   /// A trip's expenses, or the group's general ones without [tripId].
   Future<GroupLedger> ledger(String id, {String? tripId});
@@ -456,6 +527,8 @@ class SupabaseGroupsApi implements GroupsApi {
     'p_name': t.name,
     'p_starts_at': t.startsAt.toUtc().toIso8601String(),
     'p_ends_at': t.endsAt?.toUtc().toIso8601String(),
+    'p_meeting_point': t.meetingPoint,
+    'p_notes': t.notes,
     'p_time_zone': t.timeZone,
     'p_members': t.memberIds,
   };
@@ -621,4 +694,70 @@ class SupabaseGroupsApi implements GroupsApi {
     for (final r in _rows(await _call('my_open_past_ledgers')))
       PastLedger.fromJson(r),
   ];
+
+  @override
+  Future<void> answerTrip(
+    String tripId,
+    TripAnswer answer, {
+    String? memberId,
+  }) => _call('answer_group_trip', {
+    'p_trip': tripId,
+    'p_answer': answer.name,
+    'p_member': memberId,
+  });
+
+  @override
+  Future<List<TripItem>> tripItems(String tripId) async => [
+    for (final r in _rows(
+      (await _kept(
+        'items:$tripId',
+        () => _call('get_group_trip_items', {'p_trip': tripId}),
+      )).json,
+    ))
+      (
+        id: r['id'] as String,
+        label: r['label'] as String,
+        memberId: r['member_id'] as String?,
+        done: r['done'] == true,
+      ),
+  ];
+
+  @override
+  Future<void> saveTripItem(
+    String tripId, {
+    String? itemId,
+    required String label,
+    String? memberId,
+    bool done = false,
+  }) => _call('save_group_trip_item', {
+    'p_trip': tripId,
+    'p_item': itemId,
+    'p_label': label,
+    'p_member': memberId,
+    'p_done': done,
+  });
+
+  @override
+  Future<void> deleteTripItem(String tripId, String itemId) =>
+      _call('delete_group_trip_item', {'p_trip': tripId, 'p_item': itemId});
+
+  @override
+  Future<void> saveSplit(
+    String id,
+    String name,
+    SplitMethod method,
+    Map<String, int> splits,
+  ) => _call('save_group_split', {
+    'p_group': id,
+    'p_name': name,
+    'p_method': method.name,
+    'p_splits': [
+      for (final MapEntry(key: m, value: v) in splits.entries)
+        {'member': m, 'value': v},
+    ],
+  });
+
+  @override
+  Future<void> deleteSplit(String id, String splitId) =>
+      _call('delete_group_split', {'p_group': id, 'p_split': splitId});
 }

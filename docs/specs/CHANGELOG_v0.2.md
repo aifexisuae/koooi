@@ -28,4 +28,6 @@ Draft for owner sign-off. Labels in every document: [C] confirmed, [P] proposed,
 
 **Amendment (2 Jan 2027), closing and settling shared expenses (owner decisions):** stage 3, behind the same flag `groups.expenses`. The organiser or an admin closes a trip's expenses once every challenge is settled and no payment waits for an answer; the plan is kept and expenses are locked. People pay each other outside Koooi and record it, in full or in parts. Only the receiver confirms, disputes or reverses; for a receiver without an account the organiser or an admin does, and the payer only when nobody else can. Reopening needs a reason and keeps confirmed payments. Members read the full history; people who left see only their own part and can still settle it.
 
+**Amendment (2 Jan 2027), planning a group trip together:** stage 4, first part. A trip can have a meeting point written as text (no position is stored) and notes, each person answers whether they come (the organiser answers for friends without an account), and the group keeps a list of what to bring. Groups can save ways to share a cost. On the phone, expenses can be searched and exported as a spreadsheet. Somebody who is not coming is not preselected for new expenses.
+
 Still awaiting owner decisions: D-13 Android ID/domain, D-17 weekly hours, D-18–D-30 (see Phase 0 Assessment).

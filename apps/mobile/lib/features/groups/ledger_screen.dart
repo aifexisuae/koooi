@@ -12,7 +12,9 @@ import '../../ui/money.dart';
 import 'expense_form.dart';
 import 'group_trip_form.dart';
 import 'group_ui.dart';
+import 'ledger_csv.dart';
 import 'settle_up.dart';
+import 'trip_plan.dart';
 import 'trip_zone.dart';
 
 bool canEditTrip(FishingGroup g, GroupTrip t) =>
@@ -80,6 +82,7 @@ class _LedgerScreenState extends ConsumerState<LedgerScreen> {
 
   /// True when I left this group and only see my own part.
   bool _left = false;
+  String _query = '';
 
   GroupsApi get _api => ref.read(groupsApiProvider)!;
 
@@ -284,6 +287,36 @@ class _LedgerScreenState extends ConsumerState<LedgerScreen> {
         () => _api.closeLedger(widget.groupId, widget.tripId, led.version),
       );
     }
+  }
+
+  Future<void> _export() async {
+    final l = AppLocalizations.of(context);
+    try {
+      await ref.read(shareCsvProvider)(
+        ledgerCsv(
+          l,
+          _ledger!,
+          name: (id) => _name(l, id),
+          category: (c) => spendCategoryLabel(l, c),
+        ),
+      );
+    } catch (_) {
+      if (mounted) groupSay(context, l.errorGeneric);
+    }
+  }
+
+  /// Words, a category, a person or an amount.
+  bool _found(AppLocalizations l, GroupExpense e) {
+    final q = _query.trim().toLowerCase();
+    return q.isEmpty ||
+        [
+          e.input.description,
+          e.input.note ?? '',
+          spendCategoryLabel(l, e.input.category),
+          moneyInput(e.input.amount, _ledger!.decimals),
+          for (final id in {...e.input.payers.keys, ...e.shares.keys})
+            _name(l, id),
+        ].any((s) => s.toLowerCase().contains(q));
   }
 
   Future<void> _payment(GroupPayment p) async {
@@ -606,6 +639,13 @@ class _LedgerScreenState extends ConsumerState<LedgerScreen> {
                 ),
               ),
             ),
+          if (led.expenses.isNotEmpty)
+            IconButton(
+              key: const Key('ledgerExport'),
+              tooltip: l.spendExport,
+              icon: const Icon(Icons.ios_share_rounded),
+              onPressed: _export,
+            ),
           if (t != null && canEditTrip(g, t))
             IconButton(
               key: const Key('editTrip'),
@@ -638,6 +678,16 @@ class _LedgerScreenState extends ConsumerState<LedgerScreen> {
                 ].join(' · '),
               ),
             const SizedBox(height: KoooiTokens.space3),
+            if (t != null && !_left) ...[
+              TripPlan(
+                key: ValueKey('plan-${t.id}'),
+                group: g,
+                trip: t,
+                readOnly: led.saved,
+                onChanged: _load,
+              ),
+              const SizedBox(height: KoooiTokens.space3),
+            ],
             if (led.expenses.isEmpty && _drafts.isEmpty && !led.closed)
               EmptyState(title: l.spendEmpty, body: l.spendEmptyBody)
             else
@@ -827,31 +877,45 @@ class _LedgerScreenState extends ConsumerState<LedgerScreen> {
             ],
             if (led.expenses.isNotEmpty) ...[
               heading(l.spendList),
+              if (led.expenses.length > 5) ...[
+                TextField(
+                  key: const Key('spendSearch'),
+                  decoration: InputDecoration(
+                    labelText: l.spendSearch,
+                    prefixIcon: const Icon(Icons.search_rounded),
+                  ),
+                  onChanged: (v) => setState(() => _query = v),
+                ),
+                const SizedBox(height: KoooiTokens.space2),
+              ],
+              if (!led.expenses.any((e) => _found(l, e)))
+                Text(l.spendSearchNone),
               GroupedList(
                 children: [
                   for (final e in led.expenses)
-                    GroupedTile(
-                      key: Key('expense-${e.id}'),
-                      icon: spendCategoryIcon(e.input.category),
-                      tone: e.flags.isNotEmpty
-                          ? TileTone.coral
-                          : e.input.refund
-                          ? TileTone.leaf
-                          : TileTone.sun,
-                      title:
-                          '${e.input.description} · '
-                          '${_money(e.input.refund ? -e.input.amount : e.input.amount)}',
-                      subtitle: [
-                        Fmt(context).date(e.input.spentOn),
-                        (e.input.refund ? l.spendBackTo : l.spendPaidBy)(
-                          e.input.payers.keys
-                              .map((id) => _name(l, id))
-                              .join(', '),
-                        ),
-                        if (e.flags.isNotEmpty) l.spendFlagged,
-                      ].join(' · '),
-                      onTap: () => _details(e),
-                    ),
+                    if (_found(l, e))
+                      GroupedTile(
+                        key: Key('expense-${e.id}'),
+                        icon: spendCategoryIcon(e.input.category),
+                        tone: e.flags.isNotEmpty
+                            ? TileTone.coral
+                            : e.input.refund
+                            ? TileTone.leaf
+                            : TileTone.sun,
+                        title:
+                            '${e.input.description} · '
+                            '${_money(e.input.refund ? -e.input.amount : e.input.amount)}',
+                        subtitle: [
+                          Fmt(context).date(e.input.spentOn),
+                          (e.input.refund ? l.spendBackTo : l.spendPaidBy)(
+                            e.input.payers.keys
+                                .map((id) => _name(l, id))
+                                .join(', '),
+                          ),
+                          if (e.flags.isNotEmpty) l.spendFlagged,
+                        ].join(' · '),
+                        onTap: () => _details(e),
+                      ),
                 ],
               ),
               if (led.expenseCount > led.expenses.length)

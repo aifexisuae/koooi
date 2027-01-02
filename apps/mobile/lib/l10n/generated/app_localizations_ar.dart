@@ -3006,6 +3006,77 @@ class AppLocalizationsAr extends AppLocalizations {
   String get spendHiPayReversed => 'أُلغي تأكيد دفعة';
 
   @override
+  String get spendMeet => 'نقطة اللقاء';
+
+  @override
+  String get spendMeetField => 'نقطة اللقاء (اختياري)';
+
+  @override
+  String get spendMeetHint => 'تراها هذه المجموعة فقط.';
+
+  @override
+  String get spendComing => 'من سيأتي';
+
+  @override
+  String get spendComingYou => 'هل ستأتي؟';
+
+  @override
+  String get spendGoing => 'قادم';
+
+  @override
+  String get spendMaybe => 'ربما';
+
+  @override
+  String get spendDeclined => 'لن يأتي';
+
+  @override
+  String get spendNoAnswer => 'لم يُجب بعد';
+
+  @override
+  String get spendAnswerFor => 'الرد عن أصدقاء بلا حساب';
+
+  @override
+  String get spendBring => 'ما يجب إحضاره';
+
+  @override
+  String get spendBringAdd => 'إضافة شيء لإحضاره';
+
+  @override
+  String get spendBringWhat => 'ماذا';
+
+  @override
+  String get spendBringWho => 'من يحضره؟';
+
+  @override
+  String get spendBringNobody => 'لا أحد بعد';
+
+  @override
+  String get spendSplitSave => 'حفظ هذا التقسيم';
+
+  @override
+  String get spendSplitName => 'الاسم';
+
+  @override
+  String get spendSplitSaved => 'التقسيمات المحفوظة';
+
+  @override
+  String spendSplitDelete(String name) {
+    return 'هل تريد حذف التقسيم “$name”؟';
+  }
+
+  @override
+  String get spendSplitDeleteBody => 'لن تتغير المصاريف المضافة من قبل.';
+
+  @override
+  String get spendSearch => 'البحث في المصاريف';
+
+  @override
+  String get spendSearchNone => 'لم يُعثر على شيء.';
+
+  @override
+  String get spendExport => 'تصدير كجدول بيانات';
+
+  @override
   String get spendList => 'كل المصاريف';
 
   @override

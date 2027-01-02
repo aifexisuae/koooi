@@ -5349,6 +5349,144 @@ abstract class AppLocalizations {
   /// **'Confirmation reversed'**
   String get spendHiPayReversed;
 
+  /// No description provided for @spendMeet.
+  ///
+  /// In en, this message translates to:
+  /// **'Meeting point'**
+  String get spendMeet;
+
+  /// No description provided for @spendMeetField.
+  ///
+  /// In en, this message translates to:
+  /// **'Meeting point (optional)'**
+  String get spendMeetField;
+
+  /// No description provided for @spendMeetHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Only this group sees it.'**
+  String get spendMeetHint;
+
+  /// No description provided for @spendComing.
+  ///
+  /// In en, this message translates to:
+  /// **'Who is coming'**
+  String get spendComing;
+
+  /// No description provided for @spendComingYou.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you coming?'**
+  String get spendComingYou;
+
+  /// No description provided for @spendGoing.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming'**
+  String get spendGoing;
+
+  /// No description provided for @spendMaybe.
+  ///
+  /// In en, this message translates to:
+  /// **'Maybe'**
+  String get spendMaybe;
+
+  /// No description provided for @spendDeclined.
+  ///
+  /// In en, this message translates to:
+  /// **'Not coming'**
+  String get spendDeclined;
+
+  /// No description provided for @spendNoAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'No answer yet'**
+  String get spendNoAnswer;
+
+  /// No description provided for @spendAnswerFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer for friends without an account'**
+  String get spendAnswerFor;
+
+  /// No description provided for @spendBring.
+  ///
+  /// In en, this message translates to:
+  /// **'What to bring'**
+  String get spendBring;
+
+  /// No description provided for @spendBringAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add something to bring'**
+  String get spendBringAdd;
+
+  /// No description provided for @spendBringWhat.
+  ///
+  /// In en, this message translates to:
+  /// **'What'**
+  String get spendBringWhat;
+
+  /// No description provided for @spendBringWho.
+  ///
+  /// In en, this message translates to:
+  /// **'Who brings it?'**
+  String get spendBringWho;
+
+  /// No description provided for @spendBringNobody.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody yet'**
+  String get spendBringNobody;
+
+  /// No description provided for @spendSplitSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save this split'**
+  String get spendSplitSave;
+
+  /// No description provided for @spendSplitName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name, like “boat owner double”'**
+  String get spendSplitName;
+
+  /// No description provided for @spendSplitSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved splits'**
+  String get spendSplitSaved;
+
+  /// No description provided for @spendSplitDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete the saved split “{name}”?'**
+  String spendSplitDelete(String name);
+
+  /// No description provided for @spendSplitDeleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Expenses already added don\'t change.'**
+  String get spendSplitDeleteBody;
+
+  /// No description provided for @spendSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search expenses'**
+  String get spendSearch;
+
+  /// No description provided for @spendSearchNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing found.'**
+  String get spendSearchNone;
+
+  /// No description provided for @spendExport.
+  ///
+  /// In en, this message translates to:
+  /// **'Export as a spreadsheet'**
+  String get spendExport;
+
   /// No description provided for @spendList.
   ///
   /// In en, this message translates to:

@@ -3054,6 +3054,78 @@ class AppLocalizationsMl extends AppLocalizations {
   String get spendHiPayReversed => 'സ്ഥിരീകരണം റദ്ദാക്കി';
 
   @override
+  String get spendMeet => 'ഒത്തുകൂടുന്ന സ്ഥലം';
+
+  @override
+  String get spendMeetField => 'ഒത്തുകൂടുന്ന സ്ഥലം (നിർബന്ധമില്ല)';
+
+  @override
+  String get spendMeetHint => 'ഈ ഗ്രൂപ്പ് മാത്രമേ ഇത് കാണൂ.';
+
+  @override
+  String get spendComing => 'ആരൊക്കെ വരുന്നു';
+
+  @override
+  String get spendComingYou => 'നിങ്ങൾ വരുന്നുണ്ടോ?';
+
+  @override
+  String get spendGoing => 'വരും';
+
+  @override
+  String get spendMaybe => 'ഒരുപക്ഷേ';
+
+  @override
+  String get spendDeclined => 'വരില്ല';
+
+  @override
+  String get spendNoAnswer => 'ഇതുവരെ മറുപടിയില്ല';
+
+  @override
+  String get spendAnswerFor =>
+      'അക്കൗണ്ടില്ലാത്ത സുഹൃത്തുക്കൾക്കായി മറുപടി നൽകുക';
+
+  @override
+  String get spendBring => 'കൊണ്ടുവരേണ്ടവ';
+
+  @override
+  String get spendBringAdd => 'കൊണ്ടുവരേണ്ടത് ചേർക്കുക';
+
+  @override
+  String get spendBringWhat => 'എന്ത്';
+
+  @override
+  String get spendBringWho => 'ആര് കൊണ്ടുവരും?';
+
+  @override
+  String get spendBringNobody => 'ഇതുവരെ ആരുമില്ല';
+
+  @override
+  String get spendSplitSave => 'ഈ പങ്കിടൽ സേവ് ചെയ്യുക';
+
+  @override
+  String get spendSplitName => 'പേര്';
+
+  @override
+  String get spendSplitSaved => 'സേവ് ചെയ്ത പങ്കിടലുകൾ';
+
+  @override
+  String spendSplitDelete(String name) {
+    return '“$name” എന്ന പങ്കിടൽ ഇല്ലാതാക്കണോ?';
+  }
+
+  @override
+  String get spendSplitDeleteBody => 'ഇതിനകം ചേർത്ത ചെലവുകൾ മാറില്ല.';
+
+  @override
+  String get spendSearch => 'ചെലവുകൾ തിരയുക';
+
+  @override
+  String get spendSearchNone => 'ഒന്നും കണ്ടെത്തിയില്ല.';
+
+  @override
+  String get spendExport => 'സ്പ്രെഡ്ഷീറ്റായി എക്സ്പോർട്ട് ചെയ്യുക';
+
+  @override
   String get spendList => 'എല്ലാ ചെലവുകളും';
 
   @override
