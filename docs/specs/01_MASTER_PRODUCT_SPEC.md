@@ -6,8 +6,9 @@ Labels used in all v0.2 documents: **[C]** Confirmed (source baseline or owner d
 
 ## 1. Product scope
 - [C] Recreational angling ecosystem, starting in Kerala, India. Malayalam-first. Language template covers Malayalam, English, Hindi and Arabic (D-31, owner, 7 Dec 2026): every user-facing string exists in all four, and Arabic renders right-to-left. The staff admin app is English-only (owner, 7 Dec 2026). [P] Malayalam and English are the pilot languages with native-speaker review each phase; Hindi and Arabic get native review before they are offered to users.
-- [C] Customer mobile app (Android first, iOS later) and customer web app are both mandatory (D-02).
-- [C] Merchant portal and club organiser portal share the Next.js web app initially; separate admin app approved in principle (D-03, D-04).
+- [C] The mobile app (Android first, iOS later) is the only surface for users. No web access for anglers, shops or clubs (owner, 2 Jan 2027; replaces D-02 and D-03). The website keeps only the legal pages: privacy, terms, community rules and account deletion.
+- [C] Separate admin app for the owner and staff (D-04).
+- Shops and club organisers have no portal until phone versions are built: offers cannot be redeemed and club events cannot be run meanwhile. Wherever a later section says W, Mer or Org, read it as closed.
 - [C] Founder-led delivery with Claude Code; avoid enterprise complexity and premature spend (D-08).
 - [C] Pilot: one district selected by partner readiness, one club, two shops. Commercial fishing and charter booking out of initial scope.
 - [C] Built for geographic expansion: no Kerala-specific logic hard-coded; regions are data (D-09).
@@ -18,24 +19,24 @@ Labels used in all v0.2 documents: **[C]** Confirmed (source baseline or owner d
 ## 2. Actors and surfaces
 | Actor | Surfaces | Status |
 |---|---|---|
-| Guest | Mobile, customer web (read public content) | C |
-| Angler | Mobile, customer web | C |
-| Shop owner / manager / counter staff | Merchant portal (web, mobile-first layout) | C (roles detail P) |
-| Club organiser | Organiser portal (web) | C |
+| Guest | Mobile | C |
+| Angler | Mobile | C |
+| Shop owner / manager / counter staff | None for now (web portal closed 2 Jan 2027; phone version not planned yet) | C (roles detail P) |
+| Club organiser | None for now (web portal closed 2 Jan 2027; phone version not planned yet) | C |
 | Moderator, curator, support, finance, admin | Admin app (separate Next.js app) | C need; role split P |
 
-Surface codes used below: M mobile, W customer web, Mer merchant, Org organiser, Adm admin.
+Surface codes used below: M mobile, W customer web (closed), Mer merchant (closed), Org organiser (closed), Adm admin.
 
 ## 3. Functional requirements
 | ID | Requirement and business rule | Surfaces | Acceptance | Status |
 |---|---|---|---|---|
-| FR-01 | Guest browses public places, forecasts, posts, offers, blogs; account required to write, save privately or redeem. Profile: language, home location (any town in the world, suggested from GPS or searched, kept at town level; owner, 1 Jan 2027), units, privacy, notification preferences. Account deletion and data export in app and web. | M, W | Guest cannot write; language persists; deletion and export work on both channels | C |
+| FR-01 | Guest browses public places, forecasts, posts, offers, blogs; account required to write, save privately or redeem. Profile: language, home location (any town in the world, suggested from GPS or searched, kept at town level; owner, 1 Jan 2027), units, privacy, notification preferences. Account deletion and data export in the app. | M, W | Guest cannot write; language persists; deletion and export work in the app; a public page explains deletion | C |
 | FR-02 | Map with district, water type, public access filters; curated rivers, backwaters, coast; source and verification date; correction/pin submissions with moderation; optional shop and event layers. | M, W, Adm | Denied GPS supports manual locality; unapproved pins absent | C |
 | FR-03 | Private saved spots and trip planning; exact coordinates owner-only; public catch defaults to district/waterbody derived server-side; separate explicit consent for exact public point. | M, W | No private coordinate retrievable via API, media, search, share, OG image or analytics | C |
 | FR-04 | Today dashboard (mobile: Plan tab, any of the next forecast days; owner 16 Dec 2026): saved places, dated lunar windows, weather, tides, official advisories (admin-entered with source link and expiry). No catch probability or safety clearance. | M, W, Adm | Missing/stale feed labelled; station and timestamps visible | C (manual advisories P) |
 | FR-05 | Trips with duration, conditions, zero catches. Catch diary: photo/manual entry, capture/upload/publication timestamps, species, size/weight, water type, bait/lure, gear tags (shop/product), story. Offline drafts. | M (offline), W | Offline draft survives restart; retries never duplicate | C |
 | FR-06 | On-demand AI ID: up to three catalogue candidates or unidentified; Malayalam/English/scientific names; user confirms. Providers configurable by admin; per-user quota and global budget. | M, W, Adm | Ambiguity prompts another angle; manual logging works with AI off; caps enforced | C |
-| FR-07 | Share card (photo, fish name, date, public locality, optional shop attribution); native share, copy caption, public link; web share fallback. | M, W | Private/deleted link reveals nothing; no EXIF GPS | C |
+| FR-07 | Share card (photo, fish name, date, public locality, optional shop attribution); native share, copy caption. No public web link (owner, 2 Jan 2027). | M, W | Private/deleted link reveals nothing; no EXIF GPS | C |
 | FR-08 | Community: district/water/species feeds; post types catch and story; comments, reactions, optional follows; report/block; moderation with appeals. | M, W, Adm | Block enforced server-side; history retained; unpublish revokes access | C |
 | FR-09 | Clubs: organiser verification, event rules, dates, eligible species/waters, entries, review, results, sponsored labels; integrity checks (in-app capture window, duplicate-photo detection). | Org, M, W, Adm | One pilot event; verified results only; no private coordinates | C (integrity checks P) |
 | FR-10 | Verified shop profile with location and hours; staff roles; offers with price, validity, stock indication, pickup/delivery, terms, sponsored label; gear tags link to products/shops. | Mer, M, W, Adm | Shop A cannot edit shop B; expired offers cannot redeem | C |

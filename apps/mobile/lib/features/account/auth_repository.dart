@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -65,6 +66,9 @@ abstract class AuthRepository {
   /// through the delete-account Edge Function, then signs out. Throws
   /// [DeleteRefused] when the server says no.
   Future<void> deleteAccount();
+
+  /// Everything Koooi holds about the signed-in person, as JSON text.
+  Future<String> exportData();
   Future<Profile> fetchProfile();
   Future<bool> requiresAdultConfirmation();
 
@@ -101,6 +105,8 @@ class UnavailableAuthRepository implements AuthRepository {
   Future<void> signOut() async {}
   @override
   Future<void> deleteAccount() async => _fail();
+  @override
+  Future<String> exportData() async => _fail();
   @override
   Future<Profile> fetchProfile() async => _fail();
   @override
@@ -231,6 +237,11 @@ class SupabaseAuthRepository implements AuthRepository {
     // The server already removed the user; drop the local session.
     await _client.auth.signOut();
   }
+
+  @override
+  Future<String> exportData() async =>
+      const JsonEncoder.withIndent('  ')
+          .convert(await _client.rpc('export_my_data'));
 
   Future<Map<String, dynamic>> _config() async {
     final rows = await _client.rpc('get_config') as List<dynamic>;

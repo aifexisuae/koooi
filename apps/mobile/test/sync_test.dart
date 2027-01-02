@@ -792,10 +792,9 @@ void main() {
       );
     }
 
-    testWidgets('a synced catch gets a share link that can be stopped', (
+    testWidgets('a synced catch has no Share while the community is closed', (
       tester,
     ) async {
-      final shareApi = FakeDiaryApi();
       await pumpKoooi(
         tester,
         overrides: [
@@ -804,8 +803,8 @@ void main() {
               user: const AuthUser(id: 'u1', email: 'a@example.test'),
             ),
           ),
-          diaryApiProvider.overrideWithValue(shareApi),
-          webUrlProvider.overrideWithValue('https://koooi.test'),
+          diaryApiProvider.overrideWithValue(FakeDiaryApi()),
+          conditionsApiProvider.overrideWithValue(FakeConditionsApi(const {})),
         ],
         seed: (db) async => queue(db),
       );
@@ -814,42 +813,8 @@ void main() {
       for (var i = 0; i < 5; i++) {
         await tester.pump(const Duration(milliseconds: 300));
       }
-      await tester.tap(find.text('Share'));
-      for (var i = 0; i < 3; i++) {
-        await tester.pump(const Duration(milliseconds: 300));
-      }
-      expect(find.text('District only, worked out by Koooi'), findsOneWidget);
-
-      shareApi.sharingOn = false;
-      await tester.tap(find.byKey(const Key('createLink')));
-      await tester.runAsync(
-        () => Future<void>.delayed(const Duration(milliseconds: 50)),
-      );
-      await tester.pump(const Duration(milliseconds: 300));
-      expect(find.text("Sharing isn't switched on yet."), findsOneWidget);
-
-      shareApi.sharingOn = true;
-      await tester.ensureVisible(find.byKey(const Key('createLink')));
-      await tester.tap(find.byKey(const Key('createLink')));
-      // Drift reads and the clipboard finish outside the fake clock.
-      for (var i = 0; i < 3; i++) {
-        await tester.runAsync(
-          () => Future<void>.delayed(const Duration(milliseconds: 50)),
-        );
-        await tester.pump(const Duration(milliseconds: 300));
-      }
-      expect(find.textContaining('https://koooi.test/en/c/'), findsOneWidget);
-      expect(shareApi.shared, hasLength(1));
-
-      await tester.tap(find.byKey(const Key('stopLink')));
-      for (var i = 0; i < 3; i++) {
-        await tester.runAsync(
-          () => Future<void>.delayed(const Duration(milliseconds: 50)),
-        );
-        await tester.pump(const Duration(milliseconds: 300));
-      }
-      expect(shareApi.shared, isEmpty);
-      expect(find.byKey(const Key('shareLink')), findsNothing);
+      expect(find.text('Synced'), findsWidgets);
+      expect(find.text('Share'), findsNothing);
     });
 
     testWidgets('a synced catch can be posted to the community', (
@@ -865,7 +830,6 @@ void main() {
             ),
           ),
           diaryApiProvider.overrideWithValue(api),
-          webUrlProvider.overrideWithValue('https://koooi.test'),
           conditionsApiProvider.overrideWithValue(
             FakeConditionsApi({'community.posts'}),
           ),
@@ -890,6 +854,7 @@ void main() {
         }
       }
 
+      expect(find.text('District only, worked out by Koooi'), findsOneWidget);
       await tester.ensureVisible(find.byKey(const Key('postCommunity')));
       await tester.tap(find.byKey(const Key('postCommunity')));
       await settle();

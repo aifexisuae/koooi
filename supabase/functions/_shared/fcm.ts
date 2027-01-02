@@ -9,7 +9,6 @@ export type PushMessage = {
   title: string;
   body: string;
   data: Record<string, string>;
-  link?: string;
 };
 
 /// ok: delivered to FCM. dead: FCM no longer knows the token (forget it).
@@ -96,7 +95,6 @@ export async function sendPush(sa: ServiceAccount, projectId: string, m: PushMes
     data: m.data,
     android: { priority: "high", notification: { channel_id: "koooi_default", tag: m.data.kind } },
     apns: { payload: { aps: { sound: "default" } } },
-    ...(m.link ? { webpush: { fcm_options: { link: m.link } } } : {}),
   };
   const res = await fetch(`https://fcm.googleapis.com/v1/projects/${encodeURIComponent(projectId)}/messages:send`, {
     method: "POST",

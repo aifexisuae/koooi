@@ -89,7 +89,7 @@ void main() {
           ),
         diaryApiProvider.overrideWithValue(api),
         conditionsApiProvider.overrideWithValue(
-          FakeConditionsApi({if (flag) 'diary.records'}),
+          FakeConditionsApi({if (flag) 'diary.records', 'community.posts'}),
         ),
       ],
       seed: (db) async {

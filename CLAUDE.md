@@ -18,7 +18,7 @@ Version 0.2, approved by the owner on 7 Dec 2026. Read docs/specs/ (v0.2) before
 - Run relevant tests and report actual output; distinguish untested from passed. Stop on unexpected target or destructive action.
 
 ## Architecture rules
-- Surfaces: Flutter mobile (apps/mobile), customer web + merchant portal + club organiser portal (apps/web route groups), separate admin app (apps/admin).
+- Surfaces: Flutter mobile (apps/mobile) for everyone; separate admin app (apps/admin) for the owner and staff. No web access for users (owner, 2 Jan 2027): apps/web serves only the legal pages. Its customer, merchant and organiser pages are closed in `src/proxy.ts`; keep their code but build nothing new there, and never link to them from the app.
 - Business rules are authoritative in the backend only: Postgres RPC for transactional rules (publish, redeem, reserve, ledger, role grants); Edge Functions for providers, webhooks, notifications, image processing; Next.js server code for rendering, session and calling the backend. Never duplicate rules in clients.
 - RLS default deny; no auto-exposed tables; negative tests with every migration.
 - Private GPS never public by default; public locality derived server-side; media re-encoded server-side.

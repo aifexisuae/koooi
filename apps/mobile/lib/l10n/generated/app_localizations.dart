@@ -1527,47 +1527,11 @@ abstract class AppLocalizations {
   /// **'Prototype: nothing was published.'**
   String get sharePublishPrototype;
 
-  /// No description provided for @shareCreateLink.
-  ///
-  /// In en, this message translates to:
-  /// **'Create share link'**
-  String get shareCreateLink;
-
-  /// No description provided for @shareLinkCopied.
-  ///
-  /// In en, this message translates to:
-  /// **'Link copied. Anyone with the link can see this catch.'**
-  String get shareLinkCopied;
-
-  /// No description provided for @shareStopLink.
-  ///
-  /// In en, this message translates to:
-  /// **'Stop sharing'**
-  String get shareStopLink;
-
-  /// No description provided for @shareLinkStopped.
-  ///
-  /// In en, this message translates to:
-  /// **'Link turned off.'**
-  String get shareLinkStopped;
-
-  /// No description provided for @shareOff.
-  ///
-  /// In en, this message translates to:
-  /// **'Sharing isn\'t switched on yet.'**
-  String get shareOff;
-
   /// No description provided for @shareNeedsSync.
   ///
   /// In en, this message translates to:
   /// **'Wait until this catch has synced, then try again.'**
   String get shareNeedsSync;
-
-  /// No description provided for @shareNoWebsite.
-  ///
-  /// In en, this message translates to:
-  /// **'Share links aren\'t set up in this app build.'**
-  String get shareNoWebsite;
 
   /// No description provided for @sharePublicDistrictAuto.
   ///
@@ -1914,7 +1878,7 @@ abstract class AppLocalizations {
   /// No description provided for @communityNeedsDistrict.
   ///
   /// In en, this message translates to:
-  /// **'This catch has no place yet. Add a spot to it, or share it from the website and choose a district.'**
+  /// **'This catch has no place yet. Add a spot to it, then try again.'**
   String get communityNeedsDistrict;
 
   /// No description provided for @communityAnonymous.
@@ -2082,8 +2046,74 @@ abstract class AppLocalizations {
   /// No description provided for @inboxRemoved.
   ///
   /// In en, this message translates to:
-  /// **'A moderator removed something you posted. You can appeal on the website.'**
+  /// **'A moderator removed something you posted. Tap to see why or appeal.'**
   String get inboxRemoved;
+
+  /// No description provided for @removalsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Removed by moderators'**
+  String get removalsTitle;
+
+  /// No description provided for @removalsIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'These posts or comments were removed. You can appeal each one once, within 30 days. A different moderator reviews it.'**
+  String get removalsIntro;
+
+  /// No description provided for @removalsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing of yours has been removed.'**
+  String get removalsEmpty;
+
+  /// No description provided for @removalReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason: {reason}'**
+  String removalReason(String reason);
+
+  /// No description provided for @appealLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Why should it come back?'**
+  String get appealLabel;
+
+  /// No description provided for @appealButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Send appeal'**
+  String get appealButton;
+
+  /// No description provided for @appealSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Appeal sent. We\'ll show the decision here.'**
+  String get appealSent;
+
+  /// No description provided for @appealFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The appeal could not be sent. Write at least 10 characters.'**
+  String get appealFailed;
+
+  /// No description provided for @appealOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Appeal under review'**
+  String get appealOpen;
+
+  /// No description provided for @exportData.
+  ///
+  /// In en, this message translates to:
+  /// **'Download my data'**
+  String get exportData;
+
+  /// No description provided for @exportDataSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything Koooi holds about you, as a file'**
+  String get exportDataSubtitle;
 
   /// No description provided for @inboxAppealUpheld.
   ///

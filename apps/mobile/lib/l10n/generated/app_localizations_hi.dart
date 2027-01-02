@@ -792,27 +792,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String get sharePublishPrototype => 'प्रोटोटाइप: कुछ भी प्रकाशित नहीं हुआ।';
 
   @override
-  String get shareCreateLink => 'साझा करने का लिंक बनाएँ';
-
-  @override
-  String get shareLinkCopied =>
-      'लिंक कॉपी हो गया। लिंक वाला कोई भी यह पकड़ देख सकता है।';
-
-  @override
-  String get shareStopLink => 'साझा करना बंद करें';
-
-  @override
-  String get shareLinkStopped => 'लिंक बंद कर दिया गया।';
-
-  @override
-  String get shareOff => 'साझा करना अभी चालू नहीं है।';
-
-  @override
   String get shareNeedsSync =>
       'इस पकड़ के सिंक होने तक रुकें, फिर दोबारा कोशिश करें।';
-
-  @override
-  String get shareNoWebsite => 'इस ऐप बिल्ड में साझा लिंक सेट नहीं हैं।';
 
   @override
   String get sharePublicDistrictAuto => 'केवल ज़िला, Koooi द्वारा तय';
@@ -1008,7 +989,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get communityNeedsDistrict =>
-      'इस कैच की अभी कोई जगह नहीं है। एक जगह जोड़ें, या वेबसाइट से ज़िला चुनकर साझा करें।';
+      'इस कैच की अभी कोई जगह नहीं है। एक जगह जोड़ें, फिर दोबारा कोशिश करें।';
 
   @override
   String get communityAnonymous => 'मछुआरा';
@@ -1104,7 +1085,44 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get inboxRemoved =>
-      'एक मॉडरेटर ने आपकी पोस्ट की गई सामग्री हटा दी। आप वेबसाइट पर अपील कर सकते हैं।';
+      'एक मॉडरेटर ने आपकी पोस्ट की गई सामग्री हटा दी। कारण देखने या अपील करने के लिए टैप करें।';
+
+  @override
+  String get removalsTitle => 'मॉडरेटर द्वारा हटाया गया';
+
+  @override
+  String get removalsIntro =>
+      'ये पोस्ट या टिप्पणियाँ हटा दी गईं। आप हर एक पर 30 दिनों के भीतर एक बार अपील कर सकते हैं। कोई दूसरा मॉडरेटर इसकी समीक्षा करेगा।';
+
+  @override
+  String get removalsEmpty => 'आपकी कोई सामग्री नहीं हटाई गई है।';
+
+  @override
+  String removalReason(String reason) {
+    return 'कारण: $reason';
+  }
+
+  @override
+  String get appealLabel => 'इसे वापस क्यों आना चाहिए?';
+
+  @override
+  String get appealButton => 'अपील भेजें';
+
+  @override
+  String get appealSent => 'अपील भेज दी गई। फ़ैसला यहाँ दिखेगा।';
+
+  @override
+  String get appealFailed => 'अपील नहीं भेजी जा सकी। कम से कम 10 अक्षर लिखें।';
+
+  @override
+  String get appealOpen => 'अपील की समीक्षा हो रही है';
+
+  @override
+  String get exportData => 'मेरा डेटा डाउनलोड करें';
+
+  @override
+  String get exportDataSubtitle =>
+      'Koooi के पास आपके बारे में जो कुछ है, एक फ़ाइल में';
 
   @override
   String get inboxAppealUpheld => 'आपकी अपील की समीक्षा हुई। हटाना बरकरार है।';
