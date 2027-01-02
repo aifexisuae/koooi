@@ -3173,4 +3173,28 @@ class AppLocalizationsMl extends AppLocalizations {
   @override
   String get collectionSignInBody =>
       'നിങ്ങൾ പിടിക്കുന്ന ഓരോ ഇനം മീനും ഒരു കാർഡ് നിറയ്ക്കും. അത് നിങ്ങൾക്ക് മാത്രമേ കാണാനാകൂ.';
+
+  @override
+  String get recordsTitle => 'വ്യക്തിഗത റെക്കോർഡുകൾ';
+
+  @override
+  String get recordsOwn => 'നിങ്ങൾ നൽകിയ അളവുകളിൽ നിന്ന്.';
+
+  @override
+  String get recordsEmpty =>
+      'മീൻ രേഖപ്പെടുത്തുമ്പോൾ നീളമോ ഭാരമോ ചേർക്കുക, നിങ്ങളുടെ റെക്കോർഡുകൾ ഇവിടെ കാണാം.';
+
+  @override
+  String get recordsWaiting =>
+      'ഈ മീനിന്റെ പുതിയൊരു രേഖ സിങ്ക് ചെയ്യാൻ കാത്തിരിക്കുന്നു.';
+
+  @override
+  String get recordsSaved => 'ഓഫ്‌ലൈൻ. അവസാനം ലോഡ് ചെയ്ത റെക്കോർഡുകളാണിവ.';
+
+  @override
+  String get recordsFailed => 'റെക്കോർഡുകൾ ലോഡ് ചെയ്യാനായില്ല.';
+
+  @override
+  String get recordsNotOnPhone =>
+      'ഈ മീൻപിടിത്തം ഇതുവരെ ഈ ഫോണിലില്ല. കാണാൻ ഡയറി സിങ്ക് ചെയ്യുക.';
 }

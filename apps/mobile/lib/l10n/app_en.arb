@@ -1549,5 +1549,12 @@
   "collectionFailed": "Couldn't load your collection",
   "collectionFailedBody": "Check your connection and try again.",
   "collectionSignIn": "Sign in to start your fish collection",
-  "collectionSignInBody": "Every kind of fish you catch fills a card. Only you can see it."
+  "collectionSignInBody": "Every kind of fish you catch fills a card. Only you can see it.",
+  "recordsTitle": "Personal records",
+  "recordsOwn": "From the sizes you entered yourself.",
+  "recordsEmpty": "Add a length or weight when you log a fish, and your records appear here.",
+  "recordsWaiting": "A new catch of this fish is waiting to sync.",
+  "recordsSaved": "Offline. These are your records from the last time they loaded.",
+  "recordsFailed": "Couldn't load your records.",
+  "recordsNotOnPhone": "This catch isn't on this phone yet. Sync your diary to see it."
 }

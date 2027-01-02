@@ -15,6 +15,7 @@ import '../../ui/scenes.dart';
 import '../../ui/widgets.dart';
 import 'collection.dart';
 import 'diary_data.dart';
+import 'records.dart';
 
 /// Private catch diary (FR-05) with a fish collection (F01, flag
 /// diary.collection) and an analytics tab (FR-17).
@@ -132,7 +133,7 @@ class _CatchList extends ConsumerWidget {
       separatorBuilder: (_, _) => const SizedBox(height: KoooiTokens.space2),
       itemBuilder: (context, i) => i < offset
           ? const PrototypeBanner()
-          : _EntryCard(entry: entries[i - offset]),
+          : DiaryEntryCard(entry: entries[i - offset]),
     );
     if (!real) return list;
     return RefreshIndicator(
@@ -142,9 +143,11 @@ class _CatchList extends ConsumerWidget {
   }
 }
 
-class _EntryCard extends ConsumerWidget {
-  const _EntryCard({required this.entry});
+/// One catch as the diary shows it.
+class DiaryEntryCard extends ConsumerWidget {
+  const DiaryEntryCard({super.key, required this.entry, this.canDelete = true});
   final DiaryEntry entry;
+  final bool canDelete;
 
   Future<void> _confirmDelete(BuildContext context, WidgetRef ref) async {
     final l = AppLocalizations.of(context);
@@ -243,7 +246,7 @@ class _EntryCard extends ConsumerWidget {
             Wrap(
               alignment: WrapAlignment.end,
               children: [
-                if (entry.onPhone)
+                if (entry.onPhone && canDelete)
                   TextButton.icon(
                     onPressed: () => _confirmDelete(context, ref),
                     icon: const Icon(Icons.delete_outline),
@@ -282,6 +285,8 @@ class _Analytics extends ConsumerWidget {
     final locale = Localizations.localeOf(context);
     final fmt = Fmt(context);
     String name(String id) => catalogue[id]?.common.of(locale) ?? id;
+    // The server's records; without them, the heaviest seen on this phone.
+    final records = real && flagOn(ref, recordsFlag);
     final bySpecies = <String, int>{};
     final best = <String, double>{};
     final byMoon = <MoonPhase, int>{};
@@ -324,6 +329,7 @@ class _Analytics extends ConsumerWidget {
             style: Theme.of(context).textTheme.bodySmall,
           ),
         ],
+        if (records) const RecordsSection(),
         SectionTitle(l.statBySpecies),
         for (final row in speciesRows)
           _Bar(
@@ -354,17 +360,19 @@ class _Analytics extends ConsumerWidget {
           for (final row in spotRows)
             _Bar(label: row.key, value: row.value, max: spotRows.first.value),
         ],
-        SectionTitle(l.statPersonalBests),
-        for (final b in best.entries)
-          ListTile(
-            contentPadding: EdgeInsets.zero,
-            leading: SpeciesAvatar(species: catalogue[b.key]!, size: 40),
-            title: Text(name(b.key)),
-            trailing: Text(
-              '${fmt.number(b.value)} kg',
-              style: Theme.of(context).textTheme.titleMedium,
+        if (!records) ...[
+          SectionTitle(l.statPersonalBests),
+          for (final b in best.entries)
+            ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: SpeciesAvatar(species: catalogue[b.key]!, size: 40),
+              title: Text(name(b.key)),
+              trailing: Text(
+                '${fmt.number(b.value)} kg',
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
             ),
-          ),
+        ],
       ],
     );
   }
