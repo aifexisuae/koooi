@@ -783,27 +783,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get sharePublishPrototype => 'نموذج أولي: لم يُنشر أي شيء.';
 
   @override
-  String get shareCreateLink => 'إنشاء رابط مشاركة';
-
-  @override
-  String get shareLinkCopied =>
-      'نُسخ الرابط. يمكن لأي شخص لديه الرابط رؤية هذا الصيد.';
-
-  @override
-  String get shareStopLink => 'إيقاف المشاركة';
-
-  @override
-  String get shareLinkStopped => 'أُوقف الرابط.';
-
-  @override
-  String get shareOff => 'المشاركة غير مفعّلة بعد.';
-
-  @override
   String get shareNeedsSync => 'انتظر حتى تتم مزامنة هذا الصيد ثم حاول مجددًا.';
-
-  @override
-  String get shareNoWebsite =>
-      'روابط المشاركة غير مُعدّة في هذا الإصدار من التطبيق.';
 
   @override
   String get sharePublicDistrictAuto => 'المنطقة فقط، يحددها Koooi';
@@ -998,7 +978,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get communityNeedsDistrict =>
-      'لا يوجد مكان لهذا الصيد بعد. أضف موقعًا، أو شاركه من الموقع الإلكتروني واختر المنطقة.';
+      'لا يوجد مكان لهذا الصيد بعد. أضف موقعًا ثم حاول مجددًا.';
 
   @override
   String get communityAnonymous => 'صياد';
@@ -1091,7 +1071,44 @@ class AppLocalizationsAr extends AppLocalizations {
   String get inboxFollow => 'بدأ أحدهم بمتابعتك.';
 
   @override
-  String get inboxRemoved => 'أزال مشرف شيئًا نشرته. يمكنك الطعن عبر الموقع.';
+  String get inboxRemoved =>
+      'أزال مشرف شيئًا نشرته. اضغط لمعرفة السبب أو للطعن.';
+
+  @override
+  String get removalsTitle => 'أزالها المشرفون';
+
+  @override
+  String get removalsIntro =>
+      'أُزيلت هذه المنشورات أو التعليقات. يمكنك الطعن في كل منها مرة واحدة خلال 30 يومًا. يراجعه مشرف آخر.';
+
+  @override
+  String get removalsEmpty => 'لم يُزَل أي شيء يخصك.';
+
+  @override
+  String removalReason(String reason) {
+    return 'السبب: $reason';
+  }
+
+  @override
+  String get appealLabel => 'لماذا يجب أن يعود؟';
+
+  @override
+  String get appealButton => 'إرسال الطعن';
+
+  @override
+  String get appealSent => 'تم إرسال الطعن. سيظهر القرار هنا.';
+
+  @override
+  String get appealFailed => 'تعذر إرسال الطعن. اكتب 10 أحرف على الأقل.';
+
+  @override
+  String get appealOpen => 'الطعن قيد المراجعة';
+
+  @override
+  String get exportData => 'تنزيل بياناتي';
+
+  @override
+  String get exportDataSubtitle => 'كل ما يحتفظ به Koooi عنك في ملف';
 
   @override
   String get inboxAppealUpheld => 'تمت مراجعة طعنك. تبقى الإزالة.';

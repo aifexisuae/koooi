@@ -19,6 +19,7 @@ import '../features/map/map_screen.dart';
 import '../features/map/place_screens.dart';
 import '../features/map/spot_screen.dart';
 import '../features/notifications/inbox_screen.dart';
+import '../features/notifications/removals_screen.dart';
 import '../features/settings/settings_screen.dart';
 import '../features/shell/home_shell.dart';
 import '../features/shops/shops_screen.dart';
@@ -71,6 +72,10 @@ GoRouter buildRouter() => GoRouter(
     GoRoute(
       path: '/notifications',
       builder: (context, state) => const InboxScreen(),
+    ),
+    GoRoute(
+      path: '/notifications/removals',
+      builder: (context, state) => const RemovalsScreen(),
     ),
     GoRoute(
       path: '/support',

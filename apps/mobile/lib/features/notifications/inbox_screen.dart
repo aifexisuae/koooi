@@ -81,6 +81,9 @@ class _InboxScreenState extends ConsumerState<InboxScreen> {
       'ticket_reply' when n.ticketId != null => '/support/${n.ticketId}',
       'event_tomorrow' when n.eventId != null => '/events/${n.eventId}',
       'gear_due' => '/gear',
+      'removed' ||
+      'appeal_upheld' ||
+      'appeal_overturned' => '/notifications/removals',
       _ => null,
     };
     if (to != null) context.push(to);

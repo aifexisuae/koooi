@@ -20,6 +20,8 @@ Draft for owner sign-off. Labels in every document: [C] confirmed, [P] proposed,
 
 **Post sign-off amendment (7 Dec 2026), D-31 scope:** the admin app (apps/admin) is English-only; the four-language rule applies to user-facing mobile, customer web, merchant and organiser surfaces. Updated 01 and CLAUDE.md.
 
+**Amendment (2 Jan 2027), no web access for users:** replaces D-02 and D-03. Anglers, shops and clubs use the phone app only; the website keeps the legal pages and the admin app stays separate. Public share links are gone; appeals and data download moved into the app. Updated 01, 02, 04, CLAUDE.md and the READMEs.
+
 **Amendment (2 Jan 2027), private fishing groups (owner decisions):** groups, group trips and, later, shared expenses are in scope, after personal records. Stage 1 is groups and basic trips, behind the flag `groups.private` (off). Friends without an account can be added by name and take their place later with a personal code. Groups are in the phone app only: no customer web pages and no invite web links, people join with a code or its QR picture. Group names, people and trips are visible to the group's members only; a person is identified inside a group by a member id, never by their account. When an account is deleted its places in groups stay as "former member" without a name, so later shared expenses still add up.
 
 Still awaiting owner decisions: D-13 Android ID/domain, D-17 weekly hours, D-18–D-30 (see Phase 0 Assessment).

@@ -17,7 +17,9 @@ Original design, not a clone. Malayalam-first; four-language template (ml, en, h
 - Numbers, dates and units formatted per locale; species shown with Malayalam, English and scientific names.
 - Native-speaker review and glossary sign-off each phase.
 
-## 4. Customer screens (mobile and web)
+## 4. Customer screens (mobile)
+The customer website is closed (owner, 2 Jan 2027).
+
 | Screen | Content and interaction | States |
 |---|---|---|
 | Onboarding | language, region/locality, optional location permission, sign-in or guest, age attestation [P], consents | denied permission, offline, invalid input |
@@ -36,10 +38,10 @@ Original design, not a clone. Malayalam-first; four-language template (ml, en, h
 
 Mobile tabs: Plan (route /today), Map, Log Catch, Community, Shops; profile holds diary, trips, analytics, settings.
 
-## 5. Merchant portal (in apps/web, mobile-first) [C need, P screens]
+## 5. Merchant portal (web version closed, owner, 2 Jan 2027) [C need, P screens]
 Apply & verification status; shop profile (location, hours); staff invite/revoke; offer builder with bilingual preview, sponsored toggle; redemption console (scan QR / type code, confirm once, purchase amount); dashboard (views, clicks, claims, redemptions, verified purchases) with CSV export; notifications. Later: catalogue and bulk CSV, inventory, order queue, returns, settlements.
 
-## 6. Organiser portal (in apps/web) [C need, P screens]
+## 6. Organiser portal (web version closed, owner, 2 Jan 2027) [C need, P screens]
 Apply & verification; club profile; event builder (rules, dates, species, waters, scoring, sponsors); entry review (photo zoom, capture time, duplicate/outside-window flags, accept/reject with reason); results publish and share card; appeals.
 
 ## 7. Admin app (separate) [C in principle, P screens]

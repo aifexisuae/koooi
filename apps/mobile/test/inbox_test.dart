@@ -68,6 +68,12 @@ class FakeNotificationsApi implements NotificationsApi {
       createdAt: DateTime.utc(2026, 12, 7, 2),
     ),
     InboxItem(
+      id: 'n3',
+      kind: 'removed',
+      read: true,
+      createdAt: DateTime.utc(2026, 12, 6, 3),
+    ),
+    InboxItem(
       id: 'n2',
       kind: 'follow',
       read: true,
@@ -104,6 +110,25 @@ class FakeNotificationsApi implements NotificationsApi {
 
   @override
   Future<void> unregisterToken(String token) async => unregistered.add(token);
+
+  final appeals = <(String, String)>[];
+
+  @override
+  Future<List<Removal>> removals() async => [
+    Removal(
+      id: 'm1',
+      reason: 'Spam',
+      excerpt: 'Big catch today',
+      canAppeal: appeals.isEmpty,
+      appealState: appeals.isEmpty ? null : 'open',
+    ),
+  ];
+
+  @override
+  Future<void> appeal(String removalId, String body) async {
+    if (body.length < 10) throw Exception('too short');
+    appeals.add((removalId, body));
+  }
 }
 
 class FakePush implements PushMessaging {
@@ -161,6 +186,35 @@ void main() {
     await tester.tap(find.byKey(const Key('prefSocial')));
     await settle(tester);
     expect(api.prefsSet, [('social', false)]);
+  });
+
+  testWidgets('a removed post is appealed on the phone', (tester) async {
+    final api = FakeNotificationsApi();
+    await pumpKoooi(
+      tester,
+      route: '/notifications',
+      overrides: [notificationsApiProvider.overrideWithValue(api)],
+    );
+    await settle(tester);
+    await tester.tap(find.byKey(const Key('inbox-n3')));
+    await settle(tester);
+    expect(find.text('Reason: Spam'), findsOneWidget);
+
+    await tester.enterText(find.byKey(const Key('appeal-m1')), 'short');
+    await tester.tap(find.byKey(const Key('appealSend-m1')));
+    await settle(tester);
+    expect(api.appeals, isEmpty);
+    expect(find.textContaining('could not be sent'), findsOneWidget);
+
+    await tester.enterText(
+      find.byKey(const Key('appeal-m1')),
+      'This was my own catch.',
+    );
+    await tester.tap(find.byKey(const Key('appealSend-m1')));
+    await settle(tester);
+    expect(api.appeals, [('m1', 'This was my own catch.')]);
+    expect(find.text('Appeal under review'), findsOneWidget);
+    expect(find.byKey(const Key('appealSend-m1')), findsNothing);
   });
 
   testWidgets('inbox without a backend shows the empty note', (tester) async {

@@ -45,6 +45,34 @@ class InboxItem {
   final DateTime createdAt;
 }
 
+/// Something of the reader's that a moderator removed (FR-08). The server
+/// decides whether it can still be appealed.
+class Removal {
+  const Removal({
+    required this.id,
+    required this.reason,
+    this.excerpt = '',
+    this.appealState,
+    this.canAppeal = false,
+  });
+
+  factory Removal.fromJson(Map<String, dynamic> j) => Removal(
+    id: j['action_id'] as String,
+    reason: j['reason'] as String? ?? '',
+    excerpt: j['excerpt'] as String? ?? '',
+    appealState: j['appeal_state'] as String?,
+    canAppeal: j['can_appeal'] == true,
+  );
+
+  final String id;
+  final String reason;
+  final String excerpt;
+
+  /// open, upheld or overturned; null without an appeal.
+  final String? appealState;
+  final bool canAppeal;
+}
+
 /// Inbox, per-category switches and this device's push token. Categories:
 /// social, moderation, and with push tides, gear, clubs, advisories.
 abstract class NotificationsApi {
@@ -56,6 +84,8 @@ abstract class NotificationsApi {
   Future<void> setPref(String category, bool enabled);
   Future<void> registerToken(String token, String platform);
   Future<void> unregisterToken(String token);
+  Future<List<Removal>> removals();
+  Future<void> appeal(String removalId, String body);
 }
 
 class SupabaseNotificationsApi implements NotificationsApi {
@@ -109,4 +139,16 @@ class SupabaseNotificationsApi implements NotificationsApi {
   @override
   Future<void> unregisterToken(String token) =>
       _client.rpc('unregister_device_token', params: {'p_token': token});
+
+  @override
+  Future<List<Removal>> removals() async =>
+      _rows(await _client.rpc('my_moderation_notices'))
+          .map(Removal.fromJson)
+          .toList();
+
+  @override
+  Future<void> appeal(String removalId, String body) => _client.rpc(
+    'appeal_moderation',
+    params: {'p_action_id': removalId, 'p_body': body},
+  );
 }

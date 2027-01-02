@@ -116,17 +116,9 @@ class _LiveShopsScreenState extends ConsumerState<LiveShopsScreen> {
         shopName: shop,
         code: code,
         expiresAt: until,
-        redeemUrl: _redeemUrl(code),
       ),
     ),
   );
-
-  /// The QR opens the shop's redeem form with the code filled in (staff
-  /// still confirm). Without a website address the QR holds just the code.
-  String _redeemUrl(String code) {
-    final web = ref.read(webUrlProvider);
-    return web.isEmpty ? code : '$web/$_locale/merchant/redeem?code=$code';
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -363,7 +355,8 @@ class LiveOfferCard extends StatelessWidget {
   }
 }
 
-/// The code, shown once: a QR for the shop's phone camera and the typed code.
+/// The code, shown once, as a QR and as text. The QR holds just the code:
+/// there is no shop website to open.
 class ClaimCodeScreen extends StatelessWidget {
   const ClaimCodeScreen({
     super.key,
@@ -371,13 +364,11 @@ class ClaimCodeScreen extends StatelessWidget {
     required this.shopName,
     required this.code,
     required this.expiresAt,
-    required this.redeemUrl,
   });
   final String title;
   final String shopName;
   final String code;
   final DateTime expiresAt;
-  final String redeemUrl;
 
   @override
   Widget build(BuildContext context) {
@@ -402,7 +393,7 @@ class ClaimCodeScreen extends StatelessWidget {
                 children: [
                   QrImageView(
                     key: const ValueKey('claimQr'),
-                    data: redeemUrl,
+                    data: code,
                     size: 220,
                     backgroundColor: KoooiTokens.colorWhite,
                     semanticsLabel: l.offerShowAtCounter,

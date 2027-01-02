@@ -7,6 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint && node scripts/check-messages.mjs",
+    "check:closed": "node scripts/check-closed.mjs",
     "typecheck": "next typegen && tsc --noEmit"
   },
   "dependencies": {

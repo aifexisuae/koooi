@@ -30,7 +30,6 @@ export async function drainPush(admin: SupabaseClient): Promise<DrainResult> {
   const projectId = Deno.env.get("FCM_PROJECT_ID") || sa?.project_id;
   // Without credentials nothing is claimed, so no attempt is used up.
   if (!sa || !projectId) return { error: "fcm_not_configured" };
-  const webUrl = (Deno.env.get("WEB_URL") ?? "").replace(/\/$/, "");
 
   const total = { sent: 0, failed: 0, dead_tokens: 0 };
   for (let i = 0; i < MAX_BATCHES; i++) {
@@ -52,7 +51,6 @@ export async function drainPush(admin: SupabaseClient): Promise<DrainResult> {
             title,
             body,
             data: { id: n.id, kind: n.kind, category: n.category },
-            link: webUrl.startsWith("https://") ? `${webUrl}/${n.locale}/notifications` : undefined,
           });
           if (r.ok) delivered = true;
           else if (r.dead) dead.push(t.token);

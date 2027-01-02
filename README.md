@@ -8,7 +8,7 @@ Early development: nothing here is production-ready.
 | Path | What |
 |---|---|
 | `apps/mobile` | Flutter app (Android first) |
-| `apps/web` | Next.js customer web, merchant and organiser portals |
+| `apps/web` | Next.js website: legal pages only. Customer, merchant and organiser pages are closed (owner, 2 Jan 2027) |
 | `apps/admin` | Admin app skeleton (not deployed) |
 | `packages/contracts` | Database types generated from the migrations |
 | `supabase` | Migrations, pgTAP tests and local Supabase config |

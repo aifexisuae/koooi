@@ -1,8 +1,11 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:share_plus/share_plus.dart';
 
 import '../../app/palette.dart';
 import '../../app/providers.dart';
@@ -18,6 +21,24 @@ import 'account_providers.dart';
 import '../trip/checklist_screens.dart';
 import 'auth_repository.dart';
 import 'home_place_field.dart';
+
+/// Hands the exported data to the phone's share sheet, to save or send
+/// (overridden in tests).
+final shareExportProvider = Provider<Future<void> Function(String json)>(
+  (ref) => (json) async {
+    final dir = await getTemporaryDirectory();
+    final file = File('${dir.path}/koooi-my-data.json');
+    try {
+      await file.writeAsString(json);
+      await SharePlus.instance.share(
+        ShareParams(files: [XFile(file.path, mimeType: 'application/json')]),
+      );
+    } finally {
+      // Personal data: no copy stays behind in the app's cache.
+      if (await file.exists()) await file.delete();
+    }
+  },
+);
 
 String _failureText(AppLocalizations l, Object error) =>
     switch (error is SignInException ? error.failure : AuthFailure.generic) {
@@ -514,6 +535,20 @@ class _ProfileFormState extends ConsumerState<ProfileForm> {
   }
 
   /// Asks the angler to type DELETE, then deletes the account on the server.
+  Future<void> _exportData() async {
+    final l = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    setState(() => _busy = true);
+    try {
+      final json = await ref.read(authRepositoryProvider).exportData();
+      await ref.read(shareExportProvider)(json);
+    } catch (_) {
+      messenger.showSnackBar(SnackBar(content: Text(l.errorGeneric)));
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
   Future<void> _deleteAccount() async {
     final l = AppLocalizations.of(context);
     final messenger = ScaffoldMessenger.of(context);
@@ -797,6 +832,15 @@ class _ProfileFormState extends ConsumerState<ProfileForm> {
               title: l.settingsColourTheme,
               onTap: () => context.push('/settings'),
             ),
+            if (!_firstRun)
+              GroupedTile(
+                key: const Key('exportData'),
+                icon: Icons.download_outlined,
+                tone: TileTone.slate,
+                title: l.exportData,
+                subtitle: l.exportDataSubtitle,
+                onTap: _busy ? null : _exportData,
+              ),
             GroupedTile(
               key: const Key('signOut'),
               icon: Icons.logout_rounded,
