@@ -14,6 +14,20 @@
 -- Off until the owner turns on groups.private.
 -- Rollback: switch the flag off. No existing table or data is changed.
 
+-- The same helper as in 20270102110000_push_notifications, repeated so that
+-- groups can go to a server that does not have push yet.
+create or replace function private.flag_enabled(p_key text)
+returns boolean
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select coalesce((select f.enabled from public.feature_flags f where f.key = p_key), false);
+$$;
+
+revoke all on function private.flag_enabled(text) from public, anon, authenticated;
+
 insert into public.feature_flags (key, enabled, description) values
   ('groups.private', false, 'Private fishing groups and group trips (phone only)')
 on conflict (key) do nothing;
