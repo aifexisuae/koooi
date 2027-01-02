@@ -5432,6 +5432,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Every kind of fish you catch fills a card. Only you can see it.'**
   String get collectionSignInBody;
+
+  /// No description provided for @recordsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal records'**
+  String get recordsTitle;
+
+  /// No description provided for @recordsOwn.
+  ///
+  /// In en, this message translates to:
+  /// **'From the sizes you entered yourself.'**
+  String get recordsOwn;
+
+  /// No description provided for @recordsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a length or weight when you log a fish, and your records appear here.'**
+  String get recordsEmpty;
+
+  /// No description provided for @recordsWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'A new catch of this fish is waiting to sync.'**
+  String get recordsWaiting;
+
+  /// No description provided for @recordsSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline. These are your records from the last time they loaded.'**
+  String get recordsSaved;
+
+  /// No description provided for @recordsFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load your records.'**
+  String get recordsFailed;
+
+  /// No description provided for @recordsNotOnPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'This catch isn\'t on this phone yet. Sync your diary to see it.'**
+  String get recordsNotOnPhone;
 }
 
 class _AppLocalizationsDelegate

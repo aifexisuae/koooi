@@ -118,6 +118,15 @@ class FakeDiaryApi implements DiaryApi {
     return collections[region ?? ''] ?? (throw Exception('unknown region'));
   }
 
+  /// What `my_records` answers.
+  Map<String, dynamic> records = {'records': <Map<String, dynamic>>[]};
+
+  @override
+  Future<Map<String, dynamic>> myRecords(String locale) async {
+    _check();
+    return records;
+  }
+
   /// Trips by client uuid, like `save_trip`.
   final trips = <String, TripUpload>{};
   final deletedTrips = <String>[];

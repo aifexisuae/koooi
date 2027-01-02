@@ -327,6 +327,55 @@ class FishCollection {
   final List<CollectionFish> species;
 }
 
+/// One record (`my_records`): the size and the catch that holds it.
+class CatchRecord {
+  const CatchRecord({
+    required this.catchId,
+    required this.value,
+    required this.caughtAt,
+  });
+
+  static CatchRecord? fromJson(Object? json) => switch (json) {
+    final Map<String, dynamic> j => CatchRecord(
+      catchId: j['catch_id'] as String,
+      value: j['value'] as int,
+      caughtAt: DateTime.parse(j['caught_at'] as String),
+    ),
+    _ => null,
+  };
+
+  final String catchId;
+
+  /// Millimetres or grams.
+  final int value;
+  final DateTime caughtAt;
+}
+
+/// The longest and the heaviest of one fish; either can be missing.
+class FishRecords {
+  const FishRecords({
+    required this.slug,
+    required this.name,
+    this.longest,
+    this.heaviest,
+  });
+
+  static List<FishRecords> listFromJson(Map<String, dynamic> json) => [
+    for (final j in (json['records'] as List).cast<Map<String, dynamic>>())
+      FishRecords(
+        slug: j['slug'] as String,
+        name: j['name'] as String,
+        longest: CatchRecord.fromJson(j['longest']),
+        heaviest: CatchRecord.fromJson(j['heaviest']),
+      ),
+  ];
+
+  final String slug;
+  final String name;
+  final CatchRecord? longest;
+  final CatchRecord? heaviest;
+}
+
 /// Calls to the diary RPCs. The database owns every rule (ownership,
 /// locality, validation); this only moves data.
 abstract class DiaryApi {
@@ -344,6 +393,9 @@ abstract class DiaryApi {
   /// My Fish Collection as the server works it out ([FishCollection]), for a
   /// region code or everywhere. Raw, so the phone can keep it for offline.
   Future<Map<String, dynamic>> myCollection(String locale, String? region);
+
+  /// Personal records as the server picks them ([FishRecords.listFromJson]).
+  Future<Map<String, dynamic>> myRecords(String locale);
 
   /// Replaces the details of a synced catch; returns its new version.
   /// Throws [DetailsOff] while the server flag is off.
@@ -491,6 +543,11 @@ class SupabaseDiaryApi implements DiaryApi {
     'my_collection',
     params: {'p_locale': locale, 'p_region_code': region},
   ) as Map<String, dynamic>;
+
+  @override
+  Future<Map<String, dynamic>> myRecords(String locale) async =>
+      await _client.rpc('my_records', params: {'p_locale': locale})
+          as Map<String, dynamic>;
 
   @override
   Future<void> deleteCatch(String id) =>

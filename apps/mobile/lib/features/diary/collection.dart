@@ -1,11 +1,8 @@
-import 'dart:convert';
-
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/palette.dart';
-import '../../app/providers.dart';
 import '../../data/data_providers.dart';
 import '../../data/diary_api.dart';
 import '../../design/tokens.g.dart';
@@ -15,45 +12,22 @@ import '../../ui/brand.dart';
 import '../../ui/labels.dart';
 import '../../ui/widgets.dart';
 import 'diary_data.dart';
+import 'server_answer.dart';
 
 /// Flag for My Fish Collection (F01); off until the owner turns it on.
 const collectionFlag = 'diary.collection';
 
-/// What the Collection tab shows: the server's answer, or the last one kept
-/// on the phone ([saved]) when it cannot be reached. Never an error, so a
-/// missing connection is not retried behind the angler's back.
-typedef CollectionResult = ({FishCollection? collection, bool saved});
-
 /// The angler's collection for a region code, or everywhere (null). The
 /// server counts; the phone only shows and remembers the answer.
 final collectionProvider = FutureProvider.autoDispose
-    .family<CollectionResult, String?>((ref, region) async {
-      final uid = ref.watch(signedInUidProvider);
-      final api = ref.watch(diaryApiProvider);
-      if (uid == null || api == null) return (collection: null, saved: false);
-      // A finished sync may have added, changed or removed catches.
-      ref.listen(syncControllerProvider, (_, next) {
-        if (next == SyncStatus.synced) ref.invalidateSelf();
-      });
-      final db = ref.watch(localDbProvider);
-      final locale = (await ref.watch(localeProvider.future)).languageCode;
-      final key = 'collection:$uid:$locale:${region ?? ''}';
-      try {
-        final json = await api.myCollection(locale, region);
-        final collection = FishCollection.fromJson(json);
-        await db.writeSetting(key, jsonEncode(json));
-        return (collection: collection, saved: false);
-      } on Exception {
-        final kept = await db.readSetting(key);
-        if (kept == null) return (collection: null, saved: false);
-        return (
-          collection: FishCollection.fromJson(
-            jsonDecode(kept) as Map<String, dynamic>,
-          ),
-          saved: true,
-        );
-      }
-    });
+    .family<ServerAnswer<FishCollection>, String?>(
+      (ref, region) => askOrKept(
+        ref,
+        'collection:${region ?? ''}',
+        ask: (api, locale) => api.myCollection(locale, region),
+        parse: FishCollection.fromJson,
+      ),
+    );
 
 enum _Show { all, caught, notCaught }
 
@@ -111,7 +85,7 @@ class _CollectionTabState extends ConsumerState<CollectionTab> {
     }
     final async = ref.watch(collectionProvider(_region));
     final result = async.value;
-    final c = result?.collection;
+    final c = result?.value;
     if (c == null) {
       if (async.isLoading) {
         return const Center(child: CircularProgressIndicator());
@@ -390,15 +364,8 @@ class _FishSheet extends StatelessWidget {
       if (fish.firstAt != null) (l.collectionFirst, day(fish.firstAt!)),
       if (fish.lastAt != null) (l.collectionLatest, day(fish.lastAt!)),
       if (fish.bestMm != null)
-        (
-          l.collectionLongest,
-          '${fmt.number(fish.bestMm! / 10, decimals: fish.bestMm! % 10 == 0 ? 0 : 1)} cm',
-        ),
-      if (fish.bestG != null)
-        (
-          l.collectionHeaviest,
-          '${fmt.number(fish.bestG! / 1000, decimals: fish.bestG! % 100 == 0 ? 1 : 2)} kg',
-        ),
+        (l.collectionLongest, fmt.lengthCm(fish.bestMm!)),
+      if (fish.bestG != null) (l.collectionHeaviest, fmt.weightKg(fish.bestG!)),
       (
         l.collectionLivesIn,
         l.habitat(switch (fish.habitat) {

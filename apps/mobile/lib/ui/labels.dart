@@ -83,6 +83,18 @@ class Fmt {
     // Just under zero would otherwise read "-0".
   ).format(num.parse(n.toStringAsFixed(decimals)) == 0 ? 0 : n);
 
+  /// A length from the server's millimetres: "74 cm", "40.5 cm".
+  String lengthCm(int mm) =>
+      '${number(mm / 10, decimals: mm % 10 == 0 ? 0 : 1)} cm';
+
+  /// A weight from the server's grams: "2.5 kg", "0.05 kg".
+  String weightKg(int g) =>
+      '${number(g / 1000, decimals: g % 100 == 0
+          ? 1
+          : g % 10 == 0
+          ? 2
+          : 3)} kg';
+
   /// "0.6–1.6", or one number when the forecasts agree once rounded or there
   /// is only [v]. Lowest first; show it left to right in every language.
   /// A missing value is a dash without its [unit].

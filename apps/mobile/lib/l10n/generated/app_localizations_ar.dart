@@ -3107,4 +3107,27 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get collectionSignInBody =>
       'كل نوع تصيده يملأ بطاقة. لا يراها أحد غيرك.';
+
+  @override
+  String get recordsTitle => 'أرقامك القياسية';
+
+  @override
+  String get recordsOwn => 'حسب القياسات التي أدخلتها بنفسك.';
+
+  @override
+  String get recordsEmpty =>
+      'أضف الطول أو الوزن عند تسجيل سمكة، وستظهر أرقامك القياسية هنا.';
+
+  @override
+  String get recordsWaiting => 'يوجد صيد جديد من هذا النوع بانتظار المزامنة.';
+
+  @override
+  String get recordsSaved => 'غير متصل. هذه أرقامك كما كانت عند آخر تحميل.';
+
+  @override
+  String get recordsFailed => 'تعذّر تحميل أرقامك القياسية.';
+
+  @override
+  String get recordsNotOnPhone =>
+      'هذا الصيد ليس على هذا الهاتف بعد. زامن يومياتك لتراه.';
 }

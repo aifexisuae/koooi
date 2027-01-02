@@ -26,6 +26,7 @@ class DiaryEntry {
     this.lengthCm,
     this.released = false,
     this.draftId,
+    this.serverId,
     this.photoPath,
     this.bait,
     this.technique,
@@ -57,6 +58,9 @@ class DiaryEntry {
 
   /// Set for rows stored on the device.
   final int? draftId;
+
+  /// The synced catch's id on the server.
+  final String? serverId;
 
   /// The angler's own photo, kept on this phone.
   final String? photoPath;
@@ -91,6 +95,7 @@ final diaryProvider = Provider<List<DiaryEntry>>((ref) {
             lengthCm: d.lengthCm,
             released: d.released,
             draftId: d.id,
+            serverId: d.serverId,
             photoPath: d.photoPath,
             bait: d.bait,
             technique: d.technique,
