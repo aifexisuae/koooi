@@ -507,6 +507,66 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
+                },"fishing_group_invites": {
+                  Row: {
+                    "code_hash": string,"created_at": string,"created_by": string | null,"expires_at": string,"group_id": string,"id": string,"max_uses": number,"member_id": string | null,"revoked_at": string | null,"uses": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "code_hash": string,"created_at"?: string,"created_by"?: string | null,"expires_at"?: string,"group_id": string,"id"?: string,"max_uses": number,"member_id"?: string | null,"revoked_at"?: string | null,"uses"?: number
+                  }
+                  Update: {
+                    "code_hash"?: string,"created_at"?: string,"created_by"?: string | null,"expires_at"?: string,"group_id"?: string,"id"?: string,"max_uses"?: number,"member_id"?: string | null,"revoked_at"?: string | null,"uses"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "fishing_group_invites_group_id_fkey"
+      columns: ["group_id"]
+isOneToOne: false
+      referencedRelation: "fishing_groups"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "fishing_group_invites_group_id_member_id_fkey"
+      columns: ["group_id","member_id"]
+isOneToOne: false
+      referencedRelation: "fishing_group_members"
+      referencedColumns: ["group_id","id"]
+    }
+                  ]
+                },"fishing_group_members": {
+                  Row: {
+                    "ended_at": string | null,"group_id": string,"id": string,"joined_at": string,"kind": string,"name": string | null,"role": string,"state": string,"user_id": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "ended_at"?: string | null,"group_id": string,"id"?: string,"joined_at"?: string,"kind": string,"name"?: string | null,"role"?: string,"state"?: string,"user_id"?: string | null
+                  }
+                  Update: {
+                    "ended_at"?: string | null,"group_id"?: string,"id"?: string,"joined_at"?: string,"kind"?: string,"name"?: string | null,"role"?: string,"state"?: string,"user_id"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "fishing_group_members_group_id_fkey"
+      columns: ["group_id"]
+isOneToOne: false
+      referencedRelation: "fishing_groups"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"fishing_groups": {
+                  Row: {
+                    "about": string | null,"client_key": string,"created_at": string,"created_by": string | null,"currency": string,"id": string,"moderation_state": string,"name": string,"state": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "about"?: string | null,"client_key": string,"created_at"?: string,"created_by"?: string | null,"currency": string,"id"?: string,"moderation_state"?: string,"name": string,"state"?: string,"updated_at"?: string
+                  }
+                  Update: {
+                    "about"?: string | null,"client_key"?: string,"created_at"?: string,"created_by"?: string | null,"currency"?: string,"id"?: string,"moderation_state"?: string,"name"?: string,"state"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"fishing_regulations": {
                   Row: {
                     "body_ar": string | null,"body_en": string,"body_hi": string | null,"body_ml": string | null,"category": string,"created_at": string,"created_by": string | null,"effective_from": string,"effective_until": string | null,"id": string,"indicative": boolean,"region_id": string,"species_id": string | null,"title_ar": string | null,"title_en": string,"title_hi": string | null,"title_ml": string | null,"updated_at": string
@@ -605,6 +665,58 @@ isOneToOne: false
 isOneToOne: false
       referencedRelation: "ai_providers"
       referencedColumns: ["key"]
+    }
+                  ]
+                },"group_trip_members": {
+                  Row: {
+                    "added_at": string,"group_id": string,"member_id": string,"trip_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "added_at"?: string,"group_id": string,"member_id": string,"trip_id": string
+                  }
+                  Update: {
+                    "added_at"?: string,"group_id"?: string,"member_id"?: string,"trip_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "group_trip_members_group_id_member_id_fkey"
+      columns: ["group_id","member_id"]
+isOneToOne: false
+      referencedRelation: "fishing_group_members"
+      referencedColumns: ["group_id","id"]
+    },{
+      foreignKeyName: "group_trip_members_group_id_trip_id_fkey"
+      columns: ["group_id","trip_id"]
+isOneToOne: false
+      referencedRelation: "group_trips"
+      referencedColumns: ["group_id","id"]
+    }
+                  ]
+                },"group_trips": {
+                  Row: {
+                    "client_key": string,"created_at": string,"ends_at": string | null,"group_id": string,"id": string,"name": string,"organiser_id": string,"starts_at": string,"state": string,"time_zone": string,"updated_at": string,"version": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "client_key": string,"created_at"?: string,"ends_at"?: string | null,"group_id": string,"id"?: string,"name": string,"organiser_id": string,"starts_at": string,"state"?: string,"time_zone": string,"updated_at"?: string,"version"?: number
+                  }
+                  Update: {
+                    "client_key"?: string,"created_at"?: string,"ends_at"?: string | null,"group_id"?: string,"id"?: string,"name"?: string,"organiser_id"?: string,"starts_at"?: string,"state"?: string,"time_zone"?: string,"updated_at"?: string,"version"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "group_trips_group_id_fkey"
+      columns: ["group_id"]
+isOneToOne: false
+      referencedRelation: "fishing_groups"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "group_trips_group_id_organiser_id_fkey"
+      columns: ["group_id","organiser_id"]
+isOneToOne: false
+      referencedRelation: "fishing_group_members"
+      referencedColumns: ["group_id","id"]
     }
                   ]
                 },"identification_runs": {
@@ -1509,6 +1621,9 @@ isOneToOne: false
 "add_comment":
 { Args: { "p_body": string,"p_post_id": string }; Returns: string
                            },
+"add_named_group_member":
+{ Args: { "p_group": string,"p_name": string }; Returns: string
+                           },
 "adjust_stock":
 { Args: { "p_delta": number,"p_note"?: string,"p_variant": string }; Returns: number
                            },
@@ -1660,8 +1775,14 @@ isOneToOne: false
 "block_author":
 { Args: { "p_id": string,"p_kind": string }; Returns: undefined
                            },
+"block_group_member":
+{ Args: { "p_group": string,"p_member": string }; Returns: undefined
+                           },
 "cancel_claim":
 { Args: { "p_claim": string }; Returns: undefined
+                           },
+"cancel_group_trip":
+{ Args: { "p_trip": string,"p_version": number }; Returns: undefined
                            },
 "cancel_order":
 { Args: { "p_order": string }; Returns: undefined
@@ -1702,6 +1823,17 @@ isOneToOne: false
                            },
 "create_club_invite":
 { Args: { "p_club": string }; Returns: string
+                           },
+"create_fishing_group":
+{ Args: { "p_about"?: string,"p_client_key": string,"p_currency": string,"p_my_name": string,"p_name": string }; Returns: string
+                           },
+"create_fishing_group_invite":
+{ Args: { "p_group": string,"p_member"?: string }; Returns: {
+              "code": string,"expires_at": string
+            }[]
+                           },
+"create_group_trip":
+{ Args: { "p_client_key": string,"p_ends_at": string,"p_group": string,"p_members": (string)[],"p_name": string,"p_starts_at": string,"p_time_zone": string }; Returns: string
                            },
 "create_shop_invite":
 { Args: { "p_role": string,"p_shop": string }; Returns: string
@@ -1793,6 +1925,9 @@ isOneToOne: false
               "author_name": string,"body": string,"caught_on": string,"comments": number,"created_at": string,"district_code": string,"district_name": string,"following": boolean,"id": string,"is_mine": boolean,"kind": string,"length_mm": number,"liked": boolean,"likes": number,"photos": (string)[],"released": boolean,"species_name": string,"species_slug": string,"water_type": string,"weight_g": number
             }[]
                            },
+"get_fishing_group":
+{ Args: { "p_group": string }; Returns: Json
+                           },
 "get_flags":
 { Args: { "p_app_version"?: string,"p_region_code"?: string }; Returns: {
               "enabled": boolean,"key": string
@@ -1818,6 +1953,12 @@ isOneToOne: false
                            },
 "join_club":
 { Args: { "p_slug": string }; Returns: string
+                           },
+"join_fishing_group":
+{ Args: { "p_code": string,"p_my_name": string }; Returns: string
+                           },
+"leave_fishing_group":
+{ Args: { "p_group": string }; Returns: undefined
                            },
 "list_articles":
 { Args: { "p_limit"?: number,"p_locale"?: string,"p_topic"?: string }; Returns: {
@@ -1929,6 +2070,11 @@ isOneToOne: false
               "catch_id": string,"caught_at": string,"event_id": string,"id": string,"length_mm": number,"review_reason": string,"review_state": string,"species_name": string,"submitted_at": string,"weight_g": number
             }[]
                            },
+"my_fishing_groups":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "currency": string,"id": string,"members": number,"name": string,"role": string,"state": string
+            }[]
+                           },
 "my_gear_summary":
 { Args: Record<PropertyKey, never>; Returns: {
               "brand": string,"category": string,"created_at": string,"due_soon_count": number,"id": string,"line": Json,"maintenance_count": number,"model": string,"name": string,"next_due_at": string,"notes": string,"overdue_count": number,"photo_url": string,"price_paid": number,"purchased_at": string,"series": string,"specs": Json,"status": string,"updated_at": string
@@ -2007,6 +2153,11 @@ isOneToOne: false
 "prepare_account_deletion":
 { Args: { "p_confirm": string }; Returns: (string)[]
                            },
+"preview_fishing_group_invite":
+{ Args: { "p_code": string }; Returns: {
+              "already_member": boolean,"group_id": string,"group_name": string,"members": number,"place_name": string
+            }[]
+                           },
 "publish_catch":
 { Args: { "p_body"?: string,"p_catch_id": string,"p_locale"?: string,"p_region_code"?: string }; Returns: string
                            },
@@ -2062,11 +2213,20 @@ isOneToOne: false
 "reissue_claim_code":
 { Args: { "p_claim": string }; Returns: string
                            },
+"remove_group_member":
+{ Args: { "p_group": string,"p_member": string }; Returns: undefined
+                           },
+"rename_group_member":
+{ Args: { "p_group": string,"p_member": string,"p_name": string }; Returns: undefined
+                           },
 "reply_ticket":
 { Args: { "p_body": string,"p_ticket_id": string }; Returns: undefined
                            },
 "report_content":
 { Args: { "p_id": string,"p_kind": string,"p_note"?: string,"p_reason": string }; Returns: undefined
+                           },
+"report_fishing_group":
+{ Args: { "p_group": string,"p_note"?: string,"p_reason": string }; Returns: undefined
                            },
 "resolve_species_suggestion":
 { Args: { "p_id": string,"p_reason": string,"p_species_slug"?: string,"p_state": string }; Returns: undefined
@@ -2128,8 +2288,14 @@ isOneToOne: false
 "set_event_state":
 { Args: { "p_event": string,"p_state": string }; Returns: undefined
                            },
+"set_fishing_group_archived":
+{ Args: { "p_archived": boolean,"p_group": string }; Returns: undefined
+                           },
 "set_flag":
 { Args: { "p_description"?: string,"p_enabled": boolean,"p_key": string,"p_reason": string,"p_rules": Json }; Returns: undefined
+                           },
+"set_group_member_role":
+{ Args: { "p_group": string,"p_member": string,"p_role": string }; Returns: undefined
                            },
 "set_home_place":
 { Args: { "p_country_code": string,"p_lat": number,"p_lng": number,"p_name": string }; Returns: undefined
@@ -2230,6 +2396,12 @@ isOneToOne: false
                            },
 "update_club":
 { Args: { "p_about": string,"p_club": string,"p_contact": string,"p_name": string,"p_region_code": string }; Returns: undefined
+                           },
+"update_fishing_group":
+{ Args: { "p_about"?: string,"p_currency": string,"p_group": string,"p_name": string }; Returns: undefined
+                           },
+"update_group_trip":
+{ Args: { "p_ends_at": string,"p_members": (string)[],"p_name": string,"p_starts_at": string,"p_time_zone": string,"p_trip": string,"p_version": number }; Returns: number
                            },
 "update_shop":
 { Args: { "p_about": string,"p_address": string,"p_delivery": boolean,"p_hours": string,"p_name": string,"p_phone": string,"p_pickup": boolean,"p_region_code": string,"p_shop": string }; Returns: undefined

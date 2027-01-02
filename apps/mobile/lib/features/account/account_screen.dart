@@ -16,6 +16,7 @@ import '../../design/tokens.g.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../notifications/push_controller.dart';
 import '../../ui/brand.dart';
+import '../groups/group_ui.dart';
 import 'account_providers.dart';
 import '../trip/checklist_screens.dart';
 import 'auth_repository.dart';
@@ -806,6 +807,15 @@ class _ProfileFormState extends ConsumerState<ProfileForm> {
                 tone: TileTone.leaf,
                 title: l.diary,
                 onTap: () => context.push('/diary'),
+              ),
+            if (!_firstRun && groupsOn(ref))
+              GroupedTile(
+                key: const Key('openGroups'),
+                icon: Icons.groups_outlined,
+                tone: TileTone.aqua,
+                title: l.groupsTitle,
+                subtitle: l.groupsTileSubtitle,
+                onTap: () => context.push('/groups'),
               ),
             if (!_firstRun && ref.watch(gearApiProvider) != null)
               GroupedTile(

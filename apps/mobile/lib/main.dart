@@ -29,6 +29,8 @@ import 'data/support_api.dart';
 import 'data/events_api.dart';
 import 'data/fish_id_api.dart';
 import 'data/gear_api.dart';
+import 'data/groups_api.dart';
+import 'features/groups/group_ui.dart';
 import 'data/orders_api.dart';
 import 'data/place_namer.dart';
 import 'data/shops_api.dart';
@@ -53,6 +55,7 @@ Future<void> main() async {
   ArticlesApi? articles;
   NotificationsApi? notifications;
   SupportApi? support;
+  GroupsApi? groups;
   ShopsApi? shops;
   OrdersApi? orders;
   EventsApi? events;
@@ -74,6 +77,7 @@ Future<void> main() async {
     articles = SupabaseArticlesApi(Supabase.instance.client);
     notifications = SupabaseNotificationsApi(Supabase.instance.client);
     support = SupabaseSupportApi(Supabase.instance.client);
+    groups = SupabaseGroupsApi(Supabase.instance.client);
     shops = SupabaseShopsApi(Supabase.instance.client);
     orders = SupabaseOrdersApi(Supabase.instance.client);
     events = SupabaseEventsApi(Supabase.instance.client);
@@ -106,6 +110,7 @@ Future<void> main() async {
         notificationsApiProvider.overrideWithValue(notifications),
         pushMessagingProvider.overrideWithValue(push),
         supportApiProvider.overrideWithValue(support),
+        groupsApiProvider.overrideWithValue(groups),
         linkOpenerProvider.overrideWithValue(
           (uri) => launchUrl(uri, mode: LaunchMode.externalApplication),
         ),

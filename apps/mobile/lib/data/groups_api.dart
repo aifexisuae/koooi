@@ -1,0 +1,398 @@
+import 'package:supabase_flutter/supabase_flutter.dart';
+
+/// A private fishing group I am in, for the list.
+class GroupSummary {
+  const GroupSummary({
+    required this.id,
+    required this.name,
+    required this.state,
+    required this.members,
+  });
+
+  factory GroupSummary.fromJson(Map<String, dynamic> j) => GroupSummary(
+    id: j['id'] as String,
+    name: j['name'] as String? ?? '',
+    state: j['state'] as String? ?? 'active',
+    members: (j['members'] as num?)?.toInt() ?? 0,
+  );
+
+  final String id;
+  final String name;
+
+  /// active, archived, or removed (by a moderator; the name is then empty).
+  final String state;
+  final int members;
+}
+
+/// Somebody in a group. Accounts are never identified: a person is their
+/// member id inside this group.
+class GroupMember {
+  const GroupMember({
+    required this.id,
+    required this.kind,
+    this.name,
+    this.isAdmin = false,
+    this.state = 'active',
+  });
+
+  factory GroupMember.fromJson(Map<String, dynamic> j) => GroupMember(
+    id: j['id'] as String,
+    name: j['name'] as String?,
+    kind: j['kind'] as String,
+    isAdmin: j['role'] == 'admin',
+    state: j['state'] as String? ?? 'active',
+  );
+
+  final String id;
+
+  /// Null for a former member, whose account was deleted.
+  final String? name;
+
+  /// account, named (a friend without an account) or former.
+  final String kind;
+  final bool isAdmin;
+
+  /// active, left or removed.
+  final String state;
+
+  bool get isActive => state == 'active';
+}
+
+/// A trip a group plans together.
+class GroupTrip {
+  const GroupTrip({
+    required this.id,
+    required this.name,
+    required this.startsAt,
+    required this.timeZone,
+    required this.version,
+    required this.organiserId,
+    required this.memberIds,
+    this.endsAt,
+    this.cancelled = false,
+  });
+
+  factory GroupTrip.fromJson(Map<String, dynamic> j) => GroupTrip(
+    id: j['id'] as String,
+    name: j['name'] as String? ?? '',
+    startsAt: DateTime.parse(j['starts_at'] as String).toUtc(),
+    endsAt: j['ends_at'] == null
+        ? null
+        : DateTime.parse(j['ends_at'] as String).toUtc(),
+    timeZone: j['time_zone'] as String? ?? 'UTC',
+    cancelled: j['state'] == 'cancelled',
+    version: (j['version'] as num).toInt(),
+    organiserId: j['organiser_id'] as String,
+    memberIds: [for (final m in (j['member_ids'] as List?) ?? const []) '$m'],
+  );
+
+  final String id;
+  final String name;
+
+  /// In UTC; show with [timeZone] (see trip_zone.dart).
+  final DateTime startsAt;
+  final DateTime? endsAt;
+  final String timeZone;
+  final bool cancelled;
+  final int version;
+  final String organiserId;
+  final List<String> memberIds;
+}
+
+/// What the trip form sends.
+class GroupTripInput {
+  const GroupTripInput({
+    required this.name,
+    required this.startsAt,
+    required this.timeZone,
+    required this.memberIds,
+    this.endsAt,
+  });
+  final String name;
+  final DateTime startsAt;
+  final DateTime? endsAt;
+  final String timeZone;
+  final List<String> memberIds;
+}
+
+class FishingGroup {
+  const FishingGroup({
+    required this.id,
+    required this.name,
+    required this.currency,
+    required this.archived,
+    required this.myMemberId,
+    required this.iAmAdmin,
+    required this.members,
+    required this.trips,
+    this.about,
+  });
+
+  factory FishingGroup.fromJson(Map<String, dynamic> j) => FishingGroup(
+    id: j['id'] as String,
+    name: j['name'] as String,
+    about: j['about'] as String?,
+    currency: j['currency'] as String,
+    archived: j['state'] == 'archived',
+    myMemberId: j['my_member_id'] as String,
+    iAmAdmin: j['my_role'] == 'admin',
+    members: [
+      for (final m in (j['members'] as List?) ?? const [])
+        GroupMember.fromJson(Map<String, dynamic>.from(m as Map)),
+    ],
+    trips: [
+      for (final t in (j['trips'] as List?) ?? const [])
+        GroupTrip.fromJson(Map<String, dynamic>.from(t as Map)),
+    ],
+  );
+
+  final String id;
+  final String name;
+  final String? about;
+  final String currency;
+  final bool archived;
+  final String myMemberId;
+  final bool iAmAdmin;
+  final List<GroupMember> members;
+  final List<GroupTrip> trips;
+}
+
+/// A new invite code. The server keeps only a hash, so it is shown once.
+class GroupInvite {
+  const GroupInvite({required this.code, required this.expiresAt});
+  final String code;
+  final DateTime expiresAt;
+}
+
+/// What a code leads to, shown before joining.
+class InvitePreview {
+  const InvitePreview({
+    required this.groupId,
+    required this.groupName,
+    required this.members,
+    required this.alreadyMember,
+    this.placeName,
+  });
+  final String groupId;
+  final String groupName;
+  final int members;
+  final bool alreadyMember;
+
+  /// The name a friend was added under, when the code is for their place.
+  final String? placeName;
+}
+
+/// Why the server refused.
+enum GroupProblem {
+  notFound,
+  notAllowed,
+  nameTaken,
+  limit,
+  changed,
+  closed,
+  invalid,
+  failed,
+}
+
+class GroupException implements Exception {
+  const GroupException(this.problem);
+  final GroupProblem problem;
+
+  static GroupException fromCode(String? code) => GroupException(switch (code) {
+    'P0002' => GroupProblem.notFound,
+    '42501' => GroupProblem.notAllowed,
+    '23505' => GroupProblem.nameTaken,
+    '54000' => GroupProblem.limit,
+    '40001' => GroupProblem.changed,
+    '55000' => GroupProblem.closed,
+    '22023' || '23514' => GroupProblem.invalid,
+    _ => GroupProblem.failed,
+  });
+}
+
+/// Private fishing groups and their trips (group expenses spec FR01, FR02).
+/// The database owns every rule; this only moves data.
+abstract class GroupsApi {
+  Future<List<GroupSummary>> myGroups();
+  Future<FishingGroup> group(String id);
+  Future<String> create({
+    required String clientKey,
+    required String name,
+    required String currency,
+    required String myName,
+    String? about,
+  });
+  Future<void> update(String id, String name, String currency, String? about);
+  Future<void> setArchived(String id, bool archived);
+  Future<void> leave(String id);
+  Future<void> report(String id, String reason);
+
+  Future<void> addNamed(String id, String name);
+  Future<void> rename(String id, String memberId, String name);
+  Future<void> setAdmin(String id, String memberId, bool admin);
+  Future<void> remove(String id, String memberId);
+  Future<void> block(String id, String memberId);
+
+  /// A general code, or a personal one for [memberId]'s place.
+  Future<GroupInvite> invite(String id, {String? memberId});
+  Future<InvitePreview> preview(String code);
+  Future<String> join(String code, String myName);
+
+  Future<void> createTrip(String id, String clientKey, GroupTripInput trip);
+  Future<void> updateTrip(String tripId, int version, GroupTripInput trip);
+  Future<void> cancelTrip(String tripId, int version);
+}
+
+class SupabaseGroupsApi implements GroupsApi {
+  SupabaseGroupsApi(this._client);
+  final SupabaseClient _client;
+
+  Future<dynamic> _call(String fn, [Map<String, dynamic>? params]) async {
+    try {
+      return await _client.rpc(fn, params: params);
+    } on PostgrestException catch (e) {
+      throw GroupException.fromCode(e.code);
+    }
+  }
+
+  List<Map<String, dynamic>> _rows(dynamic r) => [
+    for (final x in (r as List? ?? const []))
+      Map<String, dynamic>.from(x as Map),
+  ];
+
+  @override
+  Future<List<GroupSummary>> myGroups() async =>
+      _rows(await _call('my_fishing_groups'))
+          .map(GroupSummary.fromJson)
+          .toList();
+
+  @override
+  Future<FishingGroup> group(String id) async => FishingGroup.fromJson(
+    Map<String, dynamic>.from(
+      await _call('get_fishing_group', {'p_group': id}) as Map,
+    ),
+  );
+
+  @override
+  Future<String> create({
+    required String clientKey,
+    required String name,
+    required String currency,
+    required String myName,
+    String? about,
+  }) async => await _call('create_fishing_group', {
+    'p_client_key': clientKey,
+    'p_name': name,
+    'p_currency': currency,
+    'p_my_name': myName,
+    'p_about': about,
+  }) as String;
+
+  @override
+  Future<void> update(String id, String name, String currency, String? about) =>
+      _call('update_fishing_group', {
+        'p_group': id,
+        'p_name': name,
+        'p_currency': currency,
+        'p_about': about,
+      });
+
+  @override
+  Future<void> setArchived(String id, bool archived) => _call(
+    'set_fishing_group_archived',
+    {'p_group': id, 'p_archived': archived},
+  );
+
+  @override
+  Future<void> leave(String id) =>
+      _call('leave_fishing_group', {'p_group': id});
+
+  @override
+  Future<void> report(String id, String reason) =>
+      _call('report_fishing_group', {'p_group': id, 'p_reason': reason});
+
+  @override
+  Future<void> addNamed(String id, String name) =>
+      _call('add_named_group_member', {'p_group': id, 'p_name': name});
+
+  @override
+  Future<void> rename(String id, String memberId, String name) => _call(
+    'rename_group_member',
+    {'p_group': id, 'p_member': memberId, 'p_name': name},
+  );
+
+  @override
+  Future<void> setAdmin(String id, String memberId, bool admin) => _call(
+    'set_group_member_role',
+    {'p_group': id, 'p_member': memberId, 'p_role': admin ? 'admin' : 'member'},
+  );
+
+  @override
+  Future<void> remove(String id, String memberId) =>
+      _call('remove_group_member', {'p_group': id, 'p_member': memberId});
+
+  @override
+  Future<void> block(String id, String memberId) =>
+      _call('block_group_member', {'p_group': id, 'p_member': memberId});
+
+  @override
+  Future<GroupInvite> invite(String id, {String? memberId}) async {
+    final row = _rows(
+      await _call('create_fishing_group_invite', {
+        'p_group': id,
+        'p_member': memberId,
+      }),
+    ).single;
+    return GroupInvite(
+      code: row['code'] as String,
+      expiresAt: DateTime.parse(row['expires_at'] as String),
+    );
+  }
+
+  @override
+  Future<InvitePreview> preview(String code) async {
+    final row = _rows(
+      await _call('preview_fishing_group_invite', {'p_code': code}),
+    ).single;
+    return InvitePreview(
+      groupId: row['group_id'] as String,
+      groupName: row['group_name'] as String,
+      members: (row['members'] as num).toInt(),
+      placeName: row['place_name'] as String?,
+      alreadyMember: row['already_member'] == true,
+    );
+  }
+
+  @override
+  Future<String> join(String code, String myName) async =>
+      await _call('join_fishing_group', {'p_code': code, 'p_my_name': myName})
+          as String;
+
+  Map<String, dynamic> _trip(GroupTripInput t) => {
+    'p_name': t.name,
+    'p_starts_at': t.startsAt.toUtc().toIso8601String(),
+    'p_ends_at': t.endsAt?.toUtc().toIso8601String(),
+    'p_time_zone': t.timeZone,
+    'p_members': t.memberIds,
+  };
+
+  @override
+  Future<void> createTrip(String id, String clientKey, GroupTripInput trip) =>
+      _call('create_group_trip', {
+        'p_group': id,
+        'p_client_key': clientKey,
+        ..._trip(trip),
+      });
+
+  @override
+  Future<void> updateTrip(String tripId, int version, GroupTripInput trip) =>
+      _call('update_group_trip', {
+        'p_trip': tripId,
+        'p_version': version,
+        ..._trip(trip),
+      });
+
+  @override
+  Future<void> cancelTrip(String tripId, int version) =>
+      _call('cancel_group_trip', {'p_trip': tripId, 'p_version': version});
+}

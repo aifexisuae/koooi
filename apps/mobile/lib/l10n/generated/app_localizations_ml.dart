@@ -2433,6 +2433,330 @@ class AppLocalizationsMl extends AppLocalizations {
       'ഒരു സൂചന മാത്രം, നിയമോപദേശമല്ല. നിയമങ്ങൾ മാറാം: ഫിഷറീസ് വകുപ്പിന്റെ ഔദ്യോഗിക അറിയിപ്പാണ് അന്തിമം.';
 
   @override
+  String get groupsRetry => 'വീണ്ടും ശ്രമിക്കുക';
+
+  @override
+  String get groupsInviteNew => 'പുതിയ കോഡ് ഉണ്ടാക്കുക';
+
+  @override
+  String get groupsTitle => 'എന്റെ ഗ്രൂപ്പുകൾ';
+
+  @override
+  String get groupsTileSubtitle =>
+      'മീൻപിടിത്ത കൂട്ടുകാരോടൊപ്പം യാത്രകൾ പ്ലാൻ ചെയ്യുക';
+
+  @override
+  String get groupsSignIn => 'ഗ്രൂപ്പുകൾ ഉപയോഗിക്കാൻ സൈൻ ഇൻ ചെയ്യുക';
+
+  @override
+  String get groupsSignInBody =>
+      'ഗ്രൂപ്പുകൾ സ്വകാര്യമാണ്. ഗ്രൂപ്പിലുള്ളവർക്ക് മാത്രമേ അത് കാണാനാകൂ.';
+
+  @override
+  String get groupsEmpty => 'ഇതുവരെ ഗ്രൂപ്പുകളില്ല';
+
+  @override
+  String get groupsEmptyBody =>
+      'കൂടെ മീൻ പിടിക്കുന്നവർക്കായി ഒരു സ്വകാര്യ ഗ്രൂപ്പ് തുടങ്ങുക, അല്ലെങ്കിൽ കോഡ് ഉപയോഗിച്ച് ചേരുക.';
+
+  @override
+  String get groupsCreate => 'ഗ്രൂപ്പ് ഉണ്ടാക്കുക';
+
+  @override
+  String get groupsJoin => 'കോഡ് ഉപയോഗിച്ച് ചേരുക';
+
+  @override
+  String groupsMemberCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count പേർ',
+      one: 'ഒരാൾ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get groupsArchived => 'ആർക്കൈവ് ചെയ്തത്';
+
+  @override
+  String get groupsRemovedName => 'നീക്കം ചെയ്ത ഗ്രൂപ്പ്';
+
+  @override
+  String get groupsRemovedBody => 'ഒരു മോഡറേറ്റർ ഈ ഗ്രൂപ്പ് നീക്കം ചെയ്തു.';
+
+  @override
+  String get groupsName => 'ഗ്രൂപ്പിന്റെ പേര്';
+
+  @override
+  String get groupsNameShort => 'കുറഞ്ഞത് 2 അക്ഷരങ്ങൾ നൽകുക.';
+
+  @override
+  String get groupsAbout => 'ഗ്രൂപ്പിനെക്കുറിച്ച് (നിർബന്ധമില്ല)';
+
+  @override
+  String get groupsMyName => 'ഈ ഗ്രൂപ്പിൽ നിങ്ങളുടെ പേര്';
+
+  @override
+  String get groupsNameNeeded => 'ഒരു പേര് നൽകുക.';
+
+  @override
+  String get groupsCurrency => 'കറൻസി';
+
+  @override
+  String get groupsEdit => 'ഗ്രൂപ്പ് തിരുത്തുക';
+
+  @override
+  String get groupsTrips => 'യാത്രകൾ';
+
+  @override
+  String get groupsPastTrips => 'കഴിഞ്ഞതും റദ്ദാക്കിയതുമായ യാത്രകൾ';
+
+  @override
+  String get groupsNoTrips => 'ഇതുവരെ യാത്രകളൊന്നും പ്ലാൻ ചെയ്തിട്ടില്ല.';
+
+  @override
+  String get groupsPlanTrip => 'യാത്ര പ്ലാൻ ചെയ്യുക';
+
+  @override
+  String get groupsEditTrip => 'യാത്ര തിരുത്തുക';
+
+  @override
+  String get groupsTripName => 'യാത്രയുടെ പേര്';
+
+  @override
+  String get groupsTripStart => 'തുടങ്ങുന്നത്';
+
+  @override
+  String get groupsTripEnd => 'അവസാനിക്കുന്നത്';
+
+  @override
+  String get groupsTripNoEnd => 'നൽകിയിട്ടില്ല';
+
+  @override
+  String get groupsTripClearEnd => 'അവസാന സമയം മായ്ക്കുക';
+
+  @override
+  String get groupsTripEndEarly =>
+      'യാത്ര തുടങ്ങിയതിനു ശേഷം, 31 ദിവസത്തിനുള്ളിൽ അവസാനിക്കണം.';
+
+  @override
+  String groupsTripZone(String zone) {
+    return 'സമയം $zone പ്രകാരം.';
+  }
+
+  @override
+  String get groupsTripWho => 'ആരൊക്കെ വരുന്നു';
+
+  @override
+  String get groupsTripWhoNeeded => 'ഒരാളെയെങ്കിലും തിരഞ്ഞെടുക്കുക.';
+
+  @override
+  String groupsTripBy(String name) {
+    return 'പ്ലാൻ ചെയ്തത്: $name';
+  }
+
+  @override
+  String get groupsTripCancel => 'യാത്ര റദ്ദാക്കുക';
+
+  @override
+  String get groupsTripCancelAsk => 'ഈ യാത്ര റദ്ദാക്കണോ?';
+
+  @override
+  String get groupsTripCancelBody =>
+      'ഗ്രൂപ്പിലെ എല്ലാവർക്കും ഇത് റദ്ദാക്കിയതായി കാണും.';
+
+  @override
+  String get groupsTripKeep => 'വേണ്ട';
+
+  @override
+  String get groupsTripCancelled => 'റദ്ദാക്കി';
+
+  @override
+  String get groupsPeople => 'ആളുകൾ';
+
+  @override
+  String get groupsEarlierPeople => 'ഇപ്പോൾ ഗ്രൂപ്പിലില്ലാത്തവർ';
+
+  @override
+  String groupsYou(String name) {
+    return '$name (നിങ്ങൾ)';
+  }
+
+  @override
+  String get groupsAdmin => 'അഡ്മിൻ';
+
+  @override
+  String get groupsNoAccount => 'പേര് നൽകി ചേർത്തത്, അക്കൗണ്ടില്ല';
+
+  @override
+  String get groupsFormer => 'മുൻ അംഗം';
+
+  @override
+  String get groupsLeft => 'വിട്ടുപോയി';
+
+  @override
+  String get groupsRemoved => 'നീക്കം ചെയ്തു';
+
+  @override
+  String get groupsAddNamed => 'പേര് നൽകി കൂട്ടുകാരെ ചേർക്കുക';
+
+  @override
+  String get groupsAddNamedBody =>
+      'ആപ്പ് ഇല്ലാത്ത കൂട്ടുകാർക്ക്. പിന്നീട് ഒരു കോഡ് ഉപയോഗിച്ച് അവർക്ക് സ്വന്തം സ്ഥാനം ഏറ്റെടുക്കാം.';
+
+  @override
+  String get groupsFriendName => 'കൂട്ടുകാരുടെ പേര്';
+
+  @override
+  String get groupsAdd => 'ചേർക്കുക';
+
+  @override
+  String get groupsInvite => 'ആളുകളെ ക്ഷണിക്കുക';
+
+  @override
+  String groupsInviteFor(String name) {
+    return '$name എന്നയാൾക്കുള്ള ക്ഷണം';
+  }
+
+  @override
+  String get groupsInviteBody =>
+      'Koooi-യിൽ എന്റെ ഗ്രൂപ്പുകൾ തുറന്ന് \"കോഡ് ഉപയോഗിച്ച് ചേരുക\" തിരഞ്ഞെടുത്ത് ഇത് ടൈപ്പ് ചെയ്യുകയോ സ്കാൻ ചെയ്യുകയോ ചെയ്യുക.';
+
+  @override
+  String groupsInviteUntil(String date) {
+    return '$date വരെ പ്രവർത്തിക്കും.';
+  }
+
+  @override
+  String get groupsInviteOnce =>
+      'ഒരാൾക്ക് മാത്രം. ഒരു തവണ മാത്രം പ്രവർത്തിക്കും.';
+
+  @override
+  String get groupsInviteReplaces =>
+      'പുതിയ കോഡ് ഉണ്ടാക്കിയാൽ പഴയത് പ്രവർത്തിക്കില്ല.';
+
+  @override
+  String groupsInviteShare(String group, String code) {
+    return 'Koooi-യിൽ \"$group\" ഗ്രൂപ്പിൽ ചേരൂ. എന്റെ ഗ്രൂപ്പുകൾ തുറന്ന് കോഡ് ഉപയോഗിച്ച് ചേരുക തിരഞ്ഞെടുത്ത് $code നൽകുക';
+  }
+
+  @override
+  String get groupsCode => 'ക്ഷണ കോഡ്';
+
+  @override
+  String get groupsCodeCheck => 'തുടരുക';
+
+  @override
+  String get groupsScan => 'QR കോഡ് സ്കാൻ ചെയ്യുക';
+
+  @override
+  String get groupsScanHint => 'കൂട്ടുകാരുടെ ഫോണിലെ കോഡിലേക്ക് ക്യാമറ ചൂണ്ടുക.';
+
+  @override
+  String get groupsScanFailed =>
+      'ക്യാമറ ഉപയോഗിക്കാനാകുന്നില്ല. ഫോണിന്റെ സെറ്റിങ്സിൽ അനുവദിക്കുക, അല്ലെങ്കിൽ കോഡ് ടൈപ്പ് ചെയ്യുക.';
+
+  @override
+  String get groupsCodeBad => 'ഈ കോഡ് പ്രവർത്തിക്കുന്നില്ല. പുതിയത് ചോദിക്കുക.';
+
+  @override
+  String groupsPlaceHeld(String name) {
+    return '$name എന്ന പേരിൽ കരുതിവെച്ച സ്ഥാനമാണ് നിങ്ങൾ ഏറ്റെടുക്കുന്നത്.';
+  }
+
+  @override
+  String get groupsAlreadyIn => 'നിങ്ങൾ ഇതിനകം ഈ ഗ്രൂപ്പിലുണ്ട്.';
+
+  @override
+  String get groupsOpen => 'ഗ്രൂപ്പ് തുറക്കുക';
+
+  @override
+  String get groupsJoinNow => 'ഗ്രൂപ്പിൽ ചേരുക';
+
+  @override
+  String get groupsMenu => 'ഗ്രൂപ്പ് ഓപ്ഷനുകൾ';
+
+  @override
+  String groupsPersonMenu(String name) {
+    return '$name: ഓപ്ഷനുകൾ';
+  }
+
+  @override
+  String get groupsRename => 'പേര് മാറ്റുക';
+
+  @override
+  String get groupsMakeAdmin => 'അഡ്മിൻ ആക്കുക';
+
+  @override
+  String get groupsStopAdmin => 'അഡ്മിൻ സ്ഥാനം മാറ്റുക';
+
+  @override
+  String get groupsGiveCode => 'അവർക്ക് കോഡ് നൽകുക';
+
+  @override
+  String get groupsRemove => 'ഗ്രൂപ്പിൽ നിന്ന് നീക്കുക';
+
+  @override
+  String groupsRemoveAsk(String name) {
+    return '$name എന്നയാളെ നീക്കണോ?';
+  }
+
+  @override
+  String get groupsRemoveBody =>
+      'അവർക്ക് ഇനി ഈ ഗ്രൂപ്പ് കാണാനാകില്ല. അവർ ചേർന്ന യാത്രകൾ അതേപടി തുടരും.';
+
+  @override
+  String get groupsBlocked => 'ബ്ലോക്ക് ചെയ്തു. അവർ ഈ ഗ്രൂപ്പിൽ തുടരും.';
+
+  @override
+  String get groupsArchive => 'ഗ്രൂപ്പ് ആർക്കൈവ് ചെയ്യുക';
+
+  @override
+  String get groupsUnarchive => 'ആർക്കൈവിൽ നിന്ന് തിരികെ കൊണ്ടുവരിക';
+
+  @override
+  String get groupsArchivedNote =>
+      'ഈ ഗ്രൂപ്പ് ആർക്കൈവ് ചെയ്തതാണ്. ഒന്നും മാറ്റാനാകില്ല.';
+
+  @override
+  String get groupsLeave => 'ഗ്രൂപ്പ് വിടുക';
+
+  @override
+  String get groupsLeaveAsk => 'ഈ ഗ്രൂപ്പ് വിടണോ?';
+
+  @override
+  String get groupsLeaveBody =>
+      'നിങ്ങൾക്ക് ഇനി ഇത് കാണാനാകില്ല. തിരികെ വരാൻ ഒരു കോഡ് വേണം.';
+
+  @override
+  String get groupsReport => 'ഗ്രൂപ്പ് റിപ്പോർട്ട് ചെയ്യുക';
+
+  @override
+  String get groupsErrorNotFound => 'ഇത് ഇപ്പോൾ ലഭ്യമല്ല.';
+
+  @override
+  String get groupsErrorNotAllowed =>
+      'ഈ ഗ്രൂപ്പിൽ നിങ്ങൾക്ക് അത് ചെയ്യാനാകില്ല.';
+
+  @override
+  String get groupsErrorName => 'ഗ്രൂപ്പിൽ ഈ പേര് മറ്റൊരാൾക്കുണ്ട്.';
+
+  @override
+  String get groupsErrorLimit => 'പരിധി എത്തി. പിന്നീട് വീണ്ടും ശ്രമിക്കുക.';
+
+  @override
+  String get groupsErrorChanged =>
+      'മറ്റൊരാൾ ഈ യാത്ര ഇപ്പോൾ മാറ്റി. ഏറ്റവും പുതിയത് ഇതാ.';
+
+  @override
+  String get groupsErrorClosed =>
+      'ഇത് ഇനി മാറ്റാനാകില്ല, അല്ലെങ്കിൽ ഗ്രൂപ്പുകൾ ഓഫാണ്.';
+
+  @override
+  String get groupsErrorInvalid => 'നൽകിയത് പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക.';
+
+  @override
   String get gearTitle => 'എന്റെ ഉപകരണങ്ങൾ';
 
   @override

@@ -2418,6 +2418,327 @@ class AppLocalizationsHi extends AppLocalizations {
       'सिर्फ़ मार्गदर्शन, क़ानूनी सलाह नहीं। नियम बदलते हैं: मत्स्य विभाग की आधिकारिक सूचना ही मान्य है।';
 
   @override
+  String get groupsRetry => 'फिर कोशिश करें';
+
+  @override
+  String get groupsInviteNew => 'नया कोड बनाएँ';
+
+  @override
+  String get groupsTitle => 'मेरे समूह';
+
+  @override
+  String get groupsTileSubtitle =>
+      'मछली पकड़ने वाले दोस्तों के साथ यात्राएँ तय करें';
+
+  @override
+  String get groupsSignIn => 'समूह इस्तेमाल करने के लिए साइन इन करें';
+
+  @override
+  String get groupsSignInBody =>
+      'समूह निजी होते हैं। सिर्फ़ समूह के लोग ही उसे देख सकते हैं।';
+
+  @override
+  String get groupsEmpty => 'अभी कोई समूह नहीं';
+
+  @override
+  String get groupsEmptyBody =>
+      'जिनके साथ आप मछली पकड़ते हैं उनके लिए निजी समूह बनाएँ, या कोड से किसी समूह में जुड़ें।';
+
+  @override
+  String get groupsCreate => 'समूह बनाएँ';
+
+  @override
+  String get groupsJoin => 'कोड से जुड़ें';
+
+  @override
+  String groupsMemberCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count लोग',
+      one: '1 व्यक्ति',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get groupsArchived => 'संग्रहीत';
+
+  @override
+  String get groupsRemovedName => 'हटाया गया समूह';
+
+  @override
+  String get groupsRemovedBody => 'एक मॉडरेटर ने यह समूह हटा दिया है।';
+
+  @override
+  String get groupsName => 'समूह का नाम';
+
+  @override
+  String get groupsNameShort => 'कम से कम 2 अक्षर लिखें।';
+
+  @override
+  String get groupsAbout => 'समूह के बारे में (ज़रूरी नहीं)';
+
+  @override
+  String get groupsMyName => 'इस समूह में आपका नाम';
+
+  @override
+  String get groupsNameNeeded => 'एक नाम लिखें।';
+
+  @override
+  String get groupsCurrency => 'मुद्रा';
+
+  @override
+  String get groupsEdit => 'समूह बदलें';
+
+  @override
+  String get groupsTrips => 'यात्राएँ';
+
+  @override
+  String get groupsPastTrips => 'बीती और रद्द की गई यात्राएँ';
+
+  @override
+  String get groupsNoTrips => 'अभी कोई यात्रा तय नहीं हुई है।';
+
+  @override
+  String get groupsPlanTrip => 'यात्रा तय करें';
+
+  @override
+  String get groupsEditTrip => 'यात्रा बदलें';
+
+  @override
+  String get groupsTripName => 'यात्रा का नाम';
+
+  @override
+  String get groupsTripStart => 'शुरू';
+
+  @override
+  String get groupsTripEnd => 'समाप्त';
+
+  @override
+  String get groupsTripNoEnd => 'तय नहीं';
+
+  @override
+  String get groupsTripClearEnd => 'समाप्ति समय हटाएँ';
+
+  @override
+  String get groupsTripEndEarly =>
+      'यात्रा शुरू होने के बाद, 31 दिन के अंदर खत्म होनी चाहिए।';
+
+  @override
+  String groupsTripZone(String zone) {
+    return 'समय $zone के अनुसार है।';
+  }
+
+  @override
+  String get groupsTripWho => 'कौन आ रहा है';
+
+  @override
+  String get groupsTripWhoNeeded => 'कम से कम एक व्यक्ति चुनें।';
+
+  @override
+  String groupsTripBy(String name) {
+    return '$name ने तय की';
+  }
+
+  @override
+  String get groupsTripCancel => 'यात्रा रद्द करें';
+
+  @override
+  String get groupsTripCancelAsk => 'यह यात्रा रद्द करें?';
+
+  @override
+  String get groupsTripCancelBody => 'समूह के सभी लोगों को यह रद्द दिखेगी।';
+
+  @override
+  String get groupsTripKeep => 'रहने दें';
+
+  @override
+  String get groupsTripCancelled => 'रद्द';
+
+  @override
+  String get groupsPeople => 'लोग';
+
+  @override
+  String get groupsEarlierPeople => 'अब समूह में नहीं';
+
+  @override
+  String groupsYou(String name) {
+    return '$name (आप)';
+  }
+
+  @override
+  String get groupsAdmin => 'एडमिन';
+
+  @override
+  String get groupsNoAccount => 'नाम से जोड़ा गया, खाता नहीं';
+
+  @override
+  String get groupsFormer => 'पूर्व सदस्य';
+
+  @override
+  String get groupsLeft => 'छोड़ दिया';
+
+  @override
+  String get groupsRemoved => 'हटाया गया';
+
+  @override
+  String get groupsAddNamed => 'नाम से दोस्त जोड़ें';
+
+  @override
+  String get groupsAddNamedBody =>
+      'जिस दोस्त के पास ऐप नहीं है उसके लिए। वे बाद में कोड से अपनी जगह ले सकते हैं।';
+
+  @override
+  String get groupsFriendName => 'दोस्त का नाम';
+
+  @override
+  String get groupsAdd => 'जोड़ें';
+
+  @override
+  String get groupsInvite => 'लोगों को बुलाएँ';
+
+  @override
+  String groupsInviteFor(String name) {
+    return '$name के लिए निमंत्रण';
+  }
+
+  @override
+  String get groupsInviteBody =>
+      'Koooi में मेरे समूह खोलें, \"कोड से जुड़ें\" चुनें, फिर इसे लिखें या स्कैन करें।';
+
+  @override
+  String groupsInviteUntil(String date) {
+    return '$date तक काम करेगा।';
+  }
+
+  @override
+  String get groupsInviteOnce => 'सिर्फ़ एक व्यक्ति के लिए। एक बार काम करेगा।';
+
+  @override
+  String get groupsInviteReplaces =>
+      'नया कोड बनाने पर आपका पुराना कोड बंद हो जाता है।';
+
+  @override
+  String groupsInviteShare(String group, String code) {
+    return 'Koooi पर \"$group\" में जुड़ें। मेरे समूह खोलें, कोड से जुड़ें चुनें और $code लिखें';
+  }
+
+  @override
+  String get groupsCode => 'निमंत्रण कोड';
+
+  @override
+  String get groupsCodeCheck => 'आगे बढ़ें';
+
+  @override
+  String get groupsScan => 'QR कोड स्कैन करें';
+
+  @override
+  String get groupsScanHint =>
+      'कैमरा अपने दोस्त के फ़ोन पर दिख रहे कोड की ओर करें।';
+
+  @override
+  String get groupsScanFailed =>
+      'कैमरा इस्तेमाल नहीं हो सकता। फ़ोन की सेटिंग में अनुमति दें, या कोड लिखें।';
+
+  @override
+  String get groupsCodeBad => 'यह कोड काम नहीं करता। नया कोड माँगें।';
+
+  @override
+  String groupsPlaceHeld(String name) {
+    return 'आप $name के लिए रखी जगह ले रहे हैं।';
+  }
+
+  @override
+  String get groupsAlreadyIn => 'आप पहले से इस समूह में हैं।';
+
+  @override
+  String get groupsOpen => 'समूह खोलें';
+
+  @override
+  String get groupsJoinNow => 'समूह में जुड़ें';
+
+  @override
+  String get groupsMenu => 'समूह के विकल्प';
+
+  @override
+  String groupsPersonMenu(String name) {
+    return '$name के विकल्प';
+  }
+
+  @override
+  String get groupsRename => 'नाम बदलें';
+
+  @override
+  String get groupsMakeAdmin => 'एडमिन बनाएँ';
+
+  @override
+  String get groupsStopAdmin => 'एडमिन से हटाएँ';
+
+  @override
+  String get groupsGiveCode => 'उन्हें कोड दें';
+
+  @override
+  String get groupsRemove => 'समूह से हटाएँ';
+
+  @override
+  String groupsRemoveAsk(String name) {
+    return '$name को हटाएँ?';
+  }
+
+  @override
+  String get groupsRemoveBody =>
+      'उन्हें यह समूह अब नहीं दिखेगा। जिन यात्राओं में वे जुड़े थे वे वैसी ही रहेंगी।';
+
+  @override
+  String get groupsBlocked => 'ब्लॉक किया गया। वे इस समूह में बने रहेंगे।';
+
+  @override
+  String get groupsArchive => 'समूह संग्रहीत करें';
+
+  @override
+  String get groupsUnarchive => 'संग्रह से वापस लाएँ';
+
+  @override
+  String get groupsArchivedNote =>
+      'यह समूह संग्रहीत है। कुछ बदला नहीं जा सकता।';
+
+  @override
+  String get groupsLeave => 'समूह छोड़ें';
+
+  @override
+  String get groupsLeaveAsk => 'यह समूह छोड़ें?';
+
+  @override
+  String get groupsLeaveBody =>
+      'यह आपको अब नहीं दिखेगा। वापस आने के लिए कोड चाहिए।';
+
+  @override
+  String get groupsReport => 'समूह की शिकायत करें';
+
+  @override
+  String get groupsErrorNotFound => 'यह अब उपलब्ध नहीं है।';
+
+  @override
+  String get groupsErrorNotAllowed => 'आप इस समूह में ऐसा नहीं कर सकते।';
+
+  @override
+  String get groupsErrorName => 'समूह में किसी का यही नाम पहले से है।';
+
+  @override
+  String get groupsErrorLimit => 'सीमा पूरी हो गई है। बाद में फिर कोशिश करें।';
+
+  @override
+  String get groupsErrorChanged =>
+      'किसी और ने यह यात्रा अभी बदली है। यह सबसे नई जानकारी है।';
+
+  @override
+  String get groupsErrorClosed => 'इसे अब बदला नहीं जा सकता, या समूह बंद हैं।';
+
+  @override
+  String get groupsErrorInvalid => 'जो लिखा है उसे जाँचें और फिर कोशिश करें।';
+
+  @override
   String get gearTitle => 'मेरा गियर';
 
   @override

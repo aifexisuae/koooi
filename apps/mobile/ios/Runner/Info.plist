@@ -90,7 +90,7 @@
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>Show weather, tides and your district for where you are. Your exact position is not stored.</string>
 	<key>NSCameraUsageDescription</key>
-	<string>Take a photo of your catch for your private diary.</string>
+	<string>Take a photo of your catch for your private diary, or scan a group's invite code.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>Save your trip video to your photos.</string>
 	<key>NSPhotoLibraryUsageDescription</key>

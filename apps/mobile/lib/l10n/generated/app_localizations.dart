@@ -4293,6 +4293,570 @@ abstract class AppLocalizations {
   /// **'A guide only, not legal advice. Rules change: the official notice from the fisheries department always wins.'**
   String get regulationsDisclaimer;
 
+  /// No description provided for @groupsRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get groupsRetry;
+
+  /// No description provided for @groupsInviteNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Make a new code'**
+  String get groupsInviteNew;
+
+  /// No description provided for @groupsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My groups'**
+  String get groupsTitle;
+
+  /// No description provided for @groupsTileSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan trips with your fishing friends'**
+  String get groupsTileSubtitle;
+
+  /// No description provided for @groupsSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to use groups'**
+  String get groupsSignIn;
+
+  /// No description provided for @groupsSignInBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Groups are private. Only the people in a group can see it.'**
+  String get groupsSignInBody;
+
+  /// No description provided for @groupsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No groups yet'**
+  String get groupsEmpty;
+
+  /// No description provided for @groupsEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Start a private group for the people you fish with, or join one with a code.'**
+  String get groupsEmptyBody;
+
+  /// No description provided for @groupsCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a group'**
+  String get groupsCreate;
+
+  /// No description provided for @groupsJoin.
+  ///
+  /// In en, this message translates to:
+  /// **'Join with a code'**
+  String get groupsJoin;
+
+  /// No description provided for @groupsMemberCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 person} other{{count} people}}'**
+  String groupsMemberCount(int count);
+
+  /// No description provided for @groupsArchived.
+  ///
+  /// In en, this message translates to:
+  /// **'Archived'**
+  String get groupsArchived;
+
+  /// No description provided for @groupsRemovedName.
+  ///
+  /// In en, this message translates to:
+  /// **'Removed group'**
+  String get groupsRemovedName;
+
+  /// No description provided for @groupsRemovedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A moderator removed this group.'**
+  String get groupsRemovedBody;
+
+  /// No description provided for @groupsName.
+  ///
+  /// In en, this message translates to:
+  /// **'Group name'**
+  String get groupsName;
+
+  /// No description provided for @groupsNameShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Use at least 2 characters.'**
+  String get groupsNameShort;
+
+  /// No description provided for @groupsAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'About the group (optional)'**
+  String get groupsAbout;
+
+  /// No description provided for @groupsMyName.
+  ///
+  /// In en, this message translates to:
+  /// **'Your name in this group'**
+  String get groupsMyName;
+
+  /// No description provided for @groupsNameNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a name.'**
+  String get groupsNameNeeded;
+
+  /// No description provided for @groupsCurrency.
+  ///
+  /// In en, this message translates to:
+  /// **'Currency'**
+  String get groupsCurrency;
+
+  /// No description provided for @groupsEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit group'**
+  String get groupsEdit;
+
+  /// No description provided for @groupsTrips.
+  ///
+  /// In en, this message translates to:
+  /// **'Trips'**
+  String get groupsTrips;
+
+  /// No description provided for @groupsPastTrips.
+  ///
+  /// In en, this message translates to:
+  /// **'Past and cancelled trips'**
+  String get groupsPastTrips;
+
+  /// No description provided for @groupsNoTrips.
+  ///
+  /// In en, this message translates to:
+  /// **'No trips planned yet.'**
+  String get groupsNoTrips;
+
+  /// No description provided for @groupsPlanTrip.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan a trip'**
+  String get groupsPlanTrip;
+
+  /// No description provided for @groupsEditTrip.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit trip'**
+  String get groupsEditTrip;
+
+  /// No description provided for @groupsTripName.
+  ///
+  /// In en, this message translates to:
+  /// **'Trip name'**
+  String get groupsTripName;
+
+  /// No description provided for @groupsTripStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Starts'**
+  String get groupsTripStart;
+
+  /// No description provided for @groupsTripEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'Ends'**
+  String get groupsTripEnd;
+
+  /// No description provided for @groupsTripNoEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'Not set'**
+  String get groupsTripNoEnd;
+
+  /// No description provided for @groupsTripClearEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear the end time'**
+  String get groupsTripClearEnd;
+
+  /// No description provided for @groupsTripEndEarly.
+  ///
+  /// In en, this message translates to:
+  /// **'The trip must end after it starts, within 31 days.'**
+  String get groupsTripEndEarly;
+
+  /// No description provided for @groupsTripZone.
+  ///
+  /// In en, this message translates to:
+  /// **'Times are for {zone}.'**
+  String groupsTripZone(String zone);
+
+  /// No description provided for @groupsTripWho.
+  ///
+  /// In en, this message translates to:
+  /// **'Who is coming'**
+  String get groupsTripWho;
+
+  /// No description provided for @groupsTripWhoNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose at least one person.'**
+  String get groupsTripWhoNeeded;
+
+  /// No description provided for @groupsTripBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Planned by {name}'**
+  String groupsTripBy(String name);
+
+  /// No description provided for @groupsTripCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel trip'**
+  String get groupsTripCancel;
+
+  /// No description provided for @groupsTripCancelAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel this trip?'**
+  String get groupsTripCancelAsk;
+
+  /// No description provided for @groupsTripCancelBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone in the group will see it as cancelled.'**
+  String get groupsTripCancelBody;
+
+  /// No description provided for @groupsTripKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep it'**
+  String get groupsTripKeep;
+
+  /// No description provided for @groupsTripCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get groupsTripCancelled;
+
+  /// No description provided for @groupsPeople.
+  ///
+  /// In en, this message translates to:
+  /// **'People'**
+  String get groupsPeople;
+
+  /// No description provided for @groupsEarlierPeople.
+  ///
+  /// In en, this message translates to:
+  /// **'No longer in the group'**
+  String get groupsEarlierPeople;
+
+  /// No description provided for @groupsYou.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} (you)'**
+  String groupsYou(String name);
+
+  /// No description provided for @groupsAdmin.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin'**
+  String get groupsAdmin;
+
+  /// No description provided for @groupsNoAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Added by name, no account'**
+  String get groupsNoAccount;
+
+  /// No description provided for @groupsFormer.
+  ///
+  /// In en, this message translates to:
+  /// **'Former member'**
+  String get groupsFormer;
+
+  /// No description provided for @groupsLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Left'**
+  String get groupsLeft;
+
+  /// No description provided for @groupsRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Removed'**
+  String get groupsRemoved;
+
+  /// No description provided for @groupsAddNamed.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a friend by name'**
+  String get groupsAddNamed;
+
+  /// No description provided for @groupsAddNamedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'For a friend without the app. They can take their place later with a code.'**
+  String get groupsAddNamedBody;
+
+  /// No description provided for @groupsFriendName.
+  ///
+  /// In en, this message translates to:
+  /// **'Friend\'s name'**
+  String get groupsFriendName;
+
+  /// No description provided for @groupsAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get groupsAdd;
+
+  /// No description provided for @groupsInvite.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite people'**
+  String get groupsInvite;
+
+  /// No description provided for @groupsInviteFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite for {name}'**
+  String groupsInviteFor(String name);
+
+  /// No description provided for @groupsInviteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'In Koooi, open My groups, choose \"Join with a code\", then type or scan this.'**
+  String get groupsInviteBody;
+
+  /// No description provided for @groupsInviteUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'Works until {date}.'**
+  String groupsInviteUntil(String date);
+
+  /// No description provided for @groupsInviteOnce.
+  ///
+  /// In en, this message translates to:
+  /// **'For one person only. Works once.'**
+  String get groupsInviteOnce;
+
+  /// No description provided for @groupsInviteReplaces.
+  ///
+  /// In en, this message translates to:
+  /// **'Making a new code stops your earlier one.'**
+  String get groupsInviteReplaces;
+
+  /// No description provided for @groupsInviteShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Join \"{group}\" on Koooi. Open My groups, choose Join with a code, and enter {code}'**
+  String groupsInviteShare(String group, String code);
+
+  /// No description provided for @groupsCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite code'**
+  String get groupsCode;
+
+  /// No description provided for @groupsCodeCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get groupsCodeCheck;
+
+  /// No description provided for @groupsScan.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan a QR code'**
+  String get groupsScan;
+
+  /// No description provided for @groupsScanHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Point the camera at the code on your friend\'s phone.'**
+  String get groupsScanHint;
+
+  /// No description provided for @groupsScanFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The camera can\'t be used. Allow it in your phone\'s settings, or type the code.'**
+  String get groupsScanFailed;
+
+  /// No description provided for @groupsCodeBad.
+  ///
+  /// In en, this message translates to:
+  /// **'This code doesn\'t work. Ask for a new one.'**
+  String get groupsCodeBad;
+
+  /// No description provided for @groupsPlaceHeld.
+  ///
+  /// In en, this message translates to:
+  /// **'You are taking the place kept for {name}.'**
+  String groupsPlaceHeld(String name);
+
+  /// No description provided for @groupsAlreadyIn.
+  ///
+  /// In en, this message translates to:
+  /// **'You are already in this group.'**
+  String get groupsAlreadyIn;
+
+  /// No description provided for @groupsOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open group'**
+  String get groupsOpen;
+
+  /// No description provided for @groupsJoinNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Join group'**
+  String get groupsJoinNow;
+
+  /// No description provided for @groupsMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'Group options'**
+  String get groupsMenu;
+
+  /// No description provided for @groupsPersonMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'Options for {name}'**
+  String groupsPersonMenu(String name);
+
+  /// No description provided for @groupsRename.
+  ///
+  /// In en, this message translates to:
+  /// **'Change name'**
+  String get groupsRename;
+
+  /// No description provided for @groupsMakeAdmin.
+  ///
+  /// In en, this message translates to:
+  /// **'Make admin'**
+  String get groupsMakeAdmin;
+
+  /// No description provided for @groupsStopAdmin.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove as admin'**
+  String get groupsStopAdmin;
+
+  /// No description provided for @groupsGiveCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Give them a code'**
+  String get groupsGiveCode;
+
+  /// No description provided for @groupsRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from group'**
+  String get groupsRemove;
+
+  /// No description provided for @groupsRemoveAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {name}?'**
+  String groupsRemoveAsk(String name);
+
+  /// No description provided for @groupsRemoveBody.
+  ///
+  /// In en, this message translates to:
+  /// **'They will no longer see this group. Trips they joined stay as they are.'**
+  String get groupsRemoveBody;
+
+  /// No description provided for @groupsBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Blocked. They still stay in this group.'**
+  String get groupsBlocked;
+
+  /// No description provided for @groupsArchive.
+  ///
+  /// In en, this message translates to:
+  /// **'Archive group'**
+  String get groupsArchive;
+
+  /// No description provided for @groupsUnarchive.
+  ///
+  /// In en, this message translates to:
+  /// **'Bring back from archive'**
+  String get groupsUnarchive;
+
+  /// No description provided for @groupsArchivedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'This group is archived. Nothing can be changed.'**
+  String get groupsArchivedNote;
+
+  /// No description provided for @groupsLeave.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave group'**
+  String get groupsLeave;
+
+  /// No description provided for @groupsLeaveAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave this group?'**
+  String get groupsLeaveAsk;
+
+  /// No description provided for @groupsLeaveBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You won\'t see it any more. You need a code to come back.'**
+  String get groupsLeaveBody;
+
+  /// No description provided for @groupsReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Report group'**
+  String get groupsReport;
+
+  /// No description provided for @groupsErrorNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This is no longer there.'**
+  String get groupsErrorNotFound;
+
+  /// No description provided for @groupsErrorNotAllowed.
+  ///
+  /// In en, this message translates to:
+  /// **'You can\'t do that in this group.'**
+  String get groupsErrorNotAllowed;
+
+  /// No description provided for @groupsErrorName.
+  ///
+  /// In en, this message translates to:
+  /// **'Someone in the group already has this name.'**
+  String get groupsErrorName;
+
+  /// No description provided for @groupsErrorLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'The limit has been reached. Try again later.'**
+  String get groupsErrorLimit;
+
+  /// No description provided for @groupsErrorChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Someone else just changed this trip. Here is the latest version.'**
+  String get groupsErrorChanged;
+
+  /// No description provided for @groupsErrorClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'This can\'t be changed any more, or groups are switched off.'**
+  String get groupsErrorClosed;
+
+  /// No description provided for @groupsErrorInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Check what you entered and try again.'**
+  String get groupsErrorInvalid;
+
   /// No description provided for @gearTitle.
   ///
   /// In en, this message translates to:
