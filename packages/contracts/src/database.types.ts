@@ -1936,6 +1936,9 @@ isOneToOne: false
               "body": string,"catch_id": string,"created_at": string,"id": string,"kind": string,"moderation_state": string
             }[]
                            },
+"my_records":
+{ Args: { "p_locale"?: string }; Returns: Json
+                           },
 "my_shops":
 { Args: Record<PropertyKey, never>; Returns: {
               "created_at": string,"id": string,"name": string,"region_code": string,"role": string,"slug": string,"state": string,"state_reason": string

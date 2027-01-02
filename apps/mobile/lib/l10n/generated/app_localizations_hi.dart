@@ -3065,4 +3065,28 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get collectionSignInBody =>
       'आपकी पकड़ी हर किस्म की मछली एक कार्ड भरती है. इसे सिर्फ़ आप देख सकते हैं.';
+
+  @override
+  String get recordsTitle => 'व्यक्तिगत रिकॉर्ड';
+
+  @override
+  String get recordsOwn => 'आपके दर्ज किए माप के अनुसार.';
+
+  @override
+  String get recordsEmpty =>
+      'मछली दर्ज करते समय लंबाई या वज़न जोड़ें, आपके रिकॉर्ड यहाँ दिखेंगे.';
+
+  @override
+  String get recordsWaiting =>
+      'इस मछली का नया कैच सिंक होने का इंतज़ार कर रहा है.';
+
+  @override
+  String get recordsSaved => 'ऑफ़लाइन. ये पिछली बार लोड हुए रिकॉर्ड हैं.';
+
+  @override
+  String get recordsFailed => 'रिकॉर्ड लोड नहीं हुए.';
+
+  @override
+  String get recordsNotOnPhone =>
+      'यह कैच अभी इस फ़ोन पर नहीं है. देखने के लिए डायरी सिंक करें.';
 }

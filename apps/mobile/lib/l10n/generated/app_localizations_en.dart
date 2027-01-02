@@ -3067,4 +3067,28 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get collectionSignInBody =>
       'Every kind of fish you catch fills a card. Only you can see it.';
+
+  @override
+  String get recordsTitle => 'Personal records';
+
+  @override
+  String get recordsOwn => 'From the sizes you entered yourself.';
+
+  @override
+  String get recordsEmpty =>
+      'Add a length or weight when you log a fish, and your records appear here.';
+
+  @override
+  String get recordsWaiting => 'A new catch of this fish is waiting to sync.';
+
+  @override
+  String get recordsSaved =>
+      'Offline. These are your records from the last time they loaded.';
+
+  @override
+  String get recordsFailed => 'Couldn\'t load your records.';
+
+  @override
+  String get recordsNotOnPhone =>
+      'This catch isn\'t on this phone yet. Sync your diary to see it.';
 }
