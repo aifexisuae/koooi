@@ -2737,6 +2737,296 @@ class AppLocalizationsEn extends AppLocalizations {
   String get groupsErrorInvalid => 'Check what you entered and try again.';
 
   @override
+  String get spendTitle => 'Expenses';
+
+  @override
+  String get spendGeneral => 'General expenses';
+
+  @override
+  String get spendGeneralBody => 'Costs that don\'t belong to one trip';
+
+  @override
+  String get spendAdd => 'Add an expense';
+
+  @override
+  String get spendEdit => 'Edit expense';
+
+  @override
+  String get spendEmpty => 'No expenses yet';
+
+  @override
+  String get spendEmptyBody =>
+      'Add what someone paid, and Koooi works out who owes whom.';
+
+  @override
+  String get spendTotal => 'Total spent';
+
+  @override
+  String get spendMyShare => 'Your share';
+
+  @override
+  String spendYouGet(String amount) {
+    return 'You get back $amount';
+  }
+
+  @override
+  String spendYouOwe(String amount) {
+    return 'You owe $amount';
+  }
+
+  @override
+  String get spendEven => 'You are settled up';
+
+  @override
+  String spendGets(String amount) {
+    return 'gets back $amount';
+  }
+
+  @override
+  String spendOwes(String amount) {
+    return 'owes $amount';
+  }
+
+  @override
+  String get spendIsEven => 'settled up';
+
+  @override
+  String get spendBalances => 'Balances';
+
+  @override
+  String spendPaidShare(String paid, String share) {
+    return 'Paid $paid, share $share';
+  }
+
+  @override
+  String get spendPlan => 'Who pays whom';
+
+  @override
+  String get spendPlanWhy =>
+      'These are the fewest payments that settle everything, so you may pay someone you never borrowed from. They can change until all expenses are in.';
+
+  @override
+  String get spendPlanWhyLarge =>
+      'These payments settle everything. With this many people there may be a shorter way. They can change until all expenses are in.';
+
+  @override
+  String spendPays(String from, String to) {
+    return '$from pays $to';
+  }
+
+  @override
+  String spendYouPay(String to) {
+    return 'You pay $to';
+  }
+
+  @override
+  String spendPaysYou(String from) {
+    return '$from pays you';
+  }
+
+  @override
+  String get spendEachShare => 'Each person\'s share';
+
+  @override
+  String get spendList => 'All expenses';
+
+  @override
+  String spendNewest(int count) {
+    return 'Showing the newest $count expenses. Balances include all of them.';
+  }
+
+  @override
+  String spendPaidBy(String names) {
+    return 'Paid by $names';
+  }
+
+  @override
+  String spendBackTo(String names) {
+    return 'Money back to $names';
+  }
+
+  @override
+  String get spendOffline =>
+      'No connection. This is the last copy on your phone.';
+
+  @override
+  String get spendClosed => 'These expenses are closed.';
+
+  @override
+  String get spendWaiting => 'Waiting to send';
+
+  @override
+  String get spendWaitingBody =>
+      'Saved on this phone. Not in the balances yet.';
+
+  @override
+  String spendRefused(String reason) {
+    return 'Not added: $reason';
+  }
+
+  @override
+  String get spendKept => 'No connection. Saved on this phone and sent later.';
+
+  @override
+  String get spendKindExpense => 'Expense';
+
+  @override
+  String get spendKindRefund => 'Money back';
+
+  @override
+  String get spendWhat => 'What for';
+
+  @override
+  String get spendWhatNeeded => 'Say what it was for.';
+
+  @override
+  String spendAmount(String currency) {
+    return 'Amount ($currency)';
+  }
+
+  @override
+  String spendAmountBad(String example) {
+    return 'Enter an amount like $example.';
+  }
+
+  @override
+  String get spendDate => 'Date';
+
+  @override
+  String get spendCategory => 'Category';
+
+  @override
+  String get spendCatBoat => 'Boat';
+
+  @override
+  String get spendCatFuel => 'Fuel';
+
+  @override
+  String get spendCatBait => 'Bait';
+
+  @override
+  String get spendCatTackle => 'Tackle';
+
+  @override
+  String get spendCatFood => 'Food and drink';
+
+  @override
+  String get spendCatIce => 'Ice';
+
+  @override
+  String get spendCatTransport => 'Transport';
+
+  @override
+  String get spendCatStay => 'Stay';
+
+  @override
+  String get spendCatPermits => 'Permits';
+
+  @override
+  String get spendCatOther => 'Other';
+
+  @override
+  String get spendWhoPaid => 'Who paid';
+
+  @override
+  String get spendWhoGot => 'Who got the money back';
+
+  @override
+  String get spendSeveral => 'Several people';
+
+  @override
+  String get spendPayersBad => 'What people paid must add up to the amount.';
+
+  @override
+  String get spendSplit => 'How to share it';
+
+  @override
+  String get spendEqual => 'Equally';
+
+  @override
+  String get spendExact => 'Amounts';
+
+  @override
+  String get spendPercent => 'Percent';
+
+  @override
+  String get spendShares => 'Parts';
+
+  @override
+  String spendSplitBadExact(String amount) {
+    return 'The amounts must add up to the total. Left: $amount';
+  }
+
+  @override
+  String get spendSplitBadPercent => 'The percentages must add up to 100.';
+
+  @override
+  String get spendSplitBadShares =>
+      'Enter a whole number of parts for each person.';
+
+  @override
+  String get spendNote => 'Note (optional)';
+
+  @override
+  String spendAddedBy(String name) {
+    return 'Added by $name';
+  }
+
+  @override
+  String get spendDeleteAsk => 'Delete this expense?';
+
+  @override
+  String get spendDeleteBody => 'The balances change for everyone it includes.';
+
+  @override
+  String get spendFlag => 'This is not right';
+
+  @override
+  String get spendFlagBody =>
+      'Everyone will see your reason. The expenses can\'t be closed until it is settled.';
+
+  @override
+  String get spendFlagReason => 'What is wrong?';
+
+  @override
+  String get spendFlagSend => 'Send';
+
+  @override
+  String spendFlagBy(String name, String reason) {
+    return '$name disagrees: $reason';
+  }
+
+  @override
+  String get spendFlagged => 'Someone disagrees';
+
+  @override
+  String get spendFlagTakeBack => 'It\'s fine now';
+
+  @override
+  String get spendFlagSettle => 'Settle';
+
+  @override
+  String get spendFlagSettleReason => 'How was it settled?';
+
+  @override
+  String get spendReasonShort => 'Write at least 3 characters.';
+
+  @override
+  String get spendLeaveOpen => 'You still have money to settle in this group.';
+
+  @override
+  String get spendTripLeft =>
+      'This person has expenses on the trip and can\'t be taken off it.';
+
+  @override
+  String get spendErrorChanged =>
+      'Someone else just changed this. Here is the latest version.';
+
+  @override
+  String get spendNoCard =>
+      'Koooi only keeps the count. Pay each other outside the app.';
+
+  @override
   String get gearTitle => 'My gear';
 
   @override

@@ -156,6 +156,49 @@ class FakeGroupsApi implements GroupsApi {
   @override
   Future<void> cancelTrip(String id, int version) =>
       _change('cancel $id v$version');
+
+  GroupLedger book = const GroupLedger(currency: 'AED', decimals: 2);
+  List<LedgerSummary> mine = const [];
+  ExpenseInput? sentExpense;
+  bool offline = false;
+
+  Future<void> _expense(String call, [ExpenseInput? input]) async {
+    if (offline) throw Exception('no connection');
+    sentExpense = input ?? sentExpense;
+    await _change(call);
+  }
+
+  @override
+  Future<GroupLedger> ledger(String id, {String? tripId}) async => book;
+  @override
+  Future<List<LedgerSummary>> balances(String id) async => mine;
+  @override
+  Future<Map<String, int>> previewSplit(ExpenseInput input) async => {
+    for (final id in input.splits.keys) id: input.amount ~/ input.splits.length,
+  };
+  @override
+  Future<void> addExpense(
+    String id,
+    String? tripId,
+    String clientKey,
+    ExpenseInput input,
+  ) async {
+    keys.add(clientKey);
+    await _expense('expense $tripId ${input.description}', input);
+  }
+
+  @override
+  Future<void> updateExpense(String id, int version, ExpenseInput input) =>
+      _expense('edit $id v$version', input);
+  @override
+  Future<void> deleteExpense(String id, int version) =>
+      _expense('delete $id v$version');
+  @override
+  Future<void> flagExpense(String id, String reason) =>
+      _expense('flag $id $reason');
+  @override
+  Future<void> settleFlag(String flagId, {String? note}) =>
+      _expense('settle $flagId $note');
 }
 
 const _user = AuthUser(id: 'u1', email: 'a@example.test');

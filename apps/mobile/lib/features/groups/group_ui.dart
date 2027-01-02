@@ -11,11 +11,16 @@ const groupsFlag = 'groups.private';
 /// Private groups. Null when the backend is not configured.
 final groupsApiProvider = Provider<GroupsApi?>((ref) => null);
 
+/// Shared expenses inside groups; off on its own.
+const expensesFlag = 'groups.expenses';
+
 /// True when the way in to groups should be shown.
 bool groupsOn(WidgetRef ref) =>
     ref.watch(groupsApiProvider) != null &&
     ref.watch(signedInUidProvider) != null &&
     flagOn(ref, groupsFlag);
+
+bool expensesOn(WidgetRef ref) => groupsOn(ref) && flagOn(ref, expensesFlag);
 
 const groupCurrencies = [
   'AED', 'INR', 'OMR', 'SAR', 'QAR', 'KWD', 'BHD', 'USD', //
@@ -29,6 +34,7 @@ String groupProblemText(AppLocalizations l, Object e) =>
       GroupProblem.limit => l.groupsErrorLimit,
       GroupProblem.changed => l.groupsErrorChanged,
       GroupProblem.closed => l.groupsErrorClosed,
+      GroupProblem.inUse => l.spendTripLeft,
       GroupProblem.invalid => l.groupsErrorInvalid,
       GroupProblem.failed => l.errorGeneric,
     };
@@ -69,7 +75,8 @@ Future<bool> groupConfirm(
     ) ??
     false;
 
-/// Asks for one name; null when closed. [save] may throw: the problem is
+/// Asks for one name, or another short text of at least [min] characters
+/// ([tooShort] says so). False when closed. [save] may throw: the problem is
 /// shown in the dialog and the typed name is kept.
 Future<bool> askName(
   BuildContext context, {
@@ -79,6 +86,9 @@ Future<bool> askName(
   required Future<void> Function(String name) save,
   String? body,
   String initial = '',
+  int min = 1,
+  int max = 60,
+  String? tooShort,
 }) async =>
     await showDialog<bool>(
       context: context,
@@ -89,6 +99,9 @@ Future<bool> askName(
         save: save,
         body: body,
         initial: initial,
+        min: min,
+        max: max,
+        tooShort: tooShort,
       ),
     ) ??
     false;
@@ -100,8 +113,14 @@ class _NameDialog extends StatefulWidget {
     required this.action,
     required this.save,
     required this.initial,
+    required this.min,
+    required this.max,
     this.body,
+    this.tooShort,
   });
+  final int min;
+  final int max;
+  final String? tooShort;
   final String title;
   final String label;
   final String action;
@@ -128,8 +147,8 @@ class _NameDialogState extends State<_NameDialog> {
     if (_busy) return;
     final l = AppLocalizations.of(context);
     final name = _name.text.trim();
-    if (name.isEmpty) {
-      setState(() => _error = l.groupsNameNeeded);
+    if (name.length < widget.min) {
+      setState(() => _error = widget.tooShort ?? l.groupsNameNeeded);
       return;
     }
     setState(() {
@@ -165,8 +184,11 @@ class _NameDialogState extends State<_NameDialog> {
           key: const Key('nameField'),
           controller: _name,
           autofocus: true,
-          maxLength: 60,
-          textCapitalization: TextCapitalization.words,
+          maxLength: widget.max,
+          maxLines: widget.max > 60 ? 3 : 1,
+          textCapitalization: widget.max > 60
+              ? TextCapitalization.sentences
+              : TextCapitalization.words,
           decoration: InputDecoration(
             labelText: widget.label,
             errorText: _error,

@@ -2757,6 +2757,296 @@ class AppLocalizationsMl extends AppLocalizations {
   String get groupsErrorInvalid => 'നൽകിയത് പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക.';
 
   @override
+  String get spendTitle => 'ചെലവുകൾ';
+
+  @override
+  String get spendGeneral => 'പൊതു ചെലവുകൾ';
+
+  @override
+  String get spendGeneralBody => 'ഒരു യാത്രയുടേതല്ലാത്ത ചെലവുകൾ';
+
+  @override
+  String get spendAdd => 'ചെലവ് ചേർക്കുക';
+
+  @override
+  String get spendEdit => 'ചെലവ് തിരുത്തുക';
+
+  @override
+  String get spendEmpty => 'ഇതുവരെ ചെലവുകളില്ല';
+
+  @override
+  String get spendEmptyBody =>
+      'ആരെങ്കിലും നൽകിയ തുക ചേർക്കുക. ആര് ആർക്ക് നൽകണമെന്ന് Koooi കണക്കാക്കും.';
+
+  @override
+  String get spendTotal => 'ആകെ ചെലവ്';
+
+  @override
+  String get spendMyShare => 'നിങ്ങളുടെ വിഹിതം';
+
+  @override
+  String spendYouGet(String amount) {
+    return 'നിങ്ങൾക്ക് $amount തിരികെ കിട്ടും';
+  }
+
+  @override
+  String spendYouOwe(String amount) {
+    return 'നിങ്ങൾ $amount നൽകണം';
+  }
+
+  @override
+  String get spendEven => 'നിങ്ങൾക്ക് ബാക്കിയൊന്നുമില്ല';
+
+  @override
+  String spendGets(String amount) {
+    return '$amount തിരികെ കിട്ടും';
+  }
+
+  @override
+  String spendOwes(String amount) {
+    return '$amount നൽകണം';
+  }
+
+  @override
+  String get spendIsEven => 'ബാക്കിയില്ല';
+
+  @override
+  String get spendBalances => 'ബാക്കി കണക്ക്';
+
+  @override
+  String spendPaidShare(String paid, String share) {
+    return 'നൽകിയത് $paid, വിഹിതം $share';
+  }
+
+  @override
+  String get spendPlan => 'ആര് ആർക്ക് നൽകണം';
+
+  @override
+  String get spendPlanWhy =>
+      'എല്ലാം തീർക്കാൻ വേണ്ട ഏറ്റവും കുറഞ്ഞ പണമടവുകളാണിവ. അതിനാൽ നിങ്ങൾ കടം വാങ്ങാത്ത ഒരാൾക്ക് നൽകേണ്ടിവരാം. എല്ലാ ചെലവുകളും ചേർക്കുന്നതുവരെ ഇത് മാറാം.';
+
+  @override
+  String get spendPlanWhyLarge =>
+      'ഈ പണമടവുകൾ എല്ലാം തീർക്കും. ഇത്രയും പേരുള്ളപ്പോൾ ഇതിലും കുറച്ച് മതിയായേക്കാം. എല്ലാ ചെലവുകളും ചേർക്കുന്നതുവരെ ഇത് മാറാം.';
+
+  @override
+  String spendPays(String from, String to) {
+    return '$from നൽകേണ്ടത്: $to';
+  }
+
+  @override
+  String spendYouPay(String to) {
+    return 'നിങ്ങൾ നൽകേണ്ടത്: $to';
+  }
+
+  @override
+  String spendPaysYou(String from) {
+    return '$from നിങ്ങൾക്ക് നൽകണം';
+  }
+
+  @override
+  String get spendEachShare => 'ഓരോരുത്തരുടെയും വിഹിതം';
+
+  @override
+  String get spendList => 'എല്ലാ ചെലവുകളും';
+
+  @override
+  String spendNewest(int count) {
+    return 'ഏറ്റവും പുതിയ $count ചെലവുകൾ കാണിക്കുന്നു. കണക്കിൽ എല്ലാം ഉൾപ്പെടും.';
+  }
+
+  @override
+  String spendPaidBy(String names) {
+    return 'നൽകിയത്: $names';
+  }
+
+  @override
+  String spendBackTo(String names) {
+    return 'തിരികെ കിട്ടിയത്: $names';
+  }
+
+  @override
+  String get spendOffline => 'കണക്ഷനില്ല. ഇത് ഫോണിലുള്ള അവസാന പകർപ്പാണ്.';
+
+  @override
+  String get spendClosed => 'ഈ ചെലവുകൾ അവസാനിപ്പിച്ചു.';
+
+  @override
+  String get spendWaiting => 'അയയ്ക്കാൻ കാത്തിരിക്കുന്നു';
+
+  @override
+  String get spendWaitingBody =>
+      'ഈ ഫോണിൽ സേവ് ചെയ്തു. കണക്കിൽ ഇതുവരെ ചേർത്തിട്ടില്ല.';
+
+  @override
+  String spendRefused(String reason) {
+    return 'ചേർത്തില്ല: $reason';
+  }
+
+  @override
+  String get spendKept => 'കണക്ഷനില്ല. ഫോണിൽ സേവ് ചെയ്തു, പിന്നീട് അയയ്ക്കും.';
+
+  @override
+  String get spendKindExpense => 'ചെലവ്';
+
+  @override
+  String get spendKindRefund => 'തിരികെ കിട്ടിയത്';
+
+  @override
+  String get spendWhat => 'എന്തിന്';
+
+  @override
+  String get spendWhatNeeded => 'എന്തിനായിരുന്നു എന്ന് എഴുതുക.';
+
+  @override
+  String spendAmount(String currency) {
+    return 'തുക ($currency)';
+  }
+
+  @override
+  String spendAmountBad(String example) {
+    return '$example പോലെ ഒരു തുക നൽകുക.';
+  }
+
+  @override
+  String get spendDate => 'തീയതി';
+
+  @override
+  String get spendCategory => 'വിഭാഗം';
+
+  @override
+  String get spendCatBoat => 'ബോട്ട്';
+
+  @override
+  String get spendCatFuel => 'ഇന്ധനം';
+
+  @override
+  String get spendCatBait => 'ഇര';
+
+  @override
+  String get spendCatTackle => 'ടാക്കിൾ';
+
+  @override
+  String get spendCatFood => 'ഭക്ഷണവും പാനീയവും';
+
+  @override
+  String get spendCatIce => 'ഐസ്';
+
+  @override
+  String get spendCatTransport => 'യാത്രാച്ചെലവ്';
+
+  @override
+  String get spendCatStay => 'താമസം';
+
+  @override
+  String get spendCatPermits => 'അനുമതികൾ';
+
+  @override
+  String get spendCatOther => 'മറ്റുള്ളവ';
+
+  @override
+  String get spendWhoPaid => 'ആര് നൽകി';
+
+  @override
+  String get spendWhoGot => 'പണം തിരികെ കിട്ടിയത് ആർക്ക്';
+
+  @override
+  String get spendSeveral => 'പലർ';
+
+  @override
+  String get spendPayersBad => 'ഓരോരുത്തരും നൽകിയത് കൂട്ടിയാൽ ആകെ തുകയാകണം.';
+
+  @override
+  String get spendSplit => 'എങ്ങനെ പങ്കിടണം';
+
+  @override
+  String get spendEqual => 'തുല്യമായി';
+
+  @override
+  String get spendExact => 'തുകകൾ';
+
+  @override
+  String get spendPercent => 'ശതമാനം';
+
+  @override
+  String get spendShares => 'പങ്കുകൾ';
+
+  @override
+  String spendSplitBadExact(String amount) {
+    return 'തുകകൾ കൂട്ടിയാൽ ആകെ തുകയാകണം. ബാക്കി: $amount';
+  }
+
+  @override
+  String get spendSplitBadPercent => 'ശതമാനങ്ങൾ കൂട്ടിയാൽ 100 ആകണം.';
+
+  @override
+  String get spendSplitBadShares =>
+      'ഓരോരുത്തർക്കും പങ്കുകളുടെ എണ്ണം പൂർണ്ണസംഖ്യയായി നൽകുക.';
+
+  @override
+  String get spendNote => 'കുറിപ്പ് (നിർബന്ധമില്ല)';
+
+  @override
+  String spendAddedBy(String name) {
+    return 'ചേർത്തത്: $name';
+  }
+
+  @override
+  String get spendDeleteAsk => 'ഈ ചെലവ് ഇല്ലാതാക്കണോ?';
+
+  @override
+  String get spendDeleteBody => 'ഇതിൽ ഉൾപ്പെട്ട എല്ലാവരുടെയും കണക്ക് മാറും.';
+
+  @override
+  String get spendFlag => 'ഇത് ശരിയല്ല';
+
+  @override
+  String get spendFlagBody =>
+      'നിങ്ങളുടെ കാരണം എല്ലാവരും കാണും. ഇത് പരിഹരിക്കുന്നതുവരെ ചെലവുകൾ അവസാനിപ്പിക്കാനാകില്ല.';
+
+  @override
+  String get spendFlagReason => 'എന്താണ് തെറ്റ്?';
+
+  @override
+  String get spendFlagSend => 'അയയ്ക്കുക';
+
+  @override
+  String spendFlagBy(String name, String reason) {
+    return '$name വിയോജിക്കുന്നു: $reason';
+  }
+
+  @override
+  String get spendFlagged => 'ഒരാൾ വിയോജിക്കുന്നു';
+
+  @override
+  String get spendFlagTakeBack => 'ഇപ്പോൾ ശരിയായി';
+
+  @override
+  String get spendFlagSettle => 'പരിഹരിക്കുക';
+
+  @override
+  String get spendFlagSettleReason => 'എങ്ങനെ പരിഹരിച്ചു?';
+
+  @override
+  String get spendReasonShort => 'കുറഞ്ഞത് 3 അക്ഷരങ്ങൾ എഴുതുക.';
+
+  @override
+  String get spendLeaveOpen =>
+      'ഈ ഗ്രൂപ്പിൽ നിങ്ങൾക്ക് ഇനിയും പണം തീർക്കാനുണ്ട്.';
+
+  @override
+  String get spendTripLeft =>
+      'ഈ വ്യക്തിക്ക് യാത്രയിൽ ചെലവുകളുള്ളതിനാൽ ഒഴിവാക്കാനാകില്ല.';
+
+  @override
+  String get spendErrorChanged =>
+      'മറ്റൊരാൾ ഇത് ഇപ്പോൾ മാറ്റി. ഏറ്റവും പുതിയത് ഇതാ.';
+
+  @override
+  String get spendNoCard =>
+      'Koooi കണക്ക് സൂക്ഷിക്കുക മാത്രമേ ചെയ്യൂ. പണം ആപ്പിന് പുറത്ത് പരസ്പരം നൽകുക.';
+
+  @override
   String get gearTitle => 'എന്റെ ഉപകരണങ്ങൾ';
 
   @override

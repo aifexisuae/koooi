@@ -13,6 +13,7 @@ import '../features/gear/gear_screen.dart';
 import '../features/groups/group_screen.dart';
 import '../features/groups/groups_screen.dart';
 import '../features/groups/join_group_screen.dart';
+import '../features/groups/ledger_screen.dart';
 import '../features/learn/learn_screen.dart';
 import '../features/log/log_catch_screen.dart';
 import '../features/map/map_screen.dart';
@@ -97,6 +98,20 @@ GoRouter buildRouter() => GoRouter(
     GoRoute(
       path: '/groups/join',
       builder: (context, state) => _groups(const JoinGroupScreen()),
+    ),
+    GoRoute(
+      path: '/groups/:id/expenses',
+      builder: (context, state) =>
+          _groups(LedgerScreen(groupId: state.pathParameters['id']!)),
+    ),
+    GoRoute(
+      path: '/groups/:id/trips/:trip',
+      builder: (context, state) => _groups(
+        LedgerScreen(
+          groupId: state.pathParameters['id']!,
+          tripId: state.pathParameters['trip'],
+        ),
+      ),
     ),
     GoRoute(
       path: '/groups/:id',

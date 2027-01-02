@@ -1,4 +1,14 @@
+import 'dart:convert';
+
 import 'package:supabase_flutter/supabase_flutter.dart';
+
+import 'group_money.dart';
+import 'local_db.dart';
+
+export 'group_money.dart';
+
+/// Keys of group pages kept on the phone for reading offline.
+const groupKeptPrefix = 'groupKept:';
 
 /// A private fishing group I am in, for the list.
 class GroupSummary {
@@ -190,6 +200,7 @@ enum GroupProblem {
   limit,
   changed,
   closed,
+  inUse,
   invalid,
   failed,
 }
@@ -205,6 +216,7 @@ class GroupException implements Exception {
     '54000' => GroupProblem.limit,
     '40001' => GroupProblem.changed,
     '55000' => GroupProblem.closed,
+    '55006' => GroupProblem.inUse,
     '22023' || '23514' => GroupProblem.invalid,
     _ => GroupProblem.failed,
   });
@@ -241,11 +253,55 @@ abstract class GroupsApi {
   Future<void> createTrip(String id, String clientKey, GroupTripInput trip);
   Future<void> updateTrip(String tripId, int version, GroupTripInput trip);
   Future<void> cancelTrip(String tripId, int version);
+
+  /// A trip's expenses, or the group's general ones without [tripId].
+  Future<GroupLedger> ledger(String id, {String? tripId});
+  Future<List<LedgerSummary>> balances(String id);
+
+  /// Member id to share, as the server will save it.
+  Future<Map<String, int>> previewSplit(ExpenseInput input);
+
+  /// [clientKey] makes sending again safe.
+  Future<void> addExpense(
+    String id,
+    String? tripId,
+    String clientKey,
+    ExpenseInput input,
+  );
+  Future<void> updateExpense(String expenseId, int version, ExpenseInput input);
+  Future<void> deleteExpense(String expenseId, int version);
+  Future<void> flagExpense(String expenseId, String reason);
+
+  /// [note] is needed when it is somebody else's flag.
+  Future<void> settleFlag(String flagId, {String? note});
 }
 
 class SupabaseGroupsApi implements GroupsApi {
-  SupabaseGroupsApi(this._client);
+  SupabaseGroupsApi(this._client, this._db);
   final SupabaseClient _client;
+  final LocalDb _db;
+
+  /// Asks the server and keeps the answer, or returns the kept one when the
+  /// server cannot be reached. A refusal is never answered from the phone,
+  /// and somebody no longer in the group loses the kept copy.
+  Future<({dynamic json, bool saved})> _kept(
+    String name,
+    Future<dynamic> Function() ask,
+  ) async {
+    final key = '$groupKeptPrefix${_client.auth.currentUser?.id}:$name';
+    try {
+      final json = await ask();
+      await _db.writeSetting(key, jsonEncode(json));
+      return (json: json, saved: false);
+    } on GroupException catch (e) {
+      if (e.problem == GroupProblem.notFound) await _db.deleteSettings(key);
+      rethrow;
+    } catch (_) {
+      final kept = await _db.readSetting(key);
+      if (kept == null) rethrow;
+      return (json: jsonDecode(kept), saved: true);
+    }
+  }
 
   Future<dynamic> _call(String fn, [Map<String, dynamic>? params]) async {
     try {
@@ -262,14 +318,18 @@ class SupabaseGroupsApi implements GroupsApi {
 
   @override
   Future<List<GroupSummary>> myGroups() async =>
-      _rows(await _call('my_fishing_groups'))
+      _rows((await _kept('mine', () => _call('my_fishing_groups'))).json)
           .map(GroupSummary.fromJson)
           .toList();
 
   @override
   Future<FishingGroup> group(String id) async => FishingGroup.fromJson(
     Map<String, dynamic>.from(
-      await _call('get_fishing_group', {'p_group': id}) as Map,
+      (await _kept(
+            'group:$id',
+            () => _call('get_fishing_group', {'p_group': id}),
+          )).json
+          as Map,
     ),
   );
 
@@ -395,4 +455,75 @@ class SupabaseGroupsApi implements GroupsApi {
   @override
   Future<void> cancelTrip(String tripId, int version) =>
       _call('cancel_group_trip', {'p_trip': tripId, 'p_version': version});
+
+  @override
+  Future<GroupLedger> ledger(String id, {String? tripId}) async {
+    final r = await _kept(
+      'ledger:$id:$tripId',
+      () => _call('get_group_ledger', {'p_group': id, 'p_trip': tripId}),
+    );
+    return GroupLedger.fromJson(
+      Map<String, dynamic>.from(r.json as Map),
+      saved: r.saved,
+    );
+  }
+
+  @override
+  Future<List<LedgerSummary>> balances(String id) async {
+    final r = await _kept(
+      'balances:$id',
+      () => _call('my_group_balances', {'p_group': id}),
+    );
+    return _rows(r.json).map(LedgerSummary.fromJson).toList();
+  }
+
+  @override
+  Future<Map<String, int>> previewSplit(ExpenseInput input) async => {
+    for (final r in _rows(
+      await _call('preview_group_split', {
+        'p_amount': input.amount,
+        'p_method': input.method.name,
+        'p_splits': input.splitsJson,
+      }),
+    ))
+      r['member_id'] as String: (r['amount_minor'] as num).toInt(),
+  };
+
+  @override
+  Future<void> addExpense(
+    String id,
+    String? tripId,
+    String clientKey,
+    ExpenseInput input,
+  ) => _call('create_group_expense', {
+    'p_group': id,
+    'p_trip': tripId,
+    'p_client_key': clientKey,
+    'p_data': input.toJson(),
+  });
+
+  @override
+  Future<void> updateExpense(
+    String expenseId,
+    int version,
+    ExpenseInput input,
+  ) => _call('update_group_expense', {
+    'p_expense': expenseId,
+    'p_version': version,
+    'p_data': input.toJson(),
+  });
+
+  @override
+  Future<void> deleteExpense(String expenseId, int version) => _call(
+    'delete_group_expense',
+    {'p_expense': expenseId, 'p_version': version},
+  );
+
+  @override
+  Future<void> flagExpense(String expenseId, String reason) =>
+      _call('flag_group_expense', {'p_expense': expenseId, 'p_reason': reason});
+
+  @override
+  Future<void> settleFlag(String flagId, {String? note}) =>
+      _call('settle_expense_flag', {'p_flag': flagId, 'p_note': note});
 }

@@ -2710,6 +2710,292 @@ class AppLocalizationsAr extends AppLocalizations {
   String get groupsErrorInvalid => 'تحقق مما أدخلته وحاول مرة أخرى.';
 
   @override
+  String get spendTitle => 'المصاريف';
+
+  @override
+  String get spendGeneral => 'المصاريف العامة';
+
+  @override
+  String get spendGeneralBody => 'تكاليف لا تخص رحلة معينة';
+
+  @override
+  String get spendAdd => 'إضافة مصروف';
+
+  @override
+  String get spendEdit => 'تعديل المصروف';
+
+  @override
+  String get spendEmpty => 'لا توجد مصاريف بعد';
+
+  @override
+  String get spendEmptyBody => 'أضف ما دفعه أحدكم، وسيحسب Koooi من يدين لمن.';
+
+  @override
+  String get spendTotal => 'إجمالي المصروف';
+
+  @override
+  String get spendMyShare => 'حصتك';
+
+  @override
+  String spendYouGet(String amount) {
+    return 'تسترد $amount';
+  }
+
+  @override
+  String spendYouOwe(String amount) {
+    return 'عليك $amount';
+  }
+
+  @override
+  String get spendEven => 'حسابك مسوّى';
+
+  @override
+  String spendGets(String amount) {
+    return 'يسترد $amount';
+  }
+
+  @override
+  String spendOwes(String amount) {
+    return 'عليه $amount';
+  }
+
+  @override
+  String get spendIsEven => 'حسابه مسوّى';
+
+  @override
+  String get spendBalances => 'الأرصدة';
+
+  @override
+  String spendPaidShare(String paid, String share) {
+    return 'دفع $paid، الحصة $share';
+  }
+
+  @override
+  String get spendPlan => 'من يدفع لمن';
+
+  @override
+  String get spendPlanWhy =>
+      'هذه أقل دفعات تسوّي كل شيء، لذا قد تدفع لشخص لم تقترض منه. وقد تتغير حتى تُضاف كل المصاريف.';
+
+  @override
+  String get spendPlanWhyLarge =>
+      'هذه الدفعات تسوّي كل شيء. مع هذا العدد قد توجد طريقة أقصر. وقد تتغير حتى تُضاف كل المصاريف.';
+
+  @override
+  String spendPays(String from, String to) {
+    return '$from يدفع إلى $to';
+  }
+
+  @override
+  String spendYouPay(String to) {
+    return 'تدفع إلى $to';
+  }
+
+  @override
+  String spendPaysYou(String from) {
+    return '$from يدفع لك';
+  }
+
+  @override
+  String get spendEachShare => 'حصة كل شخص';
+
+  @override
+  String get spendList => 'كل المصاريف';
+
+  @override
+  String spendNewest(int count) {
+    return 'تظهر أحدث $count من المصاريف. الأرصدة تشملها كلها.';
+  }
+
+  @override
+  String spendPaidBy(String names) {
+    return 'دفعها $names';
+  }
+
+  @override
+  String spendBackTo(String names) {
+    return 'استردها $names';
+  }
+
+  @override
+  String get spendOffline => 'لا يوجد اتصال. هذه آخر نسخة على هاتفك.';
+
+  @override
+  String get spendClosed => 'أُغلقت هذه المصاريف.';
+
+  @override
+  String get spendWaiting => 'بانتظار الإرسال';
+
+  @override
+  String get spendWaitingBody =>
+      'محفوظ على هذا الهاتف. لم يُحسب في الأرصدة بعد.';
+
+  @override
+  String spendRefused(String reason) {
+    return 'لم يُضف: $reason';
+  }
+
+  @override
+  String get spendKept => 'لا يوجد اتصال. حُفظ على الهاتف وسيُرسل لاحقًا.';
+
+  @override
+  String get spendKindExpense => 'مصروف';
+
+  @override
+  String get spendKindRefund => 'مبلغ مسترد';
+
+  @override
+  String get spendWhat => 'لأجل ماذا';
+
+  @override
+  String get spendWhatNeeded => 'اكتب لأجل ماذا كان.';
+
+  @override
+  String spendAmount(String currency) {
+    return 'المبلغ ($currency)';
+  }
+
+  @override
+  String spendAmountBad(String example) {
+    return 'أدخل مبلغًا مثل $example.';
+  }
+
+  @override
+  String get spendDate => 'التاريخ';
+
+  @override
+  String get spendCategory => 'الفئة';
+
+  @override
+  String get spendCatBoat => 'القارب';
+
+  @override
+  String get spendCatFuel => 'الوقود';
+
+  @override
+  String get spendCatBait => 'الطُّعم';
+
+  @override
+  String get spendCatTackle => 'العُدّة';
+
+  @override
+  String get spendCatFood => 'الطعام والشراب';
+
+  @override
+  String get spendCatIce => 'الثلج';
+
+  @override
+  String get spendCatTransport => 'النقل';
+
+  @override
+  String get spendCatStay => 'الإقامة';
+
+  @override
+  String get spendCatPermits => 'التصاريح';
+
+  @override
+  String get spendCatOther => 'أخرى';
+
+  @override
+  String get spendWhoPaid => 'من دفع';
+
+  @override
+  String get spendWhoGot => 'من استرد المبلغ';
+
+  @override
+  String get spendSeveral => 'عدة أشخاص';
+
+  @override
+  String get spendPayersBad => 'يجب أن يساوي مجموع ما دُفع المبلغ.';
+
+  @override
+  String get spendSplit => 'كيف يُقسم';
+
+  @override
+  String get spendEqual => 'بالتساوي';
+
+  @override
+  String get spendExact => 'مبالغ';
+
+  @override
+  String get spendPercent => 'نسبة';
+
+  @override
+  String get spendShares => 'أجزاء';
+
+  @override
+  String spendSplitBadExact(String amount) {
+    return 'يجب أن يساوي مجموع المبالغ الإجمالي. المتبقي: $amount';
+  }
+
+  @override
+  String get spendSplitBadPercent => 'يجب أن يكون مجموع النسب 100.';
+
+  @override
+  String get spendSplitBadShares => 'أدخل عددًا صحيحًا من الأجزاء لكل شخص.';
+
+  @override
+  String get spendNote => 'ملاحظة (اختياري)';
+
+  @override
+  String spendAddedBy(String name) {
+    return 'أضافها $name';
+  }
+
+  @override
+  String get spendDeleteAsk => 'هل تريد حذف هذا المصروف؟';
+
+  @override
+  String get spendDeleteBody => 'ستتغير أرصدة كل من يشملهم.';
+
+  @override
+  String get spendFlag => 'هذا غير صحيح';
+
+  @override
+  String get spendFlagBody =>
+      'سيرى الجميع السبب. لا يمكن إغلاق المصاريف حتى يُحل.';
+
+  @override
+  String get spendFlagReason => 'ما الخطأ؟';
+
+  @override
+  String get spendFlagSend => 'إرسال';
+
+  @override
+  String spendFlagBy(String name, String reason) {
+    return '$name يعترض: $reason';
+  }
+
+  @override
+  String get spendFlagged => 'هناك اعتراض';
+
+  @override
+  String get spendFlagTakeBack => 'أصبح صحيحًا';
+
+  @override
+  String get spendFlagSettle => 'حل الاعتراض';
+
+  @override
+  String get spendFlagSettleReason => 'كيف حُل؟';
+
+  @override
+  String get spendReasonShort => 'اكتب 3 أحرف على الأقل.';
+
+  @override
+  String get spendLeaveOpen => 'ما زال عليك تسوية مبالغ في هذه المجموعة.';
+
+  @override
+  String get spendTripLeft =>
+      'لهذا الشخص مصاريف في الرحلة ولا يمكن إزالته منها.';
+
+  @override
+  String get spendErrorChanged => 'غيّر شخص آخر هذا للتو. هذه أحدث نسخة.';
+
+  @override
+  String get spendNoCard =>
+      'يحتفظ Koooi بالحساب فقط. ادفعوا لبعضكم خارج التطبيق.';
+
+  @override
   String get gearTitle => 'معداتي';
 
   @override
