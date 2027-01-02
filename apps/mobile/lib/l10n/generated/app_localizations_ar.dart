@@ -2800,6 +2800,212 @@ class AppLocalizationsAr extends AppLocalizations {
   String get spendEachShare => 'حصة كل شخص';
 
   @override
+  String get spendClose => 'إغلاق المصاريف';
+
+  @override
+  String get spendCloseAsk => 'هل تريد إغلاق هذه المصاريف؟';
+
+  @override
+  String spendClosePayments(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count دفعة تسوّي كل شيء.',
+      few: '$count دفعات تسوّي كل شيء.',
+      two: 'دفعتان تسوّيان كل شيء.',
+      one: 'دفعة واحدة تسوّي كل شيء.',
+      zero: 'لا أحد مدين بشيء.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get spendCloseBody =>
+      'بعد ذلك لا يمكن لأحد إضافة المصاريف أو تغييرها. يمكن للمنظم أو المشرف إعادة فتحها.';
+
+  @override
+  String get spendCloseBlocked =>
+      'حُلّوا أولًا كل اعتراض وأجيبوا عن كل دفعة معلّقة.';
+
+  @override
+  String get spendReopen => 'إعادة فتح المصاريف';
+
+  @override
+  String get spendReopenBody =>
+      'تبقى الدفعات المؤكدة وتُحسب. ويُعاد حساب من يدفع لمن عند الإغلاق.';
+
+  @override
+  String get spendReopenReason => 'لماذا؟';
+
+  @override
+  String get spendSettled => 'سُوّيت حسابات الجميع.';
+
+  @override
+  String get spendLeftGroup => 'لقد غادرت هذه المجموعة. ترى ما يخصك فقط.';
+
+  @override
+  String get spendPastTitle => 'مبالغ مفتوحة في مجموعات غادرتها';
+
+  @override
+  String get spendPlanKept =>
+      'هذه أقل دفعات تسوّي كل شيء، لذا قد تدفع لشخص لم تقترض منه.';
+
+  @override
+  String get spendPlanKeptLarge =>
+      'هذه الدفعات تسوّي كل شيء. مع هذا العدد قد توجد طريقة أقصر.';
+
+  @override
+  String get spendPaid => 'مدفوعة';
+
+  @override
+  String spendPaidPart(String amount) {
+    return 'دُفع $amount';
+  }
+
+  @override
+  String spendPendingPart(String amount) {
+    return 'بانتظار التأكيد $amount';
+  }
+
+  @override
+  String spendLeftPart(String amount) {
+    return 'المتبقي $amount';
+  }
+
+  @override
+  String get spendRecord => 'اضغط لتسجيل دفعة';
+
+  @override
+  String get spendRecordTitle => 'تسجيل دفعة';
+
+  @override
+  String get spendRecordWaits => 'يؤكدها من يستلمها. وحتى ذلك الحين لا تُحسب.';
+
+  @override
+  String get spendRecordCounts => 'تُحسب فورًا.';
+
+  @override
+  String spendTooMuch(String amount) {
+    return 'المتبقي للدفع $amount على الأكثر.';
+  }
+
+  @override
+  String get spendHow => 'الطريقة';
+
+  @override
+  String get spendPayNote => 'ملاحظة أو مرجع (اختياري)';
+
+  @override
+  String get spendCash => 'نقدًا';
+
+  @override
+  String get spendBank => 'تحويل مصرفي';
+
+  @override
+  String get spendApp => 'تطبيق دفع';
+
+  @override
+  String get spendOtherWay => 'أخرى';
+
+  @override
+  String get spendRecorded => 'الدفعات المسجلة';
+
+  @override
+  String get spendStPending => 'بانتظار التأكيد';
+
+  @override
+  String get spendStConfirmed => 'مؤكدة';
+
+  @override
+  String get spendStDisputed => 'لم تُستلم';
+
+  @override
+  String get spendStCancelled => 'سُحبت';
+
+  @override
+  String get spendStReversed => 'أُلغيت';
+
+  @override
+  String spendPaySays(String name, String amount) {
+    return 'يقول $name إنه دفع لك $amount.';
+  }
+
+  @override
+  String spendPaySaysTo(String from, String amount, String to) {
+    return 'هل استلم $to مبلغ $amount من $from؟';
+  }
+
+  @override
+  String get spendPayAnswer => 'الرد';
+
+  @override
+  String get spendPayGotIt => 'نعم، تم الاستلام';
+
+  @override
+  String get spendPayNotGot => 'لا، لم يُستلم';
+
+  @override
+  String get spendPayNotGotBody =>
+      'سيرى الدافع السبب. يمكنك تأكيدها لاحقًا إذا وصل المبلغ.';
+
+  @override
+  String get spendPayReverse => 'إلغاء التأكيد';
+
+  @override
+  String get spendPayReverseBody =>
+      'يعود المبلغ مستحقًا. يرى الجميع السبب في السجل.';
+
+  @override
+  String get spendPayCancel => 'سحب الدفعة';
+
+  @override
+  String spendPayReason(String reason) {
+    return 'السبب: $reason';
+  }
+
+  @override
+  String get spendHistory => 'السجل';
+
+  @override
+  String get spendHistoryMore => 'عرض الأقدم';
+
+  @override
+  String get spendHiAdded => 'أُضيف مصروف';
+
+  @override
+  String get spendHiChanged => 'عُدّل مصروف';
+
+  @override
+  String get spendHiDeleted => 'حُذف مصروف';
+
+  @override
+  String get spendHiFlag => 'قُدّم اعتراض';
+
+  @override
+  String get spendHiFlagDone => 'حُلّ اعتراض';
+
+  @override
+  String get spendHiClosed => 'أُغلقت المصاريف';
+
+  @override
+  String get spendHiReopened => 'أُعيد فتح المصاريف';
+
+  @override
+  String get spendHiPayRecorded => 'سُجّلت دفعة';
+
+  @override
+  String get spendHiPayConfirmed => 'أُكّدت دفعة';
+
+  @override
+  String get spendHiPayDisputed => 'دفعة لم تُستلم';
+
+  @override
+  String get spendHiPayCancelled => 'سُحبت دفعة';
+
+  @override
+  String get spendHiPayReversed => 'أُلغي تأكيد دفعة';
+
+  @override
   String get spendList => 'كل المصاريف';
 
   @override

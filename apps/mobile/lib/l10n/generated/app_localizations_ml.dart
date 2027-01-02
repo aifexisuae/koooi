@@ -2848,6 +2848,212 @@ class AppLocalizationsMl extends AppLocalizations {
   String get spendEachShare => 'ഓരോരുത്തരുടെയും വിഹിതം';
 
   @override
+  String get spendClose => 'ചെലവുകൾ അവസാനിപ്പിക്കുക';
+
+  @override
+  String get spendCloseAsk => 'ഈ ചെലവുകൾ അവസാനിപ്പിക്കണോ?';
+
+  @override
+  String spendClosePayments(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count പണമടവുകളിൽ എല്ലാം തീരും.',
+      one: 'ഒരു പണമടവിൽ എല്ലാം തീരും.',
+      zero: 'ആരും ഒന്നും നൽകേണ്ടതില്ല.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get spendCloseBody =>
+      'ഇതിനുശേഷം ആർക്കും ചെലവുകൾ ചേർക്കാനോ മാറ്റാനോ കഴിയില്ല. സംഘാടകനോ അഡ്മിനോ വീണ്ടും തുറക്കാം.';
+
+  @override
+  String get spendCloseBlocked =>
+      'ആദ്യം എല്ലാ വിയോജിപ്പുകളും പരിഹരിക്കുക, കാത്തിരിക്കുന്ന എല്ലാ പണമടവുകൾക്കും മറുപടി നൽകുക.';
+
+  @override
+  String get spendReopen => 'ചെലവുകൾ വീണ്ടും തുറക്കുക';
+
+  @override
+  String get spendReopenBody =>
+      'സ്ഥിരീകരിച്ച പണമടവുകൾ നിലനിൽക്കും, കണക്കിൽ ഉൾപ്പെടും. വീണ്ടും അവസാനിപ്പിക്കുമ്പോൾ ആര് ആർക്ക് നൽകണമെന്ന് പുതുതായി കണക്കാക്കും.';
+
+  @override
+  String get spendReopenReason => 'എന്തുകൊണ്ട്?';
+
+  @override
+  String get spendSettled => 'എല്ലാവരുടെയും കണക്ക് തീർന്നു.';
+
+  @override
+  String get spendLeftGroup =>
+      'നിങ്ങൾ ഈ ഗ്രൂപ്പ് വിട്ടു. നിങ്ങളുടെ ഭാഗം മാത്രമേ കാണൂ.';
+
+  @override
+  String get spendPastTitle => 'നിങ്ങൾ വിട്ട ഗ്രൂപ്പുകളിൽ ബാക്കിയുള്ള പണം';
+
+  @override
+  String get spendPlanKept =>
+      'എല്ലാം തീർക്കാൻ വേണ്ട ഏറ്റവും കുറഞ്ഞ പണമടവുകളാണിവ. അതിനാൽ നിങ്ങൾ കടം വാങ്ങാത്ത ഒരാൾക്ക് നൽകേണ്ടിവരാം.';
+
+  @override
+  String get spendPlanKeptLarge =>
+      'ഈ പണമടവുകൾ എല്ലാം തീർക്കും. ഇത്രയും പേരുള്ളപ്പോൾ ഇതിലും കുറച്ച് മതിയായേക്കാം.';
+
+  @override
+  String get spendPaid => 'നൽകി';
+
+  @override
+  String spendPaidPart(String amount) {
+    return 'നൽകിയത് $amount';
+  }
+
+  @override
+  String spendPendingPart(String amount) {
+    return 'സ്ഥിരീകരണം കാത്ത് $amount';
+  }
+
+  @override
+  String spendLeftPart(String amount) {
+    return 'ബാക്കി $amount';
+  }
+
+  @override
+  String get spendRecord => 'പണമടവ് രേഖപ്പെടുത്താൻ ടാപ്പ് ചെയ്യുക';
+
+  @override
+  String get spendRecordTitle => 'പണമടവ് രേഖപ്പെടുത്തുക';
+
+  @override
+  String get spendRecordWaits =>
+      'പണം കിട്ടുന്നയാൾ സ്ഥിരീകരിക്കണം. അതുവരെ ഇത് കണക്കിൽ വരില്ല.';
+
+  @override
+  String get spendRecordCounts => 'ഇത് ഉടൻ കണക്കിൽ വരും.';
+
+  @override
+  String spendTooMuch(String amount) {
+    return 'ഇനി പരമാവധി $amount മാത്രമേ നൽകാനുള്ളൂ.';
+  }
+
+  @override
+  String get spendHow => 'എങ്ങനെ';
+
+  @override
+  String get spendPayNote => 'കുറിപ്പ് അല്ലെങ്കിൽ റഫറൻസ് (നിർബന്ധമില്ല)';
+
+  @override
+  String get spendCash => 'പണമായി';
+
+  @override
+  String get spendBank => 'ബാങ്ക് ട്രാൻസ്ഫർ';
+
+  @override
+  String get spendApp => 'പേയ്‌മെന്റ് ആപ്പ്';
+
+  @override
+  String get spendOtherWay => 'മറ്റുള്ളവ';
+
+  @override
+  String get spendRecorded => 'രേഖപ്പെടുത്തിയ പണമടവുകൾ';
+
+  @override
+  String get spendStPending => 'സ്ഥിരീകരണം കാത്തിരിക്കുന്നു';
+
+  @override
+  String get spendStConfirmed => 'സ്ഥിരീകരിച്ചു';
+
+  @override
+  String get spendStDisputed => 'കിട്ടിയിട്ടില്ല';
+
+  @override
+  String get spendStCancelled => 'പിൻവലിച്ചു';
+
+  @override
+  String get spendStReversed => 'റദ്ദാക്കി';
+
+  @override
+  String spendPaySays(String name, String amount) {
+    return '$name നിങ്ങൾക്ക് $amount നൽകിയെന്ന് പറയുന്നു.';
+  }
+
+  @override
+  String spendPaySaysTo(String from, String amount, String to) {
+    return '$from നൽകിയ $amount $to എന്നയാൾക്ക് കിട്ടിയോ?';
+  }
+
+  @override
+  String get spendPayAnswer => 'മറുപടി നൽകുക';
+
+  @override
+  String get spendPayGotIt => 'അതെ, കിട്ടി';
+
+  @override
+  String get spendPayNotGot => 'ഇല്ല, കിട്ടിയില്ല';
+
+  @override
+  String get spendPayNotGotBody =>
+      'പണം നൽകിയയാൾ കാരണം കാണും. പണം വന്നാൽ പിന്നീടും സ്ഥിരീകരിക്കാം.';
+
+  @override
+  String get spendPayReverse => 'സ്ഥിരീകരണം റദ്ദാക്കുക';
+
+  @override
+  String get spendPayReverseBody =>
+      'ഈ തുക വീണ്ടും നൽകാനുള്ളതാകും. കാരണം എല്ലാവർക്കും ചരിത്രത്തിൽ കാണാം.';
+
+  @override
+  String get spendPayCancel => 'പിൻവലിക്കുക';
+
+  @override
+  String spendPayReason(String reason) {
+    return 'കാരണം: $reason';
+  }
+
+  @override
+  String get spendHistory => 'ചരിത്രം';
+
+  @override
+  String get spendHistoryMore => 'പഴയവ കാണിക്കുക';
+
+  @override
+  String get spendHiAdded => 'ചെലവ് ചേർത്തു';
+
+  @override
+  String get spendHiChanged => 'ചെലവ് മാറ്റി';
+
+  @override
+  String get spendHiDeleted => 'ചെലവ് ഇല്ലാതാക്കി';
+
+  @override
+  String get spendHiFlag => 'വിയോജിപ്പ് അറിയിച്ചു';
+
+  @override
+  String get spendHiFlagDone => 'വിയോജിപ്പ് പരിഹരിച്ചു';
+
+  @override
+  String get spendHiClosed => 'ചെലവുകൾ അവസാനിപ്പിച്ചു';
+
+  @override
+  String get spendHiReopened => 'ചെലവുകൾ വീണ്ടും തുറന്നു';
+
+  @override
+  String get spendHiPayRecorded => 'പണമടവ് രേഖപ്പെടുത്തി';
+
+  @override
+  String get spendHiPayConfirmed => 'പണമടവ് സ്ഥിരീകരിച്ചു';
+
+  @override
+  String get spendHiPayDisputed => 'പണം കിട്ടിയില്ലെന്ന് അറിയിച്ചു';
+
+  @override
+  String get spendHiPayCancelled => 'പണമടവ് പിൻവലിച്ചു';
+
+  @override
+  String get spendHiPayReversed => 'സ്ഥിരീകരണം റദ്ദാക്കി';
+
+  @override
   String get spendList => 'എല്ലാ ചെലവുകളും';
 
   @override

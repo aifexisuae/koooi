@@ -67,16 +67,18 @@ class FakeGroupsApi implements GroupsApi {
   Future<List<GroupSummary>> myGroups() async => groups;
 
   @override
-  Future<FishingGroup> group(String id) async => FishingGroup(
-    id: id,
-    name: 'Dawn crew',
-    currency: 'AED',
-    archived: archived,
-    myMemberId: 'me',
-    iAmAdmin: admin,
-    members: List.of(members),
-    trips: List.of(trips),
-  );
+  Future<FishingGroup> group(String id) async => gone
+      ? throw const GroupException(GroupProblem.notFound)
+      : FishingGroup(
+          id: id,
+          name: 'Dawn crew',
+          currency: 'AED',
+          archived: archived,
+          myMemberId: 'me',
+          iAmAdmin: admin,
+          members: List.of(members),
+          trips: List.of(trips),
+        );
 
   @override
   Future<String> create({
@@ -199,6 +201,51 @@ class FakeGroupsApi implements GroupsApi {
   @override
   Future<void> settleFlag(String flagId, {String? note}) =>
       _expense('settle $flagId $note');
+
+  @override
+  Future<void> closeLedger(String id, String? tripId, int version) =>
+      _change('close $tripId v$version');
+  @override
+  Future<void> reopenLedger(String id, String? tripId, String reason) =>
+      _change('reopen $tripId $reason');
+  @override
+  Future<void> recordPayment(
+    String itemId,
+    String clientKey, {
+    required int amount,
+    required DateTime paidOn,
+    required PaymentMethod method,
+    String? note,
+  }) async {
+    keys.add(clientKey);
+    await _change('pay $itemId $amount ${method.name} $note');
+  }
+
+  @override
+  Future<void> confirmPayment(String id) => _change('confirm $id');
+  @override
+  Future<void> disputePayment(String id, String reason) =>
+      _change('dispute $id $reason');
+  @override
+  Future<void> cancelPayment(String id) => _change('cancel $id');
+  @override
+  Future<void> reversePayment(String id, String reason) =>
+      _change('reverse $id $reason');
+
+  List<LedgerEvent> events = const [];
+  @override
+  Future<List<LedgerEvent>> history(
+    String id,
+    String? tripId, {
+    int? before,
+  }) async => events;
+
+  List<PastLedger> past = const [];
+  @override
+  Future<List<PastLedger>> pastLedgers() async => past;
+
+  /// The server no longer opens the group for me.
+  bool gone = false;
 }
 
 const _user = AuthUser(id: 'u1', email: 'a@example.test');

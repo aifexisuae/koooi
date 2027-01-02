@@ -2828,6 +2828,212 @@ class AppLocalizationsEn extends AppLocalizations {
   String get spendEachShare => 'Each person\'s share';
 
   @override
+  String get spendClose => 'Close the expenses';
+
+  @override
+  String get spendCloseAsk => 'Close these expenses?';
+
+  @override
+  String spendClosePayments(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count payments settle everything.',
+      one: 'One payment settles everything.',
+      zero: 'Nobody has to pay anything.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get spendCloseBody =>
+      'After this nobody can add or change expenses. The organiser or an admin can reopen them.';
+
+  @override
+  String get spendCloseBlocked =>
+      'First settle every disagreement and answer every payment that is waiting.';
+
+  @override
+  String get spendReopen => 'Reopen the expenses';
+
+  @override
+  String get spendReopenBody =>
+      'Confirmed payments stay and count. Who pays whom is worked out again when you close.';
+
+  @override
+  String get spendReopenReason => 'Why?';
+
+  @override
+  String get spendSettled => 'Everyone is settled up.';
+
+  @override
+  String get spendLeftGroup =>
+      'You left this group. You only see your own part.';
+
+  @override
+  String get spendPastTitle => 'Money open in groups you left';
+
+  @override
+  String get spendPlanKept =>
+      'These are the fewest payments that settle everything, so you may pay someone you never borrowed from.';
+
+  @override
+  String get spendPlanKeptLarge =>
+      'These payments settle everything. With this many people there may be a shorter way.';
+
+  @override
+  String get spendPaid => 'Paid';
+
+  @override
+  String spendPaidPart(String amount) {
+    return 'paid $amount';
+  }
+
+  @override
+  String spendPendingPart(String amount) {
+    return 'waiting $amount';
+  }
+
+  @override
+  String spendLeftPart(String amount) {
+    return 'left $amount';
+  }
+
+  @override
+  String get spendRecord => 'Tap to record a payment';
+
+  @override
+  String get spendRecordTitle => 'Record a payment';
+
+  @override
+  String get spendRecordWaits =>
+      'The person who receives it confirms it. Until then it doesn\'t count.';
+
+  @override
+  String get spendRecordCounts => 'This counts straight away.';
+
+  @override
+  String spendTooMuch(String amount) {
+    return 'At most $amount is left to pay.';
+  }
+
+  @override
+  String get spendHow => 'How';
+
+  @override
+  String get spendPayNote => 'Note or reference (optional)';
+
+  @override
+  String get spendCash => 'Cash';
+
+  @override
+  String get spendBank => 'Bank transfer';
+
+  @override
+  String get spendApp => 'Payment app';
+
+  @override
+  String get spendOtherWay => 'Other';
+
+  @override
+  String get spendRecorded => 'Recorded payments';
+
+  @override
+  String get spendStPending => 'Waiting for confirmation';
+
+  @override
+  String get spendStConfirmed => 'Confirmed';
+
+  @override
+  String get spendStDisputed => 'Not received';
+
+  @override
+  String get spendStCancelled => 'Taken back';
+
+  @override
+  String get spendStReversed => 'Reversed';
+
+  @override
+  String spendPaySays(String name, String amount) {
+    return '$name says they paid you $amount.';
+  }
+
+  @override
+  String spendPaySaysTo(String from, String amount, String to) {
+    return 'Did $to get $amount from $from?';
+  }
+
+  @override
+  String get spendPayAnswer => 'Answer';
+
+  @override
+  String get spendPayGotIt => 'Yes, it was received';
+
+  @override
+  String get spendPayNotGot => 'No, not received';
+
+  @override
+  String get spendPayNotGotBody =>
+      'The payer sees your reason. You can still confirm it if the money arrives.';
+
+  @override
+  String get spendPayReverse => 'Reverse the confirmation';
+
+  @override
+  String get spendPayReverseBody =>
+      'The amount is owed again. Everyone sees the reason in the history.';
+
+  @override
+  String get spendPayCancel => 'Take it back';
+
+  @override
+  String spendPayReason(String reason) {
+    return 'Reason: $reason';
+  }
+
+  @override
+  String get spendHistory => 'History';
+
+  @override
+  String get spendHistoryMore => 'Show older';
+
+  @override
+  String get spendHiAdded => 'Expense added';
+
+  @override
+  String get spendHiChanged => 'Expense changed';
+
+  @override
+  String get spendHiDeleted => 'Expense deleted';
+
+  @override
+  String get spendHiFlag => 'Disagreement raised';
+
+  @override
+  String get spendHiFlagDone => 'Disagreement settled';
+
+  @override
+  String get spendHiClosed => 'Expenses closed';
+
+  @override
+  String get spendHiReopened => 'Expenses reopened';
+
+  @override
+  String get spendHiPayRecorded => 'Payment recorded';
+
+  @override
+  String get spendHiPayConfirmed => 'Payment confirmed';
+
+  @override
+  String get spendHiPayDisputed => 'Payment not received';
+
+  @override
+  String get spendHiPayCancelled => 'Payment taken back';
+
+  @override
+  String get spendHiPayReversed => 'Confirmation reversed';
+
+  @override
   String get spendList => 'All expenses';
 
   @override

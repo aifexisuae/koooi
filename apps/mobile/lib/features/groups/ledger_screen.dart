@@ -12,6 +12,7 @@ import '../../ui/money.dart';
 import 'expense_form.dart';
 import 'group_trip_form.dart';
 import 'group_ui.dart';
+import 'settle_up.dart';
 import 'trip_zone.dart';
 
 bool canEditTrip(FishingGroup g, GroupTrip t) =>
@@ -77,6 +78,9 @@ class _LedgerScreenState extends ConsumerState<LedgerScreen> {
   List<ExpenseDraft> _drafts = const [];
   Object? _error;
 
+  /// True when I left this group and only see my own part.
+  bool _left = false;
+
   GroupsApi get _api => ref.read(groupsApiProvider)!;
 
   @override
@@ -94,13 +98,38 @@ class _LedgerScreenState extends ConsumerState<LedgerScreen> {
     final store = ref.read(expenseDraftsProvider);
     try {
       await store.send(api, widget.groupId);
-      final g = await api.group(widget.groupId);
       final led = await api.ledger(widget.groupId, tripId: widget.tripId);
+      var left = false;
+      FishingGroup g;
+      try {
+        g = await api.group(widget.groupId);
+      } on GroupException catch (e) {
+        if (e.problem != GroupProblem.notFound || led.me == null) rethrow;
+        left = true;
+        g = FishingGroup(
+          id: widget.groupId,
+          name: led.groupName ?? '',
+          currency: led.currency,
+          archived: false,
+          myMemberId: led.me!,
+          iAmAdmin: false,
+          trips: const [],
+          members: [
+            for (final MapEntry(key: id, value: name) in led.people.entries)
+              GroupMember(
+                id: id,
+                name: name,
+                kind: name == null ? 'former' : 'named',
+              ),
+          ],
+        );
+      }
       final drafts = await store.of(widget.groupId);
       if (!mounted) return;
       setState(() {
         _group = g;
         _ledger = led;
+        _left = left;
         _drafts = [
           for (final d in drafts)
             if (d.tripId == widget.tripId) d,
@@ -213,11 +242,197 @@ class _LedgerScreenState extends ConsumerState<LedgerScreen> {
     if (ok && mounted) await _load();
   }
 
+  Future<void> _reason({
+    required String title,
+    required String label,
+    required String action,
+    String? body,
+    required Future<void> Function(String) save,
+  }) async {
+    final l = AppLocalizations.of(context);
+    final ok = await askName(
+      context,
+      title: title,
+      body: body,
+      label: label,
+      action: action,
+      min: 3,
+      max: 300,
+      tooShort: l.spendReasonShort,
+      save: save,
+    );
+    if (ok && mounted) await _load();
+  }
+
+  Future<void> _close() async {
+    final l = AppLocalizations.of(context);
+    final led = _ledger!;
+    if (led.expenses.any((e) => e.flags.isNotEmpty) ||
+        led.recorded.any((p) => p.state == PaymentState.pending)) {
+      return groupSay(context, l.spendCloseBlocked);
+    }
+    if (await groupConfirm(
+      context,
+      title: l.spendCloseAsk,
+      body: [
+        l.spendClosePayments(led.payments.length),
+        l.spendCloseBody,
+      ].join('\n\n'),
+      yes: l.spendClose,
+    )) {
+      await _change(
+        () => _api.closeLedger(widget.groupId, widget.tripId, led.version),
+      );
+    }
+  }
+
+  Future<void> _payment(GroupPayment p) async {
+    final l = AppLocalizations.of(context);
+    final open = !_ledger!.saved;
+    final waits = p.state == PaymentState.pending;
+    final action = await showModalBottomSheet<Future<void> Function()>(
+      context: context,
+      isScrollControlled: true,
+      showDragHandle: true,
+      builder: (context) => SafeArea(
+        child: SingleChildScrollView(
+          padding: const EdgeInsetsDirectional.fromSTEB(
+            KoooiTokens.space4,
+            0,
+            KoooiTokens.space4,
+            KoooiTokens.space4,
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                '${_pays(l, p.from, p.to)}: ${_money(p.amount)}',
+                style: Theme.of(context).textTheme.titleLarge,
+              ),
+              Text(
+                [
+                  paymentStateLabel(l, p.state),
+                  paymentMethodLabel(l, p.method),
+                  Fmt(context).dateLong(p.paidOn),
+                ].join(' · '),
+              ),
+              if (p.note != null) Text(p.note!),
+              if (p.reason != null) Text(l.spendPayReason(p.reason!)),
+              const SizedBox(height: KoooiTokens.space3),
+              if (open && p.mayConfirm) ...[
+                if (waits || p.state == PaymentState.disputed)
+                  FilledButton(
+                    key: const Key('payConfirm'),
+                    onPressed: () => Navigator.pop(
+                      context,
+                      () => _change(() => _api.confirmPayment(p.id)),
+                    ),
+                    child: Text(l.spendPayGotIt),
+                  ),
+                if (waits)
+                  TextButton(
+                    key: const Key('payDispute'),
+                    onPressed: () => Navigator.pop(
+                      context,
+                      () => _reason(
+                        title: l.spendPayNotGot,
+                        body: l.spendPayNotGotBody,
+                        label: l.spendFlagReason,
+                        action: l.spendFlagSend,
+                        save: (r) => _api.disputePayment(p.id, r),
+                      ),
+                    ),
+                    child: Text(l.spendPayNotGot),
+                  ),
+                if (p.state == PaymentState.confirmed)
+                  TextButton(
+                    key: const Key('payReverse'),
+                    onPressed: () => Navigator.pop(
+                      context,
+                      () => _reason(
+                        title: l.spendPayReverse,
+                        body: l.spendPayReverseBody,
+                        label: l.spendFlagReason,
+                        action: l.spendPayReverse,
+                        save: (r) => _api.reversePayment(p.id, r),
+                      ),
+                    ),
+                    child: Text(l.spendPayReverse),
+                  ),
+              ],
+              if (open &&
+                  p.mayCancel &&
+                  (waits || p.state == PaymentState.disputed))
+                TextButton(
+                  key: const Key('payCancel'),
+                  onPressed: () => Navigator.pop(
+                    context,
+                    () => _change(() => _api.cancelPayment(p.id)),
+                  ),
+                  child: Text(l.spendPayCancel),
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+    if (action != null && mounted) await action();
+  }
+
+  String _pays(AppLocalizations l, String from, String to) {
+    final me = _group!.myMemberId;
+    return from == me
+        ? l.spendYouPay(_name(l, to))
+        : to == me
+        ? l.spendPaysYou(_name(l, from))
+        : l.spendPays(_name(l, from), _name(l, to));
+  }
+
+  Widget _planTile(AppLocalizations l, PlanItem i) {
+    final me = _group!.myMemberId;
+    final left = i.amount - i.confirmed - i.pending;
+    final mayRecord = i.mayRecord && left > 0 && !_ledger!.saved;
+    return GroupedTile(
+      key: Key('plan-${i.id}'),
+      icon: i.confirmed == i.amount
+          ? Icons.check_circle_outline
+          : Icons.payments_outlined,
+      tone: i.confirmed == i.amount
+          ? TileTone.leaf
+          : i.from == me
+          ? TileTone.coral
+          : TileTone.blue,
+      title: '${_pays(l, i.from, i.to)}: ${_money(i.amount)}',
+      subtitle: i.confirmed == i.amount
+          ? l.spendPaid
+          : [
+              [
+                if (i.confirmed > 0) l.spendPaidPart(_money(i.confirmed)),
+                if (i.pending > 0) l.spendPendingPart(_money(i.pending)),
+                if (left > 0) l.spendLeftPart(_money(left)),
+              ].join(' · '),
+              if (mayRecord) l.spendRecord,
+            ].join('\n'),
+      trailing: mayRecord ? null : const SizedBox.shrink(),
+      onTap: mayRecord ? () => _record(i) : null,
+    );
+  }
+
+  Future<void> _record(PlanItem i) => _open(
+    PaymentForm(
+      item: i,
+      title: _pays(AppLocalizations.of(context), i.from, i.to),
+      currency: _ledger!.currency,
+      decimals: _ledger!.decimals,
+    ),
+  );
+
   Future<void> _details(GroupExpense e) async {
     final l = AppLocalizations.of(context);
     final g = _group!;
     final me = g.myMemberId;
-    final open = !_ledger!.closed && !_ledger!.saved && !g.archived;
+    final open = !_ledger!.closed && !_ledger!.saved && !g.archived && !_left;
     final canEdit = open && (e.createdBy == me || _ledger!.iRunIt);
     final involved = e.shares.containsKey(me) || e.input.payers.containsKey(me);
     final flagged = e.flags.any((f) => f.memberId == me);
@@ -358,6 +573,7 @@ class _LedgerScreenState extends ConsumerState<LedgerScreen> {
     final me = g.myMemberId;
     final mine = led.balances.where((b) => b.memberId == me).firstOrNull;
     final canAdd =
+        !_left &&
         !led.closed &&
         !g.archived &&
         (t == null || led.iRunIt || t.memberIds.contains(me));
@@ -374,8 +590,22 @@ class _LedgerScreenState extends ConsumerState<LedgerScreen> {
     );
     return Scaffold(
       appBar: AppBar(
-        title: Text(t?.name ?? l.spendGeneral),
+        title: Text(t?.name ?? led.tripName ?? l.spendGeneral),
         actions: [
+          if (!_left && !led.saved)
+            IconButton(
+              key: const Key('ledgerHistory'),
+              tooltip: l.spendHistory,
+              icon: const Icon(Icons.history_rounded),
+              onPressed: () => _open(
+                LedgerHistoryScreen(
+                  group: g,
+                  tripId: widget.tripId,
+                  currency: led.currency,
+                  decimals: led.decimals,
+                ),
+              ),
+            ),
           if (t != null && canEditTrip(g, t))
             IconButton(
               key: const Key('editTrip'),
@@ -391,7 +621,11 @@ class _LedgerScreenState extends ConsumerState<LedgerScreen> {
           padding: const EdgeInsetsDirectional.all(KoooiTokens.space4),
           children: [
             if (led.saved) _note(Icons.cloud_off_outlined, l.spendOffline),
-            if (led.closed) _note(Icons.lock_outline, l.spendClosed),
+            if (led.closed)
+              led.settled
+                  ? _note(Icons.celebration_outlined, l.spendSettled)
+                  : _note(Icons.lock_outline, l.spendClosed),
+            if (_left) _note(Icons.logout_rounded, l.spendLeftGroup),
             if (t != null)
               Text(
                 [
@@ -404,7 +638,7 @@ class _LedgerScreenState extends ConsumerState<LedgerScreen> {
                 ].join(' · '),
               ),
             const SizedBox(height: KoooiTokens.space3),
-            if (led.expenses.isEmpty && _drafts.isEmpty)
+            if (led.expenses.isEmpty && _drafts.isEmpty && !led.closed)
               EmptyState(title: l.spendEmpty, body: l.spendEmptyBody)
             else
               Card(
@@ -445,6 +679,84 @@ class _LedgerScreenState extends ConsumerState<LedgerScreen> {
                 label: Text(l.spendAdd),
               ),
             ],
+            for (final p in led.recorded)
+              if (p.state == PaymentState.pending && p.mayConfirm && !led.saved)
+                Card(
+                  key: Key('waiting-${p.id}'),
+                  color: KoooiTokens.colorSun100,
+                  margin: const EdgeInsetsDirectional.only(
+                    top: KoooiTokens.space3,
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsetsDirectional.all(
+                      KoooiTokens.space3,
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Text(
+                          p.to == me
+                              ? l.spendPaySays(
+                                  _name(l, p.from),
+                                  _money(p.amount),
+                                )
+                              : l.spendPaySaysTo(
+                                  _name(l, p.from),
+                                  _money(p.amount),
+                                  _name(l, p.to),
+                                ),
+                        ),
+                        Align(
+                          alignment: AlignmentDirectional.centerEnd,
+                          child: TextButton(
+                            onPressed: () => _payment(p),
+                            child: Text(l.spendPayAnswer),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+            if (led.plan.isNotEmpty) ...[
+              heading(l.spendPlan),
+              GroupedList(
+                children: [for (final i in led.plan) _planTile(l, i)],
+              ),
+              const SizedBox(height: KoooiTokens.space2),
+              Text(
+                '${led.fewestProven ? l.spendPlanKept : l.spendPlanKeptLarge} '
+                '${l.spendNoCard}',
+                style: theme.bodySmall,
+              ),
+            ],
+            if (led.recorded.isNotEmpty) ...[
+              heading(l.spendRecorded),
+              GroupedList(
+                children: [
+                  for (final p in led.recorded)
+                    GroupedTile(
+                      key: Key('payment-${p.id}'),
+                      icon: switch (p.state) {
+                        PaymentState.confirmed => Icons.check_rounded,
+                        PaymentState.pending => Icons.hourglass_empty_rounded,
+                        _ => Icons.close_rounded,
+                      },
+                      tone: switch (p.state) {
+                        PaymentState.confirmed => TileTone.leaf,
+                        PaymentState.pending => TileTone.sun,
+                        PaymentState.disputed => TileTone.coral,
+                        _ => TileTone.slate,
+                      },
+                      title: '${_pays(l, p.from, p.to)}: ${_money(p.amount)}',
+                      subtitle: [
+                        paymentStateLabel(l, p.state),
+                        Fmt(context).date(p.paidOn),
+                      ].join(' · '),
+                      onTap: () => _payment(p),
+                    ),
+                ],
+              ),
+            ],
             if (_drafts.isNotEmpty) ...[
               heading(l.spendWaiting),
               GroupedList(
@@ -478,11 +790,7 @@ class _LedgerScreenState extends ConsumerState<LedgerScreen> {
                           : p.to == me
                           ? TileTone.leaf
                           : TileTone.blue,
-                      title: p.from == me
-                          ? l.spendYouPay(_name(l, p.to))
-                          : p.to == me
-                          ? l.spendPaysYou(_name(l, p.from))
-                          : l.spendPays(_name(l, p.from), _name(l, p.to)),
+                      title: _pays(l, p.from, p.to),
                       subtitle: _money(p.amount),
                     ),
                 ],
@@ -555,6 +863,30 @@ class _LedgerScreenState extends ConsumerState<LedgerScreen> {
                     l.spendNewest(led.expenses.length),
                     style: theme.bodySmall,
                   ),
+                ),
+            ],
+            if (led.iRunIt && !led.saved && !g.archived) ...[
+              const SizedBox(height: KoooiTokens.space4),
+              if (led.closed)
+                OutlinedButton.icon(
+                  key: const Key('ledgerReopen'),
+                  onPressed: () => _reason(
+                    title: l.spendReopen,
+                    body: l.spendReopenBody,
+                    label: l.spendReopenReason,
+                    action: l.spendReopen,
+                    save: (r) =>
+                        _api.reopenLedger(widget.groupId, widget.tripId, r),
+                  ),
+                  icon: const Icon(Icons.lock_open_rounded),
+                  label: Text(l.spendReopen),
+                )
+              else if (led.expenses.isNotEmpty)
+                OutlinedButton.icon(
+                  key: const Key('ledgerClose'),
+                  onPressed: _close,
+                  icon: const Icon(Icons.lock_outline),
+                  label: Text(l.spendClose),
                 ),
             ],
           ],

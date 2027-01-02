@@ -71,6 +71,53 @@ GroupLedger _book({
   ],
 );
 
+GroupLedger _closed({
+  bool iRunIt = false,
+  List<GroupPayment> recorded = const [],
+  int confirmed = 0,
+  int pending = 0,
+}) => GroupLedger(
+  currency: 'AED',
+  decimals: 2,
+  closed: true,
+  iRunIt: iRunIt,
+  total: 30000,
+  me: 'me',
+  groupName: 'Dawn crew',
+  tripName: 'Kingfish morning',
+  people: const {'me': 'Anas', 'm2': 'Babu'},
+  balances: [(memberId: 'me', paid: 0, share: 10000, net: confirmed - 10000)],
+  plan: [
+    (
+      id: 'i1',
+      from: 'me',
+      to: 'm2',
+      amount: 10000,
+      confirmed: confirmed,
+      pending: pending,
+      mayRecord: true,
+      mayConfirm: false,
+    ),
+  ],
+  recorded: recorded,
+);
+
+GroupPayment _paid(
+  PaymentState state, {
+  bool mayConfirm = false,
+  bool mayCancel = false,
+}) => GroupPayment(
+  id: 'p1',
+  from: mayConfirm ? 'm2' : 'me',
+  to: mayConfirm ? 'me' : 'm2',
+  amount: 4000,
+  paidOn: DateTime(2026, 12, 13),
+  method: PaymentMethod.cash,
+  state: state,
+  mayConfirm: mayConfirm,
+  mayCancel: mayCancel,
+);
+
 void main() {
   late FakeGroupsApi api;
   setUp(() => api = FakeGroupsApi(admin: false, trips: [_trip]));
@@ -349,6 +396,185 @@ void main() {
     expect(find.byKey(const Key('expenseFlag')), findsNothing);
   });
 
+  testWidgets('close: blocked by an open challenge, then asks first', (
+    tester,
+  ) async {
+    api.book = _book(
+      iRunIt: true,
+      flags: const [(id: 'f1', memberId: 'm3', reason: 'Too much')],
+    );
+    await show(tester);
+    await tap(tester, 'ledgerClose');
+    expect(find.textContaining('settle every disagreement'), findsOneWidget);
+    expect(api.calls, isEmpty);
+  });
+
+  testWidgets('close sends the version I saw', (tester) async {
+    api.book = _book(iRunIt: true);
+    await show(tester);
+    await tap(tester, 'ledgerClose');
+    expect(find.textContaining('2 payments settle everything'), findsOneWidget);
+    await tester.tap(find.widgetWithText(FilledButton, 'Close the expenses'));
+    await tester.pumpAndSettle();
+    expect(api.calls, ['close t1 v0']);
+  });
+
+  testWidgets('members who do not run it cannot close', (tester) async {
+    api.book = _book();
+    await show(tester);
+    await sees(tester, 'Boat hire');
+    expect(find.byKey(const Key('ledgerClose')), findsNothing);
+  });
+
+  testWidgets('pay a part: not more than what is left, one key', (
+    tester,
+  ) async {
+    api.book = _closed(confirmed: 2000);
+    await show(tester);
+    expect(
+      find.textContaining(
+        'paid \u2066AED 20.00\u2069 · left \u2066AED 80.00\u2069',
+      ),
+      findsOneWidget,
+    );
+    await tap(tester, 'plan-i1');
+    expect(find.textContaining('confirms it'), findsOneWidget);
+    await type(tester, 'payAmount', '80.01');
+    await tap(tester, 'paySave');
+    expect(find.textContaining('At most'), findsOneWidget);
+    await type(tester, 'payAmount', '50');
+    await tap(tester, 'method-bank');
+    api.refuse = GroupProblem.failed;
+    await tap(tester, 'paySave');
+    api.refuse = null;
+    await tap(tester, 'paySave');
+    expect(api.calls.last, 'pay i1 5000 bank null');
+    expect(api.keys, hasLength(2));
+    expect(api.keys.toSet(), hasLength(1));
+  });
+
+  testWidgets('the receiver answers: got it', (tester) async {
+    api.book = _closed(
+      recorded: [_paid(PaymentState.pending, mayConfirm: true)],
+    );
+    await show(tester);
+    expect(find.textContaining('Babu says they paid you'), findsOneWidget);
+    await tester.tap(find.text('Answer'));
+    await tester.pumpAndSettle();
+    await tap(tester, 'payConfirm');
+    expect(api.calls, ['confirm p1']);
+  });
+
+  testWidgets('the receiver answers: not received, with a reason', (
+    tester,
+  ) async {
+    api.book = _closed(
+      recorded: [_paid(PaymentState.pending, mayConfirm: true)],
+    );
+    await show(tester);
+    await tester.tap(find.text('Answer'));
+    await tester.pumpAndSettle();
+    await tap(tester, 'payDispute');
+    await tester.enterText(find.byType(TextField), 'Nothing came');
+    await tester.tap(find.text('Send'));
+    await tester.pumpAndSettle();
+    expect(api.calls, ['dispute p1 Nothing came']);
+  });
+
+  testWidgets('the payer can only take it back', (tester) async {
+    api.book = _closed(
+      pending: 4000,
+      recorded: [_paid(PaymentState.pending, mayCancel: true)],
+    );
+    await show(tester);
+    expect(find.text('Answer'), findsNothing);
+    await tap(tester, 'payment-p1');
+    expect(find.byKey(const Key('payConfirm')), findsNothing);
+    await tap(tester, 'payCancel');
+    expect(api.calls, ['cancel p1']);
+  });
+
+  testWidgets('reverse a confirmed payment, reopen with a reason', (
+    tester,
+  ) async {
+    api.book = _closed(
+      iRunIt: true,
+      recorded: [_paid(PaymentState.confirmed, mayConfirm: true)],
+    );
+    await show(tester);
+    await tap(tester, 'payment-p1');
+    await tap(tester, 'payReverse');
+    await tester.enterText(find.byType(TextField), 'It bounced');
+    await tester.tap(
+      find.widgetWithText(FilledButton, 'Reverse the confirmation'),
+    );
+    await tester.pumpAndSettle();
+    await tap(tester, 'ledgerReopen');
+    await tester.enterText(find.byType(TextField), 'Forgot ice');
+    await tester.tap(find.widgetWithText(FilledButton, 'Reopen the expenses'));
+    await tester.pumpAndSettle();
+    expect(api.calls, ['reverse p1 It bounced', 'reopen t1 Forgot ice']);
+  });
+
+  testWidgets('everything paid', (tester) async {
+    api.book = _closed(confirmed: 10000);
+    await show(tester);
+    expect(find.text('Everyone is settled up.'), findsOneWidget);
+    expect(find.textContaining('Tap to record'), findsNothing);
+  });
+
+  testWidgets('after leaving: my open money, and my part only', (tester) async {
+    api
+      ..gone = true
+      ..book = _closed()
+      ..past = const [
+        PastLedger(
+          groupId: 'g1',
+          groupName: 'Dawn crew',
+          tripId: 't1',
+          tripName: 'Kingfish morning',
+          currency: 'AED',
+          decimals: 2,
+          myNet: -10000,
+        ),
+      ];
+    await show(tester, route: '/groups');
+    await tap(tester, 'past-g1-t1');
+    expect(find.textContaining('You left this group'), findsOneWidget);
+    expect(find.byKey(const Key('addExpense')), findsNothing);
+    expect(find.byKey(const Key('ledgerHistory')), findsNothing);
+    expect(find.textContaining('You pay Babu'), findsOneWidget);
+    expect(find.textContaining('Tap to record'), findsOneWidget);
+  });
+
+  testWidgets('history names people and amounts', (tester) async {
+    api
+      ..book = _book()
+      ..events = [
+        LedgerEvent(
+          id: 2,
+          at: DateTime.utc(2026, 12, 13),
+          actor: 'm2',
+          action: 'payment_confirmed',
+          detail: const {'from': 'me', 'to': 'm2', 'amount': 4000},
+        ),
+        LedgerEvent(
+          id: 1,
+          at: DateTime.utc(2026, 12, 12),
+          actor: 'm4',
+          action: 'flag_raised',
+          detail: const {'description': 'Boat hire', 'reason': 'Too much'},
+        ),
+      ];
+    await show(tester);
+    await tap(tester, 'ledgerHistory');
+    expect(
+      find.textContaining('Anas pays Babu · \u2066AED 40.00'),
+      findsOneWidget,
+    );
+    expect(find.textContaining('Boat hire · Too much'), findsOneWidget);
+  });
+
   testWidgets('the saved copy says so', (tester) async {
     api.book = _book(saved: true);
     await show(tester);
@@ -371,6 +597,28 @@ void main() {
       await tap(tester, 'split-percent');
       await type(tester, 'value-m3', '50');
       await tap(tester, 'spendSave');
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('settling fits a small phone in $locale', (tester) async {
+      api.book = _closed(
+        iRunIt: true,
+        confirmed: 1000,
+        pending: 4000,
+        recorded: [_paid(PaymentState.pending, mayConfirm: true)],
+      );
+      await show(tester, locale: locale);
+      tester.view.physicalSize = const Size(320, 568);
+      tester.view.devicePixelRatio = 1;
+      await tester.pumpAndSettle();
+      await tap(tester, 'payment-p1');
+      await tester.tapAt(const Offset(10, 10));
+      await tester.pumpAndSettle();
+      await tester.drag(find.byType(Scrollable).first, const Offset(0, 3000));
+      await tester.pumpAndSettle();
+      await tap(tester, 'plan-i1');
+      await tap(tester, 'paySave');
+      expect(api.calls, ['pay i1 5000 cash null']);
       expect(tester.takeException(), isNull);
     });
   }

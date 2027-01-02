@@ -2830,6 +2830,212 @@ class AppLocalizationsHi extends AppLocalizations {
   String get spendEachShare => 'हर व्यक्ति का हिस्सा';
 
   @override
+  String get spendClose => 'खर्च बंद करें';
+
+  @override
+  String get spendCloseAsk => 'ये खर्च बंद करें?';
+
+  @override
+  String spendClosePayments(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count भुगतानों से सब बराबर हो जाएगा।',
+      one: 'एक भुगतान से सब बराबर हो जाएगा।',
+      zero: 'किसी को कुछ नहीं देना है।',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get spendCloseBody =>
+      'इसके बाद कोई खर्च जोड़ या बदल नहीं सकेगा। आयोजक या एडमिन इन्हें फिर खोल सकते हैं।';
+
+  @override
+  String get spendCloseBlocked =>
+      'पहले हर असहमति सुलझाएँ और इंतज़ार में रखे हर भुगतान का जवाब दें।';
+
+  @override
+  String get spendReopen => 'खर्च फिर खोलें';
+
+  @override
+  String get spendReopenBody =>
+      'पक्के किए गए भुगतान बने रहेंगे और गिने जाएँगे। दोबारा बंद करने पर तय होगा कि किसे किसको देना है।';
+
+  @override
+  String get spendReopenReason => 'क्यों?';
+
+  @override
+  String get spendSettled => 'सबका हिसाब बराबर है।';
+
+  @override
+  String get spendLeftGroup =>
+      'आप यह समूह छोड़ चुके हैं। आपको सिर्फ़ अपना हिस्सा दिखता है।';
+
+  @override
+  String get spendPastTitle => 'छोड़े हुए समूहों में बाकी हिसाब';
+
+  @override
+  String get spendPlanKept =>
+      'सब हिसाब बराबर करने के लिए ये सबसे कम भुगतान हैं, इसलिए हो सकता है आपको ऐसे व्यक्ति को देना पड़े जिससे आपने उधार नहीं लिया।';
+
+  @override
+  String get spendPlanKeptLarge =>
+      'ये भुगतान सब हिसाब बराबर कर देते हैं। इतने लोगों में इससे कम भुगतान भी हो सकते हैं।';
+
+  @override
+  String get spendPaid => 'चुका दिया';
+
+  @override
+  String spendPaidPart(String amount) {
+    return '$amount चुकाए';
+  }
+
+  @override
+  String spendPendingPart(String amount) {
+    return '$amount इंतज़ार में';
+  }
+
+  @override
+  String spendLeftPart(String amount) {
+    return '$amount बाकी';
+  }
+
+  @override
+  String get spendRecord => 'भुगतान दर्ज करने के लिए टैप करें';
+
+  @override
+  String get spendRecordTitle => 'भुगतान दर्ज करें';
+
+  @override
+  String get spendRecordWaits =>
+      'जिसे पैसे मिलते हैं वही इसे पक्का करता है। तब तक यह गिना नहीं जाता।';
+
+  @override
+  String get spendRecordCounts => 'यह तुरंत गिना जाएगा।';
+
+  @override
+  String spendTooMuch(String amount) {
+    return 'ज़्यादा से ज़्यादा $amount देने बाकी हैं।';
+  }
+
+  @override
+  String get spendHow => 'कैसे';
+
+  @override
+  String get spendPayNote => 'नोट या संदर्भ (ज़रूरी नहीं)';
+
+  @override
+  String get spendCash => 'नकद';
+
+  @override
+  String get spendBank => 'बैंक ट्रांसफ़र';
+
+  @override
+  String get spendApp => 'पेमेंट ऐप';
+
+  @override
+  String get spendOtherWay => 'अन्य';
+
+  @override
+  String get spendRecorded => 'दर्ज भुगतान';
+
+  @override
+  String get spendStPending => 'पक्का होने का इंतज़ार';
+
+  @override
+  String get spendStConfirmed => 'पक्का हुआ';
+
+  @override
+  String get spendStDisputed => 'नहीं मिला';
+
+  @override
+  String get spendStCancelled => 'वापस लिया';
+
+  @override
+  String get spendStReversed => 'रद्द किया';
+
+  @override
+  String spendPaySays(String name, String amount) {
+    return '$name का कहना है कि आपको $amount दे दिए हैं।';
+  }
+
+  @override
+  String spendPaySaysTo(String from, String amount, String to) {
+    return 'क्या $to को $from से $amount मिले?';
+  }
+
+  @override
+  String get spendPayAnswer => 'जवाब दें';
+
+  @override
+  String get spendPayGotIt => 'हाँ, मिल गया';
+
+  @override
+  String get spendPayNotGot => 'नहीं, नहीं मिला';
+
+  @override
+  String get spendPayNotGotBody =>
+      'भुगतान करने वाले को आपका कारण दिखेगा। पैसा आ जाए तो आप बाद में भी पक्का कर सकते हैं।';
+
+  @override
+  String get spendPayReverse => 'पक्का करना रद्द करें';
+
+  @override
+  String get spendPayReverseBody =>
+      'यह रकम फिर से देनी होगी। कारण सबको इतिहास में दिखेगा।';
+
+  @override
+  String get spendPayCancel => 'वापस लें';
+
+  @override
+  String spendPayReason(String reason) {
+    return 'कारण: $reason';
+  }
+
+  @override
+  String get spendHistory => 'इतिहास';
+
+  @override
+  String get spendHistoryMore => 'पुराने दिखाएँ';
+
+  @override
+  String get spendHiAdded => 'खर्च जोड़ा';
+
+  @override
+  String get spendHiChanged => 'खर्च बदला';
+
+  @override
+  String get spendHiDeleted => 'खर्च हटाया';
+
+  @override
+  String get spendHiFlag => 'असहमति जताई';
+
+  @override
+  String get spendHiFlagDone => 'असहमति सुलझी';
+
+  @override
+  String get spendHiClosed => 'खर्च बंद किए';
+
+  @override
+  String get spendHiReopened => 'खर्च फिर खोले';
+
+  @override
+  String get spendHiPayRecorded => 'भुगतान दर्ज हुआ';
+
+  @override
+  String get spendHiPayConfirmed => 'भुगतान पक्का हुआ';
+
+  @override
+  String get spendHiPayDisputed => 'भुगतान नहीं मिला';
+
+  @override
+  String get spendHiPayCancelled => 'भुगतान वापस लिया';
+
+  @override
+  String get spendHiPayReversed => 'पुष्टि रद्द हुई';
+
+  @override
   String get spendList => 'सभी खर्च';
 
   @override

@@ -274,6 +274,30 @@ abstract class GroupsApi {
 
   /// [note] is needed when it is somebody else's flag.
   Future<void> settleFlag(String flagId, {String? note});
+
+  /// Locks the expenses and keeps the plan. [version] is the ledger's.
+  Future<void> closeLedger(String id, String? tripId, int version);
+  Future<void> reopenLedger(String id, String? tripId, String reason);
+
+  /// Counts at once when I am the one who confirms it.
+  Future<void> recordPayment(
+    String itemId,
+    String clientKey, {
+    required int amount,
+    required DateTime paidOn,
+    required PaymentMethod method,
+    String? note,
+  });
+  Future<void> confirmPayment(String paymentId);
+  Future<void> disputePayment(String paymentId, String reason);
+  Future<void> cancelPayment(String paymentId);
+  Future<void> reversePayment(String paymentId, String reason);
+
+  /// Newest first; [before] is the id of the last one shown.
+  Future<List<LedgerEvent>> history(String id, String? tripId, {int? before});
+
+  /// Open money in groups I left.
+  Future<List<PastLedger>> pastLedgers();
 }
 
 class SupabaseGroupsApi implements GroupsApi {
@@ -526,4 +550,75 @@ class SupabaseGroupsApi implements GroupsApi {
   @override
   Future<void> settleFlag(String flagId, {String? note}) =>
       _call('settle_expense_flag', {'p_flag': flagId, 'p_note': note});
+
+  @override
+  Future<void> closeLedger(String id, String? tripId, int version) => _call(
+    'close_group_ledger',
+    {'p_group': id, 'p_trip': tripId, 'p_version': version},
+  );
+
+  @override
+  Future<void> reopenLedger(String id, String? tripId, String reason) => _call(
+    'reopen_group_ledger',
+    {'p_group': id, 'p_trip': tripId, 'p_reason': reason},
+  );
+
+  @override
+  Future<void> recordPayment(
+    String itemId,
+    String clientKey, {
+    required int amount,
+    required DateTime paidOn,
+    required PaymentMethod method,
+    String? note,
+  }) => _call('record_group_payment', {
+    'p_item': itemId,
+    'p_client_key': clientKey,
+    'p_amount': amount,
+    'p_paid_on': paidOn.toIso8601String().substring(0, 10),
+    'p_method': method.name,
+    'p_note': note,
+  });
+
+  @override
+  Future<void> confirmPayment(String paymentId) =>
+      _call('confirm_group_payment', {'p_payment': paymentId});
+
+  @override
+  Future<void> disputePayment(String paymentId, String reason) => _call(
+    'dispute_group_payment',
+    {'p_payment': paymentId, 'p_reason': reason},
+  );
+
+  @override
+  Future<void> cancelPayment(String paymentId) =>
+      _call('cancel_group_payment', {'p_payment': paymentId});
+
+  @override
+  Future<void> reversePayment(String paymentId, String reason) => _call(
+    'reverse_group_payment',
+    {'p_payment': paymentId, 'p_reason': reason},
+  );
+
+  @override
+  Future<List<LedgerEvent>> history(
+    String id,
+    String? tripId, {
+    int? before,
+  }) async => [
+    for (final r in _rows(
+      await _call('get_group_history', {
+        'p_group': id,
+        'p_trip': tripId,
+        'p_before': before,
+      }),
+    ))
+      LedgerEvent.fromJson(r),
+  ];
+
+  @override
+  Future<List<PastLedger>> pastLedgers() async => [
+    for (final r in _rows(await _call('my_open_past_ledgers')))
+      PastLedger.fromJson(r),
+  ];
 }

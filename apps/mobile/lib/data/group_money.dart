@@ -122,6 +122,126 @@ class GroupExpense {
   final List<ExpenseFlag> flags;
 }
 
+/// One payment of a closed plan.
+typedef PlanItem = ({
+  String id,
+  String from,
+  String to,
+  int amount,
+  int confirmed,
+  int pending,
+  bool mayRecord,
+  bool mayConfirm,
+});
+
+enum PaymentMethod { cash, bank, app, other }
+
+enum PaymentState { pending, confirmed, disputed, cancelled, reversed }
+
+/// What somebody says they paid. Counts only once it is confirmed.
+class GroupPayment {
+  const GroupPayment({
+    required this.id,
+    required this.from,
+    required this.to,
+    required this.amount,
+    required this.paidOn,
+    required this.method,
+    required this.state,
+    this.note,
+    this.reason,
+    this.mayConfirm = false,
+    this.mayCancel = false,
+  });
+
+  factory GroupPayment.fromJson(Map<String, dynamic> j) => GroupPayment(
+    id: j['id'] as String,
+    from: j['from'] as String,
+    to: j['to'] as String,
+    amount: _int(j['amount']),
+    paidOn: DateTime.parse(j['paid_on'] as String),
+    method:
+        PaymentMethod.values.asNameMap()[j['method']] ?? PaymentMethod.other,
+    state: PaymentState.values.byName(j['state'] as String),
+    note: j['note'] as String?,
+    reason: j['reason'] as String?,
+    mayConfirm: j['may_confirm'] == true,
+    mayCancel: j['may_cancel'] == true,
+  );
+
+  final String id;
+  final String from;
+  final String to;
+  final int amount;
+  final DateTime paidOn;
+  final PaymentMethod method;
+  final PaymentState state;
+  final String? note;
+
+  /// Why it was disputed or reversed.
+  final String? reason;
+
+  /// True for the person who receives the money, or who stands in for them.
+  final bool mayConfirm;
+  final bool mayCancel;
+}
+
+/// One line of a ledger's history.
+class LedgerEvent {
+  const LedgerEvent({
+    required this.id,
+    required this.at,
+    required this.action,
+    required this.detail,
+    this.actor,
+  });
+
+  factory LedgerEvent.fromJson(Map<String, dynamic> j) => LedgerEvent(
+    id: _int(j['id']),
+    at: DateTime.parse(j['at'] as String),
+    actor: j['actor'] as String?,
+    action: j['action'] as String,
+    detail: _map(j['detail']),
+  );
+
+  final int id;
+  final DateTime at;
+  final String? actor;
+  final String action;
+  final Map<String, dynamic> detail;
+}
+
+/// Money still open in a group I left.
+class PastLedger {
+  const PastLedger({
+    required this.groupId,
+    required this.groupName,
+    required this.currency,
+    required this.decimals,
+    required this.myNet,
+    this.tripId,
+    this.tripName,
+  });
+
+  factory PastLedger.fromJson(Map<String, dynamic> j) => PastLedger(
+    groupId: j['group_id'] as String,
+    groupName: j['group_name'] as String,
+    tripId: j['trip_id'] as String?,
+    tripName: j['trip_name'] as String?,
+    currency: j['currency'] as String,
+    decimals: _int(j['decimals']),
+    myNet: _int(j['my_net']),
+  );
+
+  final String groupId;
+  final String groupName;
+  final String? tripId;
+  final String? tripName;
+  final String currency;
+  final int decimals;
+  final int myNet;
+}
+
 /// The expenses of one trip, or the group's general costs.
 class GroupLedger {
   const GroupLedger({
@@ -136,6 +256,13 @@ class GroupLedger {
     this.expenses = const [],
     this.expenseCount = 0,
     this.saved = false,
+    this.version = 0,
+    this.plan = const [],
+    this.recorded = const [],
+    this.me,
+    this.groupName,
+    this.tripName,
+    this.people = const {},
   });
 
   factory GroupLedger.fromJson(Map<String, dynamic> j, {bool saved = false}) =>
@@ -162,7 +289,36 @@ class GroupLedger {
               amount: _int(p['amount']),
             ),
         ],
-        fewestProven: j['fewest_proven'] == true,
+        fewestProven: switch (j['settlement']) {
+          final Map<dynamic, dynamic> s => s['proven'] == true,
+          _ => j['fewest_proven'] == true,
+        },
+        version: _int(j['version']),
+        plan: [
+          if (j['settlement'] case final Map<dynamic, dynamic> s)
+            for (final i in (s['items'] as List).map(_map))
+              (
+                id: i['id'] as String,
+                from: i['from'] as String,
+                to: i['to'] as String,
+                amount: _int(i['amount']),
+                confirmed: _int(i['confirmed']),
+                pending: _int(i['pending']),
+                mayRecord: i['may_record'] == true,
+                mayConfirm: i['may_confirm'] == true,
+              ),
+        ],
+        recorded: [
+          for (final p in ((j['recorded'] as List?) ?? const []).map(_map))
+            GroupPayment.fromJson(p),
+        ],
+        me: j['me'] as String?,
+        groupName: j['group_name'] as String?,
+        tripName: j['trip_name'] as String?,
+        people: {
+          for (final p in ((j['people'] as List?) ?? const []).map(_map))
+            p['id'] as String: p['name'] as String?,
+        },
         expenseCount: _int(j['expense_count']),
         expenses: [
           for (final e in (j['expenses'] as List).map(_map))
@@ -188,6 +344,21 @@ class GroupLedger {
 
   /// True when this is the copy kept on the phone.
   final bool saved;
+
+  /// What closing compares with, so nobody closes something they did not see.
+  final int version;
+
+  /// The payments to make once closed.
+  final List<PlanItem> plan;
+  final List<GroupPayment> recorded;
+
+  /// For somebody who left the group and can no longer open it.
+  final String? me;
+  final String? groupName;
+  final String? tripName;
+  final Map<String, String?> people;
+
+  bool get settled => closed && balances.every((b) => b.net == 0);
 }
 
 /// My balance in one ledger, for the group screen.

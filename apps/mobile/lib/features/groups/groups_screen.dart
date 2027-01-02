@@ -4,12 +4,14 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../app/providers.dart';
 import '../../data/catch_sync.dart' show newClientUuid;
+import '../../data/data_providers.dart';
 import '../../data/groups_api.dart';
 import '../../design/tokens.g.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../../ui/brand.dart';
 import '../account/account_providers.dart';
 import 'group_ui.dart';
+import 'ledger_screen.dart' show myNetText;
 
 /// My private groups, with the ways to start or join one.
 class GroupsScreen extends ConsumerStatefulWidget {
@@ -21,6 +23,7 @@ class GroupsScreen extends ConsumerStatefulWidget {
 
 class _GroupsScreenState extends ConsumerState<GroupsScreen> {
   List<GroupSummary>? _groups;
+  List<PastLedger> _past = const [];
   Object? _error;
 
   @override
@@ -32,8 +35,18 @@ class _GroupsScreenState extends ConsumerState<GroupsScreen> {
   Future<void> _load() async {
     try {
       final g = await ref.read(groupsApiProvider)?.myGroups() ?? const [];
+      var past = const <PastLedger>[];
+      if ((await ref.read(enabledFlagsProvider.future))
+          .contains(expensesFlag)) {
+        try {
+          past = await ref.read(groupsApiProvider)?.pastLedgers() ?? past;
+        } catch (_) {
+          // Only an extra; my groups still show.
+        }
+      }
       if (mounted) {
         setState(() {
+          _past = past;
           _groups = g;
           _error = null;
         });
@@ -114,6 +127,39 @@ class _GroupsScreenState extends ConsumerState<GroupsScreen> {
                         ),
                   ],
                 ),
+              if (_past.isNotEmpty) ...[
+                const SizedBox(height: KoooiTokens.space4),
+                Text(
+                  l.spendPastTitle,
+                  style: Theme.of(context).textTheme.titleMedium,
+                ),
+                const SizedBox(height: KoooiTokens.space2),
+                GroupedList(
+                  children: [
+                    for (final p in _past)
+                      GroupedTile(
+                        key: Key('past-${p.groupId}-${p.tripId}'),
+                        icon: Icons.receipt_long_outlined,
+                        tone: TileTone.coral,
+                        title:
+                            '${p.groupName} · '
+                            '${p.tripName ?? l.spendGeneral}',
+                        subtitle: myNetText(
+                          context,
+                          l,
+                          p.myNet,
+                          p.currency,
+                          p.decimals,
+                        ),
+                        onTap: () => _go(
+                          p.tripId == null
+                              ? '/groups/${p.groupId}/expenses'
+                              : '/groups/${p.groupId}/trips/${p.tripId}',
+                        ),
+                      ),
+                  ],
+                ),
+              ],
               const SizedBox(height: KoooiTokens.space4),
               FilledButton.icon(
                 key: const Key('groupCreate'),
