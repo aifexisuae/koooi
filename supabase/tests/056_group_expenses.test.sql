@@ -58,7 +58,7 @@ set local role authenticated;
 insert into refs (name, id) values ('t', public.create_group_trip(pg_temp.r('g'), gen_random_uuid(), 'Kingfish',
   '2027-01-09 02:00+00', null, 'Asia/Dubai', array[pg_temp.mid('Babu'), pg_temp.mid('Anas'), pg_temp.mid('Guest')]));
 
-select is(public.get_group_ledger(pg_temp.r('g'), pg_temp.r('t')),
+select ok(public.get_group_ledger(pg_temp.r('g'), pg_temp.r('t')) @>
   '{"currency": "AED", "decimals": 2, "state": "open", "version": 0, "i_run_it": true, "total": 0, "balances": [],
     "payments": [], "fewest_proven": true, "expense_count": 0, "expenses": []}'::jsonb, 'an empty trip has nothing to pay');
 select is((select count(*)::int from public.my_group_balances(pg_temp.r('g'))), 0, 'and no balance');

@@ -835,6 +835,114 @@ isOneToOne: false
       referencedColumns: ["group_id","id"]
     }
                   ]
+                },"group_payments": {
+                  Row: {
+                    "amount_minor": number,"client_key": string,"confirmed_at": string | null,"confirmed_by": string | null,"created_at": string,"created_by": string,"from_member": string,"group_id": string,"id": string,"item_id": string,"ledger_id": string,"method": string,"note": string | null,"paid_on": string,"reason": string | null,"state": string,"to_member": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "amount_minor": number,"client_key": string,"confirmed_at"?: string | null,"confirmed_by"?: string | null,"created_at"?: string,"created_by": string,"from_member": string,"group_id": string,"id"?: string,"item_id": string,"ledger_id": string,"method": string,"note"?: string | null,"paid_on": string,"reason"?: string | null,"state": string,"to_member": string,"updated_at"?: string
+                  }
+                  Update: {
+                    "amount_minor"?: number,"client_key"?: string,"confirmed_at"?: string | null,"confirmed_by"?: string | null,"created_at"?: string,"created_by"?: string,"from_member"?: string,"group_id"?: string,"id"?: string,"item_id"?: string,"ledger_id"?: string,"method"?: string,"note"?: string | null,"paid_on"?: string,"reason"?: string | null,"state"?: string,"to_member"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "group_payments_group_id_confirmed_by_fkey"
+      columns: ["group_id","confirmed_by"]
+isOneToOne: false
+      referencedRelation: "fishing_group_members"
+      referencedColumns: ["group_id","id"]
+    },{
+      foreignKeyName: "group_payments_group_id_created_by_fkey"
+      columns: ["group_id","created_by"]
+isOneToOne: false
+      referencedRelation: "fishing_group_members"
+      referencedColumns: ["group_id","id"]
+    },{
+      foreignKeyName: "group_payments_group_id_from_member_fkey"
+      columns: ["group_id","from_member"]
+isOneToOne: false
+      referencedRelation: "fishing_group_members"
+      referencedColumns: ["group_id","id"]
+    },{
+      foreignKeyName: "group_payments_group_id_item_id_fkey"
+      columns: ["group_id","item_id"]
+isOneToOne: false
+      referencedRelation: "group_settlement_items"
+      referencedColumns: ["group_id","id"]
+    },{
+      foreignKeyName: "group_payments_group_id_ledger_id_fkey"
+      columns: ["group_id","ledger_id"]
+isOneToOne: false
+      referencedRelation: "group_ledgers"
+      referencedColumns: ["group_id","id"]
+    },{
+      foreignKeyName: "group_payments_group_id_to_member_fkey"
+      columns: ["group_id","to_member"]
+isOneToOne: false
+      referencedRelation: "fishing_group_members"
+      referencedColumns: ["group_id","id"]
+    }
+                  ]
+                },"group_settlement_items": {
+                  Row: {
+                    "amount_minor": number,"from_member": string,"group_id": string,"id": string,"settlement_id": string,"to_member": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "amount_minor": number,"from_member": string,"group_id": string,"id"?: string,"settlement_id": string,"to_member": string
+                  }
+                  Update: {
+                    "amount_minor"?: number,"from_member"?: string,"group_id"?: string,"id"?: string,"settlement_id"?: string,"to_member"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "group_settlement_items_group_id_from_member_fkey"
+      columns: ["group_id","from_member"]
+isOneToOne: false
+      referencedRelation: "fishing_group_members"
+      referencedColumns: ["group_id","id"]
+    },{
+      foreignKeyName: "group_settlement_items_group_id_settlement_id_fkey"
+      columns: ["group_id","settlement_id"]
+isOneToOne: false
+      referencedRelation: "group_settlements"
+      referencedColumns: ["group_id","id"]
+    },{
+      foreignKeyName: "group_settlement_items_group_id_to_member_fkey"
+      columns: ["group_id","to_member"]
+isOneToOne: false
+      referencedRelation: "fishing_group_members"
+      referencedColumns: ["group_id","id"]
+    }
+                  ]
+                },"group_settlements": {
+                  Row: {
+                    "finalised_at": string,"finalised_by": string,"group_id": string,"id": string,"ledger_id": string,"proven": boolean,"state": string,"superseded_at": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "finalised_at"?: string,"finalised_by": string,"group_id": string,"id"?: string,"ledger_id": string,"proven": boolean,"state"?: string,"superseded_at"?: string | null
+                  }
+                  Update: {
+                    "finalised_at"?: string,"finalised_by"?: string,"group_id"?: string,"id"?: string,"ledger_id"?: string,"proven"?: boolean,"state"?: string,"superseded_at"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "group_settlements_group_id_finalised_by_fkey"
+      columns: ["group_id","finalised_by"]
+isOneToOne: false
+      referencedRelation: "fishing_group_members"
+      referencedColumns: ["group_id","id"]
+    },{
+      foreignKeyName: "group_settlements_group_id_ledger_id_fkey"
+      columns: ["group_id","ledger_id"]
+isOneToOne: false
+      referencedRelation: "group_ledgers"
+      referencedColumns: ["group_id","id"]
+    }
+                  ]
                 },"group_trip_members": {
                   Row: {
                     "added_at": string,"group_id": string,"member_id": string,"trip_id": string
@@ -1949,6 +2057,9 @@ isOneToOne: false
 "cancel_claim":
 { Args: { "p_claim": string }; Returns: undefined
                            },
+"cancel_group_payment":
+{ Args: { "p_payment": string }; Returns: undefined
+                           },
 "cancel_group_trip":
 { Args: { "p_trip": string,"p_version": number }; Returns: undefined
                            },
@@ -1964,6 +2075,9 @@ isOneToOne: false
 { Args: { "p_limit"?: number }; Returns: {
               "category": string,"count": number,"id": string,"kind": string,"locale": string,"payload": Json,"subject": string,"tokens": Json
             }[]
+                           },
+"close_group_ledger":
+{ Args: { "p_group": string,"p_trip": string,"p_version": number }; Returns: undefined
                            },
 "close_ticket":
 { Args: { "p_ticket_id": string }; Returns: undefined
@@ -1988,6 +2102,9 @@ isOneToOne: false
                            },
 "confirm_catch_photo":
 { Args: { "p_media_id": string }; Returns: string
+                           },
+"confirm_group_payment":
+{ Args: { "p_payment": string }; Returns: undefined
                            },
 "create_club_invite":
 { Args: { "p_club": string }; Returns: string
@@ -2035,6 +2152,9 @@ isOneToOne: false
                            },
 "delete_trip":
 { Args: { "p_id": string }; Returns: undefined
+                           },
+"dispute_group_payment":
+{ Args: { "p_payment": string,"p_reason": string }; Returns: undefined
                            },
 "entry_photo_sources":
 { Args: { "p_entry": string }; Returns: {
@@ -2108,6 +2228,11 @@ isOneToOne: false
 "get_flags":
 { Args: { "p_app_version"?: string,"p_region_code"?: string }; Returns: {
               "enabled": boolean,"key": string
+            }[]
+                           },
+"get_group_history":
+{ Args: { "p_before"?: number,"p_group": string,"p_trip"?: string }; Returns: {
+              "action": string,"actor": string,"at": string,"detail": Json,"id": number
             }[]
                            },
 "get_group_ledger":
@@ -2290,6 +2415,11 @@ isOneToOne: false
               "category": string,"count": number,"created_at": string,"event_id": string,"id": string,"kind": string,"payload": Json,"post_id": string,"read": boolean,"subject": string,"ticket_id": string
             }[]
                            },
+"my_open_past_ledgers":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "currency": string,"decimals": number,"group_id": string,"group_name": string,"my_net": number,"trip_id": string,"trip_name": string
+            }[]
+                           },
 "my_orders":
 { Args: { "p_order"?: string }; Returns: Json[]
                            },
@@ -2381,6 +2511,9 @@ isOneToOne: false
         isOneToOne: true
         isSetofReturn: false
       } },
+"record_group_payment":
+{ Args: { "p_amount": number,"p_client_key": string,"p_item": string,"p_method": string,"p_note"?: string,"p_paid_on": string }; Returns: string
+                           },
 "record_offer_click":
 { Args: { "p_offer": string }; Returns: undefined
                            },
@@ -2409,6 +2542,9 @@ isOneToOne: false
 "rename_group_member":
 { Args: { "p_group": string,"p_member": string,"p_name": string }; Returns: undefined
                            },
+"reopen_group_ledger":
+{ Args: { "p_group": string,"p_reason": string,"p_trip": string }; Returns: undefined
+                           },
 "reply_ticket":
 { Args: { "p_body": string,"p_ticket_id": string }; Returns: undefined
                            },
@@ -2420,6 +2556,9 @@ isOneToOne: false
                            },
 "resolve_species_suggestion":
 { Args: { "p_id": string,"p_reason": string,"p_species_slug"?: string,"p_state": string }; Returns: undefined
+                           },
+"reverse_group_payment":
+{ Args: { "p_payment": string,"p_reason": string }; Returns: undefined
                            },
 "review_entry":
 { Args: { "p_entry": string,"p_reason": string,"p_state": string }; Returns: undefined

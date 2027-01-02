@@ -2,7 +2,7 @@
 # G2-01 exit gate (group expenses spec, acceptance test 2): six members each
 # add five expenses at the same moment, sending every one twice. Exactly 30
 # expenses must exist, nothing lost or doubled, and the balances must add up
-# to zero. Runs against the LOCAL stack only (CI), with synthetic data that it
+# to zero. Then closing and paying at the same moment each happen once (G3-01). Runs against the LOCAL stack only (CI), with synthetic data that it
 # removes afterwards by deleting the accounts, as a real deletion would.
 set -euo pipefail
 DB="${DB_URL:-postgresql://postgres:postgres@127.0.0.1:54322/postgres}"
@@ -45,6 +45,24 @@ wait
 answered=$(cat "$out"/* | grep -cx 'ok' || true)
 expenses=$(psql "$DB" -Atq -c "select count(*) from public.group_expenses where group_id = '$GROUP'")
 ledgers=$(psql "$DB" -Atq -c "select count(*) from public.group_ledgers where group_id = '$GROUP'")
+# Everybody closes at once, looking at the same version: one wins. Then the
+# same debt is paid ten times over with different keys: it counts once.
+as_user() { psql "$DB" -Atq -c "begin; set local role authenticated;
+  select set_config('request.jwt.claims', '{\"sub\":\"$1\",\"role\":\"authenticated\",\"aal\":\"aal1\"}', true);
+  $2 commit;"; }
+VERSION=$(psql "$DB" -Atq -c "select version from public.group_ledgers where group_id = '$GROUP'")
+for i in $(seq 1 8); do
+  as_user "$(user 1)" "select 'closed' from public.close_group_ledger('$GROUP', null, $VERSION);" >"$out/close-$i" 2>&1 &
+done
+wait
+closed=$(cat "$out"/close-* | grep -cx 'closed' || true)
+read -r ITEM PAYER AMOUNT < <(psql "$DB" -AtqF ' ' -c "select i.id, m.user_id, i.amount_minor from public.group_settlement_items i
+  join public.fishing_group_members m on m.id = i.from_member where i.group_id = '$GROUP' order by i.id limit 1")
+for i in $(seq 1 10); do
+  as_user "$PAYER" "select 'paid' from public.record_group_payment('$ITEM', gen_random_uuid(), $AMOUNT, current_date, 'cash');" >"$out/pay-$i" 2>&1 &
+done
+wait
+paid=$(cat "$out"/pay-* | grep -cx 'paid' || true)
 balance=$(psql "$DB" -Atq -c "select sum(b.net) from public.group_ledgers l, private.ledger_balances(l.id) b where l.group_id = '$GROUP'")
 
 psql "$DB" -v ON_ERROR_STOP=1 -q <<SQL
@@ -53,9 +71,10 @@ delete from auth.users where email like 'race-angler-%@example.test';
 SQL
 left=$(psql "$DB" -Atq -c "select count(*) from public.fishing_groups where id = '$GROUP'")
 
-echo "answers: $answered of 60; expenses: $expenses; ledgers: $ledgers; balances add up to: $balance; groups left: $left"
-if [ "$answered" != "60" ] || [ "$expenses" != "30" ] || [ "$ledgers" != "1" ] || [ "$balance" != "0" ] || [ "$left" != "0" ]; then
-  echo "FAIL: expected 60 answers, 30 expenses, 1 ledger, 0 and 0" >&2
+echo "answers: $answered of 60; expenses: $expenses; ledgers: $ledgers; balances add up to: $balance; groups left: $left; closed: $closed; paid: $paid"
+if [ "$answered" != "60" ] || [ "$expenses" != "30" ] || [ "$ledgers" != "1" ] || [ "$balance" != "0" ] || [ "$left" != "0" ] \
+   || [ "$closed" != "1" ] || [ "$paid" != "1" ]; then
+  echo "FAIL: expected 60 answers, 30 expenses, 1 ledger, 0 and 0, closed once, paid once" >&2
   grep -hv '^ok$' "$out"/* | sort | uniq -c | head -n 5 >&2
   exit 1
 fi
