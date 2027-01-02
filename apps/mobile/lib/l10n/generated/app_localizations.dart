@@ -5306,6 +5306,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Safety notices for my area'**
   String get inboxPrefAdvisories;
+
+  /// No description provided for @diaryCollection.
+  ///
+  /// In en, this message translates to:
+  /// **'Collection'**
+  String get diaryCollection;
+
+  /// No description provided for @collectionProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{caught} of {total} fish caught'**
+  String collectionProgress(int caught, int total);
+
+  /// No description provided for @collectionEverywhere.
+  ///
+  /// In en, this message translates to:
+  /// **'Everywhere'**
+  String get collectionEverywhere;
+
+  /// No description provided for @collectionAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get collectionAll;
+
+  /// No description provided for @collectionCaught.
+  ///
+  /// In en, this message translates to:
+  /// **'Caught'**
+  String get collectionCaught;
+
+  /// No description provided for @collectionNotCaught.
+  ///
+  /// In en, this message translates to:
+  /// **'Not caught yet'**
+  String get collectionNotCaught;
+
+  /// No description provided for @collectionSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search fish'**
+  String get collectionSearch;
+
+  /// No description provided for @collectionNoMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'No fish match.'**
+  String get collectionNoMatch;
+
+  /// No description provided for @collectionCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 catch} other{{count} catches}}'**
+  String collectionCount(int count);
+
+  /// No description provided for @collectionNoPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 catch has no place, so it counts only under Everywhere.} other{{count} catches have no place, so they count only under Everywhere.}}'**
+  String collectionNoPlace(int count);
+
+  /// No description provided for @collectionFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'First catch'**
+  String get collectionFirst;
+
+  /// No description provided for @collectionLatest.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest catch'**
+  String get collectionLatest;
+
+  /// No description provided for @collectionLongest.
+  ///
+  /// In en, this message translates to:
+  /// **'Longest'**
+  String get collectionLongest;
+
+  /// No description provided for @collectionHeaviest.
+  ///
+  /// In en, this message translates to:
+  /// **'Heaviest'**
+  String get collectionHeaviest;
+
+  /// No description provided for @collectionLivesIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Lives in'**
+  String get collectionLivesIn;
+
+  /// No description provided for @collectionRelease.
+  ///
+  /// In en, this message translates to:
+  /// **'This fish is under pressure. Please release it.'**
+  String get collectionRelease;
+
+  /// No description provided for @collectionSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline. This is your collection from the last time it loaded.'**
+  String get collectionSaved;
+
+  /// No description provided for @collectionFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load your collection'**
+  String get collectionFailed;
+
+  /// No description provided for @collectionFailedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your connection and try again.'**
+  String get collectionFailedBody;
+
+  /// No description provided for @collectionSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to start your fish collection'**
+  String get collectionSignIn;
+
+  /// No description provided for @collectionSignInBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Every kind of fish you catch fills a card. Only you can see it.'**
+  String get collectionSignInBody;
 }
 
 class _AppLocalizationsDelegate

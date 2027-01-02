@@ -3072,4 +3072,87 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get inboxPrefAdvisories => 'എന്റെ പ്രദേശത്തെ സുരക്ഷാ അറിയിപ്പുകൾ';
+
+  @override
+  String get diaryCollection => 'ശേഖരം';
+
+  @override
+  String collectionProgress(int caught, int total) {
+    return '$total മീനുകളിൽ $caught എണ്ണം പിടിച്ചു';
+  }
+
+  @override
+  String get collectionEverywhere => 'എല്ലായിടവും';
+
+  @override
+  String get collectionAll => 'എല്ലാം';
+
+  @override
+  String get collectionCaught => 'പിടിച്ചവ';
+
+  @override
+  String get collectionNotCaught => 'ഇതുവരെ പിടിച്ചിട്ടില്ല';
+
+  @override
+  String get collectionSearch => 'മീൻ തിരയുക';
+
+  @override
+  String get collectionNoMatch => 'യോജിക്കുന്ന മീനില്ല.';
+
+  @override
+  String collectionCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count തവണ പിടിച്ചു',
+      one: '1 തവണ പിടിച്ചു',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String collectionNoPlace(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count മീൻപിടിത്തങ്ങൾക്ക് സ്ഥലമില്ല, അതിനാൽ അവ എല്ലായിടവും എന്നതിൽ മാത്രം കണക്കാക്കുന്നു.',
+      one: '1 മീൻപിടിത്തത്തിന് സ്ഥലമില്ല, അതിനാൽ അത് എല്ലായിടവും എന്നതിൽ മാത്രം കണക്കാക്കുന്നു.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get collectionFirst => 'ആദ്യം പിടിച്ചത്';
+
+  @override
+  String get collectionLatest => 'അവസാനം പിടിച്ചത്';
+
+  @override
+  String get collectionLongest => 'ഏറ്റവും നീളം';
+
+  @override
+  String get collectionHeaviest => 'ഏറ്റവും ഭാരം';
+
+  @override
+  String get collectionLivesIn => 'ജീവിക്കുന്നത്';
+
+  @override
+  String get collectionRelease => 'ഈ മീൻ ഭീഷണിയിലാണ്. ദയവായി തിരികെ വിടുക.';
+
+  @override
+  String get collectionSaved => 'ഓഫ്‌ലൈൻ. അവസാനം ലോഡ് ചെയ്ത ശേഖരമാണിത്.';
+
+  @override
+  String get collectionFailed => 'ശേഖരം ലോഡ് ചെയ്യാനായില്ല';
+
+  @override
+  String get collectionFailedBody => 'കണക്ഷൻ പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക.';
+
+  @override
+  String get collectionSignIn => 'മീൻ ശേഖരം തുടങ്ങാൻ സൈൻ ഇൻ ചെയ്യുക';
+
+  @override
+  String get collectionSignInBody =>
+      'നിങ്ങൾ പിടിക്കുന്ന ഓരോ ഇനം മീനും ഒരു കാർഡ് നിറയ്ക്കും. അത് നിങ്ങൾക്ക് മാത്രമേ കാണാനാകൂ.';
 }

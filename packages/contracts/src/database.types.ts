@@ -1918,6 +1918,9 @@ isOneToOne: false
               "id": string,"name": string,"region_code": string,"role": string,"slug": string,"state": string,"state_reason": string
             }[]
                            },
+"my_collection":
+{ Args: { "p_locale"?: string,"p_region_code"?: string }; Returns: Json
+                           },
 "my_diary_stats":
 { Args: { "p_from"?: string,"p_locale"?: string,"p_time_zone"?: string }; Returns: Json
                            },

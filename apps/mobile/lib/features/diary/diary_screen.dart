@@ -13,9 +13,11 @@ import '../../prototype/sample_data.dart';
 import '../../ui/labels.dart';
 import '../../ui/scenes.dart';
 import '../../ui/widgets.dart';
+import 'collection.dart';
 import 'diary_data.dart';
 
-/// Private catch diary (FR-05) with an analytics tab (FR-17).
+/// Private catch diary (FR-05) with a fish collection (F01, flag
+/// diary.collection) and an analytics tab (FR-17).
 class DiaryScreen extends ConsumerWidget {
   const DiaryScreen({super.key});
 
@@ -24,8 +26,9 @@ class DiaryScreen extends ConsumerWidget {
     final l = AppLocalizations.of(context);
     final entries = ref.watch(diaryProvider);
     final real = ref.watch(realDataProvider);
+    final collection = flagOn(ref, collectionFlag);
     return DefaultTabController(
-      length: 2,
+      length: collection ? 3 : 2,
       child: Scaffold(
         body: AnnotatedRegion<SystemUiOverlayStyle>(
           value: SystemUiOverlayStyle.light,
@@ -45,6 +48,7 @@ class DiaryScreen extends ConsumerWidget {
                     indicatorColor: context.palette.primary,
                     tabs: [
                       Tab(text: l.diaryCatches),
+                      if (collection) Tab(text: l.diaryCollection),
                       Tab(text: l.diaryAnalytics),
                     ],
                   ),
@@ -53,6 +57,7 @@ class DiaryScreen extends ConsumerWidget {
                   child: TabBarView(
                     children: [
                       _CatchList(entries: entries),
+                      if (collection) const CollectionTab(),
                       _Analytics(entries: entries),
                     ],
                   ),

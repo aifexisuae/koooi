@@ -47,8 +47,8 @@ values ('33333333-3333-4333-8333-333333333333', 'Spoof', 'sea', 'SRID=4326;POINT
 select is((select owner_id from public.private_spots where label = 'Spoof'), '00000000-0000-4000-a000-00000000000a'::uuid,
   'a spoofed owner is replaced by the caller');
 select public.delete_private_spot(id) from public.private_spots where label = 'Spoof';
-select lives_ok($$ select * from public.save_private_spot('44444444-4444-4444-8444-444444444444', 'Far away', 25.2, 55.3, 'sea') $$,
-  'a spot outside Kerala can be saved');
+select lives_ok($$ select * from public.save_private_spot('44444444-4444-4444-8444-444444444444', 'Far away', 38.7, -9.1, 'sea') $$,
+  'a spot outside every known district can be saved');
 select is((select public_locality_id from public.private_spots where label = 'Far away'), null, 'no locality guessed far from known districts');
 select is((select count(*)::int from public.list_my_spots()), 2, 'owner lists own spots with coordinates');
 select is((select round(lat::numeric, 3) from public.list_my_spots() where label = 'My canal corner'), 9.585, 'owner sees exact latitude');

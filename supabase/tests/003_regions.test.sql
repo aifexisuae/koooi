@@ -3,7 +3,7 @@ begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = extensions, public;
 
-select plan(24);
+select plan(26);
 
 -- Reference data ---------------------------------------------------------------------
 select is((select count(*)::int from public.regions where level = 'district' and code like 'IN-KL-%'), 14, 'Kerala has 14 districts');
@@ -21,6 +21,9 @@ select throws_ok($$ insert into public.regions (code, level, parent_id) select '
 select is((select p.code || '/' || c.code from public.regions r join public.regions p on p.id = r.parent_id join public.regions c on c.id = p.parent_id
             where r.code = 'AE-AZ-AUH'), 'AE-AZ/AE', 'Abu Dhabi sits under its emirate and the UAE');
 select is((select array_agg(distinct time_zone) from public.regions where code like 'AE%'), array['Asia/Dubai'], 'UAE regions use UAE time');
+select is((select count(*)::int from public.regions where code like 'AE-%' and level = 'district' and boundary is not null and extensions.st_isvalid(boundary)), 7,
+  'all seven emirates have a district with a valid border');
+select is((select name from public.list_regions('ar') where code = 'AE-DU-DXB'), 'دبي', 'the district picker offers Dubai in Arabic');
 
 -- A disabled synthetic test region, enabled later by data only (T24).
 insert into public.regions (code, level, parent_id, enabled, sort_order)
@@ -33,7 +36,7 @@ insert into auth.users (id, email, aud, role) values
 
 -- Anonymous ---------------------------------------------------------------------------
 set local role anon;
-select is((select count(*)::int from public.regions), 19, 'anon sees the 19 enabled regions');
+select is((select count(*)::int from public.regions), 31, 'anon sees the 31 enabled regions');
 select is((select count(*)::int from public.regions where code = 'IN-KL-ZZZ'), 0, 'anon cannot see a disabled region');
 select is((select count(*)::int from public.region_translations t join public.regions r on r.id = t.region_id where r.code = 'IN-KL-ZZZ'), 0,
   'anon cannot see names of a disabled region');

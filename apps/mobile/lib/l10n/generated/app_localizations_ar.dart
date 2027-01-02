@@ -3025,4 +3025,86 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get inboxPrefAdvisories => 'تنبيهات السلامة لمنطقتي';
+
+  @override
+  String get diaryCollection => 'المجموعة';
+
+  @override
+  String collectionProgress(int caught, int total) {
+    return 'صدت $caught من أصل $total نوعًا';
+  }
+
+  @override
+  String get collectionEverywhere => 'كل الأماكن';
+
+  @override
+  String get collectionAll => 'الكل';
+
+  @override
+  String get collectionCaught => 'تم صيدها';
+
+  @override
+  String get collectionNotCaught => 'لم تُصَد بعد';
+
+  @override
+  String get collectionSearch => 'ابحث عن سمكة';
+
+  @override
+  String get collectionNoMatch => 'لا توجد أسماك مطابقة.';
+
+  @override
+  String collectionCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'عدد مرات الصيد: $count',
+      one: 'صيد واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String collectionNoPlace(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'عدد الصيد بلا مكان: $count، ويُحتسب ضمن كل الأماكن فقط.',
+      one: 'يوجد صيد واحد بلا مكان، لذا يُحتسب ضمن كل الأماكن فقط.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get collectionFirst => 'أول صيد';
+
+  @override
+  String get collectionLatest => 'آخر صيد';
+
+  @override
+  String get collectionLongest => 'الأطول';
+
+  @override
+  String get collectionHeaviest => 'الأثقل';
+
+  @override
+  String get collectionLivesIn => 'تعيش في';
+
+  @override
+  String get collectionRelease => 'هذه السمكة تحت ضغط. يرجى إطلاقها.';
+
+  @override
+  String get collectionSaved => 'غير متصل. هذه مجموعتك كما كانت عند آخر تحميل.';
+
+  @override
+  String get collectionFailed => 'تعذّر تحميل مجموعتك';
+
+  @override
+  String get collectionFailedBody => 'تحقق من الاتصال ثم حاول مرة أخرى.';
+
+  @override
+  String get collectionSignIn => 'سجّل الدخول لبدء مجموعة أسماكك';
+
+  @override
+  String get collectionSignInBody =>
+      'كل نوع تصيده يملأ بطاقة. لا يراها أحد غيرك.';
 }
