@@ -12,6 +12,7 @@ import '../../ui/brand.dart';
 import '../../ui/labels.dart';
 import '../../ui/scenes.dart';
 import '../common/app_bar_actions.dart';
+import '../groups/group_ui.dart';
 import '../learn/learn_screen.dart';
 
 enum _LiveFeed { all, following, catches, stories }
@@ -244,6 +245,22 @@ class _LiveCommunityScreenState extends ConsumerState<LiveCommunityScreen> {
                         onTap: () => context.push('/events'),
                       ),
                     ),
+                    if (groupsOn(ref)) ...[
+                      const SizedBox(height: KoooiTokens.space3),
+                      Card(
+                        child: ListTile(
+                          key: const Key('openGroups'),
+                          leading: const ToneTile(
+                            Icons.groups_outlined,
+                            TileTone.aqua,
+                          ),
+                          title: Text(l.groupsTitle),
+                          subtitle: Text(l.groupsTileSubtitle),
+                          trailing: const Icon(Icons.chevron_right),
+                          onTap: () => context.push('/groups'),
+                        ),
+                      ),
+                    ],
                     const SizedBox(height: KoooiTokens.space3),
                     Wrap(
                       spacing: KoooiTokens.space2,

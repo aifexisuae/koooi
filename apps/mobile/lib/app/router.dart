@@ -10,6 +10,9 @@ import '../features/diary/diary_screen.dart';
 import '../features/diary/share_screen.dart';
 import '../features/gear/gear_scan_screen.dart';
 import '../features/gear/gear_screen.dart';
+import '../features/groups/group_screen.dart';
+import '../features/groups/groups_screen.dart';
+import '../features/groups/join_group_screen.dart';
 import '../features/learn/learn_screen.dart';
 import '../features/log/log_catch_screen.dart';
 import '../features/map/map_screen.dart';
@@ -77,6 +80,23 @@ GoRouter buildRouter() => GoRouter(
       path: '/support/:id',
       builder: (context, state) =>
           TicketScreen(ticketId: state.pathParameters['id']!),
+    ),
+    GoRoute(
+      path: '/groups',
+      builder: (context, state) => _groups(const GroupsScreen()),
+    ),
+    GoRoute(
+      path: '/groups/new',
+      builder: (context, state) => _groups(const GroupFormScreen()),
+    ),
+    GoRoute(
+      path: '/groups/join',
+      builder: (context, state) => _groups(const JoinGroupScreen()),
+    ),
+    GoRoute(
+      path: '/groups/:id',
+      builder: (context, state) =>
+          _groups(GroupScreen(groupId: state.pathParameters['id']!)),
     ),
     GoRoute(
       path: '/learn/:slug',
@@ -179,3 +199,13 @@ Widget _signedIn(
   String Function(AppLocalizations) title,
   Widget child,
 ) => SignInGate(title: title(AppLocalizations.of(context)), child: child);
+
+/// Groups are for signed-in people only.
+Widget _groups(Widget child) => Builder(
+  builder: (context) => SignInGate(
+    title: AppLocalizations.of(context).groupsTitle,
+    promptTitle: (l) => l.groupsSignIn,
+    promptBody: (l) => l.groupsSignInBody,
+    child: child,
+  ),
+);

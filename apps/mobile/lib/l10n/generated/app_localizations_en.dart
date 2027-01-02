@@ -2396,6 +2396,328 @@ class AppLocalizationsEn extends AppLocalizations {
       'A guide only, not legal advice. Rules change: the official notice from the fisheries department always wins.';
 
   @override
+  String get groupsRetry => 'Try again';
+
+  @override
+  String get groupsInviteNew => 'Make a new code';
+
+  @override
+  String get groupsTitle => 'My groups';
+
+  @override
+  String get groupsTileSubtitle => 'Plan trips with your fishing friends';
+
+  @override
+  String get groupsSignIn => 'Sign in to use groups';
+
+  @override
+  String get groupsSignInBody =>
+      'Groups are private. Only the people in a group can see it.';
+
+  @override
+  String get groupsEmpty => 'No groups yet';
+
+  @override
+  String get groupsEmptyBody =>
+      'Start a private group for the people you fish with, or join one with a code.';
+
+  @override
+  String get groupsCreate => 'Create a group';
+
+  @override
+  String get groupsJoin => 'Join with a code';
+
+  @override
+  String groupsMemberCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count people',
+      one: '1 person',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get groupsArchived => 'Archived';
+
+  @override
+  String get groupsRemovedName => 'Removed group';
+
+  @override
+  String get groupsRemovedBody => 'A moderator removed this group.';
+
+  @override
+  String get groupsName => 'Group name';
+
+  @override
+  String get groupsNameShort => 'Use at least 2 characters.';
+
+  @override
+  String get groupsAbout => 'About the group (optional)';
+
+  @override
+  String get groupsMyName => 'Your name in this group';
+
+  @override
+  String get groupsNameNeeded => 'Enter a name.';
+
+  @override
+  String get groupsCurrency => 'Currency';
+
+  @override
+  String get groupsEdit => 'Edit group';
+
+  @override
+  String get groupsTrips => 'Trips';
+
+  @override
+  String get groupsPastTrips => 'Past and cancelled trips';
+
+  @override
+  String get groupsNoTrips => 'No trips planned yet.';
+
+  @override
+  String get groupsPlanTrip => 'Plan a trip';
+
+  @override
+  String get groupsEditTrip => 'Edit trip';
+
+  @override
+  String get groupsTripName => 'Trip name';
+
+  @override
+  String get groupsTripStart => 'Starts';
+
+  @override
+  String get groupsTripEnd => 'Ends';
+
+  @override
+  String get groupsTripNoEnd => 'Not set';
+
+  @override
+  String get groupsTripClearEnd => 'Clear the end time';
+
+  @override
+  String get groupsTripEndEarly =>
+      'The trip must end after it starts, within 31 days.';
+
+  @override
+  String groupsTripZone(String zone) {
+    return 'Times are for $zone.';
+  }
+
+  @override
+  String get groupsTripWho => 'Who is coming';
+
+  @override
+  String get groupsTripWhoNeeded => 'Choose at least one person.';
+
+  @override
+  String groupsTripBy(String name) {
+    return 'Planned by $name';
+  }
+
+  @override
+  String get groupsTripCancel => 'Cancel trip';
+
+  @override
+  String get groupsTripCancelAsk => 'Cancel this trip?';
+
+  @override
+  String get groupsTripCancelBody =>
+      'Everyone in the group will see it as cancelled.';
+
+  @override
+  String get groupsTripKeep => 'Keep it';
+
+  @override
+  String get groupsTripCancelled => 'Cancelled';
+
+  @override
+  String get groupsPeople => 'People';
+
+  @override
+  String get groupsEarlierPeople => 'No longer in the group';
+
+  @override
+  String groupsYou(String name) {
+    return '$name (you)';
+  }
+
+  @override
+  String get groupsAdmin => 'Admin';
+
+  @override
+  String get groupsNoAccount => 'Added by name, no account';
+
+  @override
+  String get groupsFormer => 'Former member';
+
+  @override
+  String get groupsLeft => 'Left';
+
+  @override
+  String get groupsRemoved => 'Removed';
+
+  @override
+  String get groupsAddNamed => 'Add a friend by name';
+
+  @override
+  String get groupsAddNamedBody =>
+      'For a friend without the app. They can take their place later with a code.';
+
+  @override
+  String get groupsFriendName => 'Friend\'s name';
+
+  @override
+  String get groupsAdd => 'Add';
+
+  @override
+  String get groupsInvite => 'Invite people';
+
+  @override
+  String groupsInviteFor(String name) {
+    return 'Invite for $name';
+  }
+
+  @override
+  String get groupsInviteBody =>
+      'In Koooi, open My groups, choose \"Join with a code\", then type or scan this.';
+
+  @override
+  String groupsInviteUntil(String date) {
+    return 'Works until $date.';
+  }
+
+  @override
+  String get groupsInviteOnce => 'For one person only. Works once.';
+
+  @override
+  String get groupsInviteReplaces =>
+      'Making a new code stops your earlier one.';
+
+  @override
+  String groupsInviteShare(String group, String code) {
+    return 'Join \"$group\" on Koooi. Open My groups, choose Join with a code, and enter $code';
+  }
+
+  @override
+  String get groupsCode => 'Invite code';
+
+  @override
+  String get groupsCodeCheck => 'Continue';
+
+  @override
+  String get groupsScan => 'Scan a QR code';
+
+  @override
+  String get groupsScanHint =>
+      'Point the camera at the code on your friend\'s phone.';
+
+  @override
+  String get groupsScanFailed =>
+      'The camera can\'t be used. Allow it in your phone\'s settings, or type the code.';
+
+  @override
+  String get groupsCodeBad => 'This code doesn\'t work. Ask for a new one.';
+
+  @override
+  String groupsPlaceHeld(String name) {
+    return 'You are taking the place kept for $name.';
+  }
+
+  @override
+  String get groupsAlreadyIn => 'You are already in this group.';
+
+  @override
+  String get groupsOpen => 'Open group';
+
+  @override
+  String get groupsJoinNow => 'Join group';
+
+  @override
+  String get groupsMenu => 'Group options';
+
+  @override
+  String groupsPersonMenu(String name) {
+    return 'Options for $name';
+  }
+
+  @override
+  String get groupsRename => 'Change name';
+
+  @override
+  String get groupsMakeAdmin => 'Make admin';
+
+  @override
+  String get groupsStopAdmin => 'Remove as admin';
+
+  @override
+  String get groupsGiveCode => 'Give them a code';
+
+  @override
+  String get groupsRemove => 'Remove from group';
+
+  @override
+  String groupsRemoveAsk(String name) {
+    return 'Remove $name?';
+  }
+
+  @override
+  String get groupsRemoveBody =>
+      'They will no longer see this group. Trips they joined stay as they are.';
+
+  @override
+  String get groupsBlocked => 'Blocked. They still stay in this group.';
+
+  @override
+  String get groupsArchive => 'Archive group';
+
+  @override
+  String get groupsUnarchive => 'Bring back from archive';
+
+  @override
+  String get groupsArchivedNote =>
+      'This group is archived. Nothing can be changed.';
+
+  @override
+  String get groupsLeave => 'Leave group';
+
+  @override
+  String get groupsLeaveAsk => 'Leave this group?';
+
+  @override
+  String get groupsLeaveBody =>
+      'You won\'t see it any more. You need a code to come back.';
+
+  @override
+  String get groupsReport => 'Report group';
+
+  @override
+  String get groupsErrorNotFound => 'This is no longer there.';
+
+  @override
+  String get groupsErrorNotAllowed => 'You can\'t do that in this group.';
+
+  @override
+  String get groupsErrorName => 'Someone in the group already has this name.';
+
+  @override
+  String get groupsErrorLimit => 'The limit has been reached. Try again later.';
+
+  @override
+  String get groupsErrorChanged =>
+      'Someone else just changed this trip. Here is the latest version.';
+
+  @override
+  String get groupsErrorClosed =>
+      'This can\'t be changed any more, or groups are switched off.';
+
+  @override
+  String get groupsErrorInvalid => 'Check what you entered and try again.';
+
+  @override
   String get gearTitle => 'My gear';
 
   @override
