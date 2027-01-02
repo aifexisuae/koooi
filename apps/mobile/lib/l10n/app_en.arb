@@ -365,13 +365,7 @@
   },
   "sharePublish": "Publish to community",
   "sharePublishPrototype": "Prototype: nothing was published.",
-  "shareCreateLink": "Create share link",
-  "shareLinkCopied": "Link copied. Anyone with the link can see this catch.",
-  "shareStopLink": "Stop sharing",
-  "shareLinkStopped": "Link turned off.",
-  "shareOff": "Sharing isn't switched on yet.",
   "shareNeedsSync": "Wait until this catch has synced, then try again.",
-  "shareNoWebsite": "Share links aren't set up in this app build.",
   "sharePublicDistrictAuto": "District only, worked out by Koooi",
   "sharePublicSpecies": "Species, day and size",
   "feedAll": "All",
@@ -485,7 +479,7 @@
   "communityPost": "Post to community",
   "communityPosted": "Posted to the community feed.",
   "communityOff": "Community posts are not open yet.",
-  "communityNeedsDistrict": "This catch has no place yet. Add a spot to it, or share it from the website and choose a district.",
+  "communityNeedsDistrict": "This catch has no place yet. Add a spot to it, then try again.",
   "communityAnonymous": "Angler",
   "communityBlockAuthor": "Block this person",
   "communityBlocked": "Blocked. You won't see their posts.",
@@ -520,7 +514,25 @@
     }
   },
   "inboxFollow": "Someone started following you.",
-  "inboxRemoved": "A moderator removed something you posted. You can appeal on the website.",
+  "inboxRemoved": "A moderator removed something you posted. Tap to see why or appeal.",
+  "removalsTitle": "Removed by moderators",
+  "removalsIntro": "These posts or comments were removed. You can appeal each one once, within 30 days. A different moderator reviews it.",
+  "removalsEmpty": "Nothing of yours has been removed.",
+  "removalReason": "Reason: {reason}",
+  "@removalReason": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "appealLabel": "Why should it come back?",
+  "appealButton": "Send appeal",
+  "appealSent": "Appeal sent. We'll show the decision here.",
+  "appealFailed": "The appeal could not be sent. Write at least 10 characters.",
+  "appealOpen": "Appeal under review",
+  "exportData": "Download my data",
+  "exportDataSubtitle": "Everything Koooi holds about you, as a file",
   "inboxAppealUpheld": "Your appeal was reviewed. The removal stands.",
   "inboxAppealOverturned": "Your appeal was accepted. Your post is visible again.",
   "inboxSettings": "What to tell me about",

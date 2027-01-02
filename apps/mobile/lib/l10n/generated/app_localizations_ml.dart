@@ -803,28 +803,8 @@ class AppLocalizationsMl extends AppLocalizations {
       'പ്രോട്ടോടൈപ്പ്: ഒന്നും പ്രസിദ്ധീകരിച്ചിട്ടില്ല.';
 
   @override
-  String get shareCreateLink => 'പങ്കിടാൻ ലിങ്ക് ഉണ്ടാക്കുക';
-
-  @override
-  String get shareLinkCopied =>
-      'ലിങ്ക് പകർത്തി. ലിങ്ക് ഉള്ള ആർക്കും ഈ മീൻ കാണാം.';
-
-  @override
-  String get shareStopLink => 'പങ്കിടൽ നിർത്തുക';
-
-  @override
-  String get shareLinkStopped => 'ലിങ്ക് ഓഫാക്കി.';
-
-  @override
-  String get shareOff => 'പങ്കിടൽ ഇതുവരെ ഓണാക്കിയിട്ടില്ല.';
-
-  @override
   String get shareNeedsSync =>
       'ഈ മീൻ സിങ്ക് ആകുന്നതുവരെ കാത്തിരുന്ന് വീണ്ടും ശ്രമിക്കുക.';
-
-  @override
-  String get shareNoWebsite =>
-      'ഈ ആപ്പ് പതിപ്പിൽ പങ്കിടൽ ലിങ്കുകൾ സജ്ജമാക്കിയിട്ടില്ല.';
 
   @override
   String get sharePublicDistrictAuto => 'ജില്ല മാത്രം, Koooi കണ്ടെത്തുന്നത്';
@@ -1021,7 +1001,7 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get communityNeedsDistrict =>
-      'ഈ മീനിന് ഇതുവരെ സ്ഥലമില്ല. ഒരു സ്ഥലം ചേർക്കുക, അല്ലെങ്കിൽ വെബ്സൈറ്റിൽ നിന്ന് ജില്ല തിരഞ്ഞെടുത്ത് പങ്കിടുക.';
+      'ഈ മീനിന് ഇതുവരെ സ്ഥലമില്ല. ഒരു സ്ഥലം ചേർത്ത് വീണ്ടും ശ്രമിക്കുക.';
 
   @override
   String get communityAnonymous => 'ചൂണ്ടക്കാരൻ';
@@ -1116,7 +1096,45 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get inboxRemoved =>
-      'നിങ്ങൾ പോസ്റ്റ് ചെയ്ത ഒന്ന് മോഡറേറ്റർ നീക്കം ചെയ്തു. വെബ്സൈറ്റിൽ അപ്പീൽ നൽകാം.';
+      'നിങ്ങൾ പോസ്റ്റ് ചെയ്ത ഒന്ന് മോഡറേറ്റർ നീക്കം ചെയ്തു. കാരണം കാണാനോ അപ്പീൽ നൽകാനോ ടാപ്പ് ചെയ്യുക.';
+
+  @override
+  String get removalsTitle => 'മോഡറേറ്റർമാർ നീക്കം ചെയ്തവ';
+
+  @override
+  String get removalsIntro =>
+      'ഈ പോസ്റ്റുകളോ കമന്റുകളോ നീക്കം ചെയ്തു. ഓരോന്നിനും 30 ദിവസത്തിനകം ഒരിക്കൽ അപ്പീൽ നൽകാം. മറ്റൊരു മോഡറേറ്റർ അത് പരിശോധിക്കും.';
+
+  @override
+  String get removalsEmpty => 'നിങ്ങളുടേതായ ഒന്നും നീക്കം ചെയ്തിട്ടില്ല.';
+
+  @override
+  String removalReason(String reason) {
+    return 'കാരണം: $reason';
+  }
+
+  @override
+  String get appealLabel => 'ഇത് തിരികെ വരേണ്ടത് എന്തുകൊണ്ട്?';
+
+  @override
+  String get appealButton => 'അപ്പീൽ അയയ്ക്കുക';
+
+  @override
+  String get appealSent => 'അപ്പീൽ അയച്ചു. തീരുമാനം ഇവിടെ കാണിക്കും.';
+
+  @override
+  String get appealFailed =>
+      'അപ്പീൽ അയയ്ക്കാനായില്ല. കുറഞ്ഞത് 10 അക്ഷരങ്ങൾ എഴുതുക.';
+
+  @override
+  String get appealOpen => 'അപ്പീൽ പരിശോധനയിലാണ്';
+
+  @override
+  String get exportData => 'എന്റെ ഡാറ്റ ഡൗൺലോഡ് ചെയ്യുക';
+
+  @override
+  String get exportDataSubtitle =>
+      'Koooi-ൽ നിങ്ങളെക്കുറിച്ചുള്ളതെല്ലാം ഒരു ഫയലായി';
 
   @override
   String get inboxAppealUpheld =>

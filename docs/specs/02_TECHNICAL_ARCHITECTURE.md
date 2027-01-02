@@ -11,7 +11,7 @@ Version 0.2 draft (7 Dec 2026). Labels: [C] confirmed, [P] proposed, [A] awaitin
 ## 2. Target layout [P except where marked]
 ```
 apps/mobile          Flutter app (Android first)                       [C]
-apps/web             Next.js: customer web + /merchant + /organiser    [C]
+apps/web             Next.js: legal pages only; other pages closed     [C]
 apps/admin           Next.js admin app, separate Vercel project later  [C in principle]
 packages/contracts   generated DB types, shared JSON fixtures
 supabase/migrations  SQL migrations                                    [C]
@@ -30,7 +30,7 @@ Monorepo uses npm workspaces with root scripts (lint, typecheck, test, build). [
 
 ## 4. Clients
 - Flutter [P]: Riverpod (state), go_router (routing, deep links), drift (local SQLite, offline queue), freezed/json_serializable DTOs, gen-l10n (ARB ml/en/hi/ar; Arabic RTL, D-31), feature-first folders: auth, profile, places, planner, diary, species, community, clubs, shops, commerce, settings.
-- Web [P]: App Router with /[locale] (ml, en, hi, ar; `dir=rtl` for ar, D-31); route groups (public), (account), merchant, organiser; @supabase/ssr server and browser clients; i18n via next-intl or equivalent; CSP and security headers; noindex on private routes.
+- Web [P] (closed to users except the legal pages, in src/proxy.ts; owner, 2 Jan 2027): App Router with /[locale] (ml, en, hi, ar; `dir=rtl` for ar, D-31); route groups (public), (account), merchant, organiser; @supabase/ssr server and browser clients; i18n via next-intl or equivalent; CSP and security headers; noindex on private routes.
 - Admin [C in principle]: separate Next.js app, own subdomain, mandatory MFA, stricter CSP, no public pages. Minimal shell in Phase 2.
 - Next.js 16 conventions differ from older versions; follow bundled docs (apps/web/AGENTS.md).
 

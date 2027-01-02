@@ -6,7 +6,7 @@ class Env {
     'SUPABASE_PUBLISHABLE_KEY',
   );
 
-  /// Public website base URL for share links, e.g. https://example.app.
+  /// Public website base URL for the legal pages, e.g. https://example.app.
   static const webUrl = String.fromEnvironment('WEB_URL');
 
   static const appEnv = String.fromEnvironment('APP_ENV', defaultValue: 'dev');

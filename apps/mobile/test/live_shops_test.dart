@@ -85,7 +85,6 @@ void main() {
         shopsApiProvider.overrideWithValue(api),
         liveShopsProvider.overrideWithValue(true),
         signedInUidProvider.overrideWithValue(uid),
-        webUrlProvider.overrideWithValue('https://koooi.test'),
       ],
     );
     await tester.tap(find.byIcon(Icons.storefront_outlined));

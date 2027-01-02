@@ -249,10 +249,13 @@ class _EntryCard extends ConsumerWidget {
                     icon: const Icon(Icons.delete_outline),
                     label: Text(l.delete),
                   ),
-                // Synced catches share through a server link; samples and
-                // guest drafts show the prototype preview.
-                if (entry.source == EntrySource.synced ||
-                    (species != null && entry.source != EntrySource.waiting))
+                // Synced catches share to the community, when it is open;
+                // samples and guest drafts show the prototype preview.
+                if ((entry.source == EntrySource.synced &&
+                        flagOn(ref, 'community.posts')) ||
+                    (entry.source != EntrySource.synced &&
+                        species != null &&
+                        entry.source != EntrySource.waiting))
                   TextButton.icon(
                     onPressed: () => context.push('/share/${entry.key}'),
                     icon: const Icon(Icons.ios_share),

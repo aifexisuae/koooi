@@ -791,27 +791,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sharePublishPrototype => 'Prototype: nothing was published.';
 
   @override
-  String get shareCreateLink => 'Create share link';
-
-  @override
-  String get shareLinkCopied =>
-      'Link copied. Anyone with the link can see this catch.';
-
-  @override
-  String get shareStopLink => 'Stop sharing';
-
-  @override
-  String get shareLinkStopped => 'Link turned off.';
-
-  @override
-  String get shareOff => 'Sharing isn\'t switched on yet.';
-
-  @override
   String get shareNeedsSync =>
       'Wait until this catch has synced, then try again.';
-
-  @override
-  String get shareNoWebsite => 'Share links aren\'t set up in this app build.';
 
   @override
   String get sharePublicDistrictAuto => 'District only, worked out by Koooi';
@@ -1006,7 +987,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get communityNeedsDistrict =>
-      'This catch has no place yet. Add a spot to it, or share it from the website and choose a district.';
+      'This catch has no place yet. Add a spot to it, then try again.';
 
   @override
   String get communityAnonymous => 'Angler';
@@ -1100,7 +1081,45 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get inboxRemoved =>
-      'A moderator removed something you posted. You can appeal on the website.';
+      'A moderator removed something you posted. Tap to see why or appeal.';
+
+  @override
+  String get removalsTitle => 'Removed by moderators';
+
+  @override
+  String get removalsIntro =>
+      'These posts or comments were removed. You can appeal each one once, within 30 days. A different moderator reviews it.';
+
+  @override
+  String get removalsEmpty => 'Nothing of yours has been removed.';
+
+  @override
+  String removalReason(String reason) {
+    return 'Reason: $reason';
+  }
+
+  @override
+  String get appealLabel => 'Why should it come back?';
+
+  @override
+  String get appealButton => 'Send appeal';
+
+  @override
+  String get appealSent => 'Appeal sent. We\'ll show the decision here.';
+
+  @override
+  String get appealFailed =>
+      'The appeal could not be sent. Write at least 10 characters.';
+
+  @override
+  String get appealOpen => 'Appeal under review';
+
+  @override
+  String get exportData => 'Download my data';
+
+  @override
+  String get exportDataSubtitle =>
+      'Everything Koooi holds about you, as a file';
 
   @override
   String get inboxAppealUpheld =>

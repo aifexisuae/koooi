@@ -12,6 +12,7 @@ import 'package:koooi/data/home_place.dart';
 import 'package:koooi/data/local_db.dart';
 import 'package:koooi/data/nav.dart';
 import 'package:koooi/data/place_namer.dart';
+import 'package:koooi/features/account/account_screen.dart';
 import 'package:koooi/features/account/account_providers.dart';
 import 'package:koooi/features/account/auth_repository.dart';
 import 'package:material_ui/material_ui.dart';
@@ -83,6 +84,9 @@ class FakeAuth implements AuthRepository {
     _user = null;
     _changes.add(null);
   }
+
+  @override
+  Future<String> exportData() async => '{"catches": []}';
 
   int deletes = 0;
   String? refuseDelete;
@@ -661,5 +665,29 @@ void main() {
     expect(opened, [Uri.parse('https://koooi.example/ml/legal/privacy')]);
     // No support desk without a backend.
     expect(find.byKey(const Key('openSupport')), findsNothing);
+  });
+
+  testWidgets('my data is downloaded from the account screen', (tester) async {
+    final shared = <String>[];
+    final db = await pumpApp(
+      tester,
+      FakeAuth(
+        user: const AuthUser(id: 'u1', email: 'a@example.test'),
+        profile: const Profile(
+          displayName: 'Angler',
+          homeName: 'Ernakulam',
+          locale: 'en',
+          onboarded: true,
+        ),
+      ),
+      overrides: [
+        shareExportProvider.overrideWithValue((json) async => shared.add(json)),
+      ],
+    );
+    addTearDown(db.close);
+    await openAccount(tester);
+    await tapVisible(tester, find.byKey(const Key('exportData')));
+    await tester.pumpAndSettle();
+    expect(shared, ['{"catches": []}']);
   });
 }

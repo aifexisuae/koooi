@@ -1,6 +1,6 @@
 # Google sign-in setup
 
-The buttons are built on web and mobile but stay hidden until their flags are on. The steps below change hosted services, so each needs the owner's approval. The client secret is entered by the owner in the Supabase dashboard only: never in the repository, chat or an app build.
+The website is closed to users (owner, 2 Jan 2027), so only the mobile steps matter now. The mobile app returns to itself after Google, not to the website. The buttons are built on web and mobile but stay hidden until their flags are on. The steps below change hosted services, so each needs the owner's approval. The client secret is entered by the owner in the Supabase dashboard only: never in the repository, chat or an app build.
 
 ## 1. Google Cloud (owner)
 1. In the Google Auth Platform, set up the consent screen for Koooi with only the `openid`, `email` and `profile` scopes.

@@ -1,6 +1,6 @@
 # Koooi web (Next.js 16)
 
-Customer site plus the merchant and club organiser portals, as route groups in one app. Read `AGENTS.md` first: Next 16 differs from older versions (for example `proxy.ts` replaces middleware).
+Serves only the legal pages (owner, 2 Jan 2027: no web access for users). The customer site and the merchant and club organiser portals are still in the code, closed by `src/proxy.ts`; `src/lib/open-pages.ts` lists what is open, and `npm run check:closed -w web` checks it after a build. Read `AGENTS.md` first: Next 16 differs from older versions (for example `proxy.ts` replaces middleware).
 
 ## Run
 ```sh

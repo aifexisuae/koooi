@@ -850,7 +850,7 @@
   "legal": {
     "draftNotice": "Draft for review. This text has not yet been checked by a lawyer, and Koooi is still a test service.",
     "version": "Version {version}",
-    "contact": "Questions? Write to us through Support in your account.",
+    "contact": "Questions? In the Koooi app, open Your account, then Help and support.",
     "privacy": {
       "title": "Privacy notice",
       "intro": "This notice explains what Koooi collects, why, and the choices you have. We collect as little as we can.",
@@ -954,6 +954,25 @@
         {
           "h": "Reporting and appeals",
           "p": "Use Report on anything that breaks these rules. Moderators may hide or remove content and will tell you why. You can appeal, and a different moderator reviews it."
+        }
+      ]
+    },
+    "email": "No access to the app? Write to us at",
+    "deletion": {
+      "title": "Delete your account",
+      "intro": "You can delete your Koooi account and its data at any time.",
+      "sections": [
+        {
+          "h": "In the app",
+          "p": "Open Your account in the Koooi app, choose Delete account, type DELETE and confirm. The account is deleted straight away and cannot be brought back."
+        },
+        {
+          "h": "What is deleted",
+          "p": "Your account and profile, catch diary, trips, saved places, photos, posts and share links."
+        },
+        {
+          "h": "What is kept",
+          "p": "Only records we must keep by law or to settle disputes, such as moderation and shop redemption logs."
         }
       ]
     }
@@ -1165,5 +1184,9 @@
     "region": "Region",
     "show": "Show",
     "apply": "Apply"
+  },
+  "appOnly": {
+    "title": "Koooi is a phone app",
+    "body": "Koooi is used in the phone app only. This website has just the legal pages below."
   }
 }
