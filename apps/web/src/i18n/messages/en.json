@@ -428,10 +428,7 @@
     "publishDistrict": "Choose the district for this post",
     "publishCaption": "Caption (optional)",
     "publishError": "That did not share. Please try again.",
-    "publishNote": "Only the fish, date, size and district are shared. Never your spot.",
-    "recordsTitle": "Personal records",
-    "recordsOwn": "From the sizes you entered yourself.",
-    "recordsEmpty": "Add a length or weight when you log a fish, and your records appear here."
+    "publishNote": "Only the fish, date, size and district are shared. Never your spot."
   },
   "sharePage": {
     "title": "{species}, caught on Koooi",

@@ -13,7 +13,6 @@ import { BrowserTimeZone } from "./browser-time-zone";
 import { pickTimeZone, TIME_ZONE_COOKIE } from "./time-zone";
 import { deleteCatch, publishCatch, saveCatch } from "./actions";
 import { DiaryInsights, type Insights } from "./insights";
-import { type FishRecords, PersonalRecords } from "./records";
 import { TimezoneField } from "./timezone-field";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -86,10 +85,6 @@ async function DiaryBody({
   ]);
   const communityOn = (flags ?? []).some((f) => f.key === "community.posts" && f.enabled);
   const collectionOn = (flags ?? []).some((f) => f.key === "diary.collection" && f.enabled);
-  const recordsOn = (flags ?? []).some((f) => f.key === "diary.records" && f.enabled);
-  const { data: records } = recordsOn
-    ? await supabase.rpc("my_records", { p_locale: locale })
-    : { data: null };
   const districts = (regions ?? []).filter((r) => r.level === "district");
   const sharedCatches = new Set((myPosts ?? []).map((p) => p.catch_id).filter(Boolean));
   const s = (stats ?? null) as Stats | null;
@@ -98,11 +93,6 @@ async function DiaryBody({
   const fmtDate = new Intl.DateTimeFormat(locale, {
     dateStyle: "medium",
     timeStyle: "short",
-    timeZone,
-    numberingSystem: "latn",
-  });
-  const fmtDay = new Intl.DateTimeFormat(locale, {
-    dateStyle: "medium",
     timeZone,
     numberingSystem: "latn",
   });
@@ -172,16 +162,6 @@ async function DiaryBody({
           stats={s}
           t={t}
           formatKg={(g) => `${fmtNum.format(g / 1000)} kg`}
-        />
-      )}
-
-      {records && (
-        <PersonalRecords
-          records={(records as unknown as { records: FishRecords[] }).records}
-          d={d}
-          labels={t.collectionPage}
-          formatDate={(at) => fmtDay.format(new Date(at))}
-          formatNumber={(n) => fmtNum.format(n)}
         />
       )}
 
