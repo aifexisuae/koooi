@@ -40,8 +40,8 @@ select is((public.my_collection('en') ->> 'caught')::int, 0, 'nothing caught yet
 select is((public.my_collection('en') ->> 'total')::int,
   (select count(*)::int from public.species where review_state = 'approved'), 'everywhere: every approved fish is the total');
 select is(public.my_collection('en') -> 'regions' -> 0 ->> 'code', 'IN-KL', 'Kerala has a fish list');
-select is(jsonb_array_length(public.my_collection('en') -> 'regions'), 1, 'a region without a list is not offered');
-select throws_ok($$ select public.my_collection('en', 'AE') $$, '22023', null, 'and cannot be asked for');
+select is(jsonb_array_length(public.my_collection('en') -> 'regions'), 2, 'a region without a list of its own is not offered');
+select throws_ok($$ select public.my_collection('en', 'AE-DU') $$, '22023', null, 'and cannot be asked for');
 
 -- Kochi twice and a Dubai catch of the first fish, a placeless one of the
 -- second, and one fish the angler could not name.
