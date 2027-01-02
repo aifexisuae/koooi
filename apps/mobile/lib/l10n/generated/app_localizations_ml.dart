@@ -3005,6 +3005,75 @@ class AppLocalizationsMl extends AppLocalizations {
   }
 
   @override
+  String get pushOpen => 'തുറക്കുക';
+
+  @override
+  String inboxUnread(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'വായിക്കാത്ത $count അറിയിപ്പുകൾ',
+      one: 'വായിക്കാത്ത ഒരു അറിയിപ്പ്',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String inboxTideWindow(String start, String end) {
+    return 'നാളെ മീൻപിടിക്കാൻ നല്ല സമയം, $start മുതൽ $end വരെ: വേലി തിരിയുന്നു, കാറ്റും തിരയും ശാന്തം.';
+  }
+
+  @override
+  String inboxGearLine(String gear) {
+    return '$gear-ലെ ലൈൻ';
+  }
+
+  @override
+  String inboxGearDue(int count, String names) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ഉപകരണ പരിപാലനങ്ങൾ ശ്രദ്ധിക്കണം: $names',
+      one: 'ഒരു ഉപകരണ പരിപാലനം ശ്രദ്ധിക്കണം: $names',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String inboxEventTomorrow(String club, String time) {
+    return '$club: നാളെ $time-ന് ഇവന്റ്.';
+  }
+
+  @override
+  String get inboxEventTomorrowAny => 'ഒരു ക്ലബ് ഇവന്റ് നാളെ തുടങ്ങും.';
+
+  @override
+  String inboxAdvisoryDanger(String title) {
+    return 'സുരക്ഷാ മുന്നറിയിപ്പ്: $title';
+  }
+
+  @override
+  String inboxAdvisoryCaution(String title) {
+    return 'സുരക്ഷാ അറിയിപ്പ്: $title';
+  }
+
+  @override
+  String get inboxPushNote =>
+      'ഈ ഫോണിലേക്ക് അറിയിപ്പായി എന്ത് വരണമെന്നും ഈ സ്വിച്ചുകൾ തീരുമാനിക്കും.';
+
+  @override
+  String get inboxPrefTides => 'മീൻപിടിക്കാൻ നല്ല സമയം (തലേന്ന് വൈകുന്നേരം)';
+
+  @override
+  String get inboxPrefGear => 'സമയമായ ഉപകരണ പരിപാലനം';
+
+  @override
+  String get inboxPrefClubs => 'ക്ലബ് ഇവന്റുകൾ (തലേന്ന്)';
+
+  @override
+  String get inboxPrefAdvisories => 'എന്റെ പ്രദേശത്തെ സുരക്ഷാ അറിയിപ്പുകൾ';
+
+  @override
   String get diaryCollection => 'ശേഖരം';
 
   @override

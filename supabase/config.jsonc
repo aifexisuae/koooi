@@ -466,6 +466,20 @@
     // S12-02: signed-in anglers only (the function also checks the user).
     "identify-gear": {
       "verify_jwt": true
+    },
+    // S13: server callers only (schedule or service role); each function
+    // checks the bearer itself (_shared/job-auth.ts).
+    "send-notification": {
+      "verify_jwt": false
+    },
+    "notify-tide-window": {
+      "verify_jwt": false
+    },
+    "notify-maintenance": {
+      "verify_jwt": false
+    },
+    "notify-club-events": {
+      "verify_jwt": false
     }
   },
 

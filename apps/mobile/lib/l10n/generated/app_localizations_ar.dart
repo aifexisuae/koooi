@@ -2958,6 +2958,75 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get pushOpen => 'فتح';
+
+  @override
+  String inboxUnread(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count إشعارات غير مقروءة',
+      one: 'إشعار واحد غير مقروء',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String inboxTideWindow(String start, String end) {
+    return 'وقت جيد للصيد غدًا، من $start إلى $end: يتغيّر المد بينما تبقى الرياح والأمواج هادئة.';
+  }
+
+  @override
+  String inboxGearLine(String gear) {
+    return 'خيط $gear';
+  }
+
+  @override
+  String inboxGearDue(int count, String names) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count مهام للمعدات تحتاج إلى اهتمام: $names',
+      one: 'مهمة واحدة للمعدات تحتاج إلى اهتمام: $names',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String inboxEventTomorrow(String club, String time) {
+    return '$club: فعالية غدًا الساعة $time.';
+  }
+
+  @override
+  String get inboxEventTomorrowAny => 'تبدأ فعالية للنادي غدًا.';
+
+  @override
+  String inboxAdvisoryDanger(String title) {
+    return 'تحذير سلامة: $title';
+  }
+
+  @override
+  String inboxAdvisoryCaution(String title) {
+    return 'تنبيه سلامة: $title';
+  }
+
+  @override
+  String get inboxPushNote =>
+      'هذه المفاتيح تحدد أيضًا ما يصل إلى هذا الهاتف كإشعار.';
+
+  @override
+  String get inboxPrefTides => 'أوقات جيدة للصيد (في المساء السابق)';
+
+  @override
+  String get inboxPrefGear => 'صيانة المعدات المستحقة';
+
+  @override
+  String get inboxPrefClubs => 'فعاليات النادي (قبلها بيوم)';
+
+  @override
+  String get inboxPrefAdvisories => 'تنبيهات السلامة لمنطقتي';
+
+  @override
   String get diaryCollection => 'المجموعة';
 
   @override

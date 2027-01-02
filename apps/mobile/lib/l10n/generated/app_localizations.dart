@@ -5223,6 +5223,90 @@ abstract class AppLocalizations {
   /// **'Making your video: {percent}. Keep Koooi open.'**
   String videoMaking(String percent);
 
+  /// No description provided for @pushOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get pushOpen;
+
+  /// No description provided for @inboxUnread.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 unread notification} other{{count} unread notifications}}'**
+  String inboxUnread(int count);
+
+  /// No description provided for @inboxTideWindow.
+  ///
+  /// In en, this message translates to:
+  /// **'Good fishing window tomorrow, {start} to {end}: the tide turns while wind and swell stay calm.'**
+  String inboxTideWindow(String start, String end);
+
+  /// No description provided for @inboxGearLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Line on {gear}'**
+  String inboxGearLine(String gear);
+
+  /// No description provided for @inboxGearDue.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 gear task needs attention: {names}} other{{count} gear tasks need attention: {names}}}'**
+  String inboxGearDue(int count, String names);
+
+  /// No description provided for @inboxEventTomorrow.
+  ///
+  /// In en, this message translates to:
+  /// **'{club} has an event tomorrow at {time}.'**
+  String inboxEventTomorrow(String club, String time);
+
+  /// No description provided for @inboxEventTomorrowAny.
+  ///
+  /// In en, this message translates to:
+  /// **'A club event starts tomorrow.'**
+  String get inboxEventTomorrowAny;
+
+  /// No description provided for @inboxAdvisoryDanger.
+  ///
+  /// In en, this message translates to:
+  /// **'Safety warning: {title}'**
+  String inboxAdvisoryDanger(String title);
+
+  /// No description provided for @inboxAdvisoryCaution.
+  ///
+  /// In en, this message translates to:
+  /// **'Safety notice: {title}'**
+  String inboxAdvisoryCaution(String title);
+
+  /// No description provided for @inboxPushNote.
+  ///
+  /// In en, this message translates to:
+  /// **'These switches also decide what reaches this phone as a notification.'**
+  String get inboxPushNote;
+
+  /// No description provided for @inboxPrefTides.
+  ///
+  /// In en, this message translates to:
+  /// **'Good fishing windows (the evening before)'**
+  String get inboxPrefTides;
+
+  /// No description provided for @inboxPrefGear.
+  ///
+  /// In en, this message translates to:
+  /// **'Gear upkeep that is due'**
+  String get inboxPrefGear;
+
+  /// No description provided for @inboxPrefClubs.
+  ///
+  /// In en, this message translates to:
+  /// **'Club events (the day before)'**
+  String get inboxPrefClubs;
+
+  /// No description provided for @inboxPrefAdvisories.
+  ///
+  /// In en, this message translates to:
+  /// **'Safety notices for my area'**
+  String get inboxPrefAdvisories;
+
   /// No description provided for @diaryCollection.
   ///
   /// In en, this message translates to:

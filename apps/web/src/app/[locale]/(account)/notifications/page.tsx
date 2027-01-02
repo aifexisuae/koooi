@@ -5,17 +5,23 @@ import { Suspense } from "react";
 import { Icon } from "@/components/brand";
 import { getLocale, getMessages } from "@/i18n/messages";
 import { requireUser } from "@/lib/auth";
+import { webPushConfigured } from "@/lib/push-config";
 import { authEnabled } from "@/lib/supabase/config";
 import { createClient } from "@/lib/supabase/server";
 
 import { markAllRead, savePrefs } from "./actions";
+import { PushToggle } from "./push-toggle";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getMessages();
   return { title: t.notificationsPage.title, robots: { index: false } };
 }
 
-/** In-app inbox (FR-17) with per-category opt-out. */
+/**
+ * In-app inbox (FR-17) with per-category opt-out. With push on
+ * (notifications.push) the reminder categories get switches and this browser
+ * can be turned on for push (S13-05).
+ */
 export default async function NotificationsPage({
   searchParams,
 }: PageProps<"/[locale]/notifications">) {
@@ -45,17 +51,41 @@ async function Inbox({
   const p = t.notificationsPage;
   await requireUser(locale);
   const supabase = await createClient();
-  const [{ data: items }, { data: prefs }] = await Promise.all([
+  const [{ data: items }, { data: prefs }, { data: flags }] = await Promise.all([
     supabase.rpc("my_notifications", { p_limit: 50 }),
     supabase.rpc("my_notification_prefs"),
+    supabase.rpc("get_flags", {}),
   ]);
+  const push = (flags ?? []).some((f) => f.key === "notifications.push" && f.enabled);
   const { saved } = await searchParams;
   const on = (c: string) => prefs?.find((x) => x.category === c)?.enabled ?? true;
   const when = new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeStyle: "short" });
-  const text = (kind: string, count: number) => {
+  const fill = (s: string, v: Record<string, string | number>) =>
+    s.replace(/\{(\w+)\}/g, (_, key: string) => String(v[key] ?? ""));
+  const str = (v: unknown) => (typeof v === "string" ? v : "");
+  type Item = NonNullable<typeof items>[number];
+  const text = (n: Item) => {
     const k = p.kinds as Record<string, string>;
-    if (kind === "like") return count > 1 ? k.like.replace("{count}", String(count)) : k.like_one;
-    return k[kind] ?? kind;
+    const d = (n.payload ?? {}) as Record<string, unknown>;
+    switch (n.kind) {
+      case "like":
+        return n.count > 1 ? fill(k.like, { count: n.count }) : k.like_one;
+      case "tide_window":
+        return fill(k.tide_window, { start: str(d.start), end: str(d.end) });
+      case "gear_due": {
+        const count = typeof d.count === "number" ? d.count : 1;
+        const names = (Array.isArray(d.items) ? d.items : []).map((i: { gear?: unknown; task?: unknown }) =>
+          str(i.task) || fill(k.gear_line, { gear: str(i.gear) }),
+        );
+        return fill(count === 1 ? k.gear_due_one : k.gear_due, { count, names: names.join(", ") });
+      }
+      case "event_tomorrow":
+        return n.subject ? fill(k.event_tomorrow, { club: n.subject, time: str(d.time) }) : k.event_tomorrow_any;
+      case "advisory":
+        return fill(d.severity === "danger" ? k.advisory_danger : k.advisory_caution, { title: n.subject ?? "" });
+      default:
+        return k[n.kind] ?? n.kind;
+    }
   };
   const list = items ?? [];
 
@@ -86,7 +116,7 @@ async function Inbox({
             <div className="min-w-0 flex-1">
               <p className={n.read ? "" : "font-semibold"}>
                 {!n.read && <span className="sr-only">{p.unread}: </span>}
-                {text(n.kind, n.count)}
+                {text(n)}
               </p>
               <p className="text-sm text-muted">
                 <time dateTime={n.created_at}>{when.format(new Date(n.created_at))}</time>
@@ -95,6 +125,22 @@ async function Inbox({
                     {" · "}
                     <Link href={`/${locale}/support/${n.ticket_id}`} className="font-semibold text-primary">
                       {p.viewTicket}
+                    </Link>
+                  </>
+                )}
+                {n.event_id && (
+                  <>
+                    {" · "}
+                    <Link href={`/${locale}/events/${n.event_id}`} className="font-semibold text-primary">
+                      {p.viewEvent}
+                    </Link>
+                  </>
+                )}
+                {n.kind === "gear_due" && (
+                  <>
+                    {" · "}
+                    <Link href={`/${locale}/account#gear`} className="font-semibold text-primary">
+                      {p.viewGear}
                     </Link>
                   </>
                 )}
@@ -115,6 +161,20 @@ async function Inbox({
         <h2 id="settings-t" className="text-xl font-extrabold">
           {p.settingsTitle}
         </h2>
+        {push && webPushConfigured && (
+          <PushToggle
+            labels={{
+              title: p.push.title,
+              body: p.push.body,
+              turnOn: p.push.turnOn,
+              turnOff: p.push.turnOff,
+              on: p.push.on,
+              blocked: p.push.blocked,
+              unsupported: p.push.unsupported,
+              failed: p.push.failed,
+            }}
+          />
+        )}
         {saved && (
           <p role="status" className="font-semibold text-success">
             {p.saved}
@@ -122,7 +182,11 @@ async function Inbox({
         )}
         <form action={savePrefs} className="flex flex-col gap-3 rounded-card bg-white p-4 shadow-soft">
           <input type="hidden" name="locale" value={locale} />
-          {(["social", "moderation"] as const).map((c) => (
+          {push && <input type="hidden" name="reminders" value="1" />}
+          {(push
+            ? (["social", "moderation", "tides", "gear", "clubs", "advisories"] as const)
+            : (["social", "moderation"] as const)
+          ).map((c) => (
             <label key={c} className="flex min-h-12 items-center gap-3">
               <input type="checkbox" name={c} defaultChecked={on(c)} className="size-5" />
               <span>{p[c]}</span>
